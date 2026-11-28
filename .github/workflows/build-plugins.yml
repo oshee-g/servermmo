@@ -10,11 +10,12 @@ on:
       - 'server/scripts/rcon-build-cottage/**'
       - 'server/scripts/rcon-parkour-map/**'
       - 'server/scripts/rcon-hard-parkour/**'
+      - 'server/scripts/rcon-challenge-cube/**'
       - '.github/workflows/build-plugins.yml'
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose a normal plugin deployment or the one-off RCON test reward.
+        description: Choose plugin deployment or a one-off RCON build action.
         required: true
         type: choice
         options:
@@ -23,6 +24,7 @@ on:
           - build-cottage
           - parkour-map
           - hard-parkour
+          - challenge-cube
         default: build-and-deploy
 
 permissions:
@@ -259,4 +261,38 @@ jobs:
           npm ci --prefix $helper --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node (Join-Path $helper 'hard-parkour.mjs')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  rcon-challenge-cube:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'challenge-cube' && github.ref == 'refs/heads/arena/01a107fb-servermmo'
+    runs-on: [self-hosted, Windows, X64, servermmo]
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js for RCON
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+
+      - name: Build stable 41x41x41 challenge cube ahead of player
+        shell: powershell
+        env:
+          RCON_PASSWORD: ${{ secrets.SERVER_RCON_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = "$env:GITHUB_WORKSPACE\server\scripts\rcon-challenge-cube"
+          $helper = Join-Path $env:RUNNER_TEMP 'rcon-challenge-cube'
+          New-Item -ItemType Directory -Force -Path $helper | Out-Null
+          Copy-Item -Path @(
+            (Join-Path $source 'package.json'),
+            (Join-Path $source 'package-lock.json'),
+            (Join-Path $source 'challenge-cube.mjs')
+          ) -Destination $helper -Force
+          npm ci --prefix $helper --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node (Join-Path $helper 'challenge-cube.mjs')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

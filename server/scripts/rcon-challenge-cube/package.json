@@ -1,0 +1,9 @@
+{
+  "name": "servermmo-challenge-cube",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "rcon-client": "5.0.0"
+  }
+}

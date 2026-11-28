@@ -9,6 +9,7 @@ on:
       - 'server/scripts/rcon-test-reward/**'
       - 'server/scripts/rcon-build-cottage/**'
       - 'server/scripts/rcon-parkour-map/**'
+      - 'server/scripts/rcon-hard-parkour/**'
       - '.github/workflows/build-plugins.yml'
   workflow_dispatch:
     inputs:
@@ -21,6 +22,7 @@ on:
           - rcon-test-reward
           - build-cottage
           - parkour-map
+          - hard-parkour
         default: build-and-deploy
 
 permissions:
@@ -223,4 +225,38 @@ jobs:
           npm ci --prefix $helper --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node (Join-Path $helper 'parkour-map.mjs')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  rcon-hard-parkour:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'hard-parkour' && github.ref == 'refs/heads/arena/01a107fb-servermmo'
+    runs-on: [self-hosted, Windows, X64, servermmo]
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js for RCON
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+
+      - name: Build very hard trick parkour course
+        shell: powershell
+        env:
+          RCON_PASSWORD: ${{ secrets.SERVER_RCON_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = "$env:GITHUB_WORKSPACE\server\scripts\rcon-hard-parkour"
+          $helper = Join-Path $env:RUNNER_TEMP 'rcon-hard-parkour'
+          New-Item -ItemType Directory -Force -Path $helper | Out-Null
+          Copy-Item -Path @(
+            (Join-Path $source 'package.json'),
+            (Join-Path $source 'package-lock.json'),
+            (Join-Path $source 'hard-parkour.mjs')
+          ) -Destination $helper -Force
+          npm ci --prefix $helper --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node (Join-Path $helper 'hard-parkour.mjs')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

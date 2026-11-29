@@ -18,6 +18,8 @@ from gen_resourcepack import (
     HOTBAR_LEFT_START_INDEX, HOTBAR_LEFT_VARIANT_GLYPH_COUNT,
     HOTBAR_RIGHT_START_INDEX,
     HOTBAR_RIGHT_VARIANT_GLYPH_COUNT, HOTBAR_VARIANT_HEIGHT,
+    INLINE_AUX_BASE, INLINE_AUX_VARIANT_GLYPH_COUNT, INLINE_AUX_CLAN_EMPTY_INDEX,
+    DIGIT_SUFFIX_CHARS,
     ICON_CHARS, ICON_HEIGHT,
     ICON_OFFSET_RANGE, INLINE_GLYPH_COUNT, INLINE_GLYPHS, INLINE_START_INDEX,
     LEVEL_CHARS, LEVEL_COLS, LETTER_CHARS, MONEY_CHARS, PANEL_CLASS_COUNT,
@@ -169,6 +171,23 @@ def collect() -> dict[int, int]:
                   center_digit_chars,
                   HOTBAR_CENTER_DIGIT_COUNT, HOTBAR_VARIANT_HEIGHT,
                   source_data=center_digits_source)
+
+    # Suffix/punctuation and the empty clan shield use BMP PUA variants to
+    # preserve the supplementary-PUA budget used by the main HUD atlases.
+    suffix_width, suffix_height, suffix_pixels = select_atlas_cells(
+        (ASSETS / "hud_digits.png").read_bytes(), len(DIGIT_CHARS),
+        tuple(range(len(DIGIT_CHARS) - len(DIGIT_SUFFIX_CHARS), len(DIGIT_CHARS))))
+    suffix_data = encode_rgba_png(suffix_width, suffix_height, suffix_pixels)
+    for offset in range(-ICON_OFFSET_RANGE, ICON_OFFSET_RANGE + 1):
+        variant = variant_index(offset)
+        aux_start = INLINE_AUX_BASE + variant * INLINE_AUX_VARIANT_GLYPH_COUNT
+        add_atlas("hud_digits_suffix_offset.png",
+                  chars(aux_start, len(DIGIT_SUFFIX_CHARS)),
+                  len(DIGIT_SUFFIX_CHARS), 8, INLINE_VARIANT_HEIGHT, suffix_data)
+        add_atlas("hud_clan_empty_offset.png",
+                  chars(aux_start + INLINE_AUX_CLAN_EMPTY_INDEX, 1),
+                  1, ICON_HEIGHT, INLINE_VARIANT_HEIGHT,
+                  (ASSETS / "hud_clan_empty.png").read_bytes())
 
     # Spaces and cursor shifts are defined by the font's space provider.
     for char, advance in build_space_advances().items():

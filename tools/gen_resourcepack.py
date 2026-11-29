@@ -35,8 +35,9 @@ ASSETS = ROOT / "tools" / "pack_assets"
 ZIP_OUT = ROOT / "server" / "resourcepack" / "servermmo-hud.zip"
 
 GLYPH_HEIGHT = 8  # ячейка 8x8, как у ванильного шрифта: цифры и буквы
-DIGIT_CHARS = "0123456789/ кмBT"
+DIGIT_CHARS = "0123456789/ кмBT,-"
 INLINE_DIGIT_CHARS = "0123456789/ "
+DIGIT_SUFFIX_CHARS = "кмBT,-"
 # Значки: сердце, меч, кристалл и три буквы LVL / XP — всё одной сеткой.
 ICON_CHARS = "\ue010\ue011\ue013"
 LETTER_CHARS = "LVXP"
@@ -95,10 +96,8 @@ def chars(base: int, count: int) -> str:
     return "".join(chr(base + i) for i in range(count))
 
 
-# Цифры хотбара: те же PNG, что и цифры панели, но отдельные кодовые точки
-# и ниже (ascent -1) — чтобы цифры строки экшн-бара стояли по центру
-# опущенных значков, а не выше них. Панель цифры не трогаем.
-HOTBAR_DIGIT_CHARS = chars(0xE600, len(INLINE_DIGIT_CHARS))   # 0-9, /, пробел
+# Legacy BMP-цифры оставлены для совместимости со старыми строками HUD.
+HOTBAR_DIGIT_CHARS = chars(0xE600, 12)   # 0-9, /, пробел
 # Ступени затухания урона для хотбара: те же атласы hud_fade*.png, но ниже.
 def hotbar_fade_chars(step: int) -> str:
     base = 0xE610 + step * 16
@@ -115,7 +114,7 @@ CLAN_CHARS = chars(0xE470, 100)     # старый атлас значков у�
 CLAN_EMPTY_CHAR = "\ue4d4"
 ENEMY_LEVEL_CHAR = "\ue4d5"
 PLAYER_LEVEL_BASE = 0xE500
-PLAYER_LEVEL_CHARS = chars(PLAYER_LEVEL_BASE, 13)  # 0-9, l, v
+PLAYER_LEVEL_CHARS = chars(PLAYER_LEVEL_BASE, 13)  # digits, l, v, l
 PANEL_OFFSET_RANGE = 100           # /hud offsety: панель -100..+100 px
 ICON_OFFSET_RANGE = 100             # /hud texty: текст -100..+100 px
 PANEL_CLASS_COUNT = 10
@@ -161,6 +160,9 @@ HOTBAR_LEFT_GEAR_COUNT = 3
 HOTBAR_LEFT_DIGIT_COUNT = 10
 HOTBAR_LEFT_GEAR_OFFSET = 0
 HOTBAR_LEFT_DIGIT_OFFSET = HOTBAR_LEFT_GEAR_COUNT
+INLINE_AUX_BASE = 0xF1DA
+INLINE_AUX_VARIANT_GLYPH_COUNT = len(DIGIT_SUFFIX_CHARS) + 1
+INLINE_AUX_CLAN_EMPTY_INDEX = len(DIGIT_SUFFIX_CHARS)
 HOTBAR_LEFT_FADE_OFFSET = HOTBAR_LEFT_GEAR_COUNT + HOTBAR_LEFT_DIGIT_COUNT
 HOTBAR_LEFT_VARIANT_GLYPH_COUNT = HOTBAR_LEFT_FADE_OFFSET + FADE_STEPS * 12
 HOTBAR_LEFT_DIGIT_FADE_COUNT = HOTBAR_LEFT_VARIANT_GLYPH_COUNT - HOTBAR_LEFT_DIGIT_OFFSET
@@ -723,6 +725,32 @@ def build_font_json() -> dict:
             *[
                 {
                     "type": "bitmap",
+                    "file": "servermmo:font/hud_digits_suffix_offset.png",
+                    "ascent": 7 - texty,
+                    "height": INLINE_VARIANT_HEIGHT,
+                    "chars": grid("".join(chr(INLINE_AUX_BASE
+                                             + variant_index(texty)
+                                             * INLINE_AUX_VARIANT_GLYPH_COUNT + i)
+                                            for i in range(len(DIGIT_SUFFIX_CHARS))),
+                                  len(DIGIT_SUFFIX_CHARS)),
+                }
+                for texty in range(-ICON_OFFSET_RANGE, ICON_OFFSET_RANGE + 1)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_clan_empty_offset.png",
+                    "ascent": ICON_ASCENT - texty,
+                    "height": INLINE_VARIANT_HEIGHT,
+                    "chars": [chr(INLINE_AUX_BASE + variant_index(texty)
+                                  * INLINE_AUX_VARIANT_GLYPH_COUNT
+                                  + INLINE_AUX_CLAN_EMPTY_INDEX)],
+                }
+                for texty in range(-ICON_OFFSET_RANGE, ICON_OFFSET_RANGE + 1)
+            ],
+            *[
+                {
+                    "type": "bitmap",
                     "file": f"servermmo:font/{stem}_offset.png",
                     "ascent": ascent - texty,
                     "height": INLINE_VARIANT_HEIGHT,
@@ -815,9 +843,15 @@ def main() -> int:
         copy_asset(name, textures / name)
     copy_asset("pack_icon.png", PACK / "pack.png")
     basic_width, basic_height, basic_pixels = select_atlas_cells(
-        (ASSETS / "hud_digits.png").read_bytes(), len(DIGIT_CHARS), tuple(range(12)))
+        (ASSETS / "hud_digits.png").read_bytes(), len(DIGIT_CHARS),
+        tuple(range(len(HOTBAR_DIGIT_CHARS))))
     write_rgba_png(textures / "hud_digits_basic.png",
                    basic_width, basic_height, basic_pixels)
+    suffix_width, suffix_height, suffix_pixels = select_atlas_cells(
+        (ASSETS / "hud_digits.png").read_bytes(), len(DIGIT_CHARS),
+        tuple(range(12, len(DIGIT_CHARS))))
+    write_rgba_png(textures / "hud_digits_suffix.png",
+                   suffix_width, suffix_height, suffix_pixels)
     padded_width, padded_height, padded_pixels = padded_digit_atlas(
         (ASSETS / "hud_digits.png").read_bytes())
     write_rgba_png(textures / "hud_digits_inline.png",
@@ -841,6 +875,12 @@ def main() -> int:
                            textures / f"{stem}_offset.png",
                            cols, rows, INLINE_VARIANT_HEIGHT, draw_h)
     text_rows = (len(TEXT_CHARS) + TEXT_COLS - 1) // TEXT_COLS
+    write_offset_atlas(textures / "hud_digits_suffix.png",
+                       textures / "hud_digits_suffix_offset.png",
+                       len(DIGIT_SUFFIX_CHARS), 1, INLINE_VARIANT_HEIGHT, 8)
+    write_offset_atlas(textures / "hud_clan_empty.png",
+                       textures / "hud_clan_empty_offset.png",
+                       1, 1, INLINE_VARIANT_HEIGHT, ICON_HEIGHT)
     for stem in ("hud_text", "hud_text_small"):
         write_offset_atlas(textures / f"{stem}.png",
                            textures / f"{stem}_offset.png",

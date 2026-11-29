@@ -69,11 +69,18 @@ final class HudText {
             + "0123456789"
             + "_/-·.,!?:;()[]{}+=*#@%&|<>"
             + "—–«»№°±×÷§`'\"\\~^$";
-    /** Inline-варианты: цифры, валюты, уровни и уровни клана. */
-    private static final int INLINE_GLYPH_COUNT = 218;
-    private static final int INLINE_MONEY_OFFSET = 12;
-    private static final int INLINE_LEVEL_OFFSET = 18;
-    private static final int INLINE_CLAN_OFFSET = 118;
+    /** Inline-варианты: цифры, валюты и уровни; добавочные BMP-PUA для суффиксов и щита. */
+    private static final String INLINE_DIGIT_CHARS = "0123456789/ ";
+    private static final String INLINE_DIGIT_SUFFIX_CHARS = "кмBT,-";
+    private static final int INLINE_MONEY_OFFSET = INLINE_DIGIT_CHARS.length();
+    private static final int INLINE_LEVEL_OFFSET = INLINE_MONEY_OFFSET + 6;
+    private static final int INLINE_CLAN_OFFSET = INLINE_LEVEL_OFFSET + 100;
+    private static final int INLINE_GLYPH_COUNT = INLINE_CLAN_OFFSET + 100;
+    /** BMP-PUA extension after the timer-digit range; avoids exhausting supplementary HUD codes. */
+    private static final int INLINE_AUX_BASE = 0xF1DA;
+    private static final int INLINE_AUX_VARIANT_GLYPH_COUNT =
+            INLINE_DIGIT_SUFFIX_CHARS.length() + 1;
+    private static final int INLINE_AUX_CLAN_EMPTY_INDEX = INLINE_DIGIT_SUFFIX_CHARS.length();
     private static final int INLINE_START_INDEX = 0;
     private static final int INLINE_VARIANT_TOTAL = VARIANT_COUNT * INLINE_GLYPH_COUNT;
     private static final int PANEL_START_INDEX = INLINE_VARIANT_TOTAL;
@@ -86,7 +93,6 @@ final class HudText {
     /** Щиты уровней клана 1..100 (номер нарисован на щите, без «lvl»). */
     private static final int CLAN_BASE = 0xE470;
     private static final int CLAN_EMPTY_GLYPH = 0xE4D4;
-    private static final int PLAYER_LEVEL_GLYPH_BASE = 0xE500;
     /** Снаряжение: сердце, меч, топор, посох, молот, коса, вилы, лук, копьё, щит. */
     private static final char GEAR_HEART = '\uE300';
     private static final char GEAR_SWORD = '\uE301';
@@ -160,10 +166,8 @@ final class HudText {
             HOTBAR_LEFT_GEAR_COUNT + HOTBAR_LEFT_DIGIT_COUNT;
     private static final int HOTBAR_LEFT_VARIANT_GLYPH_COUNT =
             HOTBAR_LEFT_FADE_OFFSET + FADE_STEPS * 12;
-    /** Text-atlas glyphs need +12 ascent offset to align with dropped hotbar digits. */
-    private static final int HOTBAR_TEXT_BASELINE_OFFSET = 0;
-    /** Компактная фиксированная ширина stat-колонки: новые цифры растут влево. */
-    private static final int HOTBAR_STAT_COLUMN_WIDTH = 30;
+    /** Dynamic inline digits need +13px texty to share the dropped hotbar digit baseline. */
+    private static final int HOTBAR_TEXT_BASELINE_OFFSET = 13;
     private static final int HOTBAR_LEFT_START_INDEX =
             TEXT_SMALL_START_INDEX + TEXT_VARIANT_TOTAL;
     private static final int HOTBAR_LEFT_VARIANT_TOTAL =
@@ -271,6 +275,10 @@ final class HudText {
             for (int i = 0; i < TEXT_CHARS.length(); i++) {
                 map.put(puaCodePoint(textStart + i), 16);
                 map.put(puaCodePoint(smallStart + i), 8);
+            }
+            int auxStart = INLINE_AUX_BASE + variant * INLINE_AUX_VARIANT_GLYPH_COUNT;
+            for (int i = 0; i < INLINE_AUX_VARIANT_GLYPH_COUNT; i++) {
+                map.put(auxStart + i, i == INLINE_AUX_CLAN_EMPTY_INDEX ? 14 : 7);
             }
             int hotbarLeftStart = HOTBAR_LEFT_START_INDEX
                     + variant * HOTBAR_LEFT_VARIANT_GLYPH_COUNT;
@@ -402,15 +410,8 @@ final class HudText {
     }
 
     /** Глиф текста с учётом сдвига (texty) и размера шрифта. */
-    private String playerLevelGlyphs(String level) {
-        StringBuilder out = new StringBuilder(level.length() + 3);
-        for (int i = 0; i < level.length(); i++) {
-            out.append((char) (PLAYER_LEVEL_GLYPH_BASE + level.charAt(i) - '0'));
-        }
-        out.append((char) (PLAYER_LEVEL_GLYPH_BASE + 10));
-        out.append((char) (PLAYER_LEVEL_GLYPH_BASE + 11));
-        out.append((char) (PLAYER_LEVEL_GLYPH_BASE + 12));
-        return out.toString();
+    private String playerLevelGlyphs(String level, int texty) {
+        return toGlyphs(level + "lvl", texty, true);
     }
 
     private int textGlyph(char ch, int texty) {
@@ -465,12 +466,10 @@ final class HudText {
     private static int inlineGlyph(int codePoint, int texty) {
         int offset;
         int index;
-        if (codePoint >= '0' && codePoint <= '9') {
+        int digitIndex = INLINE_DIGIT_CHARS.indexOf(codePoint);
+        if (digitIndex >= 0) {
             offset = 0;
-            index = codePoint - '0';
-        } else if (codePoint == '/') {
-            offset = 0;
-            index = 10;
+            index = digitIndex;
         } else if (codePoint >= 0xE310 && codePoint < 0xE316) {
             offset = INLINE_MONEY_OFFSET;
             index = codePoint - 0xE310;
@@ -480,8 +479,16 @@ final class HudText {
         } else if (codePoint >= CLAN_BASE && codePoint < CLAN_BASE + 100) {
             offset = INLINE_CLAN_OFFSET;
             index = codePoint - CLAN_BASE;
+        } else if (codePoint == CLAN_EMPTY_GLYPH) {
+            return INLINE_AUX_BASE + variantIndex(texty)
+                    * INLINE_AUX_VARIANT_GLYPH_COUNT + INLINE_AUX_CLAN_EMPTY_INDEX;
         } else {
-            return codePoint;
+            int suffixIndex = INLINE_DIGIT_SUFFIX_CHARS.indexOf(codePoint);
+            if (suffixIndex < 0) {
+                return codePoint;
+            }
+            return INLINE_AUX_BASE + variantIndex(texty)
+                    * INLINE_AUX_VARIANT_GLYPH_COUNT + suffixIndex;
         }
         int variant = variantIndex(texty);
         return puaCodePoint(INLINE_START_INDEX + variant * INLINE_GLYPH_COUNT + offset + index);
@@ -534,16 +541,10 @@ final class HudText {
         StringBuilder shifted = new StringBuilder(text.length());
         for (int i = 0; i < text.length();) {
             int codePoint = text.codePointAt(i);
-            int glyph;
-            if ("кмBT".indexOf(codePoint) >= 0) {
-                // Compact suffixes use the same 8px atlas row as the digits.
-                glyph = codePoint;
-            } else {
-                glyph = inlineGlyph(codePoint, texty);
-                if (glyph == codePoint && Character.isBmpCodePoint(codePoint)
-                        && TEXT_CHARS.indexOf((char) codePoint) >= 0) {
-                    glyph = textGlyph((char) codePoint, texty, true);
-                }
+            int glyph = inlineGlyph(codePoint, texty);
+            if (glyph == codePoint && Character.isBmpCodePoint(codePoint)
+                    && TEXT_CHARS.indexOf((char) codePoint) >= 0) {
+                glyph = textGlyph((char) codePoint, texty, true);
             }
             shifted.appendCodePoint(glyph);
             i += Character.charCount(codePoint);
@@ -626,7 +627,7 @@ final class HudText {
         // текстовой полосы. Свиток, ник и уровень идут подряд; хвост сохраняет
         // одинаковую общую ширину всех трёх строк.
         String levelNumber = playerLevelGlyphs(
-                Long.toString(Math.max(1L, Math.min(100L, level))));
+                Long.toString(Math.max(1L, Math.min(100L, level))), titleTexty);
         int xpBudget = Math.max(0, textBudget - width(MONEY_SCROLL) - ICON_GAP
                 - width(levelNumber) - 2 * COLUMN_GAP);
         String xpFraction = compactFraction(xp, xpToNext, xpBudget, titleTexty);
@@ -659,7 +660,7 @@ final class HudText {
 
         // Строка 2: пустой щит клана, название и фиксированный опыт 0/0.
         // Строка 2 начинается на той же координате, что и строка 1.
-        String clanIcon = glyphString(CLAN_EMPTY_GLYPH);
+        String clanIcon = inlineText(glyphString(CLAN_EMPTY_GLYPH), clanTexty);
         String clanXp = "0/0";
         String clanName = profile.clanName().isEmpty() ? "Без клана" : profile.clanName();
         int clanXpWidth = width(inlineText(clanXp, clanTexty));
@@ -716,12 +717,10 @@ final class HudText {
                 .append(pad(ICON_GAP)).append(hotbarFraction(energy, maxEnergy, leftVariant))
                 .append(pad(COLUMN_GAP))
                 .appendCodePoint(hotbarLeftGlyph(GEAR_SWORD, leftVariant))
-                .append(pad(ICON_GAP)).append(rightAlignHotbar(
-                        hotbarNumber(damage, leftVariant), HOTBAR_STAT_COLUMN_WIDTH))
+                .append(pad(ICON_GAP)).append(hotbarNumber(damage, leftVariant))
                 .append(pad(COLUMN_GAP))
                 .appendCodePoint(hotbarLeftGlyph(GEAR_SHIELD, leftVariant))
-                .append(pad(ICON_GAP)).append(rightAlignHotbar(
-                        hotbarNumber(armor, leftVariant), HOTBAR_STAT_COLUMN_WIDTH));
+                .append(pad(ICON_GAP)).append(hotbarNumber(armor, leftVariant));
         if (fadeStep >= 0) {
             bodyBuilder.append(pad(COLUMN_GAP))
                     .append(indicator(lastDamage, fadeStep, leftVariant));
@@ -798,14 +797,13 @@ final class HudText {
     }
 
     private String hotbarFraction(long value, long maximum, int variant) {
-        int baseline = variant - ICON_OFFSET_RANGE + HOTBAR_TEXT_BASELINE_OFFSET;
         String current = hotbarNumber(value, variant);
         String total = hotbarNumber(maximum, variant);
         // Ширину задаёт максимум, поэтому растущий текущий показатель
         // занимает свободное место слева, а соседний слот не сдвигается.
         int numberWidth = width(total);
         return rightAlignHotbar(current, numberWidth)
-                + glyphString(textGlyph('/', baseline)) + total;
+                + glyphString(hotbarDigit('/', variant)) + total;
     }
 
     /** Число хотбара с компактными суффиксами и общим вертикальным сдвигом. */
@@ -813,17 +811,20 @@ final class HudText {
         String compact = compactNumber(value);
         StringBuilder builder = new StringBuilder(compact.length());
         for (int i = 0; i < compact.length(); i++) {
-            char ch = compact.charAt(i);
-            if (ch >= '0' && ch <= '9') {
-                builder.appendCodePoint(puaCodePoint(HOTBAR_LEFT_START_INDEX
-                        + variant * HOTBAR_LEFT_VARIANT_GLYPH_COUNT
-                        + HOTBAR_LEFT_DIGIT_OFFSET + ch - '0'));
-            } else {
-                builder.appendCodePoint(textGlyph(ch,
-                        variant - ICON_OFFSET_RANGE + HOTBAR_TEXT_BASELINE_OFFSET, true));
-            }
+            builder.appendCodePoint(hotbarDigit(compact.charAt(i), variant));
         }
         return builder.toString();
+    }
+
+    private int hotbarDigit(char ch, int variant) {
+        if (ch >= '0' && ch <= '9') {
+            return puaCodePoint(HOTBAR_LEFT_START_INDEX
+                    + variant * HOTBAR_LEFT_VARIANT_GLYPH_COUNT
+                    + HOTBAR_LEFT_DIGIT_OFFSET + ch - '0');
+        }
+        int texty = Math.max(-ICON_OFFSET_RANGE, Math.min(ICON_OFFSET_RANGE,
+                variant - ICON_OFFSET_RANGE + HOTBAR_TEXT_BASELINE_OFFSET));
+        return inlineGlyph(ch, texty);
     }
 
     private String rightAlignHotbar(String value, int columnWidth) {

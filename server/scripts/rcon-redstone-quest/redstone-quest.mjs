@@ -62,12 +62,13 @@ try {
     { name: 'east', fx: 1, fz: 0, rx: 0, rz: -1, towardRoom: 'west' },
   ];
   const direction = directions[directionIndex];
-  const centerX = Math.floor(px + direction.fx * 130);
-  const centerZ = Math.floor(pz + direction.fz * 130);
+  // Put the replacement site well to the player's right, away from the failed map and earlier builds.
+  const centerX = Math.floor(px + direction.fx * 80 + direction.rx * 150);
+  const centerZ = Math.floor(pz + direction.fz * 80 + direction.rz * 150);
   const originX = centerX - direction.rx * 5;
   const originZ = centerZ - direction.rz * 5;
   const baseY = Math.floor(py) - 1;
-  if (baseY < -60 || baseY + 7 > 315) throw new Error(`The course would exceed build height at Y=${baseY}..${baseY + 7}; build cancelled.`);
+  if (baseY < -60 || baseY + 15 > 315) throw new Error(`The course would exceed build height at Y=${baseY}..${baseY + 15}; build cancelled.`);
 
   const world = (u, v) => ({ x: originX + direction.rx * u + direction.fx * v, z: originZ + direction.rz * u + direction.fz * v });
   const checkReply = (label, reply) => {
@@ -87,6 +88,15 @@ try {
     const reply = await rcon.send(`fill ${minX} ${y1} ${minZ} ${maxX} ${y2} ${maxZ} ${block} replace minecraft:air`);
     checkReply(label, reply);
   };
+  const clearBox = async (label, u1, v1, y1, u2, v2, y2) => {
+    const points = [world(u1, v1), world(u1, v2), world(u2, v1), world(u2, v2)];
+    const minX = Math.min(...points.map((p) => p.x));
+    const maxX = Math.max(...points.map((p) => p.x));
+    const minZ = Math.min(...points.map((p) => p.z));
+    const maxZ = Math.max(...points.map((p) => p.z));
+    const reply = await rcon.send(`fill ${minX} ${y1} ${minZ} ${maxX} ${y2} ${maxZ} minecraft:air`);
+    checkReply(label, reply);
+  };
   const set = async (label, u, v, y, block) => {
     const point = world(u, v);
     const reply = await rcon.send(`setblock ${point.x} ${y} ${point.z} ${block} keep`);
@@ -97,11 +107,12 @@ try {
     await set(`${label} ${half} half`, u, v, baseY + (half === 'lower' ? 1 : 2), `minecraft:iron_door[facing=${direction.name},half=${half},hinge=left,open=false,powered=false]`);
   };
 
-  console.log(`Building a 10-stage, button-and-iron-door redstone puzzle course 130 blocks ahead, facing ${direction.name}.`);
+  console.log(`Rebuilding the 10-stage redstone puzzle course at a separate site (80 forward, 150 right), facing ${direction.name}.`);
   console.log('Each room has a color clue, a passable one-gap maze, and three button choices; matching the clue opens the only forward route.');
-  console.log('Mechanisms use stable buttons, iron doors, and pressure plates; all supports are solid. No gravity blocks, no redstone wiring that can be knocked apart, no terrain clearing, and no server restart.');
+  console.log('Clearing only the bounded 11x137 course corridor from floor through 15 blocks above it; terrain outside this strip is untouched. No gravity blocks, and no server restart.');
+  await clearBox('Clear bounded course footprint only', 0, -3, baseY, INNER_WIDTH - 1, COURSE_LENGTH + 2, baseY + 15);
 
-  // Continuous walkable floor, roof, and anchored side walls. Existing terrain is never replaced.
+  // Continuous walkable floor, roof, and anchored side walls in the cleared strip.
   await fill('Course floor', 0, 0, baseY, INNER_WIDTH - 1, COURSE_LENGTH - 1, baseY, 'minecraft:stone_bricks');
   await fill('Course ceiling', 0, 0, baseY + 7, INNER_WIDTH - 1, COURSE_LENGTH - 1, baseY + 7, 'minecraft:stone_bricks');
   await fill('Left outer wall', 0, 0, baseY + 1, 0, COURSE_LENGTH - 1, baseY + 6, 'minecraft:deepslate_bricks');
@@ -180,11 +191,11 @@ try {
   await fill('Finish landing', 3, COURSE_LENGTH, baseY, 7, COURSE_LENGTH + 2, baseY, 'minecraft:stone_bricks');
   await set('Finish marker', 5, COURSE_LENGTH + 1, baseY + 1, 'minecraft:gold_block');
 
-  // Visible, supported entrance columns make the start easy to find.
-  for (const v of [0]) {
+  // Beacons rise above the roof and sit on it, so the newly rebuilt course is easy to locate.
+  for (const v of [0, COURSE_LENGTH - 2]) {
     for (const u of [0, INNER_WIDTH - 1]) {
-      await fill('Entrance/finish marker column', u, v, baseY + 1, u, v, baseY + 4, 'minecraft:quartz_pillar');
-      await set('Entrance/finish marker light', u, v, baseY + 5, 'minecraft:sea_lantern');
+      await fill('Supported quartz beacon column', u, v, baseY + 8, u, v, baseY + 12, 'minecraft:quartz_pillar');
+      await set('Beacon sea lantern', u, v, baseY + 13, 'minecraft:sea_lantern');
     }
   }
 
@@ -192,7 +203,7 @@ try {
   if (SOLUTIONS.length !== ROOM_COUNT || SOLUTIONS.some((choice) => choice < 0 || choice >= DOOR_U.length)) {
     throw new Error('Course validation failed: every level must have exactly one valid matching door.');
   }
-  console.log(`Redstone puzzle course complete: ${ROOM_COUNT} color-and-maze levels, ${ROOM_COUNT} three-choice button/iron-door gates, pressure-plate entry, and a clear finish. Built 130 blocks ahead; existing terrain and non-air blocks were not overwritten. Server was not restarted.`);
+  console.log(`Redstone puzzle course complete: ${ROOM_COUNT} color-and-maze levels, ${ROOM_COUNT} three-choice button/iron-door gates, pressure-plate entry, and a clear finish. Built at the separate 80-forward/150-right site; only the bounded course corridor was cleared. Server was not restarted.`);
 } catch (error) {
   console.error(`Redstone quest build failed (${error?.code ?? error?.name ?? 'unknown'}): ${error?.message ?? 'no details'}`);
   process.exitCode = 1;

@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import random
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -47,12 +48,25 @@ def render_char(font: ImageFont.FreeTypeFont, ch: str) -> Image.Image:
     return img.point(lambda p: 255 if p > 128 else 0)
 
 
+def add_light_wear(alpha: Image.Image, ch: str) -> Image.Image:
+    """Add a few stable, faint ink imperfections to letters and digits."""
+    if not (ch.isalpha() or ch.isdigit()):
+        return alpha
+    pixels = alpha.load()
+    rng = random.Random(ord(ch) * 31 + alpha.width * 7 + alpha.height)
+    for y in range(alpha.height):
+        for x in range(alpha.width):
+            if pixels[x, y] and rng.random() < 0.045:
+                pixels[x, y] = 170
+    return alpha
+
+
 def build_atlas(size: int, scale_x: float = 1.0) -> Image.Image:
     font = ImageFont.truetype(FONT_PATH, size)
     rows = (len(TEXT_CHARS) + TEXT_COLS - 1) // TEXT_COLS
     atlas = Image.new("RGBA", (TEXT_COLS * CELL, rows * CELL), (0, 0, 0, 0))
     for index, ch in enumerate(TEXT_CHARS):
-        alpha = render_char(font, ch)
+        alpha = add_light_wear(render_char(font, ch), ch)
         if scale_x != 1.0:
             scaled_width = max(1, round(CELL * scale_x))
             alpha = alpha.resize((scaled_width, CELL), Image.Resampling.NEAREST)

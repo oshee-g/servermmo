@@ -139,9 +139,9 @@ final class HudText {
             {11, 13, 14}     // друид
     };
     /** Зазор между значком и числом, px. */
-    private static final int ICON_GAP = 4;
+    private static final int ICON_GAP = 1;
     /** Зазор между колонками строки, px. */
-    private static final int COLUMN_GAP = 6;
+    private static final int COLUMN_GAP = 3;
     /** Более плотные интервалы валютной строки, чтобы четыре значения помещались. */
     private static final int MONEY_ICON_GAP = 1;
     private static final int MONEY_COLUMN_GAP = 0;
@@ -384,8 +384,8 @@ final class HudText {
      */
     private int titleBudget(String levelNumber, String xpFraction, boolean small,
                             int contentLeft, int contentRight, int textx, int texty) {
-        int iconGap = small ? 3 : ICON_GAP;
-        int columnGap = small ? 4 : COLUMN_GAP;
+        int iconGap = small ? 1 : ICON_GAP;
+        int columnGap = small ? 2 : COLUMN_GAP;
         return (contentRight - contentLeft - textx) - width(MONEY_SCROLL) - iconGap
                 - width(levelNumber) - columnGap
                 - width(inlineText(xpFraction, texty)) - columnGap;
@@ -636,8 +636,8 @@ final class HudText {
                 || textWidth(playerTitle, titleTexty)
                 > titleBudget(levelNumber, xpFraction, false, contentLeft,
                         CONTENT_RIGHT, textx, titleTexty);
-        int titleIconGap = smallTitle ? 3 : ICON_GAP;
-        int titleColumnGap = smallTitle ? 4 : COLUMN_GAP;
+        int titleIconGap = smallTitle ? 1 : ICON_GAP;
+        int titleColumnGap = smallTitle ? 2 : COLUMN_GAP;
         String title = fitTitle(playerTitle, levelNumber, xpFraction, titleTexty,
                 smallTitle, contentLeft, CONTENT_RIGHT, textx);
         int titleW = width(MONEY_SCROLL) + titleIconGap

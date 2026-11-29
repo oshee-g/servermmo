@@ -18,6 +18,7 @@ import org.bukkit.event.player.PlayerToggleSprintEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
 import ru.servermmo.core.ServerMMOCore;
 import ru.servermmo.core.player.PlayerProfile;
 
@@ -26,6 +27,8 @@ final class EnergyListener implements Listener {
 
     private static final long REGEN_DELAY_MILLIS = 5_000L;
     private static final long REGEN_INTERVAL_MILLIS = 100L;
+    /** Горизонтальная скорость в блоках за тик ниже скорости обычного шага. */
+    private static final double SLOW_MOVEMENT_SPEED = 0.11D;
     private static final double EXHAUSTED_MOVEMENT_SPEED = 0.05;
     private final JavaPlugin plugin;
     private final Map<UUID, Double> sprintDistance = new ConcurrentHashMap<>();
@@ -102,6 +105,12 @@ final class EnergyListener implements Listener {
         if (distance <= 0.0) {
             return;
         }
+        if (isMovingSlowly(player)) {
+            long now = System.currentTimeMillis();
+            stoppedAt.putIfAbsent(uuid, now);
+            lastRegenAt.putIfAbsent(uuid, now + REGEN_DELAY_MILLIS);
+            return;
+        }
         double accumulated = sprintDistance.getOrDefault(uuid, 0.0) + distance;
         long blocks = (long) accumulated;
         sprintDistance.put(uuid, accumulated - blocks);
@@ -135,6 +144,11 @@ final class EnergyListener implements Listener {
         }
         originalWalkSpeed.putIfAbsent(player.getUniqueId(), player.getWalkSpeed());
         applyEnergySpeed(player, profile);
+    }
+
+    private static boolean isMovingSlowly(Player player) {
+        Vector velocity = player.getVelocity().clone().setY(0.0);
+        return velocity.length() <= SLOW_MOVEMENT_SPEED;
     }
 
     private void applyEnergySpeed(Player player, PlayerProfile profile) {
@@ -230,11 +244,17 @@ final class EnergyListener implements Listener {
                     // Re-assert the stop every tick in case the client keeps sending
                     // sprint input after the exhaustion event.
                     stopSprintForExhaustion(player);
-                } else {
+                    continue;
+                }
+                if (!isMovingSlowly(player)) {
                     stoppedAt.remove(uuid);
                     lastRegenAt.remove(uuid);
+                    continue;
                 }
-                continue;
+                // Sprint may remain toggled while the player moves slowly; treat
+                // that as recovery time instead of blocking regeneration.
+                stoppedAt.putIfAbsent(uuid, now);
+                lastRegenAt.putIfAbsent(uuid, now + REGEN_DELAY_MILLIS);
             }
             long stop = stoppedAt.computeIfAbsent(uuid, ignored -> now);
             if (now - stop < REGEN_DELAY_MILLIS) {

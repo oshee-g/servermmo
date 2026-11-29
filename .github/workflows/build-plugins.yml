@@ -106,7 +106,7 @@ jobs:
       group: servermmo-windows-deploy
       cancel-in-progress: false
     env:
-      SERVER_ROOT: ${{ vars.SERVER_ROOT }}
+      SERVER_ROOT: ${{ vars.SERVER_ROOT || 'C:\Users\123\Desktop\server' }}
       PAPER_SERVICE: ${{ vars.PAPER_SERVICE || 'ServerMMO' }}
     steps:
       - name: Checkout latest built files

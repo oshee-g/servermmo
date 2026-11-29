@@ -799,11 +799,9 @@ final class HudText {
     private String hotbarFraction(long value, long maximum, int variant) {
         String current = hotbarNumber(value, variant);
         String total = hotbarNumber(maximum, variant);
-        // Ширину задаёт максимум, поэтому растущий текущий показатель
-        // занимает свободное место слева, а соседний слот не сдвигается.
-        int numberWidth = width(total);
-        return rightAlignHotbar(current, numberWidth)
-                + glyphString(hotbarDigit('/', variant)) + total;
+        // Текущее значение начинается сразу после значка; его фактическая ширина
+        // двигает следующий значок, сохраняя только заданный межколоночный зазор.
+        return current + glyphString(hotbarDigit('/', variant)) + total;
     }
 
     /** Число хотбара с компактными суффиксами и общим вертикальным сдвигом. */
@@ -825,10 +823,6 @@ final class HudText {
         int texty = Math.max(-ICON_OFFSET_RANGE, Math.min(ICON_OFFSET_RANGE,
                 variant - ICON_OFFSET_RANGE + HOTBAR_TEXT_BASELINE_OFFSET));
         return inlineGlyph(ch, texty);
-    }
-
-    private String rightAlignHotbar(String value, int columnWidth) {
-        return pad(Math.max(0, columnWidth - width(value))) + value;
     }
 
     /** Цифры таймера со специальным вертикальным центром внутри центрального квадрата. */

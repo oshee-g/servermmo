@@ -126,10 +126,31 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:PAPER_SERVICE)) {
             throw 'Set repository variable PAPER_SERVICE to the Windows Paper service name.'
           }
-          & "$env:GITHUB_WORKSPACE\server\scripts\deploy-windows.ps1" `
-            -ServerRoot $env:SERVER_ROOT `
-            -ServiceName $env:PAPER_SERVICE `
-            -SourceRoot $env:GITHUB_WORKSPACE
+          try {
+            $serverRoot = [System.IO.Path]::GetFullPath($env:SERVER_ROOT)
+            $targetProperties = Join-Path $serverRoot 'server.properties'
+            if (-not (Test-Path -LiteralPath $targetProperties -PathType Leaf)) {
+              throw "Target server.properties is missing: $targetProperties"
+            }
+            $service = Get-Service -Name $env:PAPER_SERVICE -ErrorAction Stop
+            Write-Host "::notice::Deploy preflight passed for '$serverRoot' using service '$($service.Name)' (status: $($service.Status))."
+          }
+          catch {
+            $message = $_.Exception.Message -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Host "::error title=Deploy preflight failed::$message"
+            exit 1
+          }
+          try {
+            & "$env:GITHUB_WORKSPACE\server\scripts\deploy-windows.ps1" `
+              -ServerRoot $env:SERVER_ROOT `
+              -ServiceName $env:PAPER_SERVICE `
+              -SourceRoot $env:GITHUB_WORKSPACE
+          }
+          catch {
+            $message = $_.Exception.Message -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Host "::error title=Windows deployment failed::$message"
+            throw
+          }
 
   rcon-test-reward:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'rcon-test-reward' && github.ref == 'refs/heads/arena/01a107fb-servermmo'

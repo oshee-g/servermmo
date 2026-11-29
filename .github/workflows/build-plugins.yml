@@ -29,6 +29,7 @@ on:
           - challenge-cube
           - redstone-quest
           - snow-island
+          - stop-server
         default: build-and-deploy
 
 permissions:
@@ -160,6 +161,31 @@ jobs:
             Write-Host "::error title=Windows deployment failed::$message"
             throw
           }
+
+  stop-server:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'stop-server' && github.ref == 'refs/heads/arena/01a107fb-servermmo'
+    runs-on: [self-hosted, Windows, X64, servermmo]
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    env:
+      PAPER_SERVICE: ${{ vars.PAPER_SERVICE || 'ServerMMO' }}
+    steps:
+      - name: Stop Paper service without restarting it
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:PAPER_SERVICE)) {
+            throw 'Set repository variable PAPER_SERVICE to the Windows Paper service name.'
+          }
+          $service = Get-Service -Name $env:PAPER_SERVICE -ErrorAction Stop
+          if ($service.Status -ne [System.ServiceProcess.ServiceControllerStatus]::Stopped) {
+            Stop-Service -Name $service.Name -ErrorAction Stop
+            $service.WaitForStatus(
+              [System.ServiceProcess.ServiceControllerStatus]::Stopped,
+              [TimeSpan]::FromSeconds(90))
+          }
+          Write-Host "Paper service '$($service.Name)' is stopped."
 
   rcon-test-reward:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'rcon-test-reward' && github.ref == 'refs/heads/arena/01a107fb-servermmo'

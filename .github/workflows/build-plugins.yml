@@ -12,6 +12,7 @@ on:
       - 'server/scripts/rcon-hard-parkour/**'
       - 'server/scripts/rcon-challenge-cube/**'
       - 'server/scripts/rcon-redstone-quest/**'
+      - 'server/scripts/rcon-snow-island/**'
       - '.github/workflows/build-plugins.yml'
   workflow_dispatch:
     inputs:
@@ -27,6 +28,7 @@ on:
           - hard-parkour
           - challenge-cube
           - redstone-quest
+          - snow-island
         default: build-and-deploy
 
 permissions:
@@ -331,4 +333,38 @@ jobs:
           npm ci --prefix $helper --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node (Join-Path $helper 'redstone-quest.mjs')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  rcon-snow-island:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'snow-island' && github.ref == 'refs/heads/arena/01a107fb-servermmo'
+    runs-on: [self-hosted, Windows, X64, servermmo]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js for RCON
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+
+      - name: Build a snow island and name-tagged mobs
+        shell: powershell
+        env:
+          RCON_PASSWORD: ${{ secrets.SERVER_RCON_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = "$env:GITHUB_WORKSPACE\server\scripts\rcon-snow-island"
+          $helper = Join-Path $env:RUNNER_TEMP 'rcon-snow-island'
+          New-Item -ItemType Directory -Force -Path $helper | Out-Null
+          Copy-Item -Path @(
+            (Join-Path $source 'package.json'),
+            (Join-Path $source 'package-lock.json'),
+            (Join-Path $source 'snow-island.mjs')
+          ) -Destination $helper -Force
+          npm ci --prefix $helper --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node (Join-Path $helper 'snow-island.mjs')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

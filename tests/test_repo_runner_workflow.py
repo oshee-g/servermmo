@@ -24,6 +24,14 @@ class RepositoryRunnerWorkflowTests(unittest.TestCase):
         job = workflow.split("  repository-server:\n", 1)[1].split("\n  rcon-test-reward:", 1)[0]
         self.assertLess(job.index("Stop Paper before updating locked repository files"), job.index("Checkout repository without cleaning persistent server files"))
 
+    def test_force_stop_is_explicit_and_targets_paper_on_the_server_port(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("- force-stop-server", workflow)
+        job = workflow.split("  force-stop-server:\n", 1)[1].split("\n  repository-server:", 1)[0]
+        self.assertIn("Get-NetTCPConnection -State Listen -LocalPort 25565", job)
+        self.assertIn("paper(?:-", job)
+        self.assertIn("Stop-Process -Id $processId -Force", job)
+
     def test_repository_server_is_independent_of_external_deploy_variable(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         job = workflow.split("  repository-server:\n", 1)[1].split("\n  rcon-test-reward:", 1)[0]

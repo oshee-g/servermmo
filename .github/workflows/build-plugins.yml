@@ -30,6 +30,7 @@ on:
           - redstone-quest
           - snow-island
           - stop-server
+          - force-stop-server
           - start-repository-server
           - restart-repository-server
           - stop-repository-server
@@ -192,6 +193,59 @@ jobs:
               [TimeSpan]::FromSeconds(90))
           }
           Write-Host "Paper service '$($service.Name)' is stopped."
+
+  force-stop-server:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'force-stop-server' && github.ref == 'refs/heads/arena/01a107fb-servermmo'
+    runs-on: [self-hosted, Windows, X64, servermmo]
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    env:
+      PAPER_SERVICE: ${{ vars.PAPER_SERVICE || 'ServerMMO' }}
+    steps:
+      - name: Force stop Paper after explicit user authorization
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          try {
+            $service = Get-Service -Name $env:PAPER_SERVICE -ErrorAction SilentlyContinue
+            if ($service -and $service.Status -ne [System.ServiceProcess.ServiceControllerStatus]::Stopped) {
+              Stop-Service -Name $service.Name -ErrorAction Stop
+              $service = Get-Service -Name $service.Name
+              $service.WaitForStatus(
+                [System.ServiceProcess.ServiceControllerStatus]::Stopped,
+                [TimeSpan]::FromSeconds(60))
+            }
+
+            $connections = @(Get-NetTCPConnection -State Listen -LocalPort 25565 -ErrorAction SilentlyContinue)
+            $processIds = @($connections | Select-Object -ExpandProperty OwningProcess -Unique)
+            foreach ($processId in $processIds) {
+              $process = Get-CimInstance Win32_Process -Filter "ProcessId = $processId" -ErrorAction Stop
+              if ($process.Name -notin @('java.exe', 'javaw.exe') -or $process.CommandLine -notmatch '(?i)paper(?:-[^\s"]+)?\.jar') {
+                throw "Port 25565 belongs to a process that does not look like Paper (PID $processId, $($process.Name)); refusing to terminate it."
+              }
+              Write-Warning "Force-terminating Paper PID $processId. Unsaved world changes may be lost."
+              Stop-Process -Id $processId -Force -ErrorAction Stop
+            }
+
+            $task = Get-ScheduledTask -TaskName 'ServerMMO-Repository' -ErrorAction SilentlyContinue
+            if ($task -and $task.State -eq 'Running') {
+              Stop-ScheduledTask -TaskName 'ServerMMO-Repository'
+            }
+
+            $deadline = (Get-Date).AddSeconds(30)
+            do {
+              $stillListening = @(Get-NetTCPConnection -State Listen -LocalPort 25565 -ErrorAction SilentlyContinue).Count -gt 0
+              if ($stillListening) { Start-Sleep -Seconds 1 }
+            } while ($stillListening -and (Get-Date) -lt $deadline)
+            if ($stillListening) { throw 'Port 25565 is still listening after the force-stop request.' }
+            Write-Host 'Paper is no longer listening on port 25565.'
+          }
+          catch {
+            $message = $_.Exception.Message -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Host "::error title=Paper force stop failed::$message"
+            throw
+          }
 
   repository-server:
     if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'start-repository-server' || inputs.mode == 'restart-repository-server' || inputs.mode == 'stop-repository-server') && github.ref == 'refs/heads/arena/01a107fb-servermmo'

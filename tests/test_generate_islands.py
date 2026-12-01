@@ -106,11 +106,17 @@ class IslandGeneratorTests(unittest.TestCase):
             function = archive.read("data/servermmo/function/build/place_current.mcfunction").decode("utf-8")
             tick = archive.read("data/servermmo/function/tick.mcfunction").decode("utf-8")
             queue = archive.read("data/servermmo/function/build/queue.mcfunction").decode("utf-8")
-            teleport = archive.read("data/servermmo/function/teleport/island_01.mcfunction").decode("utf-8")
+            build_all = archive.read("data/servermmo/function/build/all.mcfunction").decode("utf-8")
+            build_one = archive.read("data/servermmo/function/build/island_01.mcfunction").decode("utf-8")
+            teleport = archive.read("data/servermmo/function/teleport/target_01.mcfunction").decode("utf-8")
+            teleport_entry = archive.read("data/servermmo/function/teleport/island_01.mcfunction").decode("utf-8")
         self.assertIn("schedule function servermmo:build/next 2t replace", function)
         self.assertIn("sm_island_tp=1..90", tick)
         self.assertIn("servermmo.island_origin", queue)
+        self.assertIn("set @s sm_island 91", build_all)
+        self.assertIn("function servermmo:build/start", build_one)
         self.assertIn("run tp @s", teleport)
+        self.assertIn("function servermmo:teleport/dispatch", teleport_entry)
 
     def test_install_uses_repository_relative_paths(self):
         root = islands.ROOT

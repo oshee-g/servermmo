@@ -761,7 +761,7 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
         "kill @e[type=minecraft:marker,tag=servermmo.island_builder]\n"
         "scoreboard players enable @a sm_island\n"
         "scoreboard players enable @a sm_island_tp\n"
-        "tellraw @a {\"text\":\"ServerMMO Islands загружен. Строительство: /trigger sm_island set 91 (все) или 1..90 (один). Телепорт: /trigger sm_island_tp set 1..90.\",\"color\":\"gold\"}\n",
+        "tellraw @a {\"text\":\"ServerMMO Islands загружен. Постройка: /function servermmo:build/all; один остров: /function servermmo:build/island_01. Телепорт: /function servermmo:teleport/island_01 (номера 01..90).\",\"color\":\"gold\"}\n",
         encoding="utf-8",
     )
     (functions / "tick.mcfunction").write_text(
@@ -774,7 +774,7 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
         encoding="utf-8",
     )
     (teleport / "no_islands.mcfunction").write_text(
-        'tellraw @s {"text":"Точка островов ещё не задана: сначала запусти генерацию командой /trigger sm_island set 91.","color":"red"}\n'
+        'tellraw @s {"text":"Острова ещё не построены: выполни /function servermmo:build/all.","color":"red"}\n'
         "scoreboard players set @s sm_island_tp 0\n",
         encoding="utf-8",
     )
@@ -796,14 +796,14 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
     )
     (teleport / "dispatch_full.mcfunction").write_text(
         "\n".join(
-            f"execute if score @s sm_island_tp matches {index} run function servermmo:teleport/island_{index:02d}"
+            f"execute if score @s sm_island_tp matches {index} run function servermmo:teleport/target_{index:02d}"
             for index in range(1, 91)
         ) + "\n",
         encoding="utf-8",
     )
     (teleport / "dispatch_single.mcfunction").write_text(
         "\n".join(
-            f"execute if score @s sm_island_tp matches {index} run function servermmo:teleport/island_{index:02d}"
+            f"execute if score @s sm_island_tp matches {index} run function servermmo:teleport/target_{index:02d}"
             for index in range(1, 91)
         ) + "\n",
         encoding="utf-8",
@@ -822,14 +822,34 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
             f"execute unless score @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] sm_choice matches 91 run tp @s ~ ~{island['teleport_y']} ~",
             f"tellraw @s {teleport_label}",
         ]
-        (teleport / f"island_{index:02d}.mcfunction").write_text("\n".join(teleport_lines) + "\n", encoding="utf-8")
+        (teleport / f"target_{index:02d}.mcfunction").write_text("\n".join(teleport_lines) + "\n", encoding="utf-8")
+        (teleport / f"island_{index:02d}.mcfunction").write_text(
+            "\n".join((
+                f"scoreboard players set @s sm_island_tp {index}",
+                "execute if score #busy sm_job matches 1 run function servermmo:teleport/building",
+                "execute unless score #busy sm_job matches 1 unless entity @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] run function servermmo:teleport/no_islands",
+                "execute unless score #busy sm_job matches 1 at @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] run function servermmo:teleport/dispatch",
+            )) + "\n",
+            encoding="utf-8",
+        )
     (teleport / "not_built.mcfunction").write_text(
-        'tellraw @s {"text":"Остров с таким номером не входит в последнюю одиночную постройку. Построй все острова командой /trigger sm_island set 91.","color":"red"}\n'
+        'tellraw @s {"text":"Этот остров не входит в последнюю одиночную постройку. Построй всю сетку: /function servermmo:build/all.","color":"red"}\n'
         "scoreboard players set @s sm_island_tp 0\n",
         encoding="utf-8",
     )
     build = functions / "build"
     build.mkdir()
+    (build / "all.mcfunction").write_text(
+        "scoreboard players set @s sm_island 91\n"
+        "function servermmo:build/start\n",
+        encoding="utf-8",
+    )
+    for index in range(1, 91):
+        (build / f"island_{index:02d}.mcfunction").write_text(
+            f"scoreboard players set @s sm_island {index}\n"
+            "function servermmo:build/start\n",
+            encoding="utf-8",
+        )
     (build / "start.mcfunction").write_text(
         'execute if score #busy sm_job matches 1 run tellraw @s {"text":"Уже выполняется одна генерация островов; попробуйте позже.","color":"red"}\n'
         "execute if score #busy sm_job matches 1 run scoreboard players set @s sm_island 0\n"
@@ -949,17 +969,17 @@ Seed генерации: {seed}
 2. Запустите start-server.bat в корне репозитория: он устанавливает datapack
    из zip в каталог мира внутри server/ и запускает Paper. Для установки без
    перезапуска используйте install-islands.bat, затем выполните /reload.
-3. Встаньте в Верхнем мире, наведитесь на точку размещения и введите:
-     /trigger sm_island set 91
+3. Встаньте в Верхнем мире, наведитесь на точку размещения и введите в игровом чате:
+     /function servermmo:build/all
    Это размещает все 90 островов с мостовой сетью; точка взгляда становится
    центром архипелага, остров 1 находится у северо-западного края. Сетка занимает
    примерно 1080 x 972 блоков.
-4. Для отдельного острова используйте /trigger sm_island set 1..90.
-   Номер связан с уровнем и именем моба из islands.json.
-5. После генерации телепортируйтесь на нужный остров:
-     /trigger sm_island_tp set 1..90
-   Телепорт работает для последней построенной сетки или для острова,
-   если последним запускали генерацию одного острова.
+4. Для отдельного острова используйте /function servermmo:build/island_01
+   (замените 01 на номер от 01 до 90). Номер связан с уровнем и именем моба.
+5. После завершения телепортируйтесь на нужный остров:
+     /function servermmo:teleport/island_01
+   Замените 01 на нужный номер от 01 до 90. Работает для последней построенной
+   сетки или для острова, если последним запускали генерацию одного острова.
 
 Генерация разделена на три последовательных этапа по всей сетке:
 1. Основы 90 островов — рельеф, скалы, здания и главные ориентиры.

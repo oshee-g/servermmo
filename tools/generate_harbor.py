@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 9
+BUILD_VERSION = 10
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -359,21 +359,6 @@ class Harbor:
         self.column(35,57,144,155,'spruce_log')
         self.box(31,153,57,39,153,57,'spruce_log[axis=x]')
         self.box(32,154,57,38,154,57,'white_wool')
-        # Northeast gate is a bridge-ready landing, not a fake bridge to nowhere.
-        self.box(43,150,-17,57,150,-11,'stone_bricks')
-        for x in range(43,58):
-            for zz in (-17,-11): self.set(x,151,zz,'stone_brick_wall')
-        for xx in (46,54):
-            for zz in (-17,-11): self.column(xx,zz,144,154,'stone_bricks')
-        self.box(54,155,-17,54,155,-11,'stone_bricks')
-        # Closed end until a real neighboring island/bridge exists.
-        for zz in range(-16,-11): self.set(57,151,zz,'stone_brick_wall')
-        # Walkable lateral access from workshop forecourt to gate.
-        for xx in range(33,45):
-            for zz in range(-15,-12):
-                ground=self.heights.get((xx,zz),146)
-                self.column(xx,zz,min(ground,150),150,'stone_bricks')
-                self.box(xx,151,zz,xx,153,zz,'air')
 
     def tower(self):
         # Asymmetric watchtower beside guild hall, tapered stone base + timber lookout.
@@ -501,7 +486,6 @@ class Harbor:
         self.pendant(-25,160,2,165)
         self.box(-35,161,-3,-17,161,-3,'spruce_log[axis=x]')
         self.pendant(-20,159,-3,161)
-        self.pendant(54,153,-14,155)
         # West hearth mantel balances the bar's lighting.
         self.set(-32,153,-11,'lantern')
 
@@ -555,14 +539,14 @@ class Harbor:
             if color=='cyan': self.set(cx,y+1,cz+1,'cartography_table')
             self.set(cx,y+2,cz+1,'potted_fern')
             self.pendant(cx,y+3,cz-1,y+4)
-        for x,z in ((-20,13),(20,13),(-39,26),(39,29),(-38,-19),(44,7)):
+        for x,z in ((-20,13),(20,13),(-39,26),(39,29),(-38,-19)):
             self.lamp(x,self.heights[x,z],z)
         for x,z,h in ((-45,-9,9),(-36,-28,10),(29,-30,8),(40,12,8),(-44,15,8),(18,-43,8)):
             self.tree(x,z,h)
         # Benches, planters, dock cargo; all deliberately placed and supported.
         for x in (-10,10):
             for z in (-7,-6,-5): self.set(x,151,z,'spruce_stairs[facing=east]' if x<0 else 'spruce_stairs[facing=west]')
-        for x,z in ((-38,0),(45,-7),(-9,-29),(16,-30)):
+        for x,z in ((-38,0),(49,4),(-9,-29),(16,-30)):
             y=self.heights[x,z]
             self.set(x,y+1,z,'composter[level=8]'); self.set(x,y+2,z,'flowering_azalea_leaves[persistent=true]')
         # Groundcover restricted to open terrain, with no building or road overwrites.
@@ -596,6 +580,8 @@ class Harbor:
         self.interior_lighting()
         from harbor_cargo import build as build_cargo
         build_cargo(self)
+        from harbor_gate import build as build_gate
+        build_gate(self)
         self.snapshots[2]=dict(self.world)
         self.stage=3; self.decor()
         self.snapshots[3]=dict(self.world)
@@ -693,6 +679,7 @@ LANDMARKS={
     'promenade':(0,145,26), 'pergola':(-12,148,17), 'port_board':(12,148,16),
     'guild_court':(3,157,-24), 'tower_link':(-14,154,-22),
     'cargo_aisle':(-12,145,33), 'crane_station':(10,145,30),
+    'guard_lodge':(46,151,-20), 'east_gallery':(45,151,0),
 }
 
 
@@ -757,7 +744,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.9 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.10 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -770,7 +757,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.9 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.10 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -816,7 +803,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.9 готов. /function harbor:visit')])
+                    tell('Порт 0.10 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -902,8 +889,11 @@ def main():
     from harbor_cargo import audit as audit_cargo
     cargo=audit_cargo(h)
     if cargo['issues']: raise SystemExit('\n'.join(cargo['issues']))
+    from harbor_gate import audit as audit_gate
+    gate=audit_gate(h)
+    if gate['issues']: raise SystemExit('\n'.join(gate['issues']))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

@@ -1,3 +1,13 @@
+fill 1022 143 1046 1028 143 1046 minecraft:spruce_planks
+fill 973 143 1047 977 143 1047 minecraft:spruce_planks
+fill 1023 143 1047 1027 143 1047 minecraft:spruce_planks
+setblock 972 143 1047 minecraft:stripped_dark_oak_log
+setblock 978 143 1047 minecraft:stripped_dark_oak_log
+setblock 1022 143 1047 minecraft:stripped_dark_oak_log
+setblock 1028 143 1047 minecraft:stripped_dark_oak_log
+fill 972 143 1048 978 143 1048 minecraft:spruce_planks
+fill 1022 143 1048 1028 143 1048 minecraft:spruce_planks
+fill 972 143 1049 978 143 1049 minecraft:spruce_planks
 fill 1022 143 1049 1028 143 1049 minecraft:spruce_planks
 fill 972 143 1050 978 143 1050 minecraft:spruce_planks
 fill 1022 143 1050 1028 143 1050 minecraft:spruce_planks
@@ -41,15 +51,20 @@ fill 1033 143 1062 1037 143 1062 minecraft:spruce_planks
 fill 1033 143 1063 1037 143 1063 minecraft:spruce_planks
 fill 1034 143 1064 1036 143 1064 minecraft:spruce_planks
 fill 1034 143 1065 1036 143 1065 minecraft:spruce_planks
-setblock 1046 144 983 minecraft:stone_bricks
+setblock 1048 144 977 minecraft:stone_bricks
 setblock 1054 144 983 minecraft:stone_bricks
-setblock 1046 144 989 minecraft:stone_bricks
-setblock 1054 144 989 minecraft:stone_bricks
+setblock 1057 144 983 minecraft:stone_bricks
+setblock 1043 144 997 minecraft:stone_bricks
+setblock 1047 144 997 minecraft:stone_bricks
 setblock 1043 144 1000 minecraft:stone_bricks
 setblock 1043 144 1001 minecraft:stone_bricks
 setblock 1043 144 1002 minecraft:stone_bricks
 setblock 1043 144 1003 minecraft:stone_bricks
-fill 1042 144 1004 1043 144 1004 minecraft:stone_bricks
+setblock 1047 144 1003 minecraft:stone_bricks
+fill 1042 144 1004 1044 144 1004 minecraft:stone_bricks
+setblock 1043 144 1007 minecraft:stone_bricks
+setblock 1047 144 1007 minecraft:stone_bricks
+setblock 1044 144 1008 minecraft:stone_bricks
 fill 982 144 1012 987 144 1012 minecraft:stone_bricks
 fill 1013 144 1012 1018 144 1012 minecraft:stone_bricks
 fill 982 144 1013 988 144 1013 minecraft:stone_bricks
@@ -239,18 +254,3 @@ setblock 1025 144 1031 minecraft:andesite
 setblock 1019 144 1031 minecraft:black_wool
 setblock 1023 144 1031 minecraft:black_wool
 setblock 1027 144 1031 minecraft:mossy_stone_bricks
-fill 998 144 1031 1002 144 1031 minecraft:polished_andesite
-fill 966 144 1031 980 144 1031 minecraft:spruce_planks
-setblock 1024 144 1031 minecraft:stone
-setblock 1026 144 1031 minecraft:stone
-setblock 1030 144 1031 minecraft:stone
-setblock 965 144 1031 minecraft:stone_bricks
-setblock 981 144 1031 minecraft:stone_bricks
-fill 1009 144 1031 1015 144 1031 minecraft:stone_bricks
-fill 1028 144 1031 1029 144 1031 minecraft:stone_bricks
-fill 982 144 1032 997 144 1032 minecraft:andesite
-fill 1003 144 1032 1008 144 1032 minecraft:andesite
-fill 1016 144 1032 1018 144 1032 minecraft:andesite
-fill 1020 144 1032 1022 144 1032 minecraft:andesite
-setblock 1024 144 1032 minecraft:mossy_stone_bricks
-setblock 1026 144 1032 minecraft:mossy_stone_bricks

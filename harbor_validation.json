@@ -54,15 +54,22 @@
     "minimum_estimated_route_light": 2,
     "issues": []
   },
-  "build_version": 9,
-  "walkable_landmarks": 20,
-  "solid_blocks": 265799,
+  "east_gate": {
+    "model": "clear voxel circulation, gallery, lodge and closed exit; not Minecraft physics",
+    "checked_route_cells": 315,
+    "checked_terminal_barrier_cells": 20,
+    "minimum_estimated_route_light": 4,
+    "issues": []
+  },
+  "build_version": 10,
+  "walkable_landmarks": 22,
+  "solid_blocks": 266664,
   "batches": [
     496,
-    31,
+    32,
     5
   ],
   "min_seconds_at_20tps": 109,
-  "functions": 572,
-  "zip_bytes": 320018
+  "functions": 573,
+  "zip_bytes": 322305
 }

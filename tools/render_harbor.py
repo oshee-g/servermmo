@@ -102,6 +102,12 @@ def plan(h):
     d.rectangle((*p(-32,34),*p(-23,36)),fill='#937553')
     for x0,z0,x1,z1 in ((-42,35,42,38),(-28,38,-22,58),(22,38,28,58),(43,-17,57,-11)):
         d.rectangle((*p(x0,z0),*p(x1,z1)),fill='#937553')
+    d.rectangle((*p(12,-15),*p(43,-13)),fill='#b4b1a5',outline='#dac6a1',width=2)
+    d.rectangle((*p(7,4),*p(47,8)),fill='#b4b1a5',outline='#dac6a1',width=2)
+    d.rectangle((*p(43,-11),*p(47,8)),fill='#b4b1a5',outline='#dac6a1',width=2)
+    d.rectangle((*p(43,-17),*p(57,-11)),fill='#b4b1a5',outline='#dac6a1',width=2)
+    d.rectangle((*p(43,-23),*p(48,-18)),fill='#937553',outline='#dac6a1',width=2)
+    d.line((*p(57,-17),*p(57,-11)),fill='#4d5962',width=4)
     for x,z,label in ((-14,-49,'WATCHTOWER'),(-10,-1,'PLAZA'),(-13,21,'MARKET'),(8,32,'CRANE'),(28,62,'SKY DOCKS')):
         xx,zz=p(x,z); d.text((xx,zz),label,font=font(16),fill='#f8e4b4')
     d.text((55,30),'HARBOR / spatial plan',font=font(34),fill='#f1e8d2')
@@ -114,7 +120,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 09',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.10',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -126,6 +132,9 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    gate={p:b for p,b in h.world.items() if 32<=p[0]<=58 and -25<=p[2]<=8 and p[1]>=139}
+    render(gate,ROOT/'harbor_gate_detail.png','EAST HARBOR / closed bridge gate',
+           'Guard lodge, gallery around the workshop and sealed future exit. Approaches cropped. Voxel preview, not a game screenshot.',scale=23)
     cargo={p:b for p,b in h.world.items() if -37<=p[0]<=24 and 28<=p[2]<=39 and p[1]>=140}
     render(cargo,ROOT/'harbor_cargo_detail.png','LOWER HARBOR / cargo court',
            'Warehouse rear cropped away: cantilevered canopy, sorting bays, off-route crane and clear quay. Voxel preview.',scale=21)

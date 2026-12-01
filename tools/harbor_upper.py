@@ -85,14 +85,15 @@ def audit(h):
             expect((x,GRADES[z]+1,z),expected,'guild missing stair rail')
     for x in range(-16,13):
         for z in (-16,-13):
-            if 0<=x<=6 or (z==-16 and -15<=x<=-12): continue
+            if 0<=x<=6 or (z==-16 and -15<=x<=-12) or (x==12 and z==-13): continue
             expected='stone_brick_wall'
             if z==-16:
                 if x in (-10,-9,11): expected='chiseled_stone_bricks'
                 elif -8<=x<=-6: expected='bookshelf'
             expect((x,154,z),expected,'guild missing cross-court guard')
     for x in (-16,12):
-        for z in (-15,-14): expect((x,154,z),'stone_brick_wall','guild missing cross-court side rail')
+        for z in (-15,-14):
+            if x==-16: expect((x,154,z),'stone_brick_wall','guild missing cross-court side rail')
     for x in range(-14,6): route.add((x,154,-14))
     for x in (-14,-13):
         for z in range(-24,-16):

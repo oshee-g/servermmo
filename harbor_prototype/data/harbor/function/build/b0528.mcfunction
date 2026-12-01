@@ -1,256 +1,258 @@
-setblock 1044 145 1028 minecraft:short_grass
-setblock 1046 145 1028 minecraft:short_grass
-setblock 1040 145 1029 minecraft:short_grass
-fill 1044 145 1029 1045 145 1029 minecraft:short_grass
-setblock 1039 145 1029 minecraft:spruce_fence
-setblock 1039 145 1030 minecraft:short_grass
-setblock 1035 145 1031 minecraft:moss_carpet
-setblock 1032 145 1031 minecraft:short_grass
-setblock 1036 145 1031 minecraft:short_grass
-setblock 959 145 1032 minecraft:short_grass
-setblock 1031 145 1032 minecraft:short_grass
-setblock 959 145 1033 minecraft:poppy
-setblock 1041 145 1033 minecraft:poppy
-setblock 1031 145 1033 minecraft:short_grass
-setblock 1033 145 1033 minecraft:short_grass
-setblock 1019 145 1039 minecraft:dandelion
-setblock 986 145 1039 minecraft:moss_carpet
-fill 983 145 1039 984 145 1039 minecraft:short_grass
-setblock 991 145 1039 minecraft:short_grass
-setblock 994 145 1039 minecraft:short_grass
-setblock 996 145 1039 minecraft:short_grass
-fill 1016 145 1039 1017 145 1039 minecraft:short_grass
-setblock 1020 145 1039 minecraft:short_grass
-setblock 988 145 1040 minecraft:moss_carpet
-setblock 979 145 1040 minecraft:short_grass
-setblock 983 145 1040 minecraft:short_grass
-setblock 990 145 1040 minecraft:short_grass
-setblock 998 145 1040 minecraft:short_grass
-setblock 1007 145 1040 minecraft:short_grass
-setblock 983 145 1041 minecraft:short_grass
-setblock 988 145 1041 minecraft:short_grass
-setblock 993 145 1041 minecraft:short_grass
-setblock 1000 145 1041 minecraft:short_grass
-setblock 995 145 1042 minecraft:moss_carpet
-setblock 990 145 1042 minecraft:short_grass
-setblock 993 145 1042 minecraft:short_grass
-setblock 1001 145 1042 minecraft:short_grass
-setblock 987 145 1043 minecraft:short_grass
-fill 990 145 1043 991 145 1043 minecraft:short_grass
-setblock 994 145 1043 minecraft:short_grass
-setblock 986 145 1044 minecraft:dandelion
-setblock 991 145 1044 minecraft:short_grass
-setblock 995 145 1044 minecraft:short_grass
-setblock 1056 146 994 minecraft:moss_carpet
-setblock 1054 146 995 minecraft:moss_carpet
-setblock 1048 146 995 minecraft:poppy
-setblock 1044 146 995 minecraft:short_grass
-fill 1050 146 995 1051 146 995 minecraft:short_grass
-setblock 1045 146 996 minecraft:moss_carpet
-setblock 1044 146 996 minecraft:short_grass
-setblock 1049 146 996 minecraft:short_grass
-setblock 1056 146 997 minecraft:short_grass
-setblock 1058 146 997 minecraft:short_grass
-setblock 1044 146 998 minecraft:dandelion
-setblock 1044 146 1007 minecraft:spruce_fence
-setblock 946 146 1008 minecraft:short_grass
-setblock 1022 146 1010 minecraft:moss_carpet
-setblock 1029 146 1010 minecraft:poppy
-setblock 1024 146 1010 minecraft:short_grass
-setblock 1027 146 1010 minecraft:short_grass
-setblock 968 146 1011 minecraft:short_grass
-setblock 953 146 1012 minecraft:short_grass
-fill 960 146 1012 961 146 1012 minecraft:short_grass
-setblock 1040 146 1012 minecraft:spruce_log
-setblock 980 146 1013 minecraft:spruce_fence
-setblock 1020 146 1013 minecraft:spruce_fence
-setblock 956 146 1015 minecraft:spruce_log
-fill 986 146 1021 990 146 1021 minecraft:air
-fill 1011 146 1021 1015 146 1021 minecraft:air
-setblock 985 146 1021 minecraft:stripped_spruce_log
-setblock 991 146 1021 minecraft:stripped_spruce_log
-setblock 1010 146 1021 minecraft:stripped_spruce_log
-setblock 1016 146 1021 minecraft:stripped_spruce_log
-fill 985 146 1022 991 146 1022 minecraft:air
-fill 1010 146 1022 1016 146 1022 minecraft:air
-fill 985 146 1023 991 146 1023 minecraft:air
-fill 1010 146 1023 1016 146 1023 minecraft:air
-fill 985 146 1024 987 146 1024 minecraft:air
-fill 989 146 1024 991 146 1024 minecraft:air
-fill 1010 146 1024 1012 146 1024 minecraft:air
-fill 1014 146 1024 1016 146 1024 minecraft:air
-setblock 988 146 1024 minecraft:potted_fern
-setblock 1013 146 1024 minecraft:potted_fern
-fill 986 146 1025 990 146 1025 minecraft:air
-fill 1011 146 1025 1015 146 1025 minecraft:air
-setblock 985 146 1025 minecraft:stripped_spruce_log
-setblock 991 146 1025 minecraft:stripped_spruce_log
-setblock 1010 146 1025 minecraft:stripped_spruce_log
-setblock 1016 146 1025 minecraft:stripped_spruce_log
-setblock 961 146 1026 minecraft:spruce_fence
-setblock 1039 146 1029 minecraft:spruce_fence
-setblock 1052 147 991 minecraft:short_grass
-setblock 1053 147 992 minecraft:short_grass
-setblock 1056 147 992 minecraft:short_grass
-setblock 1045 147 993 minecraft:composter[level=8]
-setblock 1044 147 993 minecraft:short_grass
-setblock 1047 147 993 minecraft:short_grass
-setblock 947 147 1002 minecraft:short_grass
-setblock 946 147 1003 minecraft:short_grass
-setblock 946 147 1004 minecraft:short_grass
-setblock 947 147 1005 minecraft:short_grass
-setblock 1044 147 1007 minecraft:spruce_fence
-setblock 1035 147 1009 minecraft:short_grass
-setblock 1037 147 1009 minecraft:short_grass
-fill 952 147 1011 953 147 1011 minecraft:short_grass
-setblock 959 147 1011 minecraft:short_grass
-setblock 1040 147 1012 minecraft:spruce_log
-setblock 980 147 1013 minecraft:spruce_fence
-setblock 1020 147 1013 minecraft:spruce_fence
-setblock 956 147 1015 minecraft:spruce_log
-fill 986 147 1021 990 147 1021 minecraft:air
-fill 1011 147 1021 1015 147 1021 minecraft:air
-setblock 985 147 1021 minecraft:stripped_spruce_log
-setblock 991 147 1021 minecraft:stripped_spruce_log
-setblock 1010 147 1021 minecraft:stripped_spruce_log
-setblock 1016 147 1021 minecraft:stripped_spruce_log
-fill 985 147 1022 987 147 1022 minecraft:air
-fill 989 147 1022 991 147 1022 minecraft:air
-fill 1010 147 1022 1012 147 1022 minecraft:air
-fill 1014 147 1022 1016 147 1022 minecraft:air
-fill 985 147 1023 991 147 1023 minecraft:air
-fill 1010 147 1023 1016 147 1023 minecraft:air
-fill 985 147 1024 991 147 1024 minecraft:air
-fill 1010 147 1024 1016 147 1024 minecraft:air
-fill 986 147 1025 990 147 1025 minecraft:air
-fill 1011 147 1025 1015 147 1025 minecraft:air
-setblock 985 147 1025 minecraft:stripped_spruce_log
-setblock 991 147 1025 minecraft:stripped_spruce_log
-setblock 1010 147 1025 minecraft:stripped_spruce_log
-setblock 1016 147 1025 minecraft:stripped_spruce_log
-setblock 961 147 1026 minecraft:spruce_fence
-setblock 1039 147 1029 minecraft:spruce_fence
-setblock 1047 148 989 minecraft:short_grass
-fill 1052 148 989 1053 148 989 minecraft:short_grass
-setblock 1044 148 990 minecraft:short_grass
-fill 1049 148 990 1050 148 990 minecraft:short_grass
-setblock 1044 148 991 minecraft:short_grass
-setblock 1045 148 993 minecraft:flowering_azalea_leaves[persistent=true]
-setblock 948 148 997 minecraft:short_grass
-setblock 947 148 999 minecraft:dandelion
-setblock 948 148 999 minecraft:short_grass
-setblock 947 148 1000 minecraft:dandelion
-setblock 949 148 1004 minecraft:poppy
-setblock 1040 148 1005 minecraft:short_grass
-setblock 1044 148 1007 minecraft:lantern
-setblock 1037 148 1008 minecraft:short_grass
-setblock 952 148 1010 minecraft:short_grass
-setblock 958 148 1010 minecraft:short_grass
-fill 964 148 1010 965 148 1010 minecraft:short_grass
-setblock 968 148 1010 minecraft:short_grass
-setblock 1040 148 1012 minecraft:spruce_log
-setblock 980 148 1013 minecraft:lantern
-setblock 1020 148 1013 minecraft:spruce_fence
-setblock 956 148 1015 minecraft:spruce_log
-fill 985 148 1021 987 148 1021 minecraft:spruce_log[axis=x]
-fill 989 148 1021 991 148 1021 minecraft:spruce_log[axis=x]
-fill 1010 148 1021 1012 148 1021 minecraft:spruce_log[axis=x]
-fill 1014 148 1021 1016 148 1021 minecraft:spruce_log[axis=x]
-setblock 988 148 1021 minecraft:spruce_log[axis=z]
-setblock 1013 148 1021 minecraft:spruce_log[axis=z]
-fill 986 148 1022 987 148 1022 minecraft:air
-fill 989 148 1022 990 148 1022 minecraft:air
-fill 1011 148 1022 1012 148 1022 minecraft:air
-fill 1014 148 1022 1015 148 1022 minecraft:air
-setblock 985 148 1022 minecraft:cyan_wool
-setblock 991 148 1022 minecraft:cyan_wool
-setblock 1010 148 1022 minecraft:orange_wool
-setblock 1016 148 1022 minecraft:orange_wool
-setblock 988 148 1022 minecraft:spruce_log[axis=z]
-setblock 1013 148 1022 minecraft:spruce_log[axis=z]
-fill 986 148 1023 987 148 1023 minecraft:air
-fill 989 148 1023 990 148 1023 minecraft:air
-fill 1011 148 1023 1012 148 1023 minecraft:air
-fill 1014 148 1023 1015 148 1023 minecraft:air
-setblock 985 148 1023 minecraft:cyan_wool
-setblock 991 148 1023 minecraft:cyan_wool
-setblock 1010 148 1023 minecraft:orange_wool
-setblock 1016 148 1023 minecraft:orange_wool
-setblock 988 148 1023 minecraft:spruce_log[axis=z]
-setblock 1013 148 1023 minecraft:spruce_log[axis=z]
-fill 986 148 1024 987 148 1024 minecraft:air
-fill 989 148 1024 990 148 1024 minecraft:air
-fill 1011 148 1024 1012 148 1024 minecraft:air
-fill 1014 148 1024 1015 148 1024 minecraft:air
-setblock 985 148 1024 minecraft:cyan_wool
-setblock 991 148 1024 minecraft:cyan_wool
-setblock 1010 148 1024 minecraft:orange_wool
-setblock 1016 148 1024 minecraft:orange_wool
-setblock 988 148 1024 minecraft:spruce_log[axis=z]
-setblock 1013 148 1024 minecraft:spruce_log[axis=z]
-fill 985 148 1025 987 148 1025 minecraft:spruce_log[axis=x]
-fill 989 148 1025 991 148 1025 minecraft:spruce_log[axis=x]
-fill 1010 148 1025 1012 148 1025 minecraft:spruce_log[axis=x]
-fill 1014 148 1025 1016 148 1025 minecraft:spruce_log[axis=x]
-setblock 988 148 1025 minecraft:spruce_log[axis=z]
-setblock 1013 148 1025 minecraft:spruce_log[axis=z]
-setblock 961 148 1026 minecraft:spruce_fence
-setblock 1039 148 1029 minecraft:spruce_fence
-setblock 1049 149 986 minecraft:short_grass
-setblock 949 149 993 minecraft:short_grass
-setblock 950 149 998 minecraft:short_grass
-setblock 1031 149 1007 minecraft:dandelion
-setblock 1032 149 1007 minecraft:short_grass
-setblock 1038 149 1007 minecraft:short_grass
-setblock 956 149 1009 minecraft:moss_carpet
-setblock 961 149 1009 minecraft:short_grass
-fill 1039 149 1010 1041 149 1010 minecraft:oak_leaves[persistent=true]
-fill 1038 149 1011 1042 149 1011 minecraft:oak_leaves[persistent=true]
-fill 1038 149 1012 1039 149 1012 minecraft:oak_leaves[persistent=true]
-fill 1041 149 1012 1042 149 1012 minecraft:oak_leaves[persistent=true]
-setblock 1040 149 1012 minecraft:spruce_log
-setblock 1020 149 1013 minecraft:lantern
-fill 1038 149 1013 1042 149 1013 minecraft:oak_leaves[persistent=true]
-fill 1039 149 1014 1041 149 1014 minecraft:oak_leaves[persistent=true]
-setblock 956 149 1015 minecraft:spruce_log
-setblock 985 149 1021 minecraft:cyan_wool
-setblock 987 149 1021 minecraft:cyan_wool
-setblock 989 149 1021 minecraft:cyan_wool
-setblock 991 149 1021 minecraft:cyan_wool
-setblock 1010 149 1021 minecraft:orange_wool
-setblock 1012 149 1021 minecraft:orange_wool
-setblock 1014 149 1021 minecraft:orange_wool
-setblock 1016 149 1021 minecraft:orange_wool
-setblock 986 149 1021 minecraft:white_wool
-setblock 988 149 1021 minecraft:white_wool
-setblock 990 149 1021 minecraft:white_wool
-setblock 1011 149 1021 minecraft:white_wool
-setblock 1013 149 1021 minecraft:white_wool
-setblock 1015 149 1021 minecraft:white_wool
-setblock 985 149 1022 minecraft:cyan_wool
-setblock 987 149 1022 minecraft:cyan_wool
-setblock 989 149 1022 minecraft:cyan_wool
-setblock 991 149 1022 minecraft:cyan_wool
-setblock 1010 149 1022 minecraft:orange_wool
-setblock 1012 149 1022 minecraft:orange_wool
-setblock 1014 149 1022 minecraft:orange_wool
-setblock 1016 149 1022 minecraft:orange_wool
-setblock 986 149 1022 minecraft:white_wool
-setblock 988 149 1022 minecraft:white_wool
-setblock 990 149 1022 minecraft:white_wool
-setblock 1011 149 1022 minecraft:white_wool
-setblock 1013 149 1022 minecraft:white_wool
-setblock 1015 149 1022 minecraft:white_wool
-setblock 985 149 1023 minecraft:cyan_wool
-setblock 987 149 1023 minecraft:cyan_wool
-setblock 989 149 1023 minecraft:cyan_wool
-setblock 991 149 1023 minecraft:cyan_wool
-setblock 1010 149 1023 minecraft:orange_wool
-setblock 1012 149 1023 minecraft:orange_wool
-setblock 1014 149 1023 minecraft:orange_wool
-setblock 1016 149 1023 minecraft:orange_wool
-setblock 986 149 1023 minecraft:white_wool
-setblock 988 149 1023 minecraft:white_wool
-setblock 990 149 1023 minecraft:white_wool
-setblock 1011 149 1023 minecraft:white_wool
-setblock 1013 149 1023 minecraft:white_wool
+scoreboard players set #phase harbor_job 3
+tellraw @a {"text": "[Порт] 3/3: рынок, освещение и озеленение", "color": "gold"}
+setblock 1040 143 1011 minecraft:spruce_log
+setblock 1039 143 1012 minecraft:spruce_log
+setblock 1041 143 1012 minecraft:spruce_log
+setblock 1040 143 1013 minecraft:spruce_log
+setblock 956 143 1016 minecraft:spruce_log
+fill 985 143 1021 991 143 1021 minecraft:stone_bricks
+fill 1010 143 1021 1016 143 1021 minecraft:stone_bricks
+setblock 946 143 1022 minecraft:dandelion
+fill 985 143 1022 991 143 1022 minecraft:stone_bricks
+fill 1010 143 1022 1016 143 1022 minecraft:stone_bricks
+setblock 950 143 1023 minecraft:short_grass
+setblock 954 143 1023 minecraft:short_grass
+fill 985 143 1023 991 143 1023 minecraft:stone_bricks
+fill 1010 143 1023 1016 143 1023 minecraft:stone_bricks
+setblock 951 143 1024 minecraft:short_grass
+setblock 954 143 1024 minecraft:short_grass
+fill 985 143 1024 991 143 1024 minecraft:stone_bricks
+fill 1010 143 1024 1016 143 1024 minecraft:stone_bricks
+fill 985 143 1025 991 143 1025 minecraft:stone_bricks
+fill 1010 143 1025 1016 143 1025 minecraft:stone_bricks
+setblock 952 143 1026 minecraft:moss_carpet
+setblock 948 143 1026 minecraft:poppy
+setblock 950 143 1026 minecraft:short_grass
+setblock 955 143 1027 minecraft:short_grass
+setblock 954 143 1028 minecraft:poppy
+fill 951 143 1028 953 143 1028 minecraft:short_grass
+setblock 957 143 1029 minecraft:dandelion
+setblock 956 143 1029 minecraft:short_grass
+setblock 1056 144 1002 minecraft:dandelion
+setblock 1050 144 1002 minecraft:short_grass
+setblock 1052 144 1002 minecraft:short_grass
+setblock 1050 144 1003 minecraft:short_grass
+setblock 1055 144 1003 minecraft:short_grass
+setblock 1049 144 1004 minecraft:composter[level=8]
+setblock 1045 144 1004 minecraft:short_grass
+setblock 1053 144 1004 minecraft:short_grass
+setblock 1057 144 1004 minecraft:short_grass
+setblock 1053 144 1005 minecraft:short_grass
+setblock 1055 144 1005 minecraft:short_grass
+setblock 1059 144 1006 minecraft:short_grass
+setblock 1058 144 1007 minecraft:moss_carpet
+setblock 1050 144 1007 minecraft:poppy
+setblock 1048 144 1007 minecraft:short_grass
+setblock 1054 144 1007 minecraft:short_grass
+setblock 1047 144 1008 minecraft:dandelion
+setblock 1045 144 1008 minecraft:moss_carpet
+setblock 1059 144 1008 minecraft:short_grass
+setblock 1044 144 1009 minecraft:short_grass
+setblock 1046 144 1009 minecraft:short_grass
+setblock 1052 144 1009 minecraft:short_grass
+setblock 976 144 1010 minecraft:short_grass
+setblock 1054 144 1010 minecraft:short_grass
+setblock 976 144 1011 minecraft:short_grass
+setblock 1045 144 1011 minecraft:short_grass
+setblock 1058 144 1011 minecraft:short_grass
+setblock 976 144 1012 minecraft:short_grass
+setblock 978 144 1012 minecraft:short_grass
+setblock 1038 144 1012 minecraft:short_grass
+setblock 1043 144 1012 minecraft:short_grass
+setblock 1046 144 1012 minecraft:short_grass
+setblock 1040 144 1012 minecraft:spruce_log
+setblock 1046 144 1013 minecraft:moss_carpet
+setblock 971 144 1013 minecraft:poppy
+setblock 976 144 1013 minecraft:short_grass
+setblock 1037 144 1013 minecraft:short_grass
+setblock 1042 144 1013 minecraft:short_grass
+setblock 1044 144 1013 minecraft:short_grass
+setblock 980 144 1013 minecraft:spruce_fence
+setblock 1045 144 1014 minecraft:moss_carpet
+setblock 1037 144 1014 minecraft:short_grass
+setblock 1040 144 1014 minecraft:short_grass
+setblock 1046 144 1014 minecraft:short_grass
+setblock 1048 144 1014 minecraft:short_grass
+setblock 1050 144 1014 minecraft:short_grass
+setblock 1053 144 1014 minecraft:short_grass
+setblock 956 144 1014 minecraft:spruce_log
+setblock 962 144 1015 minecraft:short_grass
+setblock 965 144 1015 minecraft:short_grass
+fill 972 144 1015 973 144 1015 minecraft:short_grass
+setblock 1027 144 1015 minecraft:short_grass
+setblock 1029 144 1015 minecraft:short_grass
+setblock 1051 144 1015 minecraft:short_grass
+setblock 955 144 1015 minecraft:spruce_log
+setblock 957 144 1015 minecraft:spruce_log
+setblock 958 144 1016 minecraft:dandelion
+setblock 1054 144 1016 minecraft:dandelion
+setblock 1029 144 1016 minecraft:moss_carpet
+setblock 1036 144 1016 minecraft:poppy
+setblock 946 144 1016 minecraft:short_grass
+setblock 961 144 1016 minecraft:short_grass
+setblock 964 144 1016 minecraft:short_grass
+setblock 966 144 1016 minecraft:short_grass
+setblock 981 144 1016 minecraft:short_grass
+setblock 1034 144 1016 minecraft:short_grass
+setblock 1038 144 1016 minecraft:short_grass
+fill 1046 144 1016 1047 144 1016 minecraft:short_grass
+setblock 1055 144 1016 minecraft:short_grass
+setblock 956 144 1016 minecraft:spruce_log
+setblock 1027 144 1017 minecraft:poppy
+setblock 953 144 1017 minecraft:short_grass
+setblock 1028 144 1017 minecraft:short_grass
+setblock 1032 144 1017 minecraft:short_grass
+setblock 1041 144 1017 minecraft:short_grass
+setblock 947 144 1018 minecraft:short_grass
+setblock 951 144 1018 minecraft:short_grass
+setblock 954 144 1018 minecraft:short_grass
+setblock 1019 144 1018 minecraft:short_grass
+setblock 1030 144 1018 minecraft:short_grass
+setblock 1036 144 1018 minecraft:short_grass
+setblock 1025 144 1019 minecraft:dandelion
+setblock 1030 144 1019 minecraft:poppy
+setblock 944 144 1019 minecraft:short_grass
+setblock 1031 144 1019 minecraft:short_grass
+setblock 1034 144 1019 minecraft:short_grass
+setblock 1009 144 1020 minecraft:poppy
+setblock 1016 144 1020 minecraft:poppy
+setblock 1026 144 1020 minecraft:poppy
+setblock 956 144 1020 minecraft:short_grass
+setblock 959 144 1020 minecraft:short_grass
+setblock 1011 144 1020 minecraft:short_grass
+setblock 1022 144 1020 minecraft:short_grass
+setblock 1030 144 1020 minecraft:short_grass
+setblock 946 144 1021 minecraft:dandelion
+setblock 945 144 1021 minecraft:short_grass
+setblock 956 144 1021 minecraft:short_grass
+setblock 1007 144 1021 minecraft:short_grass
+setblock 1020 144 1021 minecraft:short_grass
+setblock 1022 144 1021 minecraft:short_grass
+fill 985 144 1021 991 144 1021 minecraft:spruce_planks
+fill 1010 144 1021 1016 144 1021 minecraft:spruce_planks
+setblock 1021 144 1022 minecraft:short_grass
+fill 1026 144 1022 1027 144 1022 minecraft:short_grass
+setblock 1033 144 1022 minecraft:short_grass
+fill 985 144 1022 991 144 1022 minecraft:spruce_planks
+fill 1010 144 1022 1016 144 1022 minecraft:spruce_planks
+setblock 956 144 1023 minecraft:short_grass
+setblock 1023 144 1023 minecraft:short_grass
+setblock 1027 144 1023 minecraft:short_grass
+setblock 1031 144 1023 minecraft:short_grass
+setblock 1034 144 1023 minecraft:short_grass
+fill 985 144 1023 991 144 1023 minecraft:spruce_planks
+fill 1010 144 1023 1016 144 1023 minecraft:spruce_planks
+setblock 957 144 1024 minecraft:short_grass
+setblock 1008 144 1024 minecraft:short_grass
+fill 985 144 1024 991 144 1024 minecraft:spruce_planks
+fill 1010 144 1024 1016 144 1024 minecraft:spruce_planks
+fill 985 144 1025 991 144 1025 minecraft:spruce_planks
+fill 1010 144 1025 1016 144 1025 minecraft:spruce_planks
+setblock 1052 145 997 minecraft:short_grass
+setblock 1054 145 997 minecraft:short_grass
+setblock 1050 145 998 minecraft:short_grass
+setblock 1047 145 999 minecraft:dandelion
+fill 1044 145 999 1045 145 999 minecraft:short_grass
+fill 1053 145 999 1054 145 999 minecraft:short_grass
+setblock 1051 145 1000 minecraft:poppy
+setblock 1048 145 1000 minecraft:short_grass
+setblock 1053 145 1000 minecraft:short_grass
+setblock 1048 145 1001 minecraft:dandelion
+setblock 1058 145 1001 minecraft:dandelion
+setblock 1044 145 1001 minecraft:short_grass
+setblock 1047 145 1001 minecraft:short_grass
+setblock 1052 145 1001 minecraft:short_grass
+setblock 1057 145 1001 minecraft:short_grass
+setblock 1046 145 1002 minecraft:short_grass
+setblock 1057 145 1002 minecraft:short_grass
+setblock 1044 145 1003 minecraft:short_grass
+setblock 1049 145 1004 minecraft:flowering_azalea_leaves[persistent=true]
+setblock 1042 145 1005 minecraft:short_grass
+setblock 1037 145 1010 minecraft:dandelion
+setblock 974 145 1010 minecraft:short_grass
+setblock 974 145 1011 minecraft:dandelion
+setblock 1024 145 1011 minecraft:dandelion
+setblock 1019 145 1011 minecraft:short_grass
+fill 1025 145 1011 1026 145 1011 minecraft:short_grass
+setblock 1030 145 1011 minecraft:short_grass
+setblock 1038 145 1011 minecraft:short_grass
+setblock 1037 145 1012 minecraft:poppy
+setblock 969 145 1012 minecraft:short_grass
+setblock 1023 145 1012 minecraft:short_grass
+setblock 1025 145 1012 minecraft:short_grass
+setblock 1027 145 1012 minecraft:short_grass
+setblock 1040 145 1012 minecraft:spruce_log
+setblock 967 145 1013 minecraft:moss_carpet
+setblock 950 145 1013 minecraft:short_grass
+setblock 1022 145 1013 minecraft:short_grass
+fill 1027 145 1013 1028 145 1013 minecraft:short_grass
+fill 1031 145 1013 1032 145 1013 minecraft:short_grass
+setblock 980 145 1013 minecraft:spruce_fence
+setblock 1020 145 1013 minecraft:spruce_fence
+setblock 959 145 1014 minecraft:dandelion
+setblock 1023 145 1014 minecraft:dandelion
+setblock 963 145 1014 minecraft:short_grass
+setblock 1026 145 1014 minecraft:short_grass
+fill 944 145 1015 945 145 1015 minecraft:short_grass
+setblock 956 145 1015 minecraft:spruce_log
+setblock 967 145 1017 minecraft:moss_carpet
+setblock 966 145 1017 minecraft:short_grass
+setblock 970 145 1017 minecraft:short_grass
+setblock 973 145 1017 minecraft:short_grass
+setblock 1048 145 1017 minecraft:short_grass
+setblock 964 145 1018 minecraft:dandelion
+setblock 968 145 1018 minecraft:poppy
+setblock 966 145 1018 minecraft:short_grass
+fill 973 145 1018 974 145 1018 minecraft:short_grass
+setblock 979 145 1018 minecraft:short_grass
+setblock 1047 145 1018 minecraft:short_grass
+setblock 1049 145 1018 minecraft:short_grass
+fill 972 145 1019 973 145 1019 minecraft:short_grass
+setblock 1050 145 1019 minecraft:short_grass
+setblock 1042 145 1020 minecraft:poppy
+setblock 989 145 1020 minecraft:short_grass
+fill 986 145 1021 990 145 1021 minecraft:air
+fill 1011 145 1021 1015 145 1021 minecraft:air
+setblock 960 145 1021 minecraft:short_grass
+setblock 1041 145 1021 minecraft:short_grass
+setblock 985 145 1021 minecraft:stripped_spruce_log
+setblock 991 145 1021 minecraft:stripped_spruce_log
+setblock 1010 145 1021 minecraft:stripped_spruce_log
+setblock 1016 145 1021 minecraft:stripped_spruce_log
+fill 985 145 1022 991 145 1022 minecraft:air
+fill 1010 145 1022 1016 145 1022 minecraft:air
+fill 985 145 1023 991 145 1023 minecraft:air
+fill 1010 145 1023 1016 145 1023 minecraft:air
+setblock 993 145 1023 minecraft:short_grass
+setblock 1036 145 1023 minecraft:short_grass
+setblock 1041 145 1023 minecraft:short_grass
+fill 1048 145 1023 1049 145 1023 minecraft:short_grass
+setblock 985 145 1024 minecraft:air
+setblock 991 145 1024 minecraft:air
+setblock 1010 145 1024 minecraft:air
+setblock 1016 145 1024 minecraft:air
+fill 986 145 1024 987 145 1024 minecraft:barrel[facing=north]
+fill 989 145 1024 990 145 1024 minecraft:barrel[facing=north]
+fill 1011 145 1024 1015 145 1024 minecraft:barrel[facing=north]
+setblock 988 145 1024 minecraft:cartography_table
+setblock 1044 145 1024 minecraft:short_grass
+setblock 1048 145 1024 minecraft:short_grass
+fill 986 145 1025 990 145 1025 minecraft:air
+fill 1011 145 1025 1015 145 1025 minecraft:air
+setblock 1020 145 1025 minecraft:poppy
+setblock 993 145 1025 minecraft:short_grass
+setblock 1033 145 1025 minecraft:short_grass
+fill 1044 145 1025 1045 145 1025 minecraft:short_grass
+setblock 1048 145 1025 minecraft:short_grass
+setblock 985 145 1025 minecraft:stripped_spruce_log
+setblock 991 145 1025 minecraft:stripped_spruce_log
+setblock 1010 145 1025 minecraft:stripped_spruce_log
+setblock 1016 145 1025 minecraft:stripped_spruce_log
+setblock 1041 145 1026 minecraft:short_grass
+setblock 1043 145 1026 minecraft:short_grass
+setblock 1047 145 1026 minecraft:short_grass
+setblock 961 145 1026 minecraft:spruce_fence
+setblock 1035 145 1027 minecraft:short_grass
+setblock 1046 145 1027 minecraft:short_grass
+setblock 1031 145 1028 minecraft:dandelion
+fill 1039 145 1028 1041 145 1028 minecraft:short_grass

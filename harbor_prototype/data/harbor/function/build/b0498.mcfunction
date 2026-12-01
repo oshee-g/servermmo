@@ -63,6 +63,10 @@ fill 1033 141 1062 1037 141 1062 minecraft:dark_oak_planks
 fill 1033 141 1063 1037 141 1063 minecraft:dark_oak_planks
 fill 1034 141 1064 1036 141 1064 minecraft:dark_oak_planks
 fill 1034 141 1065 1036 141 1065 minecraft:dark_oak_planks
+setblock 1047 142 1003 minecraft:stone_bricks
+setblock 1043 142 1007 minecraft:stone_bricks
+setblock 1047 142 1007 minecraft:stone_bricks
+setblock 1044 142 1008 minecraft:stone_bricks
 fill 982 142 1012 985 142 1012 minecraft:stone_bricks
 fill 1016 142 1012 1018 142 1012 minecraft:stone_bricks
 fill 982 142 1013 986 142 1013 minecraft:stone_bricks
@@ -158,6 +162,12 @@ setblock 1034 142 1064 minecraft:spruce_planks
 setblock 1036 142 1064 minecraft:spruce_planks
 setblock 1034 142 1065 minecraft:spruce_planks
 setblock 1036 142 1065 minecraft:spruce_planks
+setblock 1043 143 1003 minecraft:stone_bricks
+setblock 1047 143 1003 minecraft:stone_bricks
+setblock 1044 143 1004 minecraft:stone_bricks
+setblock 1043 143 1007 minecraft:stone_bricks
+setblock 1047 143 1007 minecraft:stone_bricks
+setblock 1044 143 1008 minecraft:stone_bricks
 fill 982 143 1012 986 143 1012 minecraft:stone_bricks
 fill 1015 143 1012 1018 143 1012 minecraft:stone_bricks
 fill 982 143 1013 987 143 1013 minecraft:stone_bricks
@@ -244,13 +254,3 @@ fill 1022 143 1044 1028 143 1044 minecraft:spruce_planks
 fill 972 143 1045 978 143 1045 minecraft:spruce_planks
 fill 1022 143 1045 1028 143 1045 minecraft:spruce_planks
 fill 972 143 1046 978 143 1046 minecraft:spruce_planks
-fill 1022 143 1046 1028 143 1046 minecraft:spruce_planks
-fill 973 143 1047 977 143 1047 minecraft:spruce_planks
-fill 1023 143 1047 1027 143 1047 minecraft:spruce_planks
-setblock 972 143 1047 minecraft:stripped_dark_oak_log
-setblock 978 143 1047 minecraft:stripped_dark_oak_log
-setblock 1022 143 1047 minecraft:stripped_dark_oak_log
-setblock 1028 143 1047 minecraft:stripped_dark_oak_log
-fill 972 143 1048 978 143 1048 minecraft:spruce_planks
-fill 1022 143 1048 1028 143 1048 minecraft:spruce_planks
-fill 972 143 1049 978 143 1049 minecraft:spruce_planks

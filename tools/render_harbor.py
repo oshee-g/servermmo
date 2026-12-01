@@ -111,6 +111,11 @@ def plan(h):
     d.rectangle((*p(-34,1),*p(-18,8)),fill='#b4b1a5',outline='#dac6a1',width=2)
     d.rectangle((*p(-45,5),*p(-35,11)),fill='#a4a49a',outline='#dac6a1',width=2)
     for z in (8,9): d.line((*p(-41,z),*p(-39,z)),fill='#6c7379',width=3)
+    from harbor_skiff import half_width
+    for z in range(50,66):
+        half=half_width(z)
+        d.rectangle((*p(35-half,z),*p(36+half,z+1)),fill='#937553',outline='#dac6a1',width=1)
+    d.rectangle((*p(29,56),*p(33,58)),fill='#c6b28f')
     for x,z,label in ((-14,-49,'WATCHTOWER'),(-10,-1,'PLAZA'),(-13,21,'MARKET'),(8,32,'CRANE'),(28,62,'SKY DOCKS')):
         xx,zz=p(x,z); d.text((xx,zz),label,font=font(16),fill='#f8e4b4')
     d.text((55,30),'HARBOR / spatial plan',font=font(34),fill='#f1e8d2')
@@ -123,7 +128,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.11',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.12',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -157,6 +162,9 @@ def main():
     render(smith,ROOT/'harbor_smith_cutaway.png','SMITH / working yard cutaway',
            'Roof and upper posts removed for inspection: intact stone bench, furnaces, anvil and workshop doorway.',scale=26)
     plan(h)
+    skiff={p:b for p,b in h.world.items() if 22<=p[0]<=39 and 48<=p[2]<=66 and p[1]>=132}
+    render(skiff,ROOT/'harbor_skiff_detail.png','SKIFF / level boarding and raised helm',
+           'Shaped keel, hull rails, clear mast aisles and static helm display. Context cropped. Not an in-game screenshot.',scale=27)
     dock={p:b for p,b in h.world.items() if 20<=p[0]<=40 and 140<=p[1] and 38<=p[2]<=66}
     render(dock,ROOT/'harbor_dock_detail.png','EAST PIER / gangway inspection',
            'Two clear lanes, aligned pier opening and edge rails. Voxel geometry, not an in-game screenshot.',scale=22)

@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 11
+BUILD_VERSION = 12
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -344,21 +344,6 @@ class Harbor:
         # Close the exposed short ends of the quay as well as its seaward edge.
         for xx in (-42,42):
             for zz in range(35,39): self.set(xx,145,zz,'dark_oak_fence')
-        # One moored sky-skiff: curved hull, walking deck, mast and furled sail.
-        for zz in range(50,66):
-            half=min(3,1+(zz-50)//2,1+(65-zz)//2)
-            for xx in range(-half,half+1):
-                self.set(35+xx,141,zz,'dark_oak_planks')
-                if abs(xx)==half: self.column(35+xx,zz,142,144,'spruce_planks')
-                else: self.set(35+xx,143,zz,'spruce_planks')
-        self.box(29,144,56,33,144,57,'spruce_slab[type=top]')
-        # Piled edge beams carry the rails without stealing either walking lane.
-        for zz in (55,58):
-            self.box(29,144,zz,33,144,zz,'spruce_slab[type=top]')
-            self.box(29,145,zz,33,145,zz,'dark_oak_fence')
-        self.column(35,57,144,155,'spruce_log')
-        self.box(31,153,57,39,153,57,'spruce_log[axis=x]')
-        self.box(32,154,57,38,154,57,'white_wool')
 
     def tower(self):
         # Asymmetric watchtower beside guild hall, tapered stone base + timber lookout.
@@ -580,6 +565,8 @@ class Harbor:
         self.interior_lighting()
         from harbor_cargo import build as build_cargo
         build_cargo(self)
+        from harbor_skiff import build as build_skiff
+        build_skiff(self)
         from harbor_gate import build as build_gate
         build_gate(self)
         from harbor_tavern import build as build_tavern
@@ -676,13 +663,14 @@ LANDMARKS={
     'tavern':(-26,151,-1), 'kitchen':(-39,151,0), 'smith':(26,151,0),
     'guild':(3,157,-28), 'warehouse':(-27,145,32), 'loft':(-20,157,-14),
     'west_pier':(-25,145,57), 'east_pier':(25,145,57), 'gate':(54,151,-14),
-    'skiff':(34,144,58), 'plaza':(6,151,0), 'balcony':(-26,157,3),
+    'skiff':(34,145,58), 'plaza':(6,151,0), 'balcony':(-26,157,3),
     'watchtower':(-15,167,-36),
     'promenade':(0,145,26), 'pergola':(-12,148,17), 'port_board':(12,148,16),
     'guild_court':(3,157,-24), 'tower_link':(-14,154,-22),
     'cargo_aisle':(-12,145,33), 'crane_station':(10,145,30),
     'guard_lodge':(46,151,-20), 'east_gallery':(45,151,0),
     'kitchen_court':(-40,149,10), 'balcony_seating':(-30,157,3),
+    'skiff_bow':(35,145,52), 'skiff_helm':(35,146,63),
 }
 
 
@@ -747,7 +735,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.11 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.12 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -760,7 +748,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.11 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.12 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -806,7 +794,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.11 готов. /function harbor:visit')])
+                    tell('Порт 0.12 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -898,8 +886,11 @@ def main():
     from harbor_tavern import audit as audit_tavern
     tavern=audit_tavern(h)
     if tavern['issues']: raise SystemExit('\n'.join(tavern['issues']))
+    from harbor_skiff import audit as audit_skiff
+    skiff=audit_skiff(h)
+    if skiff['issues']: raise SystemExit('\n'.join(skiff['issues']))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,'tavern_courts':tavern,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,'tavern_courts':tavern,'skiff':skiff,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

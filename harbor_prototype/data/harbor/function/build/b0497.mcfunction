@@ -145,14 +145,30 @@ setblock 972 139 1047 minecraft:stripped_dark_oak_log
 setblock 978 139 1047 minecraft:stripped_dark_oak_log
 setblock 1022 139 1047 minecraft:stripped_dark_oak_log
 setblock 1028 139 1047 minecraft:stripped_dark_oak_log
+setblock 1035 139 1050 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1051 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1052 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1053 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1054 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1055 minecraft:dark_oak_log[axis=z]
 setblock 972 139 1055 minecraft:stripped_dark_oak_log
 setblock 978 139 1055 minecraft:stripped_dark_oak_log
 setblock 1022 139 1055 minecraft:stripped_dark_oak_log
 setblock 1028 139 1055 minecraft:stripped_dark_oak_log
+setblock 1035 139 1056 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1057 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1058 minecraft:dark_oak_log[axis=z]
 setblock 972 139 1058 minecraft:stripped_dark_oak_log
 setblock 978 139 1058 minecraft:stripped_dark_oak_log
 setblock 1022 139 1058 minecraft:stripped_dark_oak_log
 setblock 1028 139 1058 minecraft:stripped_dark_oak_log
+setblock 1035 139 1059 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1060 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1061 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1062 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1063 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1064 minecraft:dark_oak_log[axis=z]
+setblock 1035 139 1065 minecraft:dark_oak_log[axis=z]
 setblock 958 140 1034 minecraft:stone_bricks
 setblock 965 140 1034 minecraft:stone_bricks
 setblock 972 140 1034 minecraft:stone_bricks
@@ -213,44 +229,28 @@ setblock 972 140 1047 minecraft:stripped_dark_oak_log
 setblock 978 140 1047 minecraft:stripped_dark_oak_log
 setblock 1022 140 1047 minecraft:stripped_dark_oak_log
 setblock 1028 140 1047 minecraft:stripped_dark_oak_log
+setblock 1035 140 1050 minecraft:dark_oak_planks
+setblock 1035 140 1051 minecraft:dark_oak_planks
+fill 1034 140 1052 1036 140 1052 minecraft:dark_oak_planks
+fill 1034 140 1053 1036 140 1053 minecraft:dark_oak_planks
+fill 1033 140 1054 1037 140 1054 minecraft:dark_oak_planks
+fill 1033 140 1055 1037 140 1055 minecraft:dark_oak_planks
 setblock 972 140 1055 minecraft:stripped_dark_oak_log
 setblock 978 140 1055 minecraft:stripped_dark_oak_log
 setblock 1022 140 1055 minecraft:stripped_dark_oak_log
 setblock 1028 140 1055 minecraft:stripped_dark_oak_log
+fill 1033 140 1056 1037 140 1056 minecraft:dark_oak_planks
+fill 1033 140 1057 1037 140 1057 minecraft:dark_oak_planks
+fill 1033 140 1058 1037 140 1058 minecraft:dark_oak_planks
 setblock 972 140 1058 minecraft:stripped_dark_oak_log
 setblock 978 140 1058 minecraft:stripped_dark_oak_log
 setblock 1022 140 1058 minecraft:stripped_dark_oak_log
 setblock 1028 140 1058 minecraft:stripped_dark_oak_log
+fill 1033 140 1059 1037 140 1059 minecraft:dark_oak_planks
+fill 1033 140 1060 1037 140 1060 minecraft:dark_oak_planks
+fill 1033 140 1061 1037 140 1061 minecraft:dark_oak_planks
+fill 1034 140 1062 1036 140 1062 minecraft:dark_oak_planks
+fill 1034 140 1063 1036 140 1063 minecraft:dark_oak_planks
+setblock 1035 140 1064 minecraft:dark_oak_planks
+setblock 1035 140 1065 minecraft:dark_oak_planks
 fill 982 141 1012 984 141 1012 minecraft:stone_bricks
-fill 982 141 1013 984 141 1013 minecraft:stone_bricks
-fill 982 141 1014 985 141 1014 minecraft:stone_bricks
-fill 982 141 1015 986 141 1015 minecraft:stone_bricks
-fill 982 141 1016 986 141 1016 minecraft:stone_bricks
-fill 1013 141 1016 1018 141 1016 minecraft:stone_bricks
-fill 1011 141 1017 1018 141 1017 minecraft:stone_bricks
-fill 1009 141 1018 1018 141 1018 minecraft:stone_bricks
-fill 1006 141 1019 1018 141 1019 minecraft:stone_bricks
-fill 1004 141 1020 1006 141 1020 minecraft:stone_bricks
-setblock 996 141 1021 minecraft:stone_bricks
-fill 1004 141 1021 1006 141 1021 minecraft:stone_bricks
-fill 1004 141 1022 1006 141 1022 minecraft:stone_bricks
-fill 1004 141 1023 1006 141 1023 minecraft:stone_bricks
-setblock 958 141 1034 minecraft:stone_bricks
-setblock 965 141 1034 minecraft:stone_bricks
-setblock 972 141 1034 minecraft:stone_bricks
-setblock 979 141 1034 minecraft:stone_bricks
-setblock 986 141 1034 minecraft:stone_bricks
-setblock 993 141 1034 minecraft:stone_bricks
-setblock 1000 141 1034 minecraft:stone_bricks
-setblock 1007 141 1034 minecraft:stone_bricks
-setblock 1014 141 1034 minecraft:stone_bricks
-setblock 1021 141 1034 minecraft:stone_bricks
-setblock 1028 141 1034 minecraft:stone_bricks
-setblock 1035 141 1034 minecraft:stone_bricks
-setblock 1042 141 1034 minecraft:stone_bricks
-setblock 958 141 1035 minecraft:stone_bricks
-setblock 965 141 1035 minecraft:stone_bricks
-setblock 972 141 1035 minecraft:stone_bricks
-setblock 979 141 1035 minecraft:stone_bricks
-setblock 986 141 1035 minecraft:stone_bricks
-setblock 993 141 1035 minecraft:stone_bricks

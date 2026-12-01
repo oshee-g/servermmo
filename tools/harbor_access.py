@@ -27,7 +27,7 @@ def audit(h):
                 if not (cx==25 and x==28 and z in (56,57)):
                     rails.add((x,145,z))
         rails.update((x,145,58) for x in range(cx-2,cx+3))
-    rails.update((x,145,z) for x in range(29,34) for z in (55,58))
+    rails.update((x,145,z) for x in range(29,33) for z in (55,58))
     rails.update((x,145,z) for x in (-42,42) for z in range(35,39))
     rails.update((x,145,38) for x in range(-42,43) if not 22<=abs(x)<=28)
     for p in sorted(rails):

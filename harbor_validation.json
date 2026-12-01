@@ -13,7 +13,7 @@
     "unreachable_interior_cells": [],
     "checked_skiff_clearance_cells": 864,
     "checked_gangway_lane_cells": 14,
-    "checked_dock_rail_cells": 175,
+    "checked_dock_rail_cells": 173,
     "issues": []
   },
   "interiors": {
@@ -68,9 +68,17 @@
     "minimum_estimated_route_light": 3,
     "issues": []
   },
-  "build_version": 11,
-  "walkable_landmarks": 24,
-  "solid_blocks": 266758,
+  "skiff": {
+    "model": "specified voxel routes, hull, rigging and terrain envelope; not vessel or player physics",
+    "checked_route_cells": 52,
+    "checked_hull_rail_cells": 32,
+    "checked_clearance_cells": 2880,
+    "minimum_estimated_route_light": 9,
+    "issues": []
+  },
+  "build_version": 12,
+  "walkable_landmarks": 26,
+  "solid_blocks": 266900,
   "batches": [
     496,
     33,
@@ -78,5 +86,5 @@
   ],
   "min_seconds_at_20tps": 109,
   "functions": 574,
-  "zip_bytes": 323363
+  "zip_bytes": 324047
 }

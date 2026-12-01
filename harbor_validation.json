@@ -3,13 +3,13 @@
   "issues": [],
   "lighting": {
     "model": "voxel estimate, night, no skylight; not in-game lighting",
-    "checked_floor_cells": 978,
+    "checked_floor_cells": 970,
     "minimum_estimated_light": 2,
     "unlit_cells": []
   },
   "access": {
     "model": "voxel route coverage and explicit dock contracts; not game physics",
-    "checked_interior_floor_cells": 978,
+    "checked_interior_floor_cells": 970,
     "unreachable_interior_cells": [],
     "checked_skiff_clearance_cells": 864,
     "checked_gangway_lane_cells": 14,
@@ -112,15 +112,25 @@
     "minimum_estimated_route_light": 6,
     "issues": []
   },
-  "build_version": 15,
+  "guild": {
+    "model": "specified guild furnishings, flush floor and voxel service routes; no NPC or quest logic",
+    "checked_route_cells": 92,
+    "checked_archive_shelf_cells": 46,
+    "checked_map_table_cells": 6,
+    "checked_floor_inlay_cells": 42,
+    "checked_pendants": 4,
+    "minimum_estimated_route_light": 4,
+    "issues": []
+  },
+  "build_version": 16,
   "walkable_landmarks": 26,
-  "solid_blocks": 267192,
+  "solid_blocks": 267307,
   "batches": [
     496,
-    33,
+    34,
     5
   ],
   "min_seconds_at_20tps": 109,
-  "functions": 574,
-  "zip_bytes": 325487
+  "functions": 575,
+  "zip_bytes": 326398
 }

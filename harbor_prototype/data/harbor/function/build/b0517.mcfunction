@@ -1,20 +1,40 @@
-fill 995 156 965 1011 156 965 minecraft:spruce_planks
+fill 1007 156 964 1011 156 964 minecraft:spruce_planks
+setblock 981 156 964 minecraft:stone_bricks
+setblock 989 156 964 minecraft:stone_bricks
+setblock 994 156 964 minecraft:stone_bricks
+setblock 1012 156 964 minecraft:stone_bricks
+fill 1001 156 964 1005 156 964 minecraft:white_wool
+setblock 1000 156 965 minecraft:cyan_wool
+setblock 1006 156 965 minecraft:cyan_wool
+fill 995 156 965 999 156 965 minecraft:spruce_planks
+fill 1007 156 965 1011 156 965 minecraft:spruce_planks
 setblock 981 156 965 minecraft:stone_bricks
 setblock 989 156 965 minecraft:stone_bricks
 setblock 994 156 965 minecraft:stone_bricks
 setblock 1012 156 965 minecraft:stone_bricks
-fill 995 156 966 1011 156 966 minecraft:spruce_planks
+fill 1001 156 965 1005 156 965 minecraft:white_wool
+setblock 1000 156 966 minecraft:cyan_wool
+setblock 1006 156 966 minecraft:cyan_wool
+fill 995 156 966 999 156 966 minecraft:spruce_planks
+fill 1007 156 966 1011 156 966 minecraft:spruce_planks
 setblock 981 156 966 minecraft:stone_bricks
 setblock 989 156 966 minecraft:stone_bricks
 setblock 994 156 966 minecraft:stone_bricks
 setblock 1012 156 966 minecraft:stone_bricks
-fill 995 156 967 1011 156 967 minecraft:spruce_planks
+fill 1001 156 966 1005 156 966 minecraft:white_wool
+setblock 1000 156 967 minecraft:cyan_wool
+setblock 1006 156 967 minecraft:cyan_wool
+fill 995 156 967 999 156 967 minecraft:spruce_planks
+fill 1007 156 967 1011 156 967 minecraft:spruce_planks
 setblock 981 156 967 minecraft:stone_bricks
 fill 986 156 967 987 156 967 minecraft:stone_bricks
 setblock 989 156 967 minecraft:stone_bricks
 setblock 994 156 967 minecraft:stone_bricks
 setblock 1012 156 967 minecraft:stone_bricks
-fill 995 156 968 1011 156 968 minecraft:spruce_planks
+fill 1001 156 967 1005 156 967 minecraft:white_wool
+fill 1000 156 968 1006 156 968 minecraft:cyan_wool
+fill 995 156 968 999 156 968 minecraft:spruce_planks
+fill 1007 156 968 1011 156 968 minecraft:spruce_planks
 fill 981 156 968 989 156 968 minecraft:stone_bricks
 setblock 994 156 968 minecraft:stone_bricks
 setblock 1012 156 968 minecraft:stone_bricks
@@ -234,23 +254,3 @@ fill 966 156 995 982 156 995 minecraft:spruce_planks
 fill 1036 156 995 1038 156 995 minecraft:spruce_planks
 fill 1039 156 995 1042 156 995 minecraft:spruce_slab
 setblock 957 156 995 minecraft:spruce_stairs[facing=east]
-setblock 965 156 995 minecraft:spruce_stairs[facing=west]
-setblock 983 156 995 minecraft:white_terracotta
-fill 1019 156 996 1033 156 996 minecraft:air
-setblock 1018 156 996 minecraft:spruce_log[axis=z]
-fill 1034 156 996 1035 156 996 minecraft:spruce_log[axis=z]
-setblock 958 156 996 minecraft:spruce_planks
-setblock 964 156 996 minecraft:spruce_planks
-fill 966 156 996 982 156 996 minecraft:spruce_planks
-fill 1036 156 996 1038 156 996 minecraft:spruce_planks
-fill 1039 156 996 1042 156 996 minecraft:spruce_slab
-setblock 957 156 996 minecraft:spruce_stairs[facing=east]
-setblock 965 156 996 minecraft:spruce_stairs[facing=west]
-setblock 983 156 996 minecraft:stripped_spruce_log
-fill 1019 156 997 1033 156 997 minecraft:air
-setblock 1018 156 997 minecraft:spruce_log[axis=z]
-fill 1034 156 997 1035 156 997 minecraft:spruce_log[axis=z]
-setblock 958 156 997 minecraft:spruce_planks
-setblock 964 156 997 minecraft:spruce_planks
-fill 966 156 997 982 156 997 minecraft:spruce_planks
-fill 1036 156 997 1038 156 997 minecraft:spruce_planks

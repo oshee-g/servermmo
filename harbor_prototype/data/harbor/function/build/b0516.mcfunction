@@ -244,13 +244,13 @@ setblock 981 156 962 minecraft:stone_bricks
 setblock 989 156 962 minecraft:stone_bricks
 setblock 994 156 962 minecraft:stone_bricks
 setblock 1012 156 962 minecraft:stone_bricks
-fill 995 156 963 1011 156 963 minecraft:spruce_planks
+fill 1000 156 963 1006 156 963 minecraft:cyan_wool
+fill 995 156 963 999 156 963 minecraft:spruce_planks
+fill 1007 156 963 1011 156 963 minecraft:spruce_planks
 setblock 981 156 963 minecraft:stone_bricks
 setblock 989 156 963 minecraft:stone_bricks
 setblock 994 156 963 minecraft:stone_bricks
 setblock 1012 156 963 minecraft:stone_bricks
-fill 995 156 964 1011 156 964 minecraft:spruce_planks
-setblock 981 156 964 minecraft:stone_bricks
-setblock 989 156 964 minecraft:stone_bricks
-setblock 994 156 964 minecraft:stone_bricks
-setblock 1012 156 964 minecraft:stone_bricks
+setblock 1000 156 964 minecraft:cyan_wool
+setblock 1006 156 964 minecraft:cyan_wool
+fill 995 156 964 999 156 964 minecraft:spruce_planks

@@ -128,7 +128,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.15',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.16',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -140,6 +140,11 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    guild={p:b for p,b in h.world.items()
+           if -6<=p[0]<=12 and -41<=p[2]<=-27 and 156<=p[1]<=159
+           and (p[1]==156 or (p[0]<12 and p[2]<-27))}
+    render(guild,ROOT/'harbor_guild_detail.png','GUILD / reception, map room and archive',
+           'Roof, ceiling fittings and front/right walls cropped: flush floor inlay, map workstations, archive aisles and separate reception. Not a game screenshot.',scale=29)
     tower={p:b for p,b in h.world.items() if -20<=p[0]<=-10 and -41<=p[2]<=-24 and p[1]>=151}
     render(tower,ROOT/'harbor_watchtower_detail.png','WATCHTOWER / guarded approach and lookout',
            'Three exterior rises, protected ladder landing and observation windows. Terrain cropped. Simplified voxel preview, not a game screenshot.',scale=25)

@@ -1,16 +1,3 @@
-setblock 1012 150 1006 minecraft:mossy_stone_bricks
-setblock 1018 150 1006 minecraft:mossy_stone_bricks
-setblock 1022 150 1006 minecraft:mossy_stone_bricks
-setblock 1024 150 1006 minecraft:mossy_stone_bricks
-setblock 990 150 1006 minecraft:polished_andesite
-setblock 1010 150 1006 minecraft:polished_andesite
-setblock 973 150 1006 minecraft:stone
-fill 984 150 1006 986 150 1006 minecraft:stone
-setblock 1015 150 1006 minecraft:stone
-setblock 1026 150 1006 minecraft:stone
-setblock 1028 150 1006 minecraft:stone
-fill 979 150 1006 980 150 1006 minecraft:stone_bricks
-setblock 983 150 1006 minecraft:stone_bricks
 setblock 989 150 1006 minecraft:stone_bricks
 fill 991 150 1006 995 150 1006 minecraft:stone_bricks
 fill 997 150 1006 1003 150 1006 minecraft:stone_bricks
@@ -232,10 +219,12 @@ setblock 965 150 1031 minecraft:spruce_planks
 setblock 981 150 1031 minecraft:spruce_planks
 setblock 964 150 1031 minecraft:spruce_stairs[facing=east]
 setblock 982 150 1031 minecraft:spruce_stairs[facing=west]
+setblock 1021 150 1032 minecraft:iron_chain[axis=y]
 setblock 965 150 1032 minecraft:spruce_planks
 setblock 981 150 1032 minecraft:spruce_planks
 setblock 964 150 1032 minecraft:spruce_stairs[facing=east]
 setblock 982 150 1032 minecraft:spruce_stairs[facing=west]
+setblock 1012 150 1032 minecraft:stripped_spruce_log
 setblock 965 150 1033 minecraft:spruce_planks
 setblock 981 150 1033 minecraft:spruce_planks
 setblock 964 150 1033 minecraft:spruce_stairs[facing=east]
@@ -245,12 +234,23 @@ setblock 981 150 1034 minecraft:spruce_planks
 setblock 964 150 1034 minecraft:spruce_stairs[facing=east]
 setblock 982 150 1034 minecraft:spruce_stairs[facing=west]
 fill 966 150 1034 980 150 1034 minecraft:stripped_oak_wood
-setblock 1021 150 1035 minecraft:iron_chain[axis=y]
 setblock 965 150 1035 minecraft:spruce_planks
 setblock 981 150 1035 minecraft:spruce_planks
 setblock 964 150 1035 minecraft:spruce_stairs[facing=east]
 setblock 982 150 1035 minecraft:spruce_stairs[facing=west]
-setblock 1012 150 1035 minecraft:stripped_spruce_log
 setblock 1035 150 1057 minecraft:spruce_log
 fill 981 151 960 989 151 960 minecraft:stone_bricks
 setblock 981 151 961 minecraft:stone_bricks
+setblock 989 151 961 minecraft:stone_bricks
+setblock 981 151 962 minecraft:stone_bricks
+setblock 989 151 962 minecraft:stone_bricks
+setblock 981 151 963 minecraft:stone_bricks
+setblock 989 151 963 minecraft:stone_bricks
+setblock 981 151 964 minecraft:stone_bricks
+setblock 989 151 964 minecraft:stone_bricks
+setblock 981 151 965 minecraft:stone_bricks
+setblock 989 151 965 minecraft:stone_bricks
+setblock 981 151 966 minecraft:stone_bricks
+setblock 989 151 966 minecraft:stone_bricks
+setblock 981 151 967 minecraft:stone_bricks
+setblock 989 151 967 minecraft:stone_bricks

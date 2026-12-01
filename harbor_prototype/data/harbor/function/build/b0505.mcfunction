@@ -1,16 +1,3 @@
-fill 1006 150 994 1009 150 994 minecraft:stone_bricks
-setblock 1011 150 994 minecraft:stone_bricks
-setblock 1018 150 994 minecraft:stone_bricks
-fill 1034 150 994 1043 150 994 minecraft:stone_bricks
-setblock 989 150 995 minecraft:polished_andesite
-setblock 996 150 995 minecraft:polished_andesite
-fill 1001 150 995 1005 150 995 minecraft:polished_andesite
-setblock 1011 150 995 minecraft:polished_andesite
-fill 957 150 995 965 150 995 minecraft:spruce_planks
-fill 967 150 995 982 150 995 minecraft:spruce_planks
-fill 1019 150 995 1033 150 995 minecraft:spruce_planks
-setblock 956 150 995 minecraft:stone_bricks
-setblock 966 150 995 minecraft:stone_bricks
 setblock 983 150 995 minecraft:stone_bricks
 fill 990 150 995 995 150 995 minecraft:stone_bricks
 fill 999 150 995 1000 150 995 minecraft:stone_bricks
@@ -254,3 +241,16 @@ setblock 975 150 1006 minecraft:mossy_stone_bricks
 setblock 977 150 1006 minecraft:mossy_stone_bricks
 setblock 982 150 1006 minecraft:mossy_stone_bricks
 setblock 987 150 1006 minecraft:mossy_stone_bricks
+setblock 1012 150 1006 minecraft:mossy_stone_bricks
+setblock 1018 150 1006 minecraft:mossy_stone_bricks
+setblock 1022 150 1006 minecraft:mossy_stone_bricks
+setblock 1024 150 1006 minecraft:mossy_stone_bricks
+setblock 990 150 1006 minecraft:polished_andesite
+setblock 1010 150 1006 minecraft:polished_andesite
+setblock 973 150 1006 minecraft:stone
+fill 984 150 1006 986 150 1006 minecraft:stone
+setblock 1015 150 1006 minecraft:stone
+setblock 1026 150 1006 minecraft:stone
+setblock 1028 150 1006 minecraft:stone
+fill 979 150 1006 980 150 1006 minecraft:stone_bricks
+setblock 983 150 1006 minecraft:stone_bricks

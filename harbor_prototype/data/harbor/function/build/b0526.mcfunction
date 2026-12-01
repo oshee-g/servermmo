@@ -1,16 +1,3 @@
-setblock 1001 169 972 minecraft:dark_oak_stairs[facing=east]
-setblock 1005 169 972 minecraft:dark_oak_stairs[facing=west]
-setblock 1003 169 973 minecraft:calcite
-setblock 1002 169 973 minecraft:dark_oak_planks
-setblock 1004 169 973 minecraft:dark_oak_planks
-setblock 1001 169 973 minecraft:dark_oak_stairs[facing=east]
-setblock 1005 169 973 minecraft:dark_oak_stairs[facing=west]
-setblock 1002 169 974 minecraft:dark_oak_planks
-setblock 1004 169 974 minecraft:dark_oak_planks
-setblock 1001 169 974 minecraft:dark_oak_stairs[facing=east]
-setblock 1005 169 974 minecraft:dark_oak_stairs[facing=west]
-setblock 1003 170 958 minecraft:dark_oak_slab[type=top]
-setblock 1003 170 959 minecraft:dark_oak_slab[type=top]
 setblock 1003 170 960 minecraft:dark_oak_slab[type=top]
 setblock 1003 170 961 minecraft:dark_oak_slab[type=top]
 fill 982 170 961 988 170 961 minecraft:spruce_planks
@@ -122,6 +109,8 @@ setblock 985 166 966 minecraft:ladder[facing=north]
 setblock 985 167 966 minecraft:ladder[facing=north]
 setblock 985 168 966 minecraft:ladder[facing=north]
 setblock 973 147 1029 minecraft:lantern[hanging=true]
+setblock 968 147 1036 minecraft:lantern[hanging=true]
+setblock 977 147 1036 minecraft:lantern[hanging=true]
 setblock 987 151 1013 minecraft:lantern[hanging=true]
 setblock 1054 153 986 minecraft:lantern[hanging=true]
 setblock 1026 153 992 minecraft:lantern[hanging=true]

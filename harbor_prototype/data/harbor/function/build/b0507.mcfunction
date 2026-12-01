@@ -1,16 +1,3 @@
-setblock 989 151 961 minecraft:stone_bricks
-setblock 981 151 962 minecraft:stone_bricks
-setblock 989 151 962 minecraft:stone_bricks
-setblock 981 151 963 minecraft:stone_bricks
-setblock 989 151 963 minecraft:stone_bricks
-setblock 981 151 964 minecraft:stone_bricks
-setblock 989 151 964 minecraft:stone_bricks
-setblock 981 151 965 minecraft:stone_bricks
-setblock 989 151 965 minecraft:stone_bricks
-setblock 981 151 966 minecraft:stone_bricks
-setblock 989 151 966 minecraft:stone_bricks
-setblock 981 151 967 minecraft:stone_bricks
-setblock 989 151 967 minecraft:stone_bricks
 fill 981 151 968 989 151 968 minecraft:stone_bricks
 fill 984 151 976 989 151 976 minecraft:stone_bricks
 fill 984 151 977 989 151 977 minecraft:stone_bricks
@@ -254,3 +241,16 @@ fill 1032 151 998 1033 151 998 minecraft:air
 fill 1035 151 998 1043 151 998 minecraft:air
 setblock 1031 151 998 minecraft:barrel
 fill 959 151 998 960 151 998 minecraft:bricks
+setblock 1021 151 998 minecraft:grindstone[face=floor,facing=east]
+setblock 956 151 998 minecraft:spruce_log[axis=z]
+setblock 983 151 998 minecraft:spruce_log[axis=z]
+setblock 1018 151 998 minecraft:spruce_log[axis=z]
+setblock 1034 151 998 minecraft:spruce_log[axis=z]
+fill 957 151 999 965 151 999 minecraft:air
+fill 967 151 999 982 151 999 minecraft:air
+fill 1019 151 999 1033 151 999 minecraft:air
+fill 1035 151 999 1043 151 999 minecraft:air
+setblock 956 151 999 minecraft:spruce_log[axis=z]
+setblock 966 151 999 minecraft:spruce_log[axis=z]
+setblock 983 151 999 minecraft:spruce_log[axis=z]
+setblock 1018 151 999 minecraft:spruce_log[axis=z]

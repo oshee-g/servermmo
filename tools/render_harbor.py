@@ -19,6 +19,7 @@ COLORS={
     'spruce_log':'#5f4f3c','stripped_spruce_log':'#b2946b','stripped_dark_oak_log':'#665239',
     'stripped_oak_wood':'#b59b6d','glass_pane':'#91b5ae','bricks':'#b77961',
     'hay_block':'#c2a94e','iron_bars':'#7e9299','brick_slab':'#b77961','lantern':'#ffcc77','campfire':'#efac5f','copper_block':'#ba7e59',
+    'black_wool':'#25272a','yellow_wool':'#d6b23f','grindstone':'#8b9390',
     'cyan_wool':'#468e9b','orange_wool':'#ce9452','white_wool':'#ece9d9','red_wool':'#b3564d',
     'oak_leaves':'#58805a','flowering_azalea':'#779d69','flowering_azalea_leaves':'#779d69','barrel':'#987549','bookshelf':'#9e9362',
     'smooth_stone':'#b6b7b0','blast_furnace':'#596368','furnace':'#757f84',
@@ -97,9 +98,11 @@ def plan(h):
     for key,(x,z,ww,dd,y) in SITES.items():
         d.rectangle((*p(x-ww/2,z-dd/2),*p(x+ww/2,z+dd/2)),fill='#765e4a',outline='#e3ceac',width=2)
         xx,zz=p(x,z); d.text((xx-ww*3.2,zz-5),key.upper(),font=font(14),fill='#ffffff')
+    d.rectangle((*p(-18,29),*p(23,34)),fill='#929491',outline='#dac6a1',width=2)
+    d.rectangle((*p(-32,34),*p(-23,36)),fill='#937553')
     for x0,z0,x1,z1 in ((-42,35,42,38),(-28,38,-22,58),(22,38,28,58),(43,-17,57,-11)):
         d.rectangle((*p(x0,z0),*p(x1,z1)),fill='#937553')
-    for x,z,label in ((-14,-49,'WATCHTOWER'),(-10,-1,'PLAZA'),(-13,21,'MARKET'),(8,36,'CRANE'),(28,62,'SKY DOCKS')):
+    for x,z,label in ((-14,-49,'WATCHTOWER'),(-10,-1,'PLAZA'),(-13,21,'MARKET'),(8,32,'CRANE'),(28,62,'SKY DOCKS')):
         xx,zz=p(x,z); d.text((xx,zz),label,font=font(16),fill='#f8e4b4')
     d.text((55,30),'HARBOR / spatial plan',font=font(34),fill='#f1e8d2')
     d.text((55,86),'~130 x 115 blocks including piers. North is up. Coordinates are local to (1000, 1000).',font=font(17),fill='#9eb5c2')
@@ -111,7 +114,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 08',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 09',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -123,6 +126,9 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    cargo={p:b for p,b in h.world.items() if -37<=p[0]<=24 and 28<=p[2]<=39 and p[1]>=140}
+    render(cargo,ROOT/'harbor_cargo_detail.png','LOWER HARBOR / cargo court',
+           'Warehouse rear cropped away: cantilevered canopy, sorting bays, off-route crane and clear quay. Voxel preview.',scale=21)
     upper={p:b for p,b in h.world.items() if -21<=p[0]<=14 and -43<=p[2]<=-18 and p[1]>=148}
     render(upper,ROOT/'harbor_upper_detail.png','UPPER HARBOR / guild court',
            'Level portico court and arched tower link. Lower approaches outside crop. Voxel preview, not a game screenshot.',scale=21)

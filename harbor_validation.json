@@ -46,9 +46,17 @@
     "minimum_estimated_route_light": 1,
     "issues": []
   },
-  "build_version": 8,
-  "walkable_landmarks": 18,
-  "solid_blocks": 265775,
+  "cargo_yard": {
+    "model": "specified clear voxel routes, canopy and crane; not a functional crane or Minecraft physics",
+    "checked_quay_lane_cells": 249,
+    "checked_pier_lane_cells": 114,
+    "checked_route_cells": 481,
+    "minimum_estimated_route_light": 2,
+    "issues": []
+  },
+  "build_version": 9,
+  "walkable_landmarks": 20,
+  "solid_blocks": 265799,
   "batches": [
     496,
     31,
@@ -56,5 +64,5 @@
   ],
   "min_seconds_at_20tps": 109,
   "functions": 572,
-  "zip_bytes": 320021
+  "zip_bytes": 320018
 }

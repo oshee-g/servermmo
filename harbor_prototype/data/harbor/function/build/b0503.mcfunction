@@ -1,29 +1,3 @@
-setblock 1054 148 983 minecraft:stone_bricks
-fill 965 148 984 997 148 984 minecraft:stone_bricks
-fill 1006 148 984 1012 148 984 minecraft:stone_bricks
-fill 965 148 985 997 148 985 minecraft:stone_bricks
-fill 1006 148 985 1012 148 985 minecraft:stone_bricks
-fill 965 148 986 997 148 986 minecraft:stone_bricks
-fill 1006 148 986 1012 148 986 minecraft:stone_bricks
-fill 1042 148 986 1044 148 986 minecraft:stone_bricks
-fill 965 148 987 997 148 987 minecraft:stone_bricks
-fill 1005 148 987 1012 148 987 minecraft:stone_bricks
-fill 1042 148 987 1044 148 987 minecraft:stone_bricks
-fill 965 148 988 983 148 988 minecraft:stone_bricks
-fill 1005 148 988 1007 148 988 minecraft:stone_bricks
-fill 1018 148 988 1034 148 988 minecraft:stone_bricks
-fill 965 148 989 983 148 989 minecraft:stone_bricks
-fill 1005 148 989 1007 148 989 minecraft:stone_bricks
-fill 1018 148 989 1034 148 989 minecraft:stone_bricks
-fill 1041 148 989 1043 148 989 minecraft:stone_bricks
-setblock 1046 148 989 minecraft:stone_bricks
-setblock 1054 148 989 minecraft:stone_bricks
-fill 965 148 990 983 148 990 minecraft:stone_bricks
-fill 1005 148 990 1007 148 990 minecraft:stone_bricks
-fill 1018 148 990 1034 148 990 minecraft:stone_bricks
-fill 1041 148 990 1043 148 990 minecraft:stone_bricks
-fill 965 148 991 983 148 991 minecraft:stone_bricks
-fill 1005 148 991 1007 148 991 minecraft:stone_bricks
 fill 1018 148 991 1034 148 991 minecraft:stone_bricks
 fill 1040 148 991 1043 148 991 minecraft:stone_bricks
 fill 965 148 992 983 148 992 minecraft:stone_bricks
@@ -206,23 +180,32 @@ fill 966 148 1031 980 148 1031 minecraft:air
 setblock 965 148 1031 minecraft:glass_pane
 setblock 981 148 1031 minecraft:glass_pane
 fill 966 148 1032 980 148 1032 minecraft:air
+setblock 1021 148 1032 minecraft:barrel
 setblock 965 148 1032 minecraft:stripped_spruce_log
 setblock 981 148 1032 minecraft:stripped_spruce_log
+setblock 1012 148 1032 minecraft:stripped_spruce_log
 fill 966 148 1033 980 148 1033 minecraft:air
 setblock 965 148 1033 minecraft:stripped_oak_wood
 setblock 981 148 1033 minecraft:stripped_oak_wood
-fill 967 148 1034 968 148 1034 minecraft:glass_pane
+setblock 967 148 1034 minecraft:glass_pane
 fill 979 148 1034 980 148 1034 minecraft:glass_pane
 fill 969 148 1034 976 148 1034 minecraft:spruce_log[axis=x]
+setblock 968 148 1034 minecraft:spruce_log[axis=z]
+setblock 977 148 1034 minecraft:spruce_log[axis=z]
 setblock 966 148 1034 minecraft:stripped_oak_wood
 setblock 978 148 1034 minecraft:stripped_oak_wood
 setblock 965 148 1034 minecraft:stripped_spruce_log
-setblock 977 148 1034 minecraft:stripped_spruce_log
 setblock 981 148 1034 minecraft:stripped_spruce_log
-setblock 1021 148 1035 minecraft:barrel
 fill 969 148 1035 976 148 1035 minecraft:spruce_log[axis=x]
-setblock 1012 148 1035 minecraft:stripped_spruce_log
-fill 971 148 1036 974 148 1036 minecraft:spruce_slab[type=top]
+setblock 968 148 1035 minecraft:spruce_log[axis=z]
+setblock 977 148 1035 minecraft:spruce_log[axis=z]
+fill 969 148 1036 976 148 1036 minecraft:spruce_log[axis=x]
+setblock 968 148 1036 minecraft:spruce_log[axis=z]
+setblock 977 148 1036 minecraft:spruce_log[axis=z]
+setblock 972 148 1040 minecraft:lantern
+setblock 1022 148 1040 minecraft:lantern
+setblock 978 148 1055 minecraft:lantern
+setblock 1028 148 1055 minecraft:lantern
 setblock 1035 148 1057 minecraft:spruce_log
 fill 984 149 976 985 149 976 minecraft:stone_bricks
 fill 984 149 977 986 149 977 minecraft:stone_bricks
@@ -254,3 +237,20 @@ fill 1005 149 988 1007 149 988 minecraft:stone_bricks
 fill 1018 149 988 1034 149 988 minecraft:stone_bricks
 fill 965 149 989 983 149 989 minecraft:stone_bricks
 fill 1005 149 989 1007 149 989 minecraft:stone_bricks
+fill 1018 149 989 1043 149 989 minecraft:stone_bricks
+setblock 1046 149 989 minecraft:stone_bricks
+setblock 1054 149 989 minecraft:stone_bricks
+fill 965 149 990 983 149 990 minecraft:stone_bricks
+fill 1005 149 990 1007 149 990 minecraft:stone_bricks
+fill 1018 149 990 1043 149 990 minecraft:stone_bricks
+fill 965 149 991 983 149 991 minecraft:stone_bricks
+fill 1005 149 991 1007 149 991 minecraft:stone_bricks
+fill 1018 149 991 1043 149 991 minecraft:stone_bricks
+fill 965 149 992 983 149 992 minecraft:stone_bricks
+fill 999 149 992 1007 149 992 minecraft:stone_bricks
+fill 1018 149 992 1043 149 992 minecraft:stone_bricks
+fill 965 149 993 983 149 993 minecraft:stone_bricks
+fill 999 149 993 1007 149 993 minecraft:stone_bricks
+fill 1018 149 993 1043 149 993 minecraft:stone_bricks
+fill 956 149 994 983 149 994 minecraft:stone_bricks
+fill 999 149 994 1007 149 994 minecraft:stone_bricks

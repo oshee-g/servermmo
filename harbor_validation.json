@@ -3,13 +3,13 @@
   "issues": [],
   "lighting": {
     "model": "voxel estimate, night, no skylight; not in-game lighting",
-    "checked_floor_cells": 962,
-    "minimum_estimated_light": 1,
+    "checked_floor_cells": 963,
+    "minimum_estimated_light": 2,
     "unlit_cells": []
   },
   "access": {
     "model": "voxel route coverage and explicit dock contracts; not game physics",
-    "checked_interior_floor_cells": 962,
+    "checked_interior_floor_cells": 963,
     "unreachable_interior_cells": [],
     "checked_skiff_clearance_cells": 864,
     "checked_gangway_lane_cells": 14,
@@ -61,15 +61,22 @@
     "minimum_estimated_route_light": 4,
     "issues": []
   },
-  "build_version": 10,
-  "walkable_landmarks": 22,
-  "solid_blocks": 266664,
+  "tavern_courts": {
+    "model": "specified clear voxel routes and fixtures; not player physics",
+    "checked_route_cells": 134,
+    "checked_yard_stair_cells": 6,
+    "minimum_estimated_route_light": 3,
+    "issues": []
+  },
+  "build_version": 11,
+  "walkable_landmarks": 24,
+  "solid_blocks": 266758,
   "batches": [
     496,
-    32,
+    33,
     5
   ],
   "min_seconds_at_20tps": 109,
-  "functions": 573,
-  "zip_bytes": 322305
+  "functions": 574,
+  "zip_bytes": 323363
 }

@@ -1,3 +1,6 @@
+fill 1015 146 1030 1023 146 1030 minecraft:air
+setblock 983 146 1030 minecraft:barrel[facing=south]
+setblock 992 146 1030 minecraft:barrel[facing=south]
 setblock 965 146 1030 minecraft:spruce_slab[type=top]
 setblock 981 146 1030 minecraft:spruce_slab[type=top]
 fill 1013 146 1030 1014 146 1030 minecraft:stone_bricks
@@ -113,8 +116,11 @@ setblock 1020 147 1008 minecraft:stone_bricks
 setblock 1028 147 1008 minecraft:stone_bricks
 setblock 1036 147 1008 minecraft:stone_bricks
 setblock 1044 147 1008 minecraft:stone_bricks
+fill 955 147 1009 965 147 1009 minecraft:stone_bricks
 fill 997 147 1009 1003 147 1009 minecraft:stone_bricks
+fill 955 147 1010 965 147 1010 minecraft:stone_bricks
 fill 997 147 1010 1003 147 1010 minecraft:stone_bricks
+fill 955 147 1011 965 147 1011 minecraft:stone_bricks
 fill 997 147 1011 1003 147 1011 minecraft:stone_bricks
 fill 982 147 1012 993 147 1012 minecraft:stone_bricks
 fill 997 147 1012 1003 147 1012 minecraft:stone_bricks
@@ -248,9 +254,3 @@ setblock 993 147 1038 minecraft:lantern
 setblock 1000 147 1038 minecraft:lantern
 setblock 1007 147 1038 minecraft:lantern
 setblock 1017 147 1038 minecraft:lantern
-setblock 1031 147 1038 minecraft:lantern
-setblock 1040 147 1038 minecraft:lantern
-setblock 972 147 1040 minecraft:dark_oak_planks
-setblock 1022 147 1040 minecraft:dark_oak_planks
-setblock 978 147 1040 minecraft:dark_oak_slab
-setblock 1028 147 1040 minecraft:dark_oak_slab

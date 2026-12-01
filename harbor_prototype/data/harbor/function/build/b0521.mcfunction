@@ -1,3 +1,154 @@
+setblock 994 159 963 minecraft:stripped_spruce_log
+setblock 1012 159 963 minecraft:stripped_spruce_log
+fill 995 159 964 1011 159 964 minecraft:air
+setblock 994 159 964 minecraft:calcite
+setblock 1012 159 964 minecraft:calcite
+setblock 982 159 964 minecraft:stone_bricks
+setblock 988 159 964 minecraft:stone_bricks
+fill 995 159 965 1011 159 965 minecraft:air
+setblock 994 159 965 minecraft:glass_pane
+setblock 1012 159 965 minecraft:glass_pane
+setblock 982 159 965 minecraft:stone_bricks
+setblock 988 159 965 minecraft:stone_bricks
+fill 995 159 966 1011 159 966 minecraft:air
+setblock 994 159 966 minecraft:glass_pane
+setblock 1012 159 966 minecraft:glass_pane
+setblock 982 159 966 minecraft:stone_bricks
+setblock 988 159 966 minecraft:stone_bricks
+fill 986 159 967 987 159 967 minecraft:air
+fill 995 159 967 1011 159 967 minecraft:air
+fill 982 159 967 985 159 967 minecraft:stone_bricks
+setblock 988 159 967 minecraft:stone_bricks
+setblock 994 159 967 minecraft:stripped_spruce_log
+setblock 1012 159 967 minecraft:stripped_spruce_log
+fill 986 159 968 987 159 968 minecraft:air
+fill 995 159 968 1011 159 968 minecraft:air
+setblock 994 159 968 minecraft:calcite
+setblock 1012 159 968 minecraft:calcite
+fill 986 159 969 987 159 969 minecraft:air
+fill 995 159 969 1011 159 969 minecraft:air
+setblock 994 159 969 minecraft:glass_pane
+setblock 1012 159 969 minecraft:glass_pane
+fill 995 159 970 1011 159 970 minecraft:air
+setblock 994 159 970 minecraft:glass_pane
+setblock 1012 159 970 minecraft:glass_pane
+fill 995 159 971 1011 159 971 minecraft:air
+setblock 994 159 971 minecraft:stripped_spruce_log
+setblock 1012 159 971 minecraft:stripped_spruce_log
+fill 995 159 972 1011 159 972 minecraft:air
+setblock 994 159 972 minecraft:calcite
+setblock 1012 159 972 minecraft:calcite
+fill 1002 159 973 1003 159 973 minecraft:air
+fill 1011 159 973 1012 159 973 minecraft:calcite
+fill 996 159 973 997 159 973 minecraft:glass_pane
+fill 1000 159 973 1001 159 973 minecraft:glass_pane
+fill 1004 159 973 1005 159 973 minecraft:glass_pane
+fill 1008 159 973 1009 159 973 minecraft:glass_pane
+setblock 995 159 973 minecraft:spruce_trapdoor[facing=north,open=true]
+fill 998 159 973 999 159 973 minecraft:spruce_trapdoor[facing=north,open=true]
+fill 1006 159 973 1007 159 973 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 1010 159 973 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 994 159 973 minecraft:stripped_spruce_log
+fill 994 159 974 1012 159 974 minecraft:air
+fill 994 159 975 996 159 975 minecraft:air
+fill 998 159 975 1008 159 975 minecraft:air
+fill 1010 159 975 1012 159 975 minecraft:air
+setblock 997 159 975 minecraft:stripped_oak_log
+setblock 1009 159 975 minecraft:stripped_oak_log
+setblock 994 159 976 minecraft:air
+fill 996 159 976 1010 159 976 minecraft:air
+setblock 1012 159 976 minecraft:air
+setblock 995 159 976 minecraft:lantern
+setblock 1011 159 976 minecraft:lantern
+fill 984 159 976 989 159 976 minecraft:stone_brick_slab
+fill 994 159 977 1012 159 977 minecraft:air
+fill 994 159 978 996 159 978 minecraft:air
+fill 998 159 978 1008 159 978 minecraft:air
+fill 1010 159 978 1012 159 978 minecraft:air
+setblock 997 159 978 minecraft:stripped_oak_log
+setblock 1009 159 978 minecraft:stripped_oak_log
+fill 999 159 979 1007 159 979 minecraft:air
+fill 999 159 980 1007 159 980 minecraft:air
+fill 999 159 981 1007 159 981 minecraft:air
+fill 967 159 984 968 159 984 minecraft:glass_pane
+fill 971 159 984 972 159 984 minecraft:glass_pane
+fill 975 159 984 976 159 984 minecraft:glass_pane
+fill 979 159 984 980 159 984 minecraft:glass_pane
+setblock 965 159 984 minecraft:stripped_spruce_log
+setblock 969 159 984 minecraft:stripped_spruce_log
+setblock 973 159 984 minecraft:stripped_spruce_log
+setblock 977 159 984 minecraft:stripped_spruce_log
+setblock 981 159 984 minecraft:stripped_spruce_log
+setblock 983 159 984 minecraft:stripped_spruce_log
+setblock 966 159 984 minecraft:white_terracotta
+setblock 970 159 984 minecraft:white_terracotta
+setblock 974 159 984 minecraft:white_terracotta
+setblock 978 159 984 minecraft:white_terracotta
+setblock 982 159 984 minecraft:white_terracotta
+fill 966 159 985 982 159 985 minecraft:air
+setblock 965 159 985 minecraft:white_terracotta
+setblock 983 159 985 minecraft:white_terracotta
+setblock 966 159 986 minecraft:air
+fill 970 159 986 982 159 986 minecraft:air
+fill 967 159 986 969 159 986 minecraft:bricks
+setblock 965 159 986 minecraft:glass_pane
+setblock 983 159 986 minecraft:glass_pane
+setblock 966 159 987 minecraft:air
+setblock 968 159 987 minecraft:air
+fill 970 159 987 971 159 987 minecraft:air
+fill 973 159 987 975 159 987 minecraft:air
+fill 977 159 987 982 159 987 minecraft:air
+setblock 967 159 987 minecraft:bricks
+setblock 969 159 987 minecraft:bricks
+setblock 965 159 987 minecraft:glass_pane
+setblock 983 159 987 minecraft:glass_pane
+setblock 972 159 987 minecraft:spruce_planks
+setblock 976 159 987 minecraft:spruce_planks
+setblock 1022 159 987 minecraft:spruce_planks
+setblock 1030 159 987 minecraft:spruce_planks
+setblock 1021 159 987 minecraft:spruce_stairs[facing=east]
+setblock 1031 159 987 minecraft:spruce_stairs[facing=west]
+setblock 966 159 988 minecraft:air
+fill 970 159 988 971 159 988 minecraft:air
+fill 973 159 988 975 159 988 minecraft:air
+fill 977 159 988 982 159 988 minecraft:air
+fill 967 159 988 969 159 988 minecraft:bricks
+fill 1023 159 988 1029 159 988 minecraft:mud_bricks
+setblock 972 159 988 minecraft:spruce_planks
+setblock 976 159 988 minecraft:spruce_planks
+setblock 1022 159 988 minecraft:spruce_planks
+setblock 1030 159 988 minecraft:spruce_planks
+setblock 1021 159 988 minecraft:spruce_stairs[facing=east]
+setblock 1031 159 988 minecraft:spruce_stairs[facing=west]
+setblock 965 159 988 minecraft:stripped_spruce_log
+setblock 983 159 988 minecraft:stripped_spruce_log
+fill 966 159 989 967 159 989 minecraft:air
+fill 969 159 989 971 159 989 minecraft:air
+fill 973 159 989 975 159 989 minecraft:air
+fill 977 159 989 982 159 989 minecraft:air
+setblock 968 159 989 minecraft:spruce_planks
+setblock 972 159 989 minecraft:spruce_planks
+setblock 976 159 989 minecraft:spruce_planks
+setblock 1022 159 989 minecraft:spruce_planks
+setblock 1030 159 989 minecraft:spruce_planks
+setblock 1021 159 989 minecraft:spruce_stairs[facing=east]
+setblock 1031 159 989 minecraft:spruce_stairs[facing=west]
+setblock 965 159 989 minecraft:white_terracotta
+setblock 983 159 989 minecraft:white_terracotta
+fill 966 159 990 967 159 990 minecraft:air
+fill 969 159 990 971 159 990 minecraft:air
+fill 973 159 990 975 159 990 minecraft:air
+fill 977 159 990 982 159 990 minecraft:air
+setblock 965 159 990 minecraft:glass_pane
+setblock 983 159 990 minecraft:glass_pane
+setblock 968 159 990 minecraft:spruce_planks
+setblock 972 159 990 minecraft:spruce_planks
+setblock 976 159 990 minecraft:spruce_planks
+setblock 1022 159 990 minecraft:spruce_planks
+setblock 1030 159 990 minecraft:spruce_planks
+setblock 1021 159 990 minecraft:spruce_stairs[facing=east]
+setblock 1031 159 990 minecraft:spruce_stairs[facing=west]
+fill 966 159 991 967 159 991 minecraft:air
 fill 969 159 991 971 159 991 minecraft:air
 fill 973 159 991 975 159 991 minecraft:air
 fill 977 159 991 982 159 991 minecraft:air
@@ -103,154 +254,3 @@ setblock 1031 159 1002 minecraft:spruce_stairs[facing=west]
 setblock 1022 159 1003 minecraft:spruce_planks
 setblock 1030 159 1003 minecraft:spruce_planks
 setblock 1021 159 1003 minecraft:spruce_stairs[facing=east]
-setblock 1031 159 1003 minecraft:spruce_stairs[facing=west]
-setblock 995 160 959 minecraft:calcite
-setblock 999 160 959 minecraft:calcite
-setblock 1003 160 959 minecraft:calcite
-setblock 1007 160 959 minecraft:calcite
-setblock 1011 160 959 minecraft:calcite
-fill 996 160 959 997 160 959 minecraft:glass_pane
-fill 1000 160 959 1001 160 959 minecraft:glass_pane
-fill 1004 160 959 1005 160 959 minecraft:glass_pane
-fill 1008 160 959 1009 160 959 minecraft:glass_pane
-setblock 994 160 959 minecraft:stripped_spruce_log
-setblock 998 160 959 minecraft:stripped_spruce_log
-setblock 1002 160 959 minecraft:stripped_spruce_log
-setblock 1006 160 959 minecraft:stripped_spruce_log
-setblock 1010 160 959 minecraft:stripped_spruce_log
-setblock 1012 160 959 minecraft:stripped_spruce_log
-fill 995 160 960 1011 160 960 minecraft:air
-setblock 994 160 960 minecraft:calcite
-setblock 1012 160 960 minecraft:calcite
-fill 995 160 961 1011 160 961 minecraft:air
-setblock 994 160 961 minecraft:glass_pane
-setblock 1012 160 961 minecraft:glass_pane
-fill 982 160 961 988 160 961 minecraft:stone_bricks
-fill 995 160 962 996 160 962 minecraft:air
-fill 999 160 962 1011 160 962 minecraft:air
-fill 997 160 962 998 160 962 minecraft:bricks
-setblock 994 160 962 minecraft:glass_pane
-setblock 1012 160 962 minecraft:glass_pane
-setblock 982 160 962 minecraft:stone_bricks
-setblock 988 160 962 minecraft:stone_bricks
-fill 995 160 963 996 160 963 minecraft:air
-fill 999 160 963 1011 160 963 minecraft:air
-fill 997 160 963 998 160 963 minecraft:bricks
-setblock 982 160 963 minecraft:stone_bricks
-setblock 988 160 963 minecraft:stone_bricks
-setblock 994 160 963 minecraft:stripped_spruce_log
-setblock 1012 160 963 minecraft:stripped_spruce_log
-fill 995 160 964 1011 160 964 minecraft:air
-setblock 994 160 964 minecraft:calcite
-setblock 1012 160 964 minecraft:calcite
-setblock 982 160 964 minecraft:stone_bricks
-setblock 988 160 964 minecraft:stone_bricks
-fill 995 160 965 1011 160 965 minecraft:air
-setblock 994 160 965 minecraft:glass_pane
-setblock 1012 160 965 minecraft:glass_pane
-setblock 982 160 965 minecraft:stone_bricks
-setblock 988 160 965 minecraft:stone_bricks
-fill 995 160 966 1011 160 966 minecraft:air
-setblock 994 160 966 minecraft:glass_pane
-setblock 1012 160 966 minecraft:glass_pane
-setblock 982 160 966 minecraft:stone_bricks
-setblock 988 160 966 minecraft:stone_bricks
-fill 995 160 967 1011 160 967 minecraft:air
-fill 982 160 967 988 160 967 minecraft:stone_bricks
-setblock 994 160 967 minecraft:stripped_spruce_log
-setblock 1012 160 967 minecraft:stripped_spruce_log
-fill 995 160 968 1011 160 968 minecraft:air
-setblock 994 160 968 minecraft:calcite
-setblock 1012 160 968 minecraft:calcite
-fill 995 160 969 1011 160 969 minecraft:air
-setblock 994 160 969 minecraft:glass_pane
-setblock 1012 160 969 minecraft:glass_pane
-fill 995 160 970 1011 160 970 minecraft:air
-setblock 994 160 970 minecraft:glass_pane
-setblock 1012 160 970 minecraft:glass_pane
-fill 995 160 971 1011 160 971 minecraft:air
-setblock 994 160 971 minecraft:stripped_spruce_log
-setblock 1012 160 971 minecraft:stripped_spruce_log
-fill 995 160 972 1011 160 972 minecraft:air
-setblock 994 160 972 minecraft:calcite
-setblock 1012 160 972 minecraft:calcite
-setblock 995 160 973 minecraft:calcite
-setblock 999 160 973 minecraft:calcite
-setblock 1003 160 973 minecraft:calcite
-setblock 1007 160 973 minecraft:calcite
-fill 1011 160 973 1012 160 973 minecraft:calcite
-fill 996 160 973 997 160 973 minecraft:glass_pane
-fill 1000 160 973 1001 160 973 minecraft:glass_pane
-fill 1004 160 973 1005 160 973 minecraft:glass_pane
-fill 1008 160 973 1009 160 973 minecraft:glass_pane
-setblock 994 160 973 minecraft:stripped_spruce_log
-setblock 998 160 973 minecraft:stripped_spruce_log
-setblock 1002 160 973 minecraft:stripped_spruce_log
-setblock 1006 160 973 minecraft:stripped_spruce_log
-setblock 1010 160 973 minecraft:stripped_spruce_log
-fill 994 160 974 1012 160 974 minecraft:air
-fill 994 160 975 996 160 975 minecraft:air
-fill 998 160 975 1008 160 975 minecraft:air
-fill 1010 160 975 1012 160 975 minecraft:air
-setblock 997 160 975 minecraft:stripped_oak_log
-setblock 1009 160 975 minecraft:stripped_oak_log
-fill 994 160 976 1012 160 976 minecraft:air
-fill 994 160 977 1012 160 977 minecraft:air
-fill 994 160 978 996 160 978 minecraft:air
-fill 998 160 978 1008 160 978 minecraft:air
-fill 1010 160 978 1012 160 978 minecraft:air
-setblock 997 160 978 minecraft:stripped_oak_log
-setblock 1009 160 978 minecraft:stripped_oak_log
-fill 999 160 979 1007 160 979 minecraft:air
-fill 966 160 984 982 160 984 minecraft:spruce_log[axis=x]
-setblock 965 160 984 minecraft:spruce_log[axis=z]
-setblock 983 160 984 minecraft:spruce_log[axis=z]
-fill 966 160 985 982 160 985 minecraft:air
-setblock 965 160 985 minecraft:spruce_log[axis=z]
-setblock 983 160 985 minecraft:spruce_log[axis=z]
-setblock 966 160 986 minecraft:air
-fill 970 160 986 982 160 986 minecraft:air
-fill 967 160 986 969 160 986 minecraft:bricks
-setblock 965 160 986 minecraft:spruce_log[axis=z]
-setblock 983 160 986 minecraft:spruce_log[axis=z]
-setblock 966 160 987 minecraft:air
-setblock 968 160 987 minecraft:air
-fill 970 160 987 982 160 987 minecraft:air
-setblock 967 160 987 minecraft:bricks
-setblock 969 160 987 minecraft:bricks
-setblock 965 160 987 minecraft:spruce_log[axis=z]
-setblock 983 160 987 minecraft:spruce_log[axis=z]
-setblock 1024 160 987 minecraft:spruce_planks
-setblock 1028 160 987 minecraft:spruce_planks
-setblock 1023 160 987 minecraft:spruce_stairs[facing=east]
-setblock 1029 160 987 minecraft:spruce_stairs[facing=west]
-setblock 966 160 988 minecraft:air
-fill 970 160 988 982 160 988 minecraft:air
-fill 967 160 988 969 160 988 minecraft:bricks
-fill 1025 160 988 1027 160 988 minecraft:mud_bricks
-setblock 965 160 988 minecraft:spruce_log[axis=z]
-setblock 983 160 988 minecraft:spruce_log[axis=z]
-setblock 1024 160 988 minecraft:spruce_planks
-setblock 1028 160 988 minecraft:spruce_planks
-setblock 1023 160 988 minecraft:spruce_stairs[facing=east]
-setblock 1029 160 988 minecraft:spruce_stairs[facing=west]
-fill 966 160 989 982 160 989 minecraft:air
-setblock 965 160 989 minecraft:spruce_log[axis=z]
-setblock 983 160 989 minecraft:spruce_log[axis=z]
-setblock 1024 160 989 minecraft:spruce_planks
-setblock 1028 160 989 minecraft:spruce_planks
-setblock 1023 160 989 minecraft:spruce_stairs[facing=east]
-setblock 1029 160 989 minecraft:spruce_stairs[facing=west]
-fill 966 160 990 982 160 990 minecraft:air
-setblock 965 160 990 minecraft:spruce_log[axis=z]
-setblock 983 160 990 minecraft:spruce_log[axis=z]
-setblock 1024 160 990 minecraft:spruce_planks
-setblock 1028 160 990 minecraft:spruce_planks
-setblock 1023 160 990 minecraft:spruce_stairs[facing=east]
-setblock 1029 160 990 minecraft:spruce_stairs[facing=west]
-fill 966 160 991 982 160 991 minecraft:air
-fill 1021 160 991 1022 160 991 minecraft:bricks
-setblock 965 160 991 minecraft:spruce_log[axis=z]
-setblock 983 160 991 minecraft:spruce_log[axis=z]
-setblock 1024 160 991 minecraft:spruce_planks
-setblock 1028 160 991 minecraft:spruce_planks

@@ -1,3 +1,4 @@
+fill 984 145 1031 991 145 1031 minecraft:air
 fill 993 145 1031 1023 145 1031 minecraft:air
 setblock 983 145 1031 minecraft:barrel[facing=south]
 setblock 992 145 1031 minecraft:barrel[facing=south]
@@ -160,7 +161,9 @@ fill 998 146 1008 1002 146 1008 minecraft:stone_bricks
 setblock 1036 146 1008 minecraft:stone_bricks
 setblock 1044 146 1008 minecraft:stone_bricks
 fill 997 146 1009 1003 146 1009 minecraft:stone_bricks
+fill 955 146 1010 965 146 1010 minecraft:stone_bricks
 fill 997 146 1010 1003 146 1010 minecraft:stone_bricks
+fill 955 146 1011 965 146 1011 minecraft:stone_bricks
 fill 997 146 1011 1003 146 1011 minecraft:stone_bricks
 fill 982 146 1012 993 146 1012 minecraft:stone_bricks
 fill 997 146 1012 1003 146 1012 minecraft:stone_bricks
@@ -251,6 +254,3 @@ fill 966 146 1030 980 146 1030 minecraft:air
 setblock 982 146 1030 minecraft:air
 fill 984 146 1030 991 146 1030 minecraft:air
 fill 993 146 1030 1012 146 1030 minecraft:air
-fill 1015 146 1030 1023 146 1030 minecraft:air
-setblock 983 146 1030 minecraft:barrel[facing=south]
-setblock 992 146 1030 minecraft:barrel[facing=south]

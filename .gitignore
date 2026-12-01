@@ -1,3 +1,8 @@
+# Python tooling / local preview dependencies
+.venv/
+__pycache__/
+*.pyc
+
 # Compiled class file
 *.class
 

@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Optional preview from generated voxel data, not a Minecraft screenshot.
+Install Pillow in a virtualenv to run. Geometry such as stairs/fences is simplified.
+"""
+from pathlib import Path
+import math
+from PIL import Image, ImageDraw, ImageFont
+from generate_harbor import Harbor, SITES
+
+ROOT=Path(__file__).resolve().parents[1]
+COLORS={
+    'stone': '#777f88', 'andesite':'#929899', 'tuff':'#65736c', 'dirt':'#716050',
+    'grass_block':'#6e9153','mossy_cobblestone':'#718365','mossy_stone_bricks':'#7c8977',
+    'stone_bricks':'#9d9f9b','polished_andesite':'#b7bab2','chiseled_stone_bricks':'#b0b4ac',
+    'white_terracotta':'#e5d3b6','mud_bricks':'#9b8066','calcite':'#e9e2cb',
+    'dark_oak_planks':'#493f37','dark_oak_stairs':'#493f37','dark_oak_slab':'#493f37',
+    'spruce_planks':'#937553','spruce_slab':'#937553','spruce_stairs':'#937553',
+    'spruce_log':'#5f4f3c','stripped_spruce_log':'#b2946b','stripped_dark_oak_log':'#665239',
+    'stripped_oak_wood':'#b59b6d','glass_pane':'#91b5ae','bricks':'#b77961',
+    'brick_slab':'#b77961','lantern':'#ffcc77','campfire':'#efac5f','copper_block':'#ba7e59',
+    'cyan_wool':'#468e9b','orange_wool':'#ce9452','white_wool':'#ece9d9','red_wool':'#b3564d',
+    'oak_leaves':'#58805a','flowering_azalea':'#779d69','barrel':'#987549','bookshelf':'#9e9362',
+    'polished_deepslate':'#4d5962','iron_chain':'#7e9299','anvil':'#4d5962',
+    'short_grass':'#6e9153','poppy':'#c47b62','dandelion':'#e4c86e','moss_carpet':'#719455',
+}
+
+
+def font(n):
+    for path in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf','/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf'):
+        if Path(path).exists(): return ImageFont.truetype(path,n)
+    return ImageFont.load_default()
+
+
+def color(block,factor=1):
+    base=block.split('[')[0]
+    value=COLORS.get(base, '#847660')
+    return tuple(min(255,int(int(value[i:i+2],16)*factor)) for i in (1,3,5))
+
+
+def render(voxels,path,title,subtitle,scale=8):
+    solid={p:b for p,b in voxels.items() if b!='air'}
+    def project(x,y,z): return ((x-z)*scale,(x+z)*scale*.5-(y-100)*scale)
+    points=[project(*p) for p in solid]
+    minx=min(p[0] for p in points)-scale*2; maxx=max(p[0] for p in points)+scale*2
+    miny=min(p[1] for p in points)-scale*2; maxy=max(p[1] for p in points)+scale*2
+    w=max(1500,round(maxx-minx+160)); height=round(maxy-miny+280)
+    image=Image.new('RGB',(w,height),'#111f2d'); draw=ImageDraw.Draw(image)
+    xoff=(w-(maxx-minx))/2-minx; yoff=155-miny
+    def proj(p):
+        x,y=project(*p); return (round(x+xoff),round(y+yoff))
+    faces=[]
+    for (x,y,z),b in solid.items():
+        # East/south/top camera: face centroids determine painter order.
+        if (x+1,y,z) not in solid:
+            ps=[(x+1,y,z),(x+1,y,z+1),(x+1,y+1,z+1),(x+1,y+1,z)]
+            faces.append((x+1+z+.5+(y+.5),ps,color(b,.71)))
+        if (x,y,z+1) not in solid:
+            ps=[(x,y,z+1),(x+1,y,z+1),(x+1,y+1,z+1),(x,y+1,z+1)]
+            faces.append((x+.5+z+1+(y+.5),ps,color(b,.86)))
+        if (x,y+1,z) not in solid:
+            ps=[(x,y+1,z),(x+1,y+1,z),(x+1,y+1,z+1),(x,y+1,z+1)]
+            faces.append((x+.5+z+.5+(y+1),ps,color(b,1.10)))
+    for _,ps,col in sorted(faces,key=lambda f:f[0]): draw.polygon([proj(p) for p in ps],fill=col)
+    draw.rectangle((0,0,w,112),fill='#111f2d')
+    draw.text((52,24),title,font=font(31),fill='#f1e8d2')
+    draw.text((53,72),subtitle,font=font(16),fill='#9eb5c2')
+    draw.text((52,height-73),'VOXEL PREVIEW / not an in-game screenshot. Stairs, fences and panes shown as full blocks.',font=font(16),fill='#9eb5c2')
+    draw.text((52,height-46),'Source: tools/generate_harbor.py  |  One prototype, no auto-build on reload',font=font(15),fill='#718b9c')
+    image.save(path)
+
+
+def plan(h):
+    w,height,scale=1350,1410,8
+    im=Image.new('RGB',(w,height),'#111f2d'); d=ImageDraw.Draw(im)
+    def p(x,z): return 675+x*scale,640+z*scale
+    for (x,z),y in h.heights.items():
+        shade=round(75+(y-140)*4)
+        xx,zz=p(x,z); d.rectangle((xx,zz,xx+scale,zz+scale),fill=(shade,shade+20,shade-10))
+    from generate_harbor import STREETS
+    for x,z in STREETS:
+        xx,zz=p(x,z); d.rectangle((xx,zz,xx+scale,zz+scale),fill='#c4b59b')
+    labels={'tavern':'TAVERN / rooms + hearth','kitchen':'KITCHEN / connected wing','smith':'SMITH / forge + yard','hall':'GUILD / archives','store':'WAREHOUSE'}
+    for key,(x,z,ww,dd,y) in SITES.items():
+        d.rectangle((*p(x-ww/2,z-dd/2),*p(x+ww/2,z+dd/2)),fill='#765e4a',outline='#e3ceac',width=2)
+        xx,zz=p(x,z); d.text((xx-ww*3.2,zz-5),key.upper(),font=font(14),fill='#ffffff')
+    for x0,z0,x1,z1 in ((-42,35,42,38),(-28,38,-22,58),(22,38,28,58),(43,-17,57,-11)):
+        d.rectangle((*p(x0,z0),*p(x1,z1)),fill='#937553')
+    for x,z,label in ((-14,-49,'WATCHTOWER'),(-10,-1,'PLAZA'),(-13,21,'MARKET'),(8,36,'CRANE'),(28,62,'SKY DOCKS')):
+        xx,zz=p(x,z); d.text((xx,zz),label,font=font(16),fill='#f8e4b4')
+    d.text((55,30),'HARBOR / spatial plan',font=font(34),fill='#f1e8d2')
+    d.text((55,86),'~130 x 115 blocks including piers. North is up. Coordinates are local to (1000, 1000).',font=font(17),fill='#9eb5c2')
+    yy=1190
+    for key,text in labels.items():
+        d.text((55,yy),text,font=font(18),fill='#c2d0d5'); yy+=30
+    im.save(ROOT/'harbor_plan.png')
+
+
+def main():
+    h=Harbor().build()
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 01',
+           'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
+    # Front half and upper storey/roof removed to expose the actual tavern interior.
+    cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
+         and ((p[2]<0 and p[0]<-17) or p[1]<=150)}
+    render(cut,ROOT/'harbor_tavern_cutaway.png','TAVERN / ground-floor cutaway',
+           'Roof and upper storey removed for inspection. Bar, hearth, seating and staircase use the same voxel data.',scale=23)
+    plan(h)
+
+
+if __name__=='__main__': main()

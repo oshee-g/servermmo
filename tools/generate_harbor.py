@@ -1,0 +1,585 @@
+#!/usr/bin/env python3
+"""One hand-designed harbor prototype. Stdlib only; no Minecraft runtime required.
+Coordinates are intentionally fixed. No automatic building from load/reload.
+"""
+from collections import deque
+from pathlib import Path
+import hashlib
+import json
+import math
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK = ROOT / 'harbor_prototype'
+ORIGIN = (1000, 1000)
+BOUNDS = (-68, 68, 92, 188, -58, 66)
+BATCH_COMMANDS = 256
+BATCH_BLOCKS = 6000
+# Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
+SITES = {
+    'tavern': (-26, -8, 19, 17, 150),
+    'kitchen': (-39, -1, 11, 11, 150),
+    'smith': (26, -5, 17, 15, 150),
+    'hall': (3, -34, 19, 15, 156),
+    'store': (-27, 29, 17, 11, 144),
+}
+# Streets: explicit routes, with six one-block rises between terraces.
+ROUTES = [((0, 36, 144), (0, 26, 144)), ((0, 26, 144), (0, 0, 150)),
+          ((0, 0, 150), (3, -34, 156)),
+          ((0, 6, 150), (-26, 6, 150)), ((0, 6, 150), (26, 6, 150)),
+          ((0, 29, 144), (-27, 29, 144)), ((0, 29, 144), (27, 29, 144))]
+
+
+def noise(x, y, z=0):
+    return int.from_bytes(hashlib.blake2b(f'{x},{y},{z}'.encode(), digest_size=4).digest(), 'big')
+
+
+def blend(a, b, t):
+    t = max(0, min(1, t)); t = t*t*(3-2*t)
+    return a*(1-t)+b*t
+
+
+def radius(x, z):
+    theta = math.atan2(z / 49, x / 61)
+    return math.hypot(x / 61, z / 49) / (1 + .065*math.sin(3*theta+.4) + .035*math.cos(7*theta))
+
+
+def route_cells():
+    result = {}; distances = {}
+    for (x0,z0,y0),(x1,z1,y1) in ROUTES:
+        n = max(abs(x1-x0),abs(z1-z0))
+        for i in range(n+1):
+            t = i/n
+            x,z,y = round(x0+(x1-x0)*t), round(z0+(z1-z0)*t), round(y0+(y1-y0)*t)
+            for dx in range(-3,4):
+                for dz in range(-3,4):
+                    dist=dx*dx+dz*dz
+                    if dist < distances.get((x+dx,z+dz), 999):
+                        distances[x+dx,z+dz] = dist
+                        result[x+dx,z+dz] = y
+    return result
+
+
+STREETS = route_cells()
+
+
+def surface(x,z):
+    y = 147 + 4*math.tanh((-z-8)/16) + 1.4*math.sin(x*.09)*math.cos(z*.1)
+    # Plaza: broad flattened civic space; no building perched on a rectangular pedestal.
+    d = math.hypot(x,z)
+    if d < 21: y = blend(150,y,(d-13)/8)
+    for cx,cz,w,d,h in SITES.values():
+        dist = max(abs(x-cx)-w/2-2, abs(z-cz)-d/2-2)
+        if dist < 7: y = blend(h,y,dist/7)
+    # Entire lower harbor terrace is a functional level working waterfront.
+    if z >= 21 and abs(x)<43: y = blend(y,144,(z-21)/5)
+    if (x,z) in STREETS: y = STREETS[x,z]
+    return round(y)
+
+
+class Harbor:
+    def __init__(self):
+        self.world = {}
+        self.phase = {}
+        self.heights = {}
+        self.snapshots = {}
+        self.stage = 1
+
+    def set(self,x,y,z,block):
+        pos=(int(x),int(y),int(z))
+        self.world[pos]=block
+        self.phase[pos]=self.stage
+
+    def box(self,x0,y0,z0,x1,y1,z1,b):
+        for x in range(x0,x1+1):
+            for y in range(y0,y1+1):
+                for z in range(z0,z1+1): self.set(x,y,z,b)
+
+    def column(self,x,z,y0,y1,b):
+        for y in range(y0,y1+1): self.set(x,y,z,b)
+
+    def terrain(self):
+        for x in range(-66,67):
+            for z in range(-55,56):
+                r=radius(x,z)
+                if r>1: continue
+                top=surface(x,z)
+                # Deep continuous inverted rock mass, scalloped edge, layered stone.
+                bottom=round(100 + 40*r**1.65 + 2*math.sin(x*.18+z*.11))
+                bottom=min(top-3,bottom)
+                self.heights[x,z]=top
+                for y in range(bottom,top+1):
+                    n=noise(x,y,z)%100
+                    patch=math.sin(x*.19+y*.12)+math.cos(z*.17-y*.08)
+                    b='stone' if patch<.7 else 'andesite' if patch<1.4 else 'tuff'
+                    if y>=top-2: b='dirt'
+                    if y==top: b='grass_block'
+                    # Exposed coastal seam: not a square outline.
+                    if r>.93 and y>=top-3: b='stone' if n<65 else 'mossy_cobblestone'
+                    self.set(x,y,z,b)
+        self.snapshots[1]=dict(self.world)
+
+    def path(self):
+        for (x,z),y in sorted(STREETS.items()):
+            if (x,z) not in self.heights: continue
+            b=['stone_bricks','andesite','stone','mossy_stone_bricks'][noise(x,0,z)%4]
+            self.set(x,y,z,b)
+        for x in range(-13,14):
+            for z in range(-12,13):
+                if x*x+z*z>165: continue
+                y=surface(x,z)
+                if y!=150: continue
+                ring=round(math.hypot(x,z))
+                self.set(x,y,z, 'polished_andesite' if ring in (6,12) else 'stone_bricks')
+        # Highlight the graded north/south street center: each change is at most one block.
+        for a,b in ROUTES[:3]:
+            n=max(abs(a[0]-b[0]),abs(a[1]-b[1]))
+            prev=None
+            for i in range(n+1):
+                x=round(a[0]+(b[0]-a[0])*i/n); z=round(a[1]+(b[1]-a[1])*i/n)
+                y=round(a[2]+(b[2]-a[2])*i/n)
+                if prev and y!=prev[2]:
+                    face='north' if b[1]<a[1] else 'south'
+                    for dx in (-1,0,1): self.set(x+dx,y,z,f'stone_brick_stairs[facing={face}]')
+                prev=x,z,y
+
+    def house(self,key,wall,roof,height,loft=False):
+        cx,cz,w,d,y=SITES[key]; hx=w//2; hz=d//2
+        x0,x1,z0,z1=cx-hx,cx+hx,cz-hz,cz+hz
+        # Rubble foundation is embedded into terrain rather than raised above it.
+        self.box(x0,y-2,z0,x1,y,z1,'stone_bricks')
+        self.box(x0+1,y,z0+1,x1-1,y,z1-1,'spruce_planks')
+        for yy in range(y+1,y+height+1):
+            for x in range(x0,x1+1):
+                for z in (z0,z1): self.set(x,yy,z,wall)
+            for z in range(z0,z1+1):
+                for x in (x0,x1): self.set(x,yy,z,wall)
+        self.box(x0+1,y+1,z0+1,x1-1,y+height,z1-1,'air')
+        # Expressed vertical posts and horizontal belt courses on every facade.
+        for x in range(x0,x1+1,4):
+            for z in (z0,z1): self.column(x,z,y+1,y+height,'stripped_spruce_log')
+        for z in range(z0,z1+1,4):
+            for x in (x0,x1): self.column(x,z,y+1,y+height,'stripped_spruce_log')
+        for yy in (y+1,y+height,y+5):
+            if yy>y+height: continue
+            for x in range(x0,x1+1):
+                for z in (z0,z1): self.set(x,yy,z,'spruce_log[axis=x]')
+            for z in range(z0,z1+1):
+                for x in (x0,x1): self.set(x,yy,z,'spruce_log[axis=z]')
+        # Recessed, shuttered windows; glazing is not part of a solid wall interior.
+        for yy in ([y+3,y+8] if loft else [y+3]):
+            for x in range(x0+2,x1-1,4):
+                for z,face in ((z0,'south'),(z1,'north')):
+                    self.box(x,yy,z,x+1,yy+1,z,'glass_pane')
+                    self.set(x,yy-1,z,'spruce_slab[type=top]')
+                    for xx in (x-1,x+2):
+                        self.set(xx,yy,z,f'spruce_trapdoor[facing={face},open=true]')
+        for yy in ([y+3,y+8] if loft else [y+3]):
+            for zz in range(z0+2,z1-1,4):
+                for xx in (x0,x1):
+                    self.box(xx,yy,zz,xx,yy+1,zz+1,'glass_pane')
+                    self.box(xx,yy-1,zz,xx,yy-1,zz+1,'spruce_slab[type=top]')
+        # Two-wide, three-high front entry remains open and usable.
+        self.box(cx-1,y+1,z1,cx,y+3,z1,'air')
+        self.box(cx-2,y+4,z1+1,cx+1,y+4,z1+2,'spruce_slab[type=top]')
+        for x in (cx-2,cx+1): self.column(x,z1+2,y+1,y+3,'spruce_fence')
+        # Loft floor and a real interior staircase with 2 blocks of headroom.
+        if loft:
+            self.box(x0+1,y+6,z0+1,x1-1,y+6,z1-1,'spruce_planks')
+            self.box(x1-3,y+6,z0+1,x1-1,y+6,z0+8,'air')
+            for i in range(6):
+                zz=z0+8-i
+                self.box(x1-3,y+1,zz,x1-2,y+i,zz,'spruce_planks') if i else None
+                self.box(x1-3,y+i+1,zz,x1-2,y+i+1,zz,'spruce_stairs[facing=north]')
+            # Bridge from stair top to loft proper.
+            self.box(x1-3,y+6,z0+1,x1-2,y+6,z0+2,'spruce_planks')
+        # Tall gables filled behind stepped roofs, generous eaves, capped ridge.
+        for dx in range(-hx-1,hx+2):
+            rise=(hx+1-abs(dx))//2
+            yy=y+height+1+rise
+            for zz in (z0,z1):
+                if abs(dx)<=hx:
+                    self.column(cx+dx,zz,y+height+1,yy-1,wall)
+            for zz in range(z0-1,z1+2):
+                if dx==0: block=f'{roof}_slab[type=top]'
+                elif (hx+1-abs(dx))%2==0: block=f'{roof}_stairs[facing={"east" if dx<0 else "west"}]'
+                else: block=f'{roof}_planks' if roof in ('dark_oak','spruce') else roof
+                self.set(cx+dx,yy,zz,block)
+        # Stone chimney, supported from the foundation to the roof.
+        chx,chz=x0+3,z0+3; chy=y+height+7
+        self.box(chx,y+1,chz,chx+1,chy,chz+1,'bricks')
+        self.set(chx,chy+1,chz,'campfire[lit=true]')
+        self.set(chx+1,chy+1,chz,'brick_slab')
+
+    def architecture(self):
+        # Tavern kitchen wing joins the main room through an actual internal opening.
+        self.box(-36,151,-3,-33,153,-2,'air')
+        self.box(-33,156,0,-19,156,4,'spruce_planks')
+        for xx in (-33,-19):
+            self.column(xx,4,150,155,'stripped_spruce_log')
+            for zz in range(0,5): self.set(xx,157,zz,'spruce_fence')
+        for xx in range(-33,-18): self.set(xx,157,4,'spruce_fence')
+        self.box(-27,157,0,-26,159,0,'air')
+        for xx in (-30,-22):
+            self.box(xx-2,161,0,xx+2,164,3,'dark_oak_planks')
+            self.box(xx-1,162,3,xx+1,163,3,'glass_pane')
+            self.box(xx-3,165,-1,xx+3,165,4,'dark_oak_slab')
+            self.box(xx-1,166,-1,xx+1,166,4,'dark_oak_slab')
+        # Smithy: open-sided covered working yard, rooted in the slope.
+        for xx in range(35,44):
+            for zz in range(-11,5):
+                self.column(xx,zz,min(self.heights.get((xx,zz),146),149),150,'stone_bricks')
+                self.set(xx,151,zz,'air')
+                self.set(xx,155-(xx-35)//4,zz,'spruce_slab[type=top]')
+        for xx in (35,42):
+            for zz in (-10,3): self.column(xx,zz,151,154-(xx-35)//4,'stripped_spruce_log')
+        self.box(34,151,-4,34,153,-3,'air')
+        self.set(39,151,-4,'anvil[facing=east]')
+        self.box(37,151,-9,40,151,-8,'smooth_stone')
+        for xx in range(37,41): self.set(xx,152,-9,'blast_furnace[facing=south]')
+        # Guild: deep entrance portico and a roof lantern cupola.
+        for xx in (-3,9):
+            for zz in (-25,-22):
+                self.column(xx,zz,154,156,'stone_bricks')
+                self.column(xx,zz,157,161,'stripped_oak_log')
+        self.box(-4,162,-28,10,162,-21,'dark_oak_slab[type=top]')
+        self.box(-2,163,-28,8,163,-22,'dark_oak_slab')
+        self.box(2,169,-36,4,172,-32,'dark_oak_planks')
+        for xx in (2,4): self.box(xx,170,-35,xx,171,-33,'glass_pane')
+        self.box(1,173,-37,5,173,-31,'dark_oak_slab')
+        self.box(2,174,-36,4,174,-32,'dark_oak_slab')
+        # Warehouse loading bay; broad opening distinct from house entries.
+        self.box(-30,145,34,-25,147,34,'air')
+        self.box(-31,148,34,-24,148,35,'spruce_log[axis=x]')
+
+    def furnishings(self):
+        # Tavern: hearth, long bar, shelving, five separate tables and upstairs rooms.
+        x,z,_,_,y=SITES['tavern']
+        self.box(x-6,y+1,z-5,x-5,y+2,z-3,'bricks')
+        self.set(x-6,y+1,z-4,'campfire[lit=true]')
+        for zz in range(z-5,z+4):
+            self.set(x+4,y+1,zz,'barrel[facing=west]')
+            self.set(x+4,y+2,zz,'spruce_slab')
+        self.box(x+5,y+1,z-6,x+7,y+3,z-6,'bookshelf')
+        for tx,tz in ((x-3,z+3),(x+1,z+3),(x-3,z-1),(x+1,z-1)):
+            self.set(tx,y+1,tz,'spruce_fence'); self.set(tx,y+2,tz,'spruce_pressure_plate')
+            for dx,face in ((-1,'east'),(1,'west')): self.set(tx+dx,y+1,tz,f'spruce_stairs[facing={face}]')
+        for xx in range(x-6,x+3,4):
+            self.box(xx,y+7,z-5,xx,y+9,z,'spruce_planks')
+            self.set(xx+1,y+7,z-4,'barrel')
+            self.box(xx+1,y+7,z-3,xx+2,y+7,z-2,'red_wool')
+            self.set(xx+1,y+7,z-1,'bookshelf')
+        for zz in (z-3,z+2): self.set(x+4,y+3,zz,'lantern')
+        # Kitchen wing: range, prep counter and larder, separate from the main hall.
+        kx,kz,_,_,ky=SITES['kitchen']
+        for xx in range(kx-3,kx+3): self.set(xx,ky+1,kz-3,'barrel')
+        self.set(kx-2,ky+2,kz-3,'lantern')
+        self.set(kx-3,ky+1,kz+2,'smoker[facing=east]')
+        self.set(kx-3,ky+1,kz+3,'cauldron')
+        self.set(kx-1,ky+1,kz+3,'crafting_table')
+        # Workshop: forge, workbenches, ore storage. No gravity blocks or spawned entities.
+        x,z,_,_,y=SITES['smith']
+        self.box(x-6,y+1,z-5,x-3,y+2,z-4,'polished_deepslate')
+        self.set(x-5,y+3,z-5,'blast_furnace[facing=south]')
+        self.set(x-4,y+3,z-5,'furnace[facing=south]')
+        self.set(x-4,y+1,z,'anvil[facing=east]')
+        for zz in range(z-4,z+4): self.set(x+5,y+1,zz,'smithing_table' if zz%2 else 'barrel')
+        self.set(x-5,y+1,z+3,'grindstone[face=floor,facing=east]')
+        # Northern guild hall: reception, map table, archive shelves.
+        x,z,_,_,y=SITES['hall']
+        for xx in range(x-7,x+8): self.set(xx,y+1,z-5,'bookshelf')
+        self.box(x-3,y+1,z-1,x+3,y+1,z,'cartography_table')
+        for xx in (-5,5):
+            for zz in (-1,3): self.set(x+xx,y+1,z+zz,'spruce_stairs[facing=north]')
+        # Warehouse inventory leaves a 3-wide center aisle.
+        x,z,_,_,y=SITES['store']
+        for xx in range(x-6,x+7):
+            for zz in (z-3,z+3):
+                if abs(xx-x)>2:
+                    self.set(xx,y+1,zz,'barrel')
+                    if noise(xx,1,zz)%2: self.set(xx,y+2,zz,'barrel')
+
+    def harbor(self):
+        # Quay connects to the island, then two piers extend into the void.
+        self.box(-42,142,35,42,143,38,'stone_bricks')
+        self.box(-42,144,35,42,144,38,'spruce_planks')
+        for x in range(-42,43,7):
+            self.column(x,37,132,144,'stripped_dark_oak_log')
+            for y in range(134,143):
+                # Corbel brackets tie the quay edge back into the rock.
+                self.box(x,y,34,x,y,35+(y-134)//3,'stone_bricks')
+        for cx in (-25,25):
+            self.box(cx-3,143,38,cx+3,144,58,'spruce_planks')
+            for zz in (40,47,55,58):
+                for xx in (cx-3,cx+3):
+                    self.column(xx,zz,133,146,'stripped_dark_oak_log')
+                    self.set(xx,147,zz,'dark_oak_slab')
+            for zz in range(39,59):
+                for xx in (cx-3,cx+3):
+                    if zz not in (42,43,50,51,56,57): self.set(xx,145,zz,'dark_oak_fence')
+        # One moored sky-skiff: curved hull, walking deck, mast and furled sail.
+        for zz in range(43,59):
+            half=min(3,1+(zz-43)//2,1+(58-zz)//2)
+            for xx in range(-half,half+1):
+                self.set(35+xx,141,zz,'dark_oak_planks')
+                if abs(xx)==half: self.column(35+xx,zz,142,144,'spruce_planks')
+                else: self.set(35+xx,143,zz,'spruce_planks')
+        self.box(29,144,49,33,144,50,'spruce_slab[type=top]')
+        self.column(35,50,144,155,'spruce_log')
+        self.box(31,153,50,39,153,50,'spruce_log[axis=x]')
+        self.box(32,154,50,38,154,50,'white_wool')
+        # Suspended working crane on a broad quay-side base.
+        self.box(9,144,32,15,144,38,'stone_bricks')
+        self.column(12,35,145,155,'stripped_spruce_log')
+        self.box(12,155,35,21,155,35,'spruce_log[axis=x]')
+        for i in range(1,6): self.box(12,150+i,35,12+i,150+i,35,'spruce_planks')
+        self.column(21,35,149,154,'iron_chain[axis=y]')
+        self.set(21,148,35,'barrel')
+        # Northeast gate is a bridge-ready landing, not a fake bridge to nowhere.
+        self.box(43,150,-17,57,150,-11,'stone_bricks')
+        for x in range(43,58):
+            for zz in (-17,-11): self.set(x,151,zz,'stone_brick_wall')
+        for xx in (46,54):
+            for zz in (-17,-11): self.column(xx,zz,144,154,'stone_bricks')
+        self.box(54,155,-17,54,155,-11,'stone_bricks')
+        # Walkable lateral access from workshop forecourt to gate.
+        for xx in range(33,45):
+            for zz in range(-15,-12):
+                ground=self.heights.get((xx,zz),146)
+                self.column(xx,zz,min(ground,150),150,'stone_bricks')
+                self.box(xx,151,zz,xx,153,zz,'air')
+
+    def tower(self):
+        # Asymmetric watchtower beside guild hall, tapered stone base + timber lookout.
+        cx,cz,y=-15,-36,156
+        for yy in range(y-5,y+15):
+            r=4 if yy<y+2 else 3
+            for dx in range(-r,r+1):
+                for dz in range(-r,r+1):
+                    if abs(dx)==r or abs(dz)==r or yy in (y+1,y+10):
+                        self.set(cx+dx,yy,cz+dz,'stone_bricks' if yy<y+10 else 'spruce_planks')
+        # Internal supported stair spiral is intentionally replaced by a usable ladder shaft.
+        self.column(cx,cz+2,y+2,y+12,'ladder[facing=north]')
+        self.box(cx+1,y+1,cz+3,cx+2,y+3,cz+4,'air')
+        self.box(cx,y+10,cz+2,cx,y+10,cz+2,'air')
+        for yy in range(y+11,y+14):
+            for xx in (cx-3,cx+3):
+                for zz in range(cz-1,cz+2): self.set(xx,yy,zz,'glass_pane')
+        for i in range(5):
+            r=4-i
+            self.box(cx-r,y+15+i,cz-r,cx+r,y+15+i,cz+r,'dark_oak_planks')
+        self.column(cx,cz,y+20,y+23,'spruce_fence')
+        self.box(cx+1,y+22,cz,cx+3,y+23,cz,'cyan_wool')
+
+    def lamp(self,x,y,z):
+        self.column(x,z,y+1,y+4,'spruce_fence')
+        self.set(x,y+5,z,'lantern')
+
+    def tree(self,x,z,h):
+        if (x,z) not in self.heights: return
+        y=self.heights[x,z]
+        self.column(x,z,y+1,y+h,'spruce_log')
+        for dx in range(-3,4):
+            for dz in range(-3,4):
+                for dy in range(-2,3):
+                    if dx*dx+dz*dz+(dy*1.3)**2>12: continue
+                    p=(x+dx,y+h+dy,z+dz)
+                    if p not in self.world or self.world[p]=='air': self.set(*p,'oak_leaves[persistent=true]')
+        # Visible buttress roots embedded at the base, not loose floating debris.
+        for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+            yy=self.heights.get((x+dx,z+dz),y)
+            self.column(x+dx,z+dz,yy,y,'spruce_log')
+
+    def decor(self):
+        # Dry stone monument at plaza center leaves streets on either side.
+        self.box(-2,151,-2,2,151,2,'polished_andesite')
+        self.box(-1,152,-1,1,153,1,'chiseled_stone_bricks')
+        self.column(0,0,154,158,'copper_block')
+        self.set(0,159,0,'lightning_rod')
+        # Market awnings on lower terrace; central approach remains clear.
+        for cx,color in ((-12,'cyan'),(13,'orange')):
+            cz=23; y=surface(cx,cz)
+            for xx in (cx-3,cx+3):
+                for zz in (cz-2,cz+2): self.column(xx,zz,y+1,y+4,'spruce_fence')
+            for dx in range(-3,4):
+                self.box(cx+dx,y+5,cz-2,cx+dx,y+5,cz+2, f'{color}_wool' if dx%2 else 'white_wool')
+            for xx in range(cx-2,cx+3): self.set(xx,y+1,cz+1,'barrel')
+            self.set(cx,y+2,cz+1,'potted_fern')
+        for x,z in ((-7,12),(7,12),(-7,-17),(10,-22),(-39,26),(39,29),(-38,-19),(38,4)):
+            self.lamp(x,self.heights[x,z],z)
+        for x,z in ((-25,43),(25,43),(-25,55),(25,55)):
+            self.lamp(x,144,z)
+        for x,z,h in ((-45,-9,9),(-36,-28,10),(29,-30,8),(40,12,8),(-44,15,8),(18,-43,8)):
+            self.tree(x,z,h)
+        # Benches, planters, dock cargo; all deliberately placed and supported.
+        for x in (-10,10):
+            for z in (-7,-6,-5): self.set(x,151,z,'spruce_stairs[facing=east]' if x<0 else 'spruce_stairs[facing=west]')
+        for x,z in ((-35,36),(-32,36),(6,35),(8,35),(29,37)):
+            self.set(x,145,z,'barrel')
+            if x%2: self.set(x,146,z,'barrel')
+        for x,z in ((-38,0),(39,-8),(-9,-29),(16,-30)):
+            y=self.heights[x,z]
+            self.set(x,y+1,z,'composter[level=8]'); self.set(x,y+2,z,'flowering_azalea')
+        # Groundcover restricted to open terrain, with no building or road overwrites.
+        for (x,z),y in sorted(self.heights.items()):
+            if (x,z) in STREETS or radius(x,z)>.94: continue
+            if any(max(abs(x-cx)-w/2,abs(z-cz)-d/2)<4 for cx,cz,w,d,_ in SITES.values()): continue
+            if abs(x)<15 and abs(z)<16: continue
+            if (x,y+1,z) in self.world and self.world[x,y+1,z]!='air': continue
+            if self.world.get((x,y,z))!='grass_block': continue
+            n=noise(x,999,z)%101
+            if n<13: self.set(x,y+1,z,'short_grass')
+            elif n==15: self.set(x,y+1,z,'dandelion')
+            elif n==16: self.set(x,y+1,z,'poppy')
+            elif n==18: self.set(x,y+1,z,'moss_carpet')
+
+    def build(self):
+        self.terrain()
+        self.stage=2
+        self.path()
+        self.house('tavern','white_terracotta','dark_oak',10,loft=True)
+        self.house('smith','mud_bricks','spruce',6)
+        self.house('hall','calcite','dark_oak',8)
+        self.house('store','stripped_oak_wood','spruce',5)
+        self.house('kitchen','stone_bricks','spruce',4)
+        self.architecture()
+        self.furnishings(); self.harbor(); self.tower()
+        self.snapshots[2]=dict(self.world)
+        self.stage=3; self.decor()
+        self.snapshots[3]=dict(self.world)
+        return self
+
+
+def commands_for(changes):
+    """Lossless compression: horizontal contiguous x runs with identical block states."""
+    rows={}
+    for (x,y,z),b in changes.items(): rows.setdefault((y,z,b),[]).append(x)
+    result=[]
+    for (y,z,b),xs in sorted(rows.items(),key=lambda item: (item[0][2].startswith('ladder['),item[0])):
+        xs.sort(); first=last=xs[0]
+        def emit(a,c):
+            ox,oz=ORIGIN
+            if a==c: return (f'setblock {a+ox} {y} {z+oz} minecraft:{b}',1)
+            return (f'fill {a+ox} {y} {z+oz} {c+ox} {y} {z+oz} minecraft:{b}',c-a+1)
+        for x in xs[1:]:
+            if x==last+1: last=x
+            else: result.append(emit(first,last)); first=last=x
+        result.append(emit(first,last))
+    return result
+
+
+def batches(commands):
+    batch=[]; cost=0
+    for cmd,n in commands:
+        if n>BATCH_BLOCKS: raise ValueError('command exceeds batch block budget')
+        if batch and (len(batch)>=BATCH_COMMANDS or cost+n>BATCH_BLOCKS):
+            yield batch; batch=[]; cost=0
+        batch.append(cmd); cost+=n
+    if batch: yield batch
+
+
+def validate(h):
+    problems=[]
+    xmin,xmax,ymin,ymax,zmin,zmax=BOUNDS
+    solid={p:b for p,b in h.world.items() if b!='air'}
+    for (x,y,z),b in solid.items():
+        if not (xmin<=x<=xmax and ymin<=y<=ymax and zmin<=z<=zmax): problems.append(f'out of bounds {(x,y,z)}')
+        base=b.split('[')[0]
+        if base in ('sand','gravel','anvil') or base.endswith('concrete_powder'):
+            if (x,y-1,z) not in solid: problems.append(f'gravity support {(x,y,z)} {b}')
+        if base in ('lantern','campfire','potted_fern','short_grass','dandelion','poppy','moss_carpet','spruce_pressure_plate','lightning_rod'):
+            if (x,y-1,z) not in solid: problems.append(f'floor support {(x,y,z)} {b}')
+        if base=='ladder' and (x,y,z+1) not in solid: problems.append(f'ladder backing {(x,y,z)}')
+    # Whole solid geometry must be connected to the continuous rock mass, not detached islands.
+    seen=set(); start=next(iter(solid)); queue=deque([start]); seen.add(start)
+    while queue:
+        x,y,z=queue.popleft()
+        for p in ((x+1,y,z),(x-1,y,z),(x,y+1,z),(x,y-1,z),(x,y,z+1),(x,y,z-1)):
+            if p in solid and p not in seen: seen.add(p); queue.append(p)
+    detached=set(solid)-seen
+    if detached: problems.append(f'{len(detached)} disconnected voxels; examples: {sorted(detached)[:10]}')
+    return problems
+
+
+def write_pack(h):
+    fn=PACK/'data/harbor/function'; fn.mkdir(parents=True,exist_ok=True)
+    # Remove only our generated batch files so a smaller build leaves no stale functions.
+    for stale in (fn/'build').glob('b*.mcfunction'): stale.unlink()
+    def write(name,lines):
+        p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text('\n'.join(lines)+'\n')
+    meta={'pack':{'description':'Harbor prototype — one handcrafted port / ручной запуск',
+                  'min_format':[121,0],'max_format':[121,0]}}
+    (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
+    tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
+    for tag in ('load','tick'): (tags/f'{tag}.json').write_text(json.dumps({'values':[f'harbor:{tag}']})+'\n')
+    def tell(text): return 'tellraw @a '+json.dumps({'text':'[Порт] '+text,'color':'gold'},ensure_ascii=False)
+    write('load',['scoreboard objectives add harbor_job dummy',tell('Прототип загружен. Сам не строится. /function harbor:start')])
+    # A working marker stays present through pause; reload does not reset any state.
+    write('start',['execute unless score #active harbor_job matches 1 run function harbor:begin',
+                   'execute if score #active harbor_job matches 1 if score #running harbor_job matches 0 run function harbor:resume'])
+    xmin,xmax,ymin,ymax,zmin,zmax=BOUNDS; ox,oz=ORIGIN
+    chunks=[(x*16,z*16) for x in range((xmin+ox)//16,(xmax+ox)//16+1) for z in range((zmin+oz)//16,(zmax+oz)//16+1)]
+    acquire=[]; release=[]
+    for i,(x,z) in enumerate(chunks):
+        acquire.extend([f'execute store success score #chunk{i} harbor_job run forceload query {x} {z}',f'forceload add {x} {z}'])
+        release.append(f'execute if score #chunk{i} harbor_job matches 0 run forceload remove {x} {z}')
+    write('acquire',acquire); write('release',release)
+    write('begin',['function harbor:acquire','scoreboard players set #active harbor_job 1',
+                   'scoreboard players set #running harbor_job 1','scoreboard players set #idx harbor_job 0',
+                   'scoreboard players set #clock harbor_job -40',tell('Начало. Рабочая область X=932..1068, Z=942..1066, Y=92..188 будет ЗАМЕНЕНА.')])
+    write('pause',['scoreboard players set #running harbor_job 0',tell('Пауза. Чанки остаются загружены. /function harbor:resume')])
+    write('resume',['execute if score #active harbor_job matches 1 run scoreboard players set #running harbor_job 1'])
+    write('cancel',['execute if score #active harbor_job matches 1 run function harbor:abort'])
+    write('abort',['scoreboard players set #running harbor_job 0','function harbor:release',
+                    'scoreboard players set #active harbor_job 0',tell('Отменено. Изменённые блоки не восстановлены.')])
+    write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
+                    'scoreboard players set #active harbor_job 0',tell('Прототип готов. /function harbor:visit')])
+    write('visit',['execute in minecraft:overworld run tp @s 1006 152 1000'])
+    clear=[]
+    for x in range(xmin,xmax+1):
+        for y in range(ymin,ymax+1,40):
+            end=min(ymax,y+39)
+            clear.append((f'fill {x+ox} {y} {zmin+oz} {x+ox} {end} {zmax+oz} minecraft:air',(end-y+1)*(zmax-zmin+1)))
+    phases=[('1/3: очистка области и каменный рельеф',clear+commands_for(h.snapshots[1]))]
+    for stage,label in ((2,'2/3: улицы, здания, интерьеры и причалы'),(3,'3/3: рынок, освещение и озеленение')):
+        prev=h.snapshots[stage-1]
+        changes={p:b for p,b in h.snapshots[stage].items() if prev.get(p)!=b}
+        phases.append((label,commands_for(changes)))
+    dispatch=[]; index=0; counts=[]
+    for label,commands in phases:
+        phase_batches=list(batches(commands)); counts.append(len(phase_batches))
+        for j,lines in enumerate(phase_batches):
+            if j==0: lines=[tell(label)]+lines
+            write(f'build/b{index:04}',lines)
+            dispatch.append(f'execute if score #idx harbor_job matches {index} in minecraft:overworld run function harbor:build/b{index:04}')
+            index+=1
+    # Increment is outside batch functions: exactly one batch per dispatch, never a cascade.
+    dispatch+=['scoreboard players add #idx harbor_job 1',f'execute if score #idx harbor_job matches {index}.. run function harbor:finish']
+    write('step',dispatch)
+    write('tick',['execute if score #running harbor_job matches 1 run scoreboard players add #clock harbor_job 1',
+                  'execute if score #running harbor_job matches 1 if score #clock harbor_job matches 4.. run function harbor:advance'])
+    write('advance',['scoreboard players set #clock harbor_job 0','execute in minecraft:overworld run function harbor:step'])
+    # acquire/release must always act in the same dimension, even from Nether/console.
+    write('acquire',['execute in minecraft:overworld run '+line for line in acquire])
+    write('release',['execute in minecraft:overworld run '+line for line in release])
+    archive=ROOT/'harbor_prototype.zip'
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(PACK.rglob('*')):
+            if p.is_file(): z.write(p,p.relative_to(PACK))
+    return {'solid_blocks':sum(b!='air' for b in h.world.values()),'batches':counts,
+            'min_seconds_at_20tps':round(index*4/20),'functions':len(list(fn.rglob('*.mcfunction'))),
+            'zip_bytes':archive.stat().st_size}
+
+
+def main():
+    h=Harbor().build()
+    problems=validate(h)
+    if problems: raise SystemExit('\n'.join(problems))
+    stats=write_pack(h)
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,**stats}
+    (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps(report,indent=2))
+
+
+if __name__=='__main__': main()

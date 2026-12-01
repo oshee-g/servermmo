@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Harbor prototype — one handcrafted port / ручной запуск",
+    "min_format": [
+      121,
+      0
+    ],
+    "max_format": [
+      121,
+      0
+    ]
+  }
+}

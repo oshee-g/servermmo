@@ -25,20 +25,23 @@ class IslandGeneratorTests(unittest.TestCase):
             palettes.add(tuple(spec.palette))
             habitats.add(spec.biome)
             self.assertGreater(len(spec.structure), 30_000)
-            self.assertTrue(all(0 <= x < islands.WIDTH and 0 <= z < islands.WIDTH and 0 <= y < islands.HEIGHT
-                                for x, y, z in spec.structure))
-            self.assertFalse(any("[" in block or " " in block for block in spec.structure.values()))
+            layers = (spec.structure, spec.decorations, spec.bridges)
+            self.assertTrue(all(layers))
             with tempfile.TemporaryDirectory() as directory:
-                path = Path(directory) / "island.nbt"
-                islands.write_structure(path, spec, islands.DATA_VERSION_DEFAULT)
-                compressed = path.read_bytes()
-                self.assertEqual(compressed[:2], b"\x1f\x8b")
-                raw = gzip.decompress(compressed)
-                self.assertEqual(raw[0], islands.TAG_COMPOUND)
-                self.assertGreater(len(raw), len(spec.structure) * 8)
-                fingerprint = hashlib.sha256(compressed).hexdigest()
-                self.assertNotIn(fingerprint, fingerprints)
-                fingerprints.add(fingerprint)
+                for layer_index, blocks in enumerate(layers):
+                    self.assertTrue(all(0 <= x < islands.WIDTH and 0 <= z < islands.WIDTH and 0 <= y < islands.HEIGHT
+                                        for x, y, z in blocks))
+                    self.assertFalse(any("[" in block or " " in block for block in blocks.values()))
+                    path = Path(directory) / f"layer-{layer_index}.nbt"
+                    islands.write_structure(path, blocks, islands.DATA_VERSION_DEFAULT)
+                    compressed = path.read_bytes()
+                    self.assertEqual(compressed[:2], b"\x1f\x8b")
+                    raw = gzip.decompress(compressed)
+                    self.assertEqual(raw[0], islands.TAG_COMPOUND)
+                    self.assertGreater(len(raw), len(blocks) * 8)
+                    fingerprint = hashlib.sha256(compressed).hexdigest()
+                    self.assertNotIn(fingerprint, fingerprints)
+                    fingerprints.add(fingerprint)
 
     def test_modern_and_legacy_format_parser(self):
         self.assertEqual(islands.parse_pack_format("121.0"), (121, 0))

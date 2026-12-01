@@ -15,7 +15,7 @@ import random
 import shutil
 import struct
 import zipfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
 
@@ -150,10 +150,15 @@ class IslandSpec:
     structure: dict[tuple[int, int, int], str]
     heights: list[list[int]]
     mask: list[list[bool]]
+    decorations: dict[tuple[int, int, int], str] = field(default_factory=dict)
+    bridges: dict[tuple[int, int, int], str] = field(default_factory=dict)
+    active_layer: str = "structure"
 
     def put(self, x: int, y: int, z: int, block: str) -> None:
-        if 0 <= x < WIDTH and 0 <= z < WIDTH and 0 <= y < HEIGHT:
-            self.structure[(x, y, z)] = block
+        if not (0 <= x < WIDTH and 0 <= z < WIDTH and 0 <= y < HEIGHT):
+            return
+        target = self.structure if self.active_layer == "structure" else self.decorations if self.active_layer == "decorations" else self.bridges
+        target[(x, y, z)] = block
 
     def top(self, x: int, z: int) -> int:
         x = max(0, min(WIDTH - 1, int(x)))
@@ -245,6 +250,8 @@ def carve_terrain(spec: IslandSpec) -> None:
 
 
 def add_cliffs_and_water(spec: IslandSpec) -> None:
+    previous_layer = spec.active_layer
+    spec.active_layer = "decorations"
     # Hanging roots, mineral needles and narrow waterfalls create a recognizable underside silhouette.
     rng = random.Random(spec.seed ^ 0xC11FF)
     for _ in range(34):
@@ -280,10 +287,13 @@ def add_cliffs_and_water(spec: IslandSpec) -> None:
             spec.put(xx, h - fall, zz, "minecraft:water")
             if fall % 5 == 0:
                 spec.put(xx + dz, h - fall, zz - dx, "minecraft:stone")
+    spec.active_layer = previous_layer
 
 
 def add_bridge(spec: IslandSpec, direction: str, style: int) -> None:
     """Build an arched, railed causeway to the adjacent 108-block grid cell."""
+    previous_layer = spec.active_layer
+    spec.active_layer = "bridges"
     base_y = 46
     accent = spec.palette[3]
     deck = spec.palette[4]
@@ -323,6 +333,7 @@ def add_bridge(spec: IslandSpec, direction: str, style: int) -> None:
             drop = 2 + round(arch * math.sin(math.pi * u))
             spec.put(x, y - drop, z, accent)
     # The four cardinal links are made as compatible modular ends. Only bridges to neighbours are emitted.
+    spec.active_layer = previous_layer
 
 
 def add_path(spec: IslandSpec, x0: int, z0: int, x1: int, z1: int, block: str) -> None:
@@ -515,6 +526,8 @@ def add_settlement(spec: IslandSpec) -> None:
 
 
 def add_biome_decor(spec: IslandSpec) -> None:
+    previous_layer = spec.active_layer
+    spec.active_layer = "decorations"
     rng = random.Random(spec.seed ^ 0xDEC0)
     tree_count = 6 + spec.index % 13
     for tree in range(tree_count):
@@ -567,6 +580,7 @@ def add_biome_decor(spec: IslandSpec) -> None:
                         spec.put(x + dx, h + 1 + (abs(dx) + abs(dz) == 0), z + dz, spec.palette[rng.randrange(3)])
         elif roll < 0.78:
             spec.put(x, h + 1, z, "minecraft:campfire" if rng.random() < 0.5 else "minecraft:lantern")
+    spec.active_layer = previous_layer
 
 
 def build_island(index: int, name: str, global_seed: int, grid_x: int, grid_z: int) -> IslandSpec:
@@ -586,7 +600,8 @@ def build_island(index: int, name: str, global_seed: int, grid_x: int, grid_z: i
     add_cliffs_and_water(spec)
     add_settlement(spec)
     add_biome_decor(spec)
-    # A small mob-specific landmark banner, one per island, is built from a unique glyph-like block motif.
+    # The per-mob glyph is a decorative-layer feature, not part of the island mass.
+    spec.active_layer = "decorations"
     flag_x, flag_z = CENTER + 2, CENTER - 4
     flag_y = spec.top(flag_x, flag_z) + 7 + (index % 8)
     spec.put(flag_x, flag_y, flag_z, "minecraft:oak_fence")
@@ -596,6 +611,7 @@ def build_island(index: int, name: str, global_seed: int, grid_x: int, grid_z: i
         for bit in range(9):
             if (code >> (bit % 7)) & 1:
                 spec.put(flag_x + (bit % 3) - 1, flag_y + 1 + j * 2 + bit // 3, flag_z, palette[(j + bit + index) % 4])
+    spec.active_layer = "structure"
     # Adjacent cells receive compatible bridge endpoints; network is a connected 10x9 grid.
     for direction, allowed in (
         ("east", grid_x < 9), ("west", grid_x > 0),
@@ -633,13 +649,15 @@ def int_list(values: Iterable[int]) -> bytes:
     return bytes((TAG_LIST,)) + bytes((TAG_INT,)) + struct.pack(">i", len(values)) + b"".join(struct.pack(">i", value) for value in values)
 
 
-def write_structure(path: Path, spec: IslandSpec, data_version: int) -> str:
-    palette_names = sorted(set(spec.structure.values()))
+def write_structure(path: Path, blocks: dict[tuple[int, int, int], str], data_version: int) -> str:
+    if not blocks:
+        raise ValueError(f"Refusing to write an empty structure at {path}")
+    palette_names = sorted(set(blocks.values()))
     palette_ids = {name: i for i, name in enumerate(palette_names)}
     palette_payload = bytes((TAG_COMPOUND,)) + struct.pack(">i", len(palette_names)) + b"".join(
         compound_payload((tag(TAG_STRING, "Name", nbt_string(name)),)) for name in palette_names
     )
-    ordered = sorted(spec.structure.items(), key=lambda item: (item[0][1], item[0][2], item[0][0]))
+    ordered = sorted(blocks.items(), key=lambda item: (item[0][1], item[0][2], item[0][0]))
     block_payload = bytes((TAG_COMPOUND,)) + struct.pack(">i", len(ordered))
     block_payload += b"".join(
         compound_payload((
@@ -689,13 +707,27 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
             raise RuntimeError(f"Repeated palette or habitat on island {i}")
         unique_palettes.add(palette_signature)
         unique_habitats.add(spec.biome)
-        path = structures_dir / f"island_{i:02d}.nbt"
-        digest = write_structure(path, spec, data_version)
-        if digest in hashes:
-            raise RuntimeError(f"Non-unique structure generated for island {i}")
-        hashes.add(digest)
-        specs.append({"id": i, "name": name, "biome_style": spec.biome, "palette": list(spec.palette), "blocks": len(spec.structure), "sha256": digest})
-        print(f"[{i:02d}/90] {name}: {len(spec.structure):,} blocks, {path.stat().st_size:,} compressed bytes")
+        layer_data = (
+            ("base", spec.structure),
+            ("decor", spec.decorations),
+            ("bridges", spec.bridges),
+        )
+        layer_manifest = {}
+        for layer_name, blocks in layer_data:
+            path = structures_dir / f"{layer_name}_{i:02d}.nbt"
+            digest = write_structure(path, blocks, data_version)
+            if digest in hashes:
+                raise RuntimeError(f"Non-unique {layer_name} template generated for island {i}")
+            hashes.add(digest)
+            layer_manifest[layer_name] = {"blocks": len(blocks), "sha256": digest}
+        specs.append({
+            "id": i, "name": name, "biome_style": spec.biome,
+            "palette": list(spec.palette), "layers": layer_manifest,
+        })
+        print(
+            f"[{i:02d}/90] {name}: base {len(spec.structure):,}, "
+            f"decor {len(spec.decorations):,}, bridges {len(spec.bridges):,} blocks"
+        )
         del spec
 
     description = "ServerMMO — 90 уникальных процедурных небесных островов, связанных мостами"
@@ -721,6 +753,7 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
         "scoreboard players set #index sm_job 0\n"
         "scoreboard players set #end sm_job 0\n"
         "scoreboard players set #choice sm_job 0\n"
+        "scoreboard players set #phase sm_job 0\n"
         "kill @e[type=minecraft:marker,tag=servermmo.island_builder]\n"
         "scoreboard players enable @a sm_island\n"
         "tellraw @a {\"text\":\"ServerMMO Islands загружен. Наведитесь на точку и используйте /trigger sm_island set 91 (все острова) или 1..90 (один остров).\",\"color\":\"gold\"}\n",
@@ -767,6 +800,8 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
     )
     (build / "queue.mcfunction").write_text(
         "scoreboard players operation #choice sm_job = @s sm_choice\n"
+        "scoreboard players set #phase sm_job 1\n"
+        'tellraw @s {"text":"Этап 1/3: размещение основы островов.","color":"gold"}\n'
         "scoreboard players set #index sm_job 1\n"
         "execute if score #choice sm_job matches 91 run scoreboard players set #end sm_job 90\n"
         "execute unless score #choice sm_job matches 91 run scoreboard players set #end sm_job 1\n"
@@ -776,26 +811,46 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
     )
     (build / "next.mcfunction").write_text(
         "execute if score #index sm_job <= #end sm_job as @e[type=minecraft:marker,tag=servermmo.island_builder,limit=1] at @s run function servermmo:build/place_current\n"
-        "execute if score #index sm_job <= #end sm_job run schedule function servermmo:build/next 2t replace\n"
-        "execute if score #index sm_job > #end sm_job as @e[type=minecraft:marker,tag=servermmo.island_builder,limit=1] at @s run function servermmo:build/finish\n",
+        "execute if score #index sm_job > #end sm_job run function servermmo:build/advance_phase\n",
         encoding="utf-8",
     )
-    current_lines = []
+    phase_lines = {"base": [], "decor": [], "bridges": []}
     for i in range(1, 91):
         gx, gz = (i - 1) % 10, (i - 1) // 10
         x_all, z_all = gx * WIDTH - 5 * WIDTH, gz * WIDTH - 4 * WIDTH - CENTER
-        current_lines.append(
-            f"execute if score #index sm_job matches {i} if score #choice sm_job matches 91 run {mcfunction_template_call(i, x_all, z_all)}"
-        )
-        current_lines.append(
-            f"execute if score #index sm_job matches {i} unless score #choice sm_job matches 91 run place template {NAMESPACE}:islands/island_{i:02d} ~-54 ~ ~-54"
-        )
-    current_lines.append("scoreboard players add #index sm_job 1")
-    (build / "place_current.mcfunction").write_text("\n".join(current_lines) + "\n", encoding="utf-8")
+        for layer in phase_lines:
+            phase_lines[layer].append(
+                f"execute if score #index sm_job matches {i} if score #choice sm_job matches 91 "
+                f"run place template {NAMESPACE}:islands/{layer}_{i:02d} ~{x_all} ~ ~{z_all}"
+            )
+            phase_lines[layer].append(
+                f"execute if score #index sm_job matches {i} unless score #choice sm_job matches 91 "
+                f"run place template {NAMESPACE}:islands/{layer}_{i:02d} ~-54 ~ ~-54"
+            )
+    for layer, lines in phase_lines.items():
+        (build / f"place_{layer}.mcfunction").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (build / "place_current.mcfunction").write_text(
+        "\n".join((
+            "execute if score #phase sm_job matches 1 run function servermmo:build/place_base",
+            "execute if score #phase sm_job matches 2 run function servermmo:build/place_decor",
+            "execute if score #phase sm_job matches 3 run function servermmo:build/place_bridges",
+            "scoreboard players add #index sm_job 1",
+        )) + "\n",
+        encoding="utf-8",
+    )
+    (build / "advance_phase.mcfunction").write_text(
+        'execute if score #phase sm_job matches 1 run tellraw @a {"text":"Этап 2/3: размещение декораций.","color":"gold"}\n'
+        'execute if score #phase sm_job matches 2 run tellraw @a {"text":"Этап 3/3: прокладка мостов между островами.","color":"gold"}\n'
+        "scoreboard players add #phase sm_job 1\n"
+        "scoreboard players set #index sm_job 1\n"
+        "execute if score #phase sm_job matches 2..3 run schedule function servermmo:build/next 2t replace\n"
+        "execute if score #phase sm_job matches 4 as @e[type=minecraft:marker,tag=servermmo.island_builder,limit=1] at @s run function servermmo:build/finish\n",
+        encoding="utf-8",
+    )
     (build / "finish.mcfunction").write_text(
         "kill @s\n"
         "scoreboard players set #busy sm_job 0\n"
-        'tellraw @a {"text":"Генерация островов завершена.","color":"green"}\n',
+        'tellraw @a {"text":"Все 3 этапа генерации островов завершены.","color":"green"}\n',
         encoding="utf-8",
     )
 
@@ -831,14 +886,21 @@ Seed генерации: {seed}
 4. Для отдельного острова используйте /trigger sm_island set 1..90.
    Номер связан с уровнем и именем моба из islands.json.
 
-Трассировка начинаетcя от глаз игрока и идёт в направлении взгляда до первого
+Генерация разделена на три последовательных этапа по всей сетке:
+1. Основы 90 островов — рельеф, скалы, здания и главные ориентиры.
+2. Декор — растительность, водопады, мелкие детали и символы мобов.
+3. Мосты — отдельный проход, соединяющий острова по сетке.
+Каждый шаблон размещается отдельно раз в 2 игровых тика; этапы не смешиваются.
+Для всех островов это около 27 секунд минимального времени, плюс загрузка блоков.
+Один остров (1..90) проходит все три этапа только для выбранной ячейки.
+Одновременно допускается только одна генерация.
+
+Трассировка начинается от глаз игрока и идёт в направлении взгляда до первого
 не-воздушного блока (максимум 48 блоков). Если луч не попал в блок, применяется
-его дальняя точка. Остров размещается на 25 блоков выше найденной точки.
+его дальняя точка. Архипелаг размещается на 25 блоков выше найденной точки.
 Постройки не очищают пространство и не проверяют свободную область: заранее
-выберите пустую площадку в Верхнем мире. Для снижения нагрузки datapack ставит
-не более одного template раз в 2 тика; полный архипелаг строится последовательно
-примерно 9 секунд плюс время загрузки структур. Одновременно допускается только
-одна генерация. Всё равно сначала проверьте на копии мира и сделайте резервную копию.
+выберите пустую площадку в Верхнем мире. Всё равно сначала проверьте на копии
+мира и сделайте резервную копию.
 
 Генератор Python
 ----------------
@@ -903,7 +965,7 @@ def main() -> None:
     make_datapack(args.output, names, args.seed, args.pack_format, args.data_version)
     zip_pack(args.output, args.zip)
     print(f"Datapack: {args.zip} ({args.zip.stat().st_size:,} bytes)")
-    print(f"Structures: {len(list((args.output / 'data' / NAMESPACE / 'structure' / 'islands').glob('*.nbt')))}")
+    print(f"NBT templates: {len(list((args.output / 'data' / NAMESPACE / 'structure' / 'islands').glob('*.nbt')))}")
 
 
 if __name__ == "__main__":

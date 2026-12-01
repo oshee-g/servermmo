@@ -1,0 +1,14 @@
+# этап 3 острова i16
+setblock 89 100 45 oak_fence
+setblock 89 101 45 sea_lantern
+setblock 79 100 45 oak_fence
+setblock 79 101 45 sea_lantern
+setblock 79 101 41 andesite
+setblock 84 101 48 oak_slab
+setblock 84 101 49 oak_slab
+setblock 80 101 43 prismarine
+setblock 80 101 44 cobblestone
+setblock 84 101 40 prismarine
+setblock 81 101 40 mossy_cobblestone
+setblock 89 101 44 cobblestone
+setblock 88 101 45 prismarine

@@ -1,0 +1,14 @@
+# этап 3 острова i67
+setblock 164 100 148 nether_brick_fence
+setblock 164 101 148 glowstone
+setblock 160 101 142 crimson_fungus
+setblock 163 101 148 warped_fungus
+setblock 169 101 145 cobblestone
+setblock 168 101 144 warped_planks
+setblock 167 101 140 warped_wart_block
+setblock 163 101 149 mossy_cobblestone
+setblock 164 101 149 mossy_cobblestone
+setblock 169 101 143 crimson_nylium
+setblock 161 101 140 crimson_nylium
+setblock 160 101 141 crimson_fungus
+setblock 160 101 146 warped_fungus

@@ -220,6 +220,24 @@ jobs:
               [System.ServiceProcess.ServiceControllerStatus]::Stopped,
               [TimeSpan]::FromSeconds(120))
           }
+          $pluginJars = Get-ChildItem -LiteralPath "$env:GITHUB_WORKSPACE\server\plugins" -Filter 'servermmo-*.jar' -File -ErrorAction SilentlyContinue
+          $locked = @()
+          $lockDeadline = (Get-Date).AddSeconds(60)
+          do {
+            $locked = @()
+            foreach ($jar in $pluginJars) {
+              $stream = $null
+              try { $stream = [System.IO.File]::Open($jar.FullName, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None) }
+              catch { $locked += $jar.Name }
+              finally { if ($null -ne $stream) { $stream.Dispose() } }
+            }
+            if ($locked.Count -gt 0) { Start-Sleep -Seconds 2 }
+          } while ($locked.Count -gt 0 -and (Get-Date) -lt $lockDeadline)
+          if ($locked.Count -gt 0) {
+            $java = Get-CimInstance Win32_Process -Filter "Name = 'java.exe'" -ErrorAction SilentlyContinue |
+              ForEach-Object { "PID=$($_.ProcessId) $($_.CommandLine)" }
+            throw "Paper was stopped, but plugin JARs remain locked: $($locked -join ', '). Java processes: $($java -join ' | ')"
+          }
 
       - name: Checkout repository without cleaning persistent server files
         if: inputs.mode != 'stop-repository-server'

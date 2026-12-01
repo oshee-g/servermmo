@@ -24,7 +24,7 @@ dist/
 # --- прочее --------------------------------------------------------------
 __pycache__/
 *.pyc
-.idea/
+*.idea/
 .vscode/
 .DS_Store
 
@@ -44,3 +44,14 @@ tools/pack_assets/icons64/panel_*_new.png
 
 # Local POV preview generated for visual review
 /preview-hud-player-view.png
+
+# Generated Python cache and datapack staging files
+*.py[cod]
+/build/
+
+# Keep the generated datapack itself as a downloadable deliverable
+!servermmo-islands-datapack.zip
+
+# Java VM crash logs
+hs_err_pid*
+replay_pid*

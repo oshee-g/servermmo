@@ -1,0 +1,49 @@
+import gzip
+import hashlib
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import generate_islands as islands
+
+
+class IslandGeneratorTests(unittest.TestCase):
+    def test_source_names_are_exactly_90_unique(self):
+        names = islands.read_mob_names()
+        self.assertEqual(len(names), 90)
+        self.assertEqual(len(set(names)), 90)
+
+    def test_sampled_templates_are_unique_and_inside_bounds(self):
+        names = islands.read_mob_names()
+        fingerprints = set()
+        palettes = set()
+        habitats = set()
+        for index in (1, 2, 3):
+            spec = islands.build_island(index, names[index - 1], 20261004, (index - 1) % 10, (index - 1) // 10)
+            self.assertNotIn(tuple(spec.palette), palettes)
+            self.assertNotIn(spec.biome, habitats)
+            palettes.add(tuple(spec.palette))
+            habitats.add(spec.biome)
+            self.assertGreater(len(spec.structure), 30_000)
+            self.assertTrue(all(0 <= x < islands.WIDTH and 0 <= z < islands.WIDTH and 0 <= y < islands.HEIGHT
+                                for x, y, z in spec.structure))
+            self.assertFalse(any("[" in block or " " in block for block in spec.structure.values()))
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "island.nbt"
+                islands.write_structure(path, spec, islands.DATA_VERSION_DEFAULT)
+                compressed = path.read_bytes()
+                self.assertEqual(compressed[:2], b"\x1f\x8b")
+                raw = gzip.decompress(compressed)
+                self.assertEqual(raw[0], islands.TAG_COMPOUND)
+                self.assertGreater(len(raw), len(spec.structure) * 8)
+                fingerprint = hashlib.sha256(compressed).hexdigest()
+                self.assertNotIn(fingerprint, fingerprints)
+                fingerprints.add(fingerprint)
+
+    def test_modern_and_legacy_format_parser(self):
+        self.assertEqual(islands.parse_pack_format("121.0"), (121, 0))
+        self.assertEqual(islands.parse_pack_format("81"), (81, 0))
+
+
+if __name__ == "__main__":
+    unittest.main()

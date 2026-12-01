@@ -47,6 +47,25 @@ class IslandGeneratorTests(unittest.TestCase):
         self.assertEqual(islands.parse_pack_format("121.0"), (121, 0))
         self.assertEqual(islands.parse_pack_format("81"), (81, 0))
 
+    def test_install_uses_repository_relative_paths(self):
+        root = islands.ROOT
+        launcher = (root / "install-islands.bat").read_text(encoding="utf-8")
+        root_start = (root / "start-server.bat").read_text(encoding="utf-8")
+        startup = (root / "server" / "start.bat").read_text(encoding="utf-8")
+        installer = (root / "server" / "scripts" / "install-islands.ps1").read_text(encoding="utf-8")
+        workflow = (root / ".github" / "workflows" / "build-plugins.yml").read_text(encoding="utf-8")
+        self.assertIn("%~dp0", launcher)
+        self.assertIn("%~dp0", root_start)
+        self.assertIn("server\\start.bat", root_start)
+        self.assertIn("%~dp0", startup)
+        self.assertIn("servermmo-islands-datapack.zip", installer)
+        self.assertIn("level-name", installer)
+        self.assertIn("vars.EXTERNAL_SERVER_ROOT", workflow)
+        self.assertNotIn("vars.SERVER_ROOT ||", workflow)
+        old_machine_path = "C:" + "\\Users\\123\\Desktop\\server"
+        self.assertNotIn(old_machine_path, workflow)
+        self.assertNotIn(old_machine_path, (root / "README.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

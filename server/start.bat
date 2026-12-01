@@ -120,6 +120,28 @@ pause
 exit /b 1
 
 :run
+rem --- install the datapack from this repository, with no PC-specific path ---
+if not exist "%~dp0..\servermmo-islands-datapack.zip" goto :islands_no_archive
+if not exist "%~dp0scripts\install-islands.ps1" goto :islands_install_failed
+where powershell >nul 2>&1
+if errorlevel 1 goto :islands_install_failed
+echo [i] Syncing the island datapack from the repository ...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\install-islands.ps1" -RepoRoot "%~dp0.."
+if errorlevel 1 goto :islands_install_failed
+goto :islands_install_done
+
+:islands_no_archive
+echo [i] Repository island datapack not found; skipping automatic install.
+goto :islands_install_done
+
+:islands_install_failed
+echo.
+echo [ERROR] Could not install the repository island datapack. Server not started.
+echo         Run install-islands.bat from the repository root or check PowerShell.
+pause
+exit /b 1
+
+:islands_install_done
 rem --- hint: is the HUD resource pack linked in server.properties? ------
 findstr /b /c:"resource-pack=http" "server.properties" >nul 2>&1
 if not errorlevel 1 goto :pack_ready

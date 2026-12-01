@@ -217,10 +217,17 @@ jobs:
             'stop-repository-server' { 'stop' }
             default { throw 'Unsupported repository server action.' }
           }
-          & "$env:GITHUB_WORKSPACE\server\scripts\manage-repository-server.ps1" `
-            -Mode $mode `
-            -RepoRoot $env:GITHUB_WORKSPACE `
-            -LegacyServiceName $env:PAPER_SERVICE
+          try {
+            & "$env:GITHUB_WORKSPACE\server\scripts\manage-repository-server.ps1" `
+              -Mode $mode `
+              -RepoRoot $env:GITHUB_WORKSPACE `
+              -LegacyServiceName $env:PAPER_SERVICE
+          }
+          catch {
+            $message = $_.Exception.Message -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Host "::error title=Repository server management failed::$message"
+            throw
+          }
 
   rcon-test-reward:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'rcon-test-reward' && github.ref == 'refs/heads/arena/01a107fb-servermmo'

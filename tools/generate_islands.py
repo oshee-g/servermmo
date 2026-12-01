@@ -694,6 +694,8 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
     structures_dir.mkdir(parents=True)
     functions.mkdir(parents=True)
     tags.mkdir(parents=True)
+    teleport = functions / "teleport"
+    teleport.mkdir()
 
     specs = []
     hashes = set()
@@ -722,6 +724,7 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
             layer_manifest[layer_name] = {"blocks": len(blocks), "sha256": digest}
         specs.append({
             "id": i, "name": name, "biome_style": spec.biome,
+            "teleport_y": spec.top(CENTER, CENTER) + 2,
             "palette": list(spec.palette), "layers": layer_manifest,
         })
         print(
@@ -745,6 +748,7 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
     (functions / "load.mcfunction").write_text(
         "# Scoreboards used by the look-direction ray and per-player build request.\n"
         "scoreboard objectives add sm_island trigger\n"
+        "scoreboard objectives add sm_island_tp trigger\n"
         "scoreboard objectives add sm_ray dummy\n"
         "scoreboard objectives add sm_steps dummy\n"
         "scoreboard objectives add sm_choice dummy\n"
@@ -756,12 +760,72 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
         "scoreboard players set #phase sm_job 0\n"
         "kill @e[type=minecraft:marker,tag=servermmo.island_builder]\n"
         "scoreboard players enable @a sm_island\n"
-        "tellraw @a {\"text\":\"ServerMMO Islands загружен. Наведитесь на точку и используйте /trigger sm_island set 91 (все острова) или 1..90 (один остров).\",\"color\":\"gold\"}\n",
+        "scoreboard players enable @a sm_island_tp\n"
+        "tellraw @a {\"text\":\"ServerMMO Islands загружен. Строительство: /trigger sm_island set 91 (все) или 1..90 (один). Телепорт: /trigger sm_island_tp set 1..90.\",\"color\":\"gold\"}\n",
         encoding="utf-8",
     )
     (functions / "tick.mcfunction").write_text(
         "scoreboard players enable @a sm_island\n"
-        "execute as @a[scores={sm_island=1..91}] at @s run function servermmo:build/start\n",
+        "scoreboard players enable @a sm_island_tp\n"
+        "execute as @a[scores={sm_island=1..91}] at @s run function servermmo:build/start\n"
+        "execute as @a[scores={sm_island_tp=1..90}] if score #busy sm_job matches 1 run function servermmo:teleport/building\n"
+        "execute as @a[scores={sm_island_tp=1..90}] unless score #busy sm_job matches 1 unless entity @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] run function servermmo:teleport/no_islands\n"
+        "execute as @a[scores={sm_island_tp=1..90}] unless score #busy sm_job matches 1 at @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] run function servermmo:teleport/dispatch\n",
+        encoding="utf-8",
+    )
+    (teleport / "no_islands.mcfunction").write_text(
+        'tellraw @s {"text":"Точка островов ещё не задана: сначала запусти генерацию командой /trigger sm_island set 91.","color":"red"}\n'
+        "scoreboard players set @s sm_island_tp 0\n",
+        encoding="utf-8",
+    )
+    (teleport / "building.mcfunction").write_text(
+        'tellraw @s {"text":"Острова ещё строятся — телепорт будет доступен после завершения.","color":"yellow"}\n'
+        "scoreboard players set @s sm_island_tp 0\n",
+        encoding="utf-8",
+    )
+    (teleport / "clear_origin.mcfunction").write_text(
+        "execute as @e[type=minecraft:marker,tag=servermmo.island_origin] at @s run forceload remove ~ ~\n"
+        "kill @e[type=minecraft:marker,tag=servermmo.island_origin]\n",
+        encoding="utf-8",
+    )
+    (teleport / "dispatch.mcfunction").write_text(
+        "execute if score @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] sm_choice matches 91 run function servermmo:teleport/dispatch_full\n"
+        "execute unless score @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] sm_choice matches 91 if score @s sm_island_tp = @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] sm_choice run function servermmo:teleport/dispatch_single\n"
+        "execute unless score @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] sm_choice matches 91 unless score @s sm_island_tp = @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] sm_choice run function servermmo:teleport/not_built\n",
+        encoding="utf-8",
+    )
+    (teleport / "dispatch_full.mcfunction").write_text(
+        "\n".join(
+            f"execute if score @s sm_island_tp matches {index} run function servermmo:teleport/island_{index:02d}"
+            for index in range(1, 91)
+        ) + "\n",
+        encoding="utf-8",
+    )
+    (teleport / "dispatch_single.mcfunction").write_text(
+        "\n".join(
+            f"execute if score @s sm_island_tp matches {index} run function servermmo:teleport/island_{index:02d}"
+            for index in range(1, 91)
+        ) + "\n",
+        encoding="utf-8",
+    )
+    for index, island in enumerate(specs, 1):
+        gx, gz = (index - 1) % 10, (index - 1) // 10
+        full_x = gx * WIDTH - 5 * WIDTH + CENTER
+        full_z = gz * WIDTH - 4 * WIDTH - CENTER + CENTER
+        teleport_label = json.dumps(
+            {"text": f"Телепорт: остров {index} — {island['name']}", "color": "green"},
+            ensure_ascii=False,
+        )
+        teleport_lines = [
+            "scoreboard players set @s sm_island_tp 0",
+            f"execute if score @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] sm_choice matches 91 run tp @s ~{full_x} ~{island['teleport_y']} ~{full_z}",
+            f"execute unless score @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1] sm_choice matches 91 run tp @s ~ ~{island['teleport_y']} ~",
+            f"tellraw @s {teleport_label}",
+        ]
+        (teleport / f"island_{index:02d}.mcfunction").write_text("\n".join(teleport_lines) + "\n", encoding="utf-8")
+    (teleport / "not_built.mcfunction").write_text(
+        'tellraw @s {"text":"Остров с таким номером не входит в последнюю одиночную постройку. Построй все острова командой /trigger sm_island set 91.","color":"red"}\n'
+        "scoreboard players set @s sm_island_tp 0\n",
         encoding="utf-8",
     )
     build = functions / "build"
@@ -805,6 +869,10 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
         "scoreboard players set #index sm_job 1\n"
         "execute if score #choice sm_job matches 91 run scoreboard players set #end sm_job 90\n"
         "execute unless score #choice sm_job matches 91 run scoreboard players set #end sm_job 1\n"
+        "function servermmo:teleport/clear_origin\n"
+        'summon minecraft:marker ~ ~ ~ {Tags:["servermmo.island_origin"]}\n'
+        "scoreboard players operation @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1,sort=nearest] sm_choice = #choice sm_job\n"
+        "execute at @e[type=minecraft:marker,tag=servermmo.island_origin,limit=1,sort=nearest] run forceload add ~ ~\n"
         'summon minecraft:marker ~ ~ ~ {Tags:["servermmo.island_builder"]}\n'
         "schedule function servermmo:build/next 2t replace\n",
         encoding="utf-8",
@@ -888,6 +956,10 @@ Seed генерации: {seed}
    примерно 1080 x 972 блоков.
 4. Для отдельного острова используйте /trigger sm_island set 1..90.
    Номер связан с уровнем и именем моба из islands.json.
+5. После генерации телепортируйтесь на нужный остров:
+     /trigger sm_island_tp set 1..90
+   Телепорт работает для последней построенной сетки или для острова,
+   если последним запускали генерацию одного острова.
 
 Генерация разделена на три последовательных этапа по всей сетке:
 1. Основы 90 островов — рельеф, скалы, здания и главные ориентиры.

@@ -53,7 +53,13 @@ class IslandGeneratorTests(unittest.TestCase):
         self.assertIn('"schedule function servermmo:build/next 2t replace",', source)
         with ZipFile(islands.ROOT / "servermmo-islands-datapack.zip") as archive:
             function = archive.read("data/servermmo/function/build/place_current.mcfunction").decode("utf-8")
+            tick = archive.read("data/servermmo/function/tick.mcfunction").decode("utf-8")
+            queue = archive.read("data/servermmo/function/build/queue.mcfunction").decode("utf-8")
+            teleport = archive.read("data/servermmo/function/teleport/island_01.mcfunction").decode("utf-8")
         self.assertIn("schedule function servermmo:build/next 2t replace", function)
+        self.assertIn("sm_island_tp=1..90", tick)
+        self.assertIn("servermmo.island_origin", queue)
+        self.assertIn("run tp @s", teleport)
 
     def test_install_uses_repository_relative_paths(self):
         root = islands.ROOT

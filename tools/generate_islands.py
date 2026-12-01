@@ -779,7 +779,7 @@ def write_datapack(total_sprinkle, issues, fixes, remaining, signatures):
 
     # pack.mcmeta
     with open(os.path.join(DP, "pack.mcmeta"), "w", encoding="utf-8") as f:
-        f.write('{\n  "pack": {\n    "pack_format": %d,\n    "description": "MMO Archipelago — 100 предрешённых островов"\n  }\n}\n' % PACK_FORMAT)
+        f.write('{\n  "pack": {\n    "pack_format": %d,\n    "min_format": [%d, 0],\n    "max_format": [%d, 0],\n    "description": "MMO Archipelago — 100 предрешённых островов"\n  }\n}\n' % (PACK_FORMAT, PACK_FORMAT, PACK_FORMAT))
 
     def fid(iid):
         return 'hub' if iid == 'hub' else 'i%02d' % iid

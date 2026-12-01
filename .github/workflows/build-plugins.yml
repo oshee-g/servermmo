@@ -222,7 +222,7 @@ jobs:
             foreach ($processId in $processIds) {
               $process = Get-CimInstance Win32_Process -Filter "ProcessId = $processId" -ErrorAction Stop
               if ($process.Name -notin @('java.exe', 'javaw.exe') -or $process.CommandLine -notmatch '(?i)paper(?:-[^\s"]+)?\.jar') {
-                throw "Port 25565 belongs to a process that does not look like Paper (PID $processId, $($process.Name)); refusing to terminate it."
+                throw "Port 25565 belongs to an unverified Java process (PID $processId, $($process.Name), path: $($process.ExecutablePath), command: $($process.CommandLine)); refusing to terminate it."
               }
               Write-Warning "Force-terminating Paper PID $processId. Unsaved world changes may be lost."
               Stop-Process -Id $processId -Force -ErrorAction Stop

@@ -12,20 +12,22 @@ class LitematicaImporterTests(unittest.TestCase):
         self.assertIn("-STA", launcher)
         self.assertIn("tools\\install_litematics.ps1", launcher)
 
-    def test_importer_copies_litematics_to_client_folder_only(self):
+    def test_downloader_targets_catalog_and_downloads_litematic_links(self):
         script = (ROOT / "tools" / "install_litematics.ps1").read_text(encoding="utf-8")
-        self.assertIn("$destination = Join-Path $minecraftRoot 'schematics'", script)
-        self.assertIn("$file.Extension -ieq '.litematic'", script)
-        self.assertIn("$file.Extension -ieq '.zip'", script)
-        self.assertIn("[System.IO.Path]::GetExtension($entry.Name) -ine '.litematic'", script)
-        self.assertIn("-FileName $entry.Name", script)
+        self.assertIn("https://buildschematics.com/schematics/theme/island", script)
+        self.assertIn("$Wanted = 100", script)
+        self.assertIn("dl2.buildschematics.com", script)
+        self.assertIn("-OutFile $temporary", script)
+        self.assertIn("Join-Path $gameDir 'schematics'", script)
+        self.assertIn("island_schematics_manifest.csv", script)
+        self.assertIn("does not paste blocks into the world", script)
         self.assertNotIn("server\\world", script)
-        self.assertIn("does not place blocks in a world", script)
 
-    def test_readme_explains_manual_download_and_import_boundary(self):
+    def test_readme_explains_one_click_download_and_import_boundary(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("install-litematics.bat", readme)
-        self.assertIn("не строит блоки сам", readme)
+        self.assertIn("100 островных схем", readme)
+        self.assertIn("не вставляет постройки автоматически", readme)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+fill 1003 151 995 1004 151 995 minecraft:stone_bricks
 setblock 957 151 996 minecraft:air
 fill 964 151 996 965 151 996 minecraft:air
 fill 967 151 996 982 151 996 minecraft:air
@@ -253,4 +254,3 @@ setblock 1019 152 988 minecraft:mud_bricks
 setblock 1021 152 988 minecraft:mud_bricks
 setblock 1023 152 988 minecraft:mud_bricks
 setblock 1025 152 988 minecraft:mud_bricks
-setblock 1027 152 988 minecraft:mud_bricks

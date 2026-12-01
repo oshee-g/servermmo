@@ -129,7 +129,7 @@ class HarborTests(unittest.TestCase):
         self.assertEqual(len(release),count*2)
         for i in range(count):
             self.assertIn(f'#owned{i} harbor_job matches 1',release[i*2])
-            self.assertIn(f'unless score #build_version harbor_job matches {BUILD_VERSION}',release[i*2+1])
+            self.assertIn('unless score #build_version harbor_job matches 2..',release[i*2+1])
             self.assertIn(f'store success score #chunk{i}',acquire[i*4+1])
             self.assertIn('forceload query',acquire[i*4+1])
             self.assertIn(f'store success score #owned{i}',acquire[i*4+2])

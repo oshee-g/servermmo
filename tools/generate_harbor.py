@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 2
+BUILD_VERSION = 3
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -227,6 +227,9 @@ class Harbor:
             self.box(xx-1,162,3,xx+1,163,3,'glass_pane')
             self.box(xx-3,165,-1,xx+3,165,4,'dark_oak_slab')
             self.box(xx-1,166,-1,xx+1,166,4,'dark_oak_slab')
+        # Guard the open side of the two-wide loft stair, not the walking treads.
+        self.box(-18,156,-15,-18,156,-8,'spruce_planks')
+        self.box(-18,157,-15,-18,157,-8,'spruce_fence')
         # Smithy: open-sided covered working yard, rooted in the slope.
         for xx in range(35,44):
             for zz in range(-11,5):
@@ -393,6 +396,26 @@ class Harbor:
         self.column(cx,cz,y+20,y+23,'spruce_fence')
         self.box(cx+1,y+22,cz,cx+3,y+23,cz,'cyan_wool')
 
+    def pendant(self,x,y,z,ceiling):
+        self.column(x,z,y+1,ceiling-1,'iron_chain[axis=y]')
+        self.set(x,y,z,'lantern[hanging=true]')
+
+    def interior_lighting(self):
+        # Real beams span between the smithy's existing side walls.
+        for z in (-8,-1):
+            self.box(18,156,z,34,156,z,'spruce_log[axis=x]')
+            self.pendant(26,153,z,156)
+        # Overhead rather than a lamp obstructing the warehouse loading aisle.
+        self.box(-35,149,29,-19,149,29,'spruce_log[axis=x]')
+        self.pendant(-27,147,29,149)
+        self.pendant(-15,169,-36,171)
+        self.pendant(-25,160,2,165)
+        self.box(-35,161,-3,-17,161,-3,'spruce_log[axis=x]')
+        self.pendant(-20,159,-3,161)
+        self.pendant(54,153,-14,155)
+        # West hearth mantel balances the bar's lighting.
+        self.set(-32,153,-11,'lantern')
+
     def lamp(self,x,y,z):
         self.column(x,z,y+1,y+4,'spruce_fence')
         self.set(x,y+5,z,'lantern')
@@ -466,6 +489,7 @@ class Harbor:
         self.house('kitchen','stone_bricks','spruce',4)
         self.architecture()
         self.furnishings(); self.harbor(); self.tower()
+        self.interior_lighting()
         self.snapshots[2]=dict(self.world)
         self.stage=3; self.decor()
         self.snapshots[3]=dict(self.world)
@@ -477,7 +501,7 @@ def commands_for(changes):
     rows={}
     for (x,y,z),b in changes.items(): rows.setdefault((y,z,b),[]).append(x)
     result=[]
-    for (y,z,b),xs in sorted(rows.items(),key=lambda item: (item[0][2].startswith('ladder['),item[0])):
+    for (y,z,b),xs in sorted(rows.items(),key=lambda item: (2 if item[0][2]=='lantern[hanging=true]' else 1 if item[0][2].startswith('ladder[') else 0,item[0])):
         xs.sort(); first=last=xs[0]
         def emit(a,c):
             ox,oz=ORIGIN
@@ -522,8 +546,20 @@ def full_top(block):
     return full_cube(block)
 
 
+def full_bottom(block):
+    name=base(block)
+    if name.endswith('_slab'): return 'type=top' not in block or 'type=double' in block
+    if name.endswith('_stairs'): return 'half=top' not in block
+    return full_cube(block)
+
+
 def support_problem(world,pos,block):
     x,y,z=pos; name=base(block); below=world.get((x,y-1,z),'air')
+    if name=='lantern' and 'hanging=true' in block:
+        above=world.get((x,y+1,z),'air')
+        if not (full_bottom(above) or base(above) in {'iron_chain','spruce_fence','dark_oak_fence'}):
+            return f'hanging support {pos}: {above}'
+        return None
     if name=='ladder':
         dx,dz=next(((dx,dz) for face,dx,dz in (('north',0,1),('south',0,-1),('east',-1,0),('west',1,0))
                     if f'facing={face}' in block),(0,1))
@@ -612,7 +648,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.2 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.3 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -625,11 +661,14 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.2 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.3 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
-    write('start',['execute unless score #active harbor_job matches 1 run function harbor:begin',
-                   'execute if score #active harbor_job matches 1 if score #running harbor_job matches 0 run function harbor:resume'])
+    write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
+                   'execute if score #active harbor_job matches 1 if score #running harbor_job matches 0 run function harbor:resume',
+                   'execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 run '+tell('Остров уже построен. Повторный start ничего не стирает. Для ПОЛНОЙ перестройки: /function harbor:rebuild')])
+    write('rebuild',['execute if score #active harbor_job matches 1 run '+tell('Сначала /function harbor:cancel. Перестройка сотрёт рабочую область.'),
+                     'execute unless score #active harbor_job matches 1 run function harbor:begin'])
     xmin,xmax,ymin,ymax,zmin,zmax=BOUNDS; ox,oz=ORIGIN
     chunks=[(x*16,z*16) for x in range((xmin+ox)//16,(xmax+ox)//16+1) for z in range((zmin+oz)//16,(zmax+oz)//16+1)]
     acquire=[]; release=[]; ready=['scoreboard players set #ready harbor_job 1']
@@ -638,9 +677,9 @@ def write_pack(h):
                         f'execute store success score #chunk{i} harbor_job run forceload query {x} {z}',
                         f'execute if score #chunk{i} harbor_job matches 0 store success score #owned{i} harbor_job run forceload add {x} {z}',
                         f'execute if score #chunk{i} harbor_job matches 0 unless score #owned{i} harbor_job matches 1 run scoreboard players set #tickets harbor_job 0'])
-        release.extend([f'execute if score #build_version harbor_job matches {BUILD_VERSION} if score #owned{i} harbor_job matches 1 run forceload remove {x} {z}',
+        release.extend([f'execute if score #build_version harbor_job matches 2.. if score #owned{i} harbor_job matches 1 run forceload remove {x} {z}',
                         # Version 0.1 did not record owned markers; preserve its old query result.
-                        f'execute unless score #build_version harbor_job matches {BUILD_VERSION} if score #chunk{i} harbor_job matches 0 run forceload remove {x} {z}'])
+                        f'execute unless score #build_version harbor_job matches 2.. if score #chunk{i} harbor_job matches 0 run forceload remove {x} {z}'])
         ready.append(f'execute unless loaded {x} 144 {z} run scoreboard players set #ready harbor_job 0')
     # Acquiring a ticket is not proof that a chunk is ready for block commands.
     write('acquire',['execute in minecraft:overworld run '+line for line in acquire])
@@ -668,7 +707,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.2 готов. /function harbor:visit')])
+                    tell('Порт 0.3 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -733,8 +772,11 @@ def main():
     h=Harbor().build()
     problems=validate(h)
     if problems: raise SystemExit('\n'.join(problems))
+    from harbor_lighting import audit
+    lighting=audit(h)
+    if lighting['unlit_cells']: raise SystemExit(f'Unlit interior cells in estimate: {lighting["unlit_cells"][:8]}')
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

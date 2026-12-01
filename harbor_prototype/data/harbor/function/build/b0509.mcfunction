@@ -1,3 +1,8 @@
+fill 966 153 1000 968 153 1000 minecraft:glass_pane
+fill 971 153 1000 972 153 1000 minecraft:glass_pane
+fill 975 153 1000 976 153 1000 minecraft:glass_pane
+fill 979 153 1000 980 153 1000 minecraft:glass_pane
+setblock 1043 153 1000 minecraft:spruce_slab[type=top]
 fill 969 153 1000 970 153 1000 minecraft:spruce_trapdoor[facing=north,open=true]
 fill 977 153 1000 978 153 1000 minecraft:spruce_trapdoor[facing=north,open=true]
 setblock 981 153 1000 minecraft:spruce_trapdoor[facing=north,open=true]
@@ -205,6 +210,7 @@ setblock 983 154 985 minecraft:white_terracotta
 fill 966 154 986 982 154 986 minecraft:air
 setblock 965 154 986 minecraft:glass_pane
 setblock 983 154 986 minecraft:glass_pane
+setblock 1054 154 986 minecraft:iron_chain[axis=y]
 fill 966 154 987 967 154 987 minecraft:air
 fill 970 154 987 979 154 987 minecraft:air
 setblock 982 154 987 minecraft:air
@@ -248,9 +254,3 @@ fill 1019 154 990 1033 154 990 minecraft:air
 setblock 965 154 990 minecraft:glass_pane
 setblock 983 154 990 minecraft:glass_pane
 setblock 1018 154 990 minecraft:glass_pane
-setblock 1034 154 990 minecraft:glass_pane
-fill 1039 154 990 1042 154 990 minecraft:spruce_slab[type=top]
-setblock 1035 154 990 minecraft:stripped_spruce_log
-fill 966 154 991 982 154 991 minecraft:air
-fill 1019 154 991 1020 154 991 minecraft:air
-fill 1023 154 991 1033 154 991 minecraft:air

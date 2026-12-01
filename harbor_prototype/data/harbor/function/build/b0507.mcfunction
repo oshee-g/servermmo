@@ -1,3 +1,4 @@
+setblock 1027 152 988 minecraft:mud_bricks
 setblock 1029 152 988 minecraft:mud_bricks
 setblock 1031 152 988 minecraft:mud_bricks
 setblock 1033 152 988 minecraft:mud_bricks
@@ -253,4 +254,3 @@ fill 968 152 1028 969 152 1028 minecraft:bricks
 setblock 977 152 1028 minecraft:spruce_planks
 setblock 978 152 1028 minecraft:spruce_stairs[facing=west]
 setblock 969 152 1029 minecraft:spruce_planks
-setblock 977 152 1029 minecraft:spruce_planks

@@ -147,6 +147,33 @@ class LifecycleTests(unittest.TestCase):
         r.call('start'); self.assertEqual(r.scores['#build_version'],BUILD_VERSION)
         self.assertEqual(r.scores['#idx'],0)
 
+    def test_finished_start_is_not_destructive(self):
+        r=self.new(); r.call('start'); r.loaded.update(r.forced)
+        r.ticks(r.scores['#total']*4+44)
+        count=r.block_commands; batches=list(r.batches)
+        r.call('start'); r.ticks(80)
+        self.assertEqual(r.scores['#done'],1)
+        self.assertEqual(r.block_commands,count); self.assertEqual(r.batches,batches)
+        self.assertEqual(r.forced,set())
+
+    def test_rebuild_is_explicit_and_refuses_active_job(self):
+        r=self.new(); r.call('start'); r.loaded.update(r.forced); r.ticks(44)
+        index=r.scores['#idx']; forced=set(r.forced)
+        r.call('rebuild')
+        self.assertEqual(r.scores['#idx'],index); self.assertEqual(r.forced,forced)
+        r.call('cancel'); r.call('rebuild')
+        self.assertEqual(r.scores['#idx'],0); self.assertEqual(r.scores['#active'],1)
+        self.assertEqual(r.scores['#done'],0)
+
+    def test_upgrade_from_v2_releases_owned_not_merely_queried_tickets(self):
+        r=self.new(forced={(58,58),(58,59)})
+        r.scores.update({'#active':1,'#running':1,'#build_version':2,'#idx':20,
+                         '#chunk0':0,'#owned0':1,'#chunk1':0,'#owned1':0})
+        r.call('load'); r.call('resume'); r.ticks(80)
+        self.assertEqual(r.scores['#idx'],20); self.assertEqual(r.scores['#running'],0)
+        r.call('cancel')
+        self.assertEqual(r.forced,{(58,59)})
+
     def test_lost_chunk_does_not_advance(self):
         r=self.new(); r.call('start'); r.loaded.update(r.forced); r.ticks(44)
         index=r.scores['#idx']; r.loaded.remove(next(iter(r.loaded)))

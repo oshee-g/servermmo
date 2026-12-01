@@ -1,3 +1,29 @@
+setblock 1003 170 965 minecraft:dark_oak_planks
+setblock 1002 170 965 minecraft:glass_pane
+setblock 1004 170 965 minecraft:glass_pane
+setblock 982 170 965 minecraft:spruce_planks
+setblock 988 170 965 minecraft:spruce_planks
+setblock 1003 170 966 minecraft:dark_oak_planks
+setblock 1002 170 966 minecraft:glass_pane
+setblock 1004 170 966 minecraft:glass_pane
+setblock 982 170 966 minecraft:spruce_planks
+setblock 988 170 966 minecraft:spruce_planks
+setblock 1003 170 967 minecraft:dark_oak_planks
+setblock 1002 170 967 minecraft:glass_pane
+setblock 1004 170 967 minecraft:glass_pane
+fill 982 170 967 988 170 967 minecraft:spruce_planks
+fill 1002 170 968 1004 170 968 minecraft:dark_oak_planks
+setblock 1003 170 969 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 970 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 971 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 972 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 973 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 974 minecraft:dark_oak_slab[type=top]
+fill 981 171 960 989 171 960 minecraft:dark_oak_planks
+fill 981 171 961 989 171 961 minecraft:dark_oak_planks
+fill 997 171 962 998 171 962 minecraft:bricks
+fill 981 171 962 989 171 962 minecraft:dark_oak_planks
+fill 997 171 963 998 171 963 minecraft:bricks
 fill 981 171 963 989 171 963 minecraft:dark_oak_planks
 fill 981 171 964 989 171 964 minecraft:dark_oak_planks
 fill 1002 171 964 1004 171 964 minecraft:dark_oak_planks
@@ -67,3 +93,10 @@ setblock 985 165 966 minecraft:ladder[facing=north]
 setblock 985 166 966 minecraft:ladder[facing=north]
 setblock 985 167 966 minecraft:ladder[facing=north]
 setblock 985 168 966 minecraft:ladder[facing=north]
+setblock 973 147 1029 minecraft:lantern[hanging=true]
+setblock 1054 153 986 minecraft:lantern[hanging=true]
+setblock 1026 153 992 minecraft:lantern[hanging=true]
+setblock 1026 153 999 minecraft:lantern[hanging=true]
+setblock 980 159 997 minecraft:lantern[hanging=true]
+setblock 975 160 1002 minecraft:lantern[hanging=true]
+setblock 985 169 964 minecraft:lantern[hanging=true]

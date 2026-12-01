@@ -1,15 +1,21 @@
 {
   "checks": "static only; no Minecraft runtime test",
   "issues": [],
-  "build_version": 2,
+  "lighting": {
+    "model": "voxel estimate, night, no skylight; not in-game lighting",
+    "checked_floor_cells": 972,
+    "minimum_estimated_light": 1,
+    "unlit_cells": []
+  },
+  "build_version": 3,
   "walkable_landmarks": 13,
-  "solid_blocks": 263609,
+  "solid_blocks": 263705,
   "batches": [
     496,
     27,
     5
   ],
   "min_seconds_at_20tps": 108,
-  "functions": 567,
-  "zip_bytes": 310581
+  "functions": 568,
+  "zip_bytes": 311359
 }

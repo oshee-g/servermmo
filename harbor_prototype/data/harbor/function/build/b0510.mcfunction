@@ -1,3 +1,9 @@
+setblock 1034 154 990 minecraft:glass_pane
+fill 1039 154 990 1042 154 990 minecraft:spruce_slab[type=top]
+setblock 1035 154 990 minecraft:stripped_spruce_log
+fill 966 154 991 982 154 991 minecraft:air
+fill 1019 154 991 1020 154 991 minecraft:air
+fill 1023 154 991 1033 154 991 minecraft:air
 fill 1021 154 991 1022 154 991 minecraft:bricks
 setblock 965 154 991 minecraft:glass_pane
 setblock 983 154 991 minecraft:glass_pane
@@ -6,8 +12,10 @@ setblock 1034 154 991 minecraft:glass_pane
 fill 1039 154 991 1042 154 991 minecraft:spruce_slab[type=top]
 fill 966 154 992 982 154 992 minecraft:air
 fill 1019 154 992 1020 154 992 minecraft:air
-fill 1023 154 992 1033 154 992 minecraft:air
+fill 1023 154 992 1025 154 992 minecraft:air
+fill 1027 154 992 1033 154 992 minecraft:air
 fill 1021 154 992 1022 154 992 minecraft:bricks
+setblock 1026 154 992 minecraft:iron_chain[axis=y]
 fill 1039 154 992 1042 154 992 minecraft:spruce_slab[type=top]
 setblock 965 154 992 minecraft:stripped_spruce_log
 setblock 983 154 992 minecraft:stripped_spruce_log
@@ -75,10 +83,12 @@ setblock 966 154 998 minecraft:spruce_log[axis=z]
 fill 1039 154 998 1042 154 998 minecraft:spruce_slab[type=top]
 fill 957 154 999 965 154 999 minecraft:air
 fill 967 154 999 982 154 999 minecraft:air
-fill 1019 154 999 1033 154 999 minecraft:air
+fill 1019 154 999 1025 154 999 minecraft:air
+fill 1027 154 999 1033 154 999 minecraft:air
 setblock 983 154 999 minecraft:glass_pane
 setblock 1018 154 999 minecraft:glass_pane
 setblock 1034 154 999 minecraft:glass_pane
+setblock 1026 154 999 minecraft:iron_chain[axis=y]
 setblock 956 154 999 minecraft:spruce_log[axis=z]
 setblock 966 154 999 minecraft:spruce_log[axis=z]
 fill 1039 154 999 1042 154 999 minecraft:spruce_slab[type=top]
@@ -244,13 +254,3 @@ setblock 983 155 984 minecraft:spruce_log[axis=z]
 setblock 1054 155 984 minecraft:stone_bricks
 fill 966 155 985 982 155 985 minecraft:air
 setblock 965 155 985 minecraft:spruce_log[axis=z]
-setblock 983 155 985 minecraft:spruce_log[axis=z]
-setblock 1054 155 985 minecraft:stone_bricks
-fill 966 155 986 982 155 986 minecraft:air
-setblock 965 155 986 minecraft:spruce_log[axis=z]
-setblock 983 155 986 minecraft:spruce_log[axis=z]
-setblock 1054 155 986 minecraft:stone_bricks
-fill 966 155 987 967 155 987 minecraft:air
-fill 970 155 987 979 155 987 minecraft:air
-setblock 982 155 987 minecraft:air
-fill 968 155 987 969 155 987 minecraft:bricks

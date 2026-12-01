@@ -1,5 +1,6 @@
 setblock 981 147 1028 minecraft:stripped_spruce_log
-fill 966 147 1029 980 147 1029 minecraft:air
+fill 966 147 1029 972 147 1029 minecraft:air
+fill 974 147 1029 980 147 1029 minecraft:air
 setblock 965 147 1029 minecraft:stripped_oak_wood
 setblock 981 147 1029 minecraft:stripped_oak_wood
 fill 966 147 1030 980 147 1030 minecraft:air
@@ -145,7 +146,9 @@ fill 970 148 1028 980 148 1028 minecraft:air
 fill 968 148 1028 969 148 1028 minecraft:bricks
 setblock 965 148 1028 minecraft:stripped_spruce_log
 setblock 981 148 1028 minecraft:stripped_spruce_log
-fill 966 148 1029 980 148 1029 minecraft:air
+fill 966 148 1029 972 148 1029 minecraft:air
+fill 974 148 1029 980 148 1029 minecraft:air
+setblock 973 148 1029 minecraft:iron_chain[axis=y]
 setblock 965 148 1029 minecraft:stripped_oak_wood
 setblock 981 148 1029 minecraft:stripped_oak_wood
 fill 966 148 1030 980 148 1030 minecraft:air
@@ -251,6 +254,3 @@ setblock 981 149 1027 minecraft:spruce_log[axis=z]
 fill 966 149 1028 967 149 1028 minecraft:air
 fill 970 149 1028 980 149 1028 minecraft:air
 fill 968 149 1028 969 149 1028 minecraft:bricks
-setblock 965 149 1028 minecraft:spruce_log[axis=z]
-setblock 981 149 1028 minecraft:spruce_log[axis=z]
-fill 966 149 1029 980 149 1029 minecraft:air

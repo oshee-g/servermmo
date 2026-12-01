@@ -95,8 +95,9 @@ def stage2_buildings(I):
     I.set(16, f + 1, 5, "chiseled_bookshelf[facing=east]"); I.set(16, f + 2, 5, "chiseled_bookshelf[facing=east]")
     I.box(18, f + 1, 6, 20, f + 1, 8, "black_carpet")
     I.set(19, f + 4, 7, "verdant_froglight")
-    for i, z in enumerate((6, 8, 10)):
-        I.summon("glow_item_frame", 22.97, f + 2.5, z + 0.5, '{Facing:4b,Item:{id:"minecraft:"+("axolotl_bucket","tropical_fish_bucket","clay_ball")[i]+",count:1}}')
+    for item, z in zip(("axolotl_bucket", "tropical_fish_bucket", "clay_ball"), (6, 8, 10)):
+        I.summon("glow_item_frame", 22.97, f + 2.5, z + 0.5,
+                 f'{{Facing:4b,Item:{{id:"minecraft:{item}",count:1}}}}')
     I.summon("item_frame", 16.03, f + 3.5, 8.5, '{Facing:5b,Item:{id:"minecraft:bucket",count:1}}')
     # причал внутри грота
     for z in range(-9, -4):

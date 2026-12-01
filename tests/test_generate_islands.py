@@ -119,6 +119,9 @@ class IslandGeneratorTests(unittest.TestCase):
             self.assertIn("pack.mcmeta", names)
             meta = json.loads(archive.read("pack.mcmeta"))
             self.assertEqual(meta["pack"]["description"], "100 летающих островов v4")
+            self.assertEqual(meta["pack"]["min_format"], [121, 0])
+            self.assertEqual(meta["pack"]["max_format"], [121, 0])
+            self.assertNotIn("pack_format", meta["pack"])
             start = archive.read("data/islands/function/start.mcfunction").decode("utf-8")
             self.assertIn("Начинаю постройку 100 островов", start)
             self.assertIn("function islands:i/001/go", start)
@@ -126,6 +129,7 @@ class IslandGeneratorTests(unittest.TestCase):
             missing = set()
             for name in functions:
                 text = archive.read(name).decode("utf-8")
+                self.assertNotRegex(text, r'minecraft:"\+\(')
                 for location in re.findall(r"\bfunction\s+(islands:[a-z0-9_./-]+)", text):
                     if location not in locations:
                         missing.add((name, location))

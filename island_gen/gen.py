@@ -182,7 +182,7 @@ def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    json.dump({"pack": {"pack_format": 121, "min_format": 1, "max_format": 999, "description": f"{len(isl)} летающих островов v4"}}, 
+    json.dump({"pack": {"min_format": [121, 0], "max_format": [121, 0], "description": f"{len(isl)} летающих островов v4"}},
               open(os.path.join(OUT, "pack.mcmeta"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     order = sorted(isl)
     total_cmd = 0

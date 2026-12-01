@@ -835,6 +835,7 @@ def make_datapack(out_dir: Path, names: list[str], seed: int, pack_format: tuple
             "execute if score #phase sm_job matches 2 run function servermmo:build/place_decor",
             "execute if score #phase sm_job matches 3 run function servermmo:build/place_bridges",
             "scoreboard players add #index sm_job 1",
+            "schedule function servermmo:build/next 2t replace",
         )) + "\n",
         encoding="utf-8",
     )

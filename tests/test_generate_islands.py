@@ -3,6 +3,7 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 from tools import generate_islands as islands
 
@@ -46,6 +47,13 @@ class IslandGeneratorTests(unittest.TestCase):
     def test_modern_and_legacy_format_parser(self):
         self.assertEqual(islands.parse_pack_format("121.0"), (121, 0))
         self.assertEqual(islands.parse_pack_format("81"), (81, 0))
+
+    def test_build_scheduler_queues_the_next_island(self):
+        source = (islands.ROOT / "tools" / "generate_islands.py").read_text(encoding="utf-8")
+        self.assertIn('"schedule function servermmo:build/next 2t replace",', source)
+        with ZipFile(islands.ROOT / "servermmo-islands-datapack.zip") as archive:
+            function = archive.read("data/servermmo/function/build/place_current.mcfunction").decode("utf-8")
+        self.assertIn("schedule function servermmo:build/next 2t replace", function)
 
     def test_install_uses_repository_relative_paths(self):
         root = islands.ROOT

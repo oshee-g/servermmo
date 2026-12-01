@@ -1,138 +1,138 @@
 Downloading mojang_26.3.jar
 Applying patches
 Starting org.bukkit.craftbukkit.Main
-2026-12-01T13:15:03.301413612Z ServerMain WARN Advanced terminal features are not available in this environment
-[13:15:03 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1020-azure (amd64)
-[13:15:03 INFO]: [bootstrap] Loading Paper 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) for Minecraft 26.3
-[13:15:03 INFO]: [PluginInitializerManager] Initializing plugins...
-[13:15:04 INFO]: [PluginInitializerManager] Initialized 4 plugins
-[13:15:04 INFO]: [PluginInitializerManager] Bukkit plugins (4):
+2026-12-01T13:36:32.172479011Z ServerMain WARN Advanced terminal features are not available in this environment
+[13:36:32 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1020-azure (amd64)
+[13:36:32 INFO]: [bootstrap] Loading Paper 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) for Minecraft 26.3
+[13:36:32 INFO]: [PluginInitializerManager] Initializing plugins...
+[13:36:33 INFO]: [PluginInitializerManager] Initialized 4 plugins
+[13:36:33 INFO]: [PluginInitializerManager] Bukkit plugins (4):
  - ServerMMOCore (1.0.0), ServerMMOHud (1.0.0), ServerMMOMobs (1.0.0), ServerMMOPlayers (1.0.0)
-[13:15:08 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
-[13:15:08 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
-[13:15:08 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 560.0ms
-[13:15:08 INFO]: Found new data pack paper, loading it automatically
-[13:15:09 INFO]: No existing world data, creating new world
-[13:15:09 ERROR]: No key layers in MapLike[{}]
-[13:15:10 INFO]: Loaded 1866 advancements
-[13:15:11 INFO]: Starting minecraft server version 26.3
-[13:15:11 INFO]: Loading properties
-[13:15:11 INFO]: This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)
-[13:15:11 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
-[13:15:11 INFO]: Server Ping Player Sample Count: 12
-[13:15:11 INFO]: Using 4 threads for Netty based IO
-[13:15:11 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
-[13:15:11 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (CPU feature flag)
-[13:15:11 INFO]: Default game type: SURVIVAL
-[13:15:11 INFO]: Generating keypair
-[13:15:11 INFO]: Starting Minecraft server on *:25599
-[13:15:11 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
-[13:15:11 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
-[13:15:11 INFO]: [ServerMMOCore] Loading server plugin ServerMMOCore v1.0.0
-[13:15:11 INFO]: [ServerMMOPlayers] Loading server plugin ServerMMOPlayers v1.0.0
-[13:15:12 INFO]: [ServerMMOMobs] Loading server plugin ServerMMOMobs v1.0.0
-[13:15:12 INFO]: [ServerMMOHud] Loading server plugin ServerMMOHud v1.0.0
-[13:15:12 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[13:15:12 WARN]: The server will make no attempt to authenticate usernames. Beware.
-[13:15:12 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[13:15:12 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[13:15:12 INFO]: Preparing level "world"
-[13:15:12 INFO]: Selecting spawn point for level 'minecraft:overworld'...
-[13:15:12 INFO]: Selecting spawn point for level 'minecraft:the_nether'...
-[13:15:13 INFO]: Selecting spawn point for level 'minecraft:the_end'...
-[13:15:13 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
-[13:15:13 INFO]: Preparing spawn area: 100%
-[13:15:13 INFO]: Prepared spawn area in 1338 ms
-[13:15:13 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
-[13:15:13 INFO]: Preparing spawn area: 100%
-[13:15:13 INFO]: Prepared spawn area in 828 ms
-[13:15:13 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
-[13:15:13 INFO]: Preparing spawn area: 100%
-[13:15:13 INFO]: Prepared spawn area in 150 ms
-[13:15:13 INFO]: Done preparing level "world" (1.575s)
-[13:15:13 INFO]: [ServerMMOCore] Enabling ServerMMOCore v1.0.0
-[13:15:13 INFO]: [ServerMMOCore] ServerMMOCore включён: уровней 90, статов игрока 90
-[13:15:13 INFO]: [ServerMMOPlayers] Enabling ServerMMOPlayers v1.0.0
-[13:15:13 INFO]: [ServerMMOPlayers] ServerMMOPlayers включён
-[13:15:13 INFO]: [ServerMMOMobs] Enabling ServerMMOMobs v1.0.0
-[13:15:13 INFO]: [ServerMMOMobs] ServerMMOMobs включён: кастомные мобы только по команде /mob spawn, радиус агро 20.0 блоков
-[13:15:13 INFO]: [ServerMMOHud] Enabling ServerMMOHud v1.0.0
-[13:15:13 INFO]: [ServerMMOHud] ServerMMOHud включён: панель строками босс-бара, экран 1920x1080, масштаб Авто (интерфейс 480 px), отступ от края 8 px, anchor-x=-91 px, здоровье, урон и защита — строкой хотбара; ресурспак раздаёт сервер (server.properties); подстройка: /hud scale <1..8|auto>, /hud screen <ширина>, /hud margin <px>, /hud offsetx <px>, /hud anchorx <px>, /hud reset
-[13:15:14 INFO]: [spark] Starting background profiler...
-[13:15:15 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[13:15:15 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
-[13:15:15 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
-[13:15:15 INFO]: Running delayed init tasks
-[13:15:15 INFO]: Done (13.108s)! For help, type "help"
-[13:15:15 INFO]: *************************************************************************************
-[13:15:15 INFO]: This is the first time you're starting this server.
-[13:15:15 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
-[13:15:15 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
-[13:15:15 INFO]: *************************************************************************************
-[13:15:16 INFO]: ℹ Server Plugins (4):
-[13:15:16 INFO]: Bukkit Plugins:
-[13:15:16 INFO]:  - ServerMMOCore, ServerMMOHud, ServerMMOMobs, ServerMMOPlayers
-[13:15:24 INFO]: Укажите игрока: /stats <ник>
-[13:15:26 INFO]: /hud scale <1..8|auto> [игрок] — масштаб интерфейса игрока; отступ панели считается под него
-[13:15:26 INFO]: /hud screen <ширина> [высота] [игрок] — разрешение окна игры
-[13:15:26 INFO]: /hud margin <пиксели> — отступ панели от левого края экрана (общая настройка)
-[13:15:26 INFO]: /hud offsetx <пиксели> — ручная подгонка: пересчитывает отступ от края по текущему масштабу
-[13:15:26 INFO]: /hud offsety <пиксели> — сдвиг текста и значков вниз относительно картинки панели (-100..100)
-[13:15:26 INFO]: /hud texty <пиксели> — сдвиг текста вниз относительно значков (-100..100)
-[13:15:26 INFO]: /hud textx <пиксели> — сдвиг текстового блока влево/вправо (-100..100; эмблема остаётся на месте)
-[13:15:26 INFO]: /hud hotbarleftx|hotbarlefty <пиксели> — сдвиг левой группы индикаторов хотбара по X/Y (-100..100)
-[13:15:26 INFO]: /hud hotbarrightx|hotbarrighty <пиксели> — сдвиг правой группы способностей по X/Y (-100..100)
-[13:15:26 INFO]: /hud hotbarcenterx|hotbarcentery <пиксели> — сдвиг центрального ромба по X/Y (-100..100)
-[13:15:26 INFO]: /hud anchorx <пиксели> — левый край строки хотбара (-91)
-[13:15:26 INFO]: /hud debug — расчёт отступов по всем масштабам; /hud reset — сброс
-[13:15:26 INFO]: сейчас: экран 1920×1080, масштаб Авто → интерфейс 480 px, отступ от края 8 px
-[13:15:26 INFO]: Масштаб интерфейса — кнопкой:  1  2  3  4  5  6  7  8 
-[13:15:28 INFO]: System chat: Marked chunk [0, 0] in minecraft:overworld to be force loaded
-[13:15:28 INFO]: System chat: Incorrect argument for command
+[13:36:36 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[13:36:36 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[13:36:37 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 441.9ms
+[13:36:37 INFO]: Found new data pack paper, loading it automatically
+[13:36:38 INFO]: No existing world data, creating new world
+[13:36:38 ERROR]: No key layers in MapLike[{}]
+[13:36:39 INFO]: Loaded 1866 advancements
+[13:36:39 INFO]: Starting minecraft server version 26.3
+[13:36:39 INFO]: Loading properties
+[13:36:39 INFO]: This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)
+[13:36:39 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[13:36:39 INFO]: Server Ping Player Sample Count: 12
+[13:36:39 INFO]: Using 4 threads for Netty based IO
+[13:36:39 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[13:36:39 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (CPU feature flag)
+[13:36:40 INFO]: Default game type: SURVIVAL
+[13:36:40 INFO]: Generating keypair
+[13:36:40 INFO]: Starting Minecraft server on *:25599
+[13:36:40 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[13:36:40 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[13:36:40 INFO]: [ServerMMOCore] Loading server plugin ServerMMOCore v1.0.0
+[13:36:40 INFO]: [ServerMMOPlayers] Loading server plugin ServerMMOPlayers v1.0.0
+[13:36:40 INFO]: [ServerMMOMobs] Loading server plugin ServerMMOMobs v1.0.0
+[13:36:40 INFO]: [ServerMMOHud] Loading server plugin ServerMMOHud v1.0.0
+[13:36:40 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:36:40 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[13:36:40 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:36:40 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:36:40 INFO]: Preparing level "world"
+[13:36:40 INFO]: Selecting spawn point for level 'minecraft:overworld'...
+[13:36:40 INFO]: Selecting spawn point for level 'minecraft:the_nether'...
+[13:36:41 INFO]: Selecting spawn point for level 'minecraft:the_end'...
+[13:36:41 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+[13:36:41 INFO]: Preparing spawn area: 100%
+[13:36:41 INFO]: Prepared spawn area in 1284 ms
+[13:36:41 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[13:36:41 INFO]: Preparing spawn area: 100%
+[13:36:41 INFO]: Prepared spawn area in 882 ms
+[13:36:41 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[13:36:41 INFO]: Preparing spawn area: 100%
+[13:36:41 INFO]: Prepared spawn area in 149 ms
+[13:36:41 INFO]: Done preparing level "world" (1.503s)
+[13:36:41 INFO]: [ServerMMOCore] Enabling ServerMMOCore v1.0.0
+[13:36:41 INFO]: [ServerMMOCore] ServerMMOCore включён: уровней 90, статов игрока 90
+[13:36:41 INFO]: [ServerMMOPlayers] Enabling ServerMMOPlayers v1.0.0
+[13:36:41 INFO]: [ServerMMOPlayers] ServerMMOPlayers включён
+[13:36:41 INFO]: [ServerMMOMobs] Enabling ServerMMOMobs v1.0.0
+[13:36:41 INFO]: [ServerMMOMobs] ServerMMOMobs включён: кастомные мобы только по команде /mob spawn, радиус агро 20.0 блоков
+[13:36:41 INFO]: [ServerMMOHud] Enabling ServerMMOHud v1.0.0
+[13:36:41 INFO]: [ServerMMOHud] ServerMMOHud включён: панель строками босс-бара, экран 1920x1080, масштаб Авто (интерфейс 480 px), отступ от края 8 px, anchor-x=-91 px, здоровье, урон и защита — строкой хотбара; ресурспак раздаёт сервер (server.properties); подстройка: /hud scale <1..8|auto>, /hud screen <ширина>, /hud margin <px>, /hud offsetx <px>, /hud anchorx <px>, /hud reset
+[13:36:42 INFO]: [spark] Starting background profiler...
+[13:36:44 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:36:44 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:36:44 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:36:44 INFO]: Running delayed init tasks
+[13:36:44 INFO]: Done (13.385s)! For help, type "help"
+[13:36:44 INFO]: *************************************************************************************
+[13:36:44 INFO]: This is the first time you're starting this server.
+[13:36:44 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+[13:36:44 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+[13:36:44 INFO]: *************************************************************************************
+[13:36:45 INFO]: ℹ Server Plugins (4):
+[13:36:45 INFO]: Bukkit Plugins:
+[13:36:45 INFO]:  - ServerMMOCore, ServerMMOHud, ServerMMOMobs, ServerMMOPlayers
+[13:36:53 INFO]: Укажите игрока: /stats <ник>
+[13:36:55 INFO]: /hud scale <1..8|auto> [игрок] — масштаб интерфейса игрока; отступ панели считается под него
+[13:36:55 INFO]: /hud screen <ширина> [высота] [игрок] — разрешение окна игры
+[13:36:55 INFO]: /hud margin <пиксели> — отступ панели от левого края экрана (общая настройка)
+[13:36:55 INFO]: /hud offsetx <пиксели> — ручная подгонка: пересчитывает отступ от края по текущему масштабу
+[13:36:55 INFO]: /hud offsety <пиксели> — сдвиг текста и значков вниз относительно картинки панели (-100..100)
+[13:36:55 INFO]: /hud texty <пиксели> — сдвиг текста вниз относительно значков (-100..100)
+[13:36:55 INFO]: /hud textx <пиксели> — сдвиг текстового блока влево/вправо (-100..100; эмблема остаётся на месте)
+[13:36:55 INFO]: /hud hotbarleftx|hotbarlefty <пиксели> — сдвиг левой группы индикаторов хотбара по X/Y (-100..100)
+[13:36:55 INFO]: /hud hotbarrightx|hotbarrighty <пиксели> — сдвиг правой группы способностей по X/Y (-100..100)
+[13:36:55 INFO]: /hud hotbarcenterx|hotbarcentery <пиксели> — сдвиг центрального ромба по X/Y (-100..100)
+[13:36:55 INFO]: /hud anchorx <пиксели> — левый край строки хотбара (-91)
+[13:36:55 INFO]: /hud debug — расчёт отступов по всем масштабам; /hud reset — сброс
+[13:36:55 INFO]: сейчас: экран 1920×1080, масштаб Авто → интерфейс 480 px, отступ от края 8 px
+[13:36:55 INFO]: Масштаб интерфейса — кнопкой:  1  2  3  4  5  6  7  8 
+[13:36:57 INFO]: System chat: Marked chunk [0, 0] in minecraft:overworld to be force loaded
+[13:36:57 INFO]: System chat: Incorrect argument for command
 gamerule doMobSpawning false<--[HERE]
-[13:15:31 INFO]: System chat: Summoned new Zombie
-[13:15:35 INFO]: System chat: Zombie has the following entity data: 15.0f
-[13:15:35 INFO]: [Not Secure] [Server] STEP1_VANILLA
-[13:15:38 INFO]: Создан Курица 2 уровня: 11 HP, 3 урона
-[13:15:42 INFO]: System chat: Test passed. Count: 1
-[13:15:42 INFO]: [Not Secure] [Server] STEP2_CUSTOM
-[13:15:44 INFO]: System chat: 2 Курица 11 3 has the following entity data: {extra: [{color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "servermmo:hud", text: ""}, {bold: 1b, color: "red", font: "minecraft:default", text: "2"}, {color: "white", font: "minecraft:default", text: " Курица "}, {color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "minecraft:default", text: "11"}, {color: "white", font: "minecraft:default", text: " "}, {color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "minecraft:default", text: "3"}], text: ""}
-[13:15:47 INFO]: System chat: Target is invulnerable to the given damage type
-[13:15:49 INFO]: System chat: Test passed. Count: 1
-[13:15:49 INFO]: [Not Secure] [Server] STEP3_AFTER_5
-[13:15:52 INFO]: System chat: Applied 1.0E8 damage to 2 Курица 6 3
-[13:15:54 INFO]: System chat: Test failed
-[13:15:54 INFO]: [Not Secure] [Server] STEP4_AFTER_LETHAL
-[13:15:57 INFO]: System chat: Stopping the server
-[13:15:57 INFO]: Stopping server
-[13:15:57 INFO]: [ServerMMOHud] Disabling ServerMMOHud v1.0.0
-[13:15:57 INFO]: [ServerMMOMobs] Disabling ServerMMOMobs v1.0.0
-[13:15:57 INFO]: [ServerMMOPlayers] Disabling ServerMMOPlayers v1.0.0
-[13:15:57 INFO]: [ServerMMOCore] Disabling ServerMMOCore v1.0.0
-[13:15:57 INFO]: Saving players
-[13:15:57 INFO]: Saving worlds
-[13:15:57 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[13:15:57 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
-[13:15:57 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
-[13:15:57 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
-[13:15:57 INFO]: [ChunkHolderManager] Saved 729 block chunks, 25 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.14s
-[13:15:57 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
-[13:15:57 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
-[13:15:57 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
-[13:15:57 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
-[13:15:57 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
-[13:15:57 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
-[13:15:57 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.00s
-[13:15:57 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
-[13:15:57 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
-[13:15:57 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
-[13:15:57 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
-[13:15:57 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
-[13:15:57 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
-[13:15:57 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.00s
-[13:15:57 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
-[13:15:57 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
-[13:15:57 INFO]: Waiting for all RegionFile I/O tasks to complete...
-[13:15:57 INFO]: All RegionFile I/O tasks to complete
-[13:15:57 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
-[13:15:57 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+[13:37:01 INFO]: System chat: Summoned new Zombie
+[13:37:04 INFO]: System chat: Zombie has the following entity data: 19.0f
+[13:37:04 INFO]: [Not Secure] [Server] STEP1_VANILLA
+[13:37:07 INFO]: Создан Курица 2 уровня: 11 HP, 3 урона
+[13:37:11 INFO]: System chat: Test passed. Count: 1
+[13:37:11 INFO]: [Not Secure] [Server] STEP2_CUSTOM
+[13:37:13 INFO]: System chat: 2 Курица 11 3 has the following entity data: {extra: [{color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "servermmo:hud", text: ""}, {bold: 1b, color: "red", font: "minecraft:default", text: "2"}, {color: "white", font: "minecraft:default", text: " Курица "}, {color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "minecraft:default", text: "11"}, {color: "white", font: "minecraft:default", text: " "}, {color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "servermmo:hud", text: ""}, {color: "white", font: "minecraft:default", text: "3"}], text: ""}
+[13:37:16 INFO]: System chat: Target is invulnerable to the given damage type
+[13:37:18 INFO]: System chat: Test passed. Count: 1
+[13:37:18 INFO]: [Not Secure] [Server] STEP3_AFTER_5
+[13:37:21 INFO]: System chat: Applied 1.0E8 damage to 2 Курица 6 3
+[13:37:23 INFO]: System chat: Test failed
+[13:37:23 INFO]: [Not Secure] [Server] STEP4_AFTER_LETHAL
+[13:37:26 INFO]: System chat: Stopping the server
+[13:37:26 INFO]: Stopping server
+[13:37:26 INFO]: [ServerMMOHud] Disabling ServerMMOHud v1.0.0
+[13:37:26 INFO]: [ServerMMOMobs] Disabling ServerMMOMobs v1.0.0
+[13:37:26 INFO]: [ServerMMOPlayers] Disabling ServerMMOPlayers v1.0.0
+[13:37:26 INFO]: [ServerMMOCore] Disabling ServerMMOCore v1.0.0
+[13:37:26 INFO]: Saving players
+[13:37:26 INFO]: Saving worlds
+[13:37:26 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:37:26 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+[13:37:26 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+[13:37:26 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+[13:37:27 INFO]: [ChunkHolderManager] Saved 729 block chunks, 25 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.11s
+[13:37:27 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+[13:37:27 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+[13:37:27 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:37:27 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+[13:37:27 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+[13:37:27 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+[13:37:27 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.00s
+[13:37:27 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+[13:37:27 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+[13:37:27 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:37:27 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+[13:37:27 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+[13:37:27 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+[13:37:27 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.00s
+[13:37:27 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+[13:37:27 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+[13:37:27 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[13:37:27 INFO]: All RegionFile I/O tasks to complete
+[13:37:27 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[13:37:27 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

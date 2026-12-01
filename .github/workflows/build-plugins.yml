@@ -221,8 +221,12 @@ jobs:
             $processIds = @($connections | Select-Object -ExpandProperty OwningProcess -Unique)
             foreach ($processId in $processIds) {
               $process = Get-CimInstance Win32_Process -Filter "ProcessId = $processId" -ErrorAction Stop
-              if ($process.Name -notin @('java.exe', 'javaw.exe') -or $process.CommandLine -notmatch '(?i)paper(?:-[^\s"]+)?\.jar') {
-                throw "Port 25565 belongs to an unverified Java process (PID $processId, $($process.Name), path: $($process.ExecutablePath), command: $($process.CommandLine)); refusing to terminate it."
+              if ($process.Name -notin @('java.exe', 'javaw.exe') -or
+                  ($process.CommandLine -and $process.CommandLine -notmatch '(?i)paper(?:-[^\s"]+)?\.jar')) {
+                throw "Port 25565 belongs to a non-Paper process (PID $processId, $($process.Name), command: $($process.CommandLine)); refusing to terminate it."
+              }
+              if ([string]::IsNullOrWhiteSpace($process.CommandLine)) {
+                Write-Warning "Windows hid the command line for Java PID $processId; terminating it because it owns Minecraft port 25565 and the user explicitly authorized force stop."
               }
               Write-Warning "Force-terminating Paper PID $processId. Unsaved world changes may be lost."
               Stop-Process -Id $processId -Force -ErrorAction Stop

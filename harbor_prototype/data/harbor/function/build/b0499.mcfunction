@@ -135,8 +135,10 @@ fill 994 144 1024 995 144 1024 minecraft:stone_bricks
 fill 1005 144 1024 1006 144 1024 minecraft:stone_bricks
 setblock 996 144 1025 minecraft:andesite
 setblock 1004 144 1025 minecraft:andesite
+fill 970 144 1025 975 144 1025 minecraft:polished_andesite
 fill 997 144 1025 1003 144 1025 minecraft:polished_andesite
-fill 966 144 1025 980 144 1025 minecraft:spruce_planks
+fill 966 144 1025 969 144 1025 minecraft:spruce_planks
+fill 976 144 1025 980 144 1025 minecraft:spruce_planks
 setblock 965 144 1025 minecraft:stone_bricks
 setblock 981 144 1025 minecraft:stone_bricks
 fill 994 144 1025 995 144 1025 minecraft:stone_bricks
@@ -157,8 +159,10 @@ setblock 993 144 1026 minecraft:mossy_stone_bricks
 setblock 1011 144 1026 minecraft:mossy_stone_bricks
 fill 1025 144 1026 1026 144 1026 minecraft:mossy_stone_bricks
 setblock 1028 144 1026 minecraft:mossy_stone_bricks
+fill 970 144 1026 975 144 1026 minecraft:polished_andesite
 fill 997 144 1026 1003 144 1026 minecraft:polished_andesite
-fill 966 144 1026 980 144 1026 minecraft:spruce_planks
+fill 966 144 1026 969 144 1026 minecraft:spruce_planks
+fill 976 144 1026 980 144 1026 minecraft:spruce_planks
 setblock 983 144 1026 minecraft:stone
 setblock 989 144 1026 minecraft:stone
 setblock 991 144 1026 minecraft:stone
@@ -184,6 +188,8 @@ setblock 1004 144 1027 minecraft:andesite
 setblock 1007 144 1027 minecraft:andesite
 setblock 1018 144 1027 minecraft:andesite
 setblock 1024 144 1027 minecraft:andesite
+fill 966 144 1027 969 144 1027 minecraft:cyan_wool
+fill 977 144 1027 980 144 1027 minecraft:cyan_wool
 fill 983 144 1027 984 144 1027 minecraft:mossy_stone_bricks
 setblock 986 144 1027 minecraft:mossy_stone_bricks
 setblock 990 144 1027 minecraft:mossy_stone_bricks
@@ -194,8 +200,9 @@ fill 1014 144 1027 1015 144 1027 minecraft:mossy_stone_bricks
 setblock 1017 144 1027 minecraft:mossy_stone_bricks
 setblock 1019 144 1027 minecraft:mossy_stone_bricks
 fill 1027 144 1027 1028 144 1027 minecraft:mossy_stone_bricks
+fill 970 144 1027 975 144 1027 minecraft:polished_andesite
 fill 997 144 1027 1003 144 1027 minecraft:polished_andesite
-fill 966 144 1027 980 144 1027 minecraft:spruce_planks
+setblock 976 144 1027 minecraft:spruce_planks
 setblock 982 144 1027 minecraft:stone
 setblock 985 144 1027 minecraft:stone
 fill 987 144 1027 988 144 1027 minecraft:stone
@@ -231,7 +238,9 @@ setblock 1007 144 1028 minecraft:mossy_stone_bricks
 fill 1014 144 1028 1015 144 1028 minecraft:mossy_stone_bricks
 setblock 1020 144 1028 minecraft:mossy_stone_bricks
 setblock 1022 144 1028 minecraft:mossy_stone_bricks
-fill 966 144 1028 980 144 1028 minecraft:spruce_planks
+fill 970 144 1028 975 144 1028 minecraft:polished_andesite
+fill 966 144 1028 969 144 1028 minecraft:spruce_planks
+fill 976 144 1028 980 144 1028 minecraft:spruce_planks
 setblock 982 144 1028 minecraft:stone
 setblock 984 144 1028 minecraft:stone
 setblock 987 144 1028 minecraft:stone
@@ -245,12 +254,3 @@ setblock 1016 144 1028 minecraft:stone
 fill 1024 144 1028 1025 144 1028 minecraft:stone
 setblock 965 144 1028 minecraft:stone_bricks
 setblock 981 144 1028 minecraft:stone_bricks
-setblock 992 144 1028 minecraft:stone_bricks
-setblock 997 144 1028 minecraft:stone_bricks
-setblock 1000 144 1028 minecraft:stone_bricks
-fill 1002 144 1028 1003 144 1028 minecraft:stone_bricks
-setblock 1005 144 1028 minecraft:stone_bricks
-fill 1008 144 1028 1010 144 1028 minecraft:stone_bricks
-setblock 1013 144 1028 minecraft:stone_bricks
-setblock 1018 144 1028 minecraft:stone_bricks
-setblock 1021 144 1028 minecraft:stone_bricks

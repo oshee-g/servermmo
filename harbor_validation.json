@@ -3,13 +3,13 @@
   "issues": [],
   "lighting": {
     "model": "voxel estimate, night, no skylight; not in-game lighting",
-    "checked_floor_cells": 970,
+    "checked_floor_cells": 959,
     "minimum_estimated_light": 2,
     "unlit_cells": []
   },
   "access": {
     "model": "voxel route coverage and explicit dock contracts; not game physics",
-    "checked_interior_floor_cells": 970,
+    "checked_interior_floor_cells": 959,
     "unreachable_interior_cells": [],
     "checked_skiff_clearance_cells": 864,
     "checked_gangway_lane_cells": 14,
@@ -122,9 +122,19 @@
     "minimum_estimated_route_light": 4,
     "issues": []
   },
-  "build_version": 16,
+  "warehouse": {
+    "model": "specified racks, south-facing barrel access and three-high loading volume; not player interaction or cargo physics",
+    "checked_storage_bays": 6,
+    "checked_stored_barrels": 24,
+    "checked_route_cells": 99,
+    "checked_loading_volume_cells": 216,
+    "checked_pendants": 5,
+    "minimum_estimated_route_light": 4,
+    "issues": []
+  },
+  "build_version": 17,
   "walkable_landmarks": 26,
-  "solid_blocks": 267307,
+  "solid_blocks": 267414,
   "batches": [
     496,
     34,
@@ -132,5 +142,5 @@
   ],
   "min_seconds_at_20tps": 109,
   "functions": 575,
-  "zip_bytes": 326398
+  "zip_bytes": 326886
 }

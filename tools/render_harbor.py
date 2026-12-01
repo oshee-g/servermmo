@@ -128,7 +128,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.16',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.17',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -140,6 +140,12 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    from harbor_warehouse import PENDANTS as STORE_LIGHTS
+    warehouse={p:b for p,b in h.world.items()
+               if -35<=p[0]<=-19 and 24<=p[2]<=34 and 144<=p[1]<=148
+               and (p[1]==144 or (p[0]<-19 and p[2]<34)) and p not in STORE_LIGHTS}
+    render(warehouse,ROOT/'harbor_warehouse_detail.png','WAREHOUSE / framed stock bays and loading spine',
+           'Roof, ceiling fittings, canopy and front/right walls cropped: six bays, two stock levels and clear receiving lanes. Simplified voxels, not a game screenshot.',scale=29)
     guild={p:b for p,b in h.world.items()
            if -6<=p[0]<=12 and -41<=p[2]<=-27 and 156<=p[1]<=159
            and (p[1]==156 or (p[0]<12 and p[2]<-27))}

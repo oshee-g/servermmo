@@ -69,12 +69,14 @@ class FacadeTests(unittest.TestCase):
 
     def test_roof_vertical_coverage_except_intentional_open_flue(self):
         # Narrow column check only: not weather sealing or Minecraft shape physics.
+        from harbor_hearths import HEARTHS
+        flues={(-32,-13)}|{(x,z) for x,z,y,top in HEARTHS.values()}
         for name,height in (('tavern',10),('smith',6),('hall',8),('store',5),('kitchen',4)):
             cx,cz,w,d,y=SITES[name]
             for x in range(cx-w//2,cx+w//2+1):
                 for z in range(cz-d//2,cz+d//2+1):
                     blocks=[self.h.world.get((x,yy,z),'air') for yy in range(y+height+1,189)]
-                    if name=='tavern' and (x,z)==(-32,-13):
+                    if (x,z) in flues:
                         self.assertTrue(all(b=='air' for b in blocks))
                     else:
                         self.assertTrue(any(b!='air' for b in blocks),(name,x,z))

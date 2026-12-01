@@ -128,7 +128,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.13',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.14',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -140,6 +140,17 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    forge_section={p:b for p,b in h.world.items()
+                   if 19<=p[0]<=24 and -12<=p[2]<=-7 and 150<=p[1]<=166
+                   and (p[0]<=22 or p[1]<=150)}
+    render(forge_section,ROOT/'harbor_forge_section.png','FORGE / floor hearth and hollow stack',
+           'East cheek cut away: open channel through roof, brick apron and separate furnaces. Simplified voxel section, not a game screenshot.',scale=34)
+    kitchen={p:b for p,b in h.world.items()
+             if -44<=p[0]<=-35 and -6<=p[2]<=4 and 150<=p[1]<=161
+             and (p[1]==150 or (p[2]<4 and (p[1]<=153 or (p[0]<=-42 and p[2]>=0))
+                                   and not (p[0]==-41 and 0<=p[2]<=2)))}
+    render(kitchen,ROOT/'harbor_kitchen_cutaway.png','KITCHEN / hearth and reachable appliances',
+           'Roof and east chimney cheek removed: cooking hearth, smoker, cauldron, prep counter and clear service aisles. Not a game screenshot.',scale=31)
     tavern_front={p:b for p,b in h.world.items() if -46<=p[0]<=-16 and -17<=p[2]<=11 and p[1]>=145}
     render(tavern_front,ROOT/'harbor_tavern_front.png','TAVERN / frontage and service court',
            'Clear main porch, balcony seating and stepped outdoor kitchen yard. Context cropped. Voxel preview, not a game screenshot.',scale=22)

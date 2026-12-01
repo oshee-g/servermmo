@@ -1,4 +1,22 @@
-fill 997 171 963 998 171 963 minecraft:bricks
+setblock 1004 170 966 minecraft:glass_pane
+setblock 982 170 966 minecraft:spruce_planks
+setblock 988 170 966 minecraft:spruce_planks
+setblock 1003 170 967 minecraft:dark_oak_planks
+setblock 1002 170 967 minecraft:glass_pane
+setblock 1004 170 967 minecraft:glass_pane
+fill 982 170 967 988 170 967 minecraft:spruce_planks
+fill 1002 170 968 1004 170 968 minecraft:dark_oak_planks
+setblock 1003 170 969 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 970 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 971 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 972 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 973 minecraft:dark_oak_slab[type=top]
+setblock 1003 170 974 minecraft:dark_oak_slab[type=top]
+setblock 1022 170 990 minecraft:air
+setblock 958 170 1001 minecraft:air
+fill 981 171 960 989 171 960 minecraft:dark_oak_planks
+fill 981 171 961 989 171 961 minecraft:dark_oak_planks
+fill 981 171 962 989 171 962 minecraft:dark_oak_planks
 fill 981 171 963 989 171 963 minecraft:dark_oak_planks
 fill 981 171 964 989 171 964 minecraft:dark_oak_planks
 fill 1002 171 964 1004 171 964 minecraft:dark_oak_planks
@@ -16,9 +34,9 @@ setblock 1002 171 967 minecraft:glass_pane
 setblock 1004 171 967 minecraft:glass_pane
 fill 981 171 968 989 171 968 minecraft:dark_oak_planks
 fill 1002 171 968 1004 171 968 minecraft:dark_oak_planks
+setblock 1022 171 990 minecraft:air
+setblock 958 171 1001 minecraft:air
 fill 982 172 961 988 172 961 minecraft:dark_oak_planks
-setblock 998 172 962 minecraft:brick_slab
-setblock 997 172 962 minecraft:campfire[lit=true]
 fill 982 172 962 988 172 962 minecraft:dark_oak_planks
 fill 982 172 963 988 172 963 minecraft:dark_oak_planks
 fill 982 172 964 988 172 964 minecraft:dark_oak_planks
@@ -30,6 +48,8 @@ fill 1002 172 966 1004 172 966 minecraft:dark_oak_planks
 fill 982 172 967 988 172 967 minecraft:dark_oak_planks
 fill 1002 172 967 1004 172 967 minecraft:dark_oak_planks
 fill 1002 172 968 1004 172 968 minecraft:dark_oak_planks
+setblock 1022 172 990 minecraft:air
+setblock 958 172 1001 minecraft:air
 fill 983 173 962 987 173 962 minecraft:dark_oak_planks
 fill 983 173 963 987 173 963 minecraft:dark_oak_planks
 fill 1001 173 963 1005 173 963 minecraft:dark_oak_slab
@@ -42,6 +62,8 @@ fill 1001 173 966 1005 173 966 minecraft:dark_oak_slab
 fill 1001 173 967 1005 173 967 minecraft:dark_oak_slab
 fill 1001 173 968 1005 173 968 minecraft:dark_oak_slab
 fill 1001 173 969 1005 173 969 minecraft:dark_oak_slab
+setblock 1022 173 990 minecraft:air
+setblock 958 173 1001 minecraft:air
 fill 984 174 963 986 174 963 minecraft:dark_oak_planks
 fill 984 174 964 986 174 964 minecraft:dark_oak_planks
 fill 1002 174 964 1004 174 964 minecraft:dark_oak_slab
@@ -50,13 +72,43 @@ fill 1002 174 965 1004 174 965 minecraft:dark_oak_slab
 fill 1002 174 966 1004 174 966 minecraft:dark_oak_slab
 fill 1002 174 967 1004 174 967 minecraft:dark_oak_slab
 fill 1002 174 968 1004 174 968 minecraft:dark_oak_slab
+setblock 1022 174 990 minecraft:air
+setblock 958 174 1001 minecraft:air
 setblock 985 175 964 minecraft:dark_oak_planks
+setblock 1022 175 990 minecraft:air
+setblock 958 175 1001 minecraft:air
 setblock 985 176 964 minecraft:spruce_fence
+setblock 1022 176 990 minecraft:air
+setblock 958 176 1001 minecraft:air
 setblock 985 177 964 minecraft:spruce_fence
+setblock 1022 177 990 minecraft:air
+setblock 958 177 1001 minecraft:air
 fill 986 178 964 988 178 964 minecraft:cyan_wool
 setblock 985 178 964 minecraft:spruce_fence
+setblock 1022 178 990 minecraft:air
+setblock 958 178 1001 minecraft:air
 fill 986 179 964 988 179 964 minecraft:cyan_wool
 setblock 985 179 964 minecraft:spruce_fence
+setblock 1022 179 990 minecraft:air
+setblock 958 179 1001 minecraft:air
+setblock 1022 180 990 minecraft:air
+setblock 958 180 1001 minecraft:air
+setblock 1022 181 990 minecraft:air
+setblock 958 181 1001 minecraft:air
+setblock 1022 182 990 minecraft:air
+setblock 958 182 1001 minecraft:air
+setblock 1022 183 990 minecraft:air
+setblock 958 183 1001 minecraft:air
+setblock 1022 184 990 minecraft:air
+setblock 958 184 1001 minecraft:air
+setblock 1022 185 990 minecraft:air
+setblock 958 185 1001 minecraft:air
+setblock 1022 186 990 minecraft:air
+setblock 958 186 1001 minecraft:air
+setblock 1022 187 990 minecraft:air
+setblock 958 187 1001 minecraft:air
+setblock 1022 188 990 minecraft:air
+setblock 958 188 1001 minecraft:air
 setblock 985 158 966 minecraft:ladder[facing=north]
 setblock 985 159 966 minecraft:ladder[facing=north]
 setblock 985 160 966 minecraft:ladder[facing=north]

@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 13
+BUILD_VERSION = 14
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -228,12 +228,6 @@ class Harbor:
                 elif (hx+1-abs(dx))%2==0: block=f'{roof}_stairs[facing={"east" if dx<0 else "west"}]'
                 else: block=f'{roof}_planks' if roof in ('dark_oak','spruce') else roof
                 self.set(cx+dx,yy,zz,block)
-        # Stone chimney, supported from the foundation to the roof.
-        if key!='tavern':
-            chx,chz=x0+3,z0+3; chy=y+height+7
-            self.box(chx,y+1,chz,chx+1,chy,chz+1,'bricks')
-            self.set(chx,chy+1,chz,'campfire[lit=true]')
-            self.set(chx+1,chy+1,chz,'brick_slab')
 
     def architecture(self):
         # Tavern kitchen wing joins the main room through an actual internal opening.
@@ -591,6 +585,8 @@ class Harbor:
         build_gate(self)
         from harbor_tavern import build as build_tavern
         build_tavern(self)
+        from harbor_hearths import build as build_hearths
+        build_hearths(self)
         self.snapshots[2]=dict(self.world)
         self.stage=3; self.decor()
         from harbor_facades import finish
@@ -757,7 +753,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.13 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.14 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -770,7 +766,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.13 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.14 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -816,7 +812,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.13 готов. /function harbor:visit')])
+                    tell('Порт 0.14 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -914,8 +910,11 @@ def main():
     from harbor_facades import audit as audit_facades
     facades=audit_facades(h)
     if facades['issues']: raise SystemExit('\n'.join(facades['issues']))
+    from harbor_hearths import audit as audit_hearths
+    hearths=audit_hearths(h)
+    if hearths["issues"]: raise SystemExit("\n".join(hearths["issues"]))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,'tavern_courts':tavern,'skiff':skiff,'facades':facades,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,'tavern_courts':tavern,'skiff':skiff,'facades':facades,'hearths':hearths,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

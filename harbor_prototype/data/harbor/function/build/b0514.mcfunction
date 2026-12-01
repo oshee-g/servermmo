@@ -1,3 +1,4 @@
+fill 966 154 985 982 154 985 minecraft:air
 fill 985 154 985 1030 154 985 minecraft:air
 fill 1033 154 985 1056 154 985 minecraft:air
 setblock 1057 154 985 minecraft:iron_bars
@@ -55,8 +56,10 @@ setblock 1034 154 988 minecraft:stripped_spruce_log
 fill 966 154 989 979 154 989 minecraft:air
 setblock 982 154 989 minecraft:air
 fill 1000 154 989 1006 154 989 minecraft:air
-fill 1019 154 989 1033 154 989 minecraft:air
+fill 1019 154 989 1020 154 989 minecraft:air
+fill 1024 154 989 1033 154 989 minecraft:air
 fill 1044 154 989 1046 154 989 minecraft:air
+fill 1021 154 989 1023 154 989 minecraft:bricks
 setblock 1018 154 989 minecraft:mud_bricks
 setblock 1034 154 989 minecraft:mud_bricks
 setblock 1043 154 989 minecraft:spruce_planks
@@ -69,8 +72,12 @@ setblock 965 154 989 minecraft:white_terracotta
 setblock 983 154 989 minecraft:white_terracotta
 fill 966 154 990 982 154 990 minecraft:air
 fill 999 154 990 1007 154 990 minecraft:air
-fill 1019 154 990 1033 154 990 minecraft:air
+fill 1019 154 990 1020 154 990 minecraft:air
+setblock 1022 154 990 minecraft:air
+fill 1024 154 990 1033 154 990 minecraft:air
 fill 1044 154 990 1046 154 990 minecraft:air
+setblock 1021 154 990 minecraft:bricks
+setblock 1023 154 990 minecraft:bricks
 setblock 965 154 990 minecraft:glass_pane
 setblock 983 154 990 minecraft:glass_pane
 setblock 1018 154 990 minecraft:glass_pane
@@ -81,9 +88,9 @@ setblock 1042 154 990 minecraft:stripped_spruce_log
 fill 966 154 991 982 154 991 minecraft:air
 fill 999 154 991 1007 154 991 minecraft:air
 fill 1019 154 991 1020 154 991 minecraft:air
-fill 1023 154 991 1033 154 991 minecraft:air
+fill 1024 154 991 1033 154 991 minecraft:air
 fill 1044 154 991 1046 154 991 minecraft:air
-fill 1021 154 991 1022 154 991 minecraft:bricks
+fill 1021 154 991 1023 154 991 minecraft:bricks
 setblock 965 154 991 minecraft:glass_pane
 setblock 983 154 991 minecraft:glass_pane
 setblock 1018 154 991 minecraft:glass_pane
@@ -91,11 +98,9 @@ setblock 1034 154 991 minecraft:glass_pane
 setblock 1043 154 991 minecraft:spruce_planks
 fill 966 154 992 982 154 992 minecraft:air
 fill 1000 154 992 1006 154 992 minecraft:air
-fill 1019 154 992 1020 154 992 minecraft:air
-fill 1023 154 992 1025 154 992 minecraft:air
+fill 1019 154 992 1025 154 992 minecraft:air
 fill 1027 154 992 1033 154 992 minecraft:air
 fill 1044 154 992 1046 154 992 minecraft:air
-fill 1021 154 992 1022 154 992 minecraft:bricks
 setblock 1026 154 992 minecraft:iron_chain[axis=y]
 setblock 999 154 992 minecraft:lantern
 setblock 1007 154 992 minecraft:lantern
@@ -151,25 +156,21 @@ setblock 1043 154 996 minecraft:spruce_planks
 setblock 983 154 996 minecraft:stripped_spruce_log
 setblock 1018 154 996 minecraft:stripped_spruce_log
 setblock 1034 154 996 minecraft:stripped_spruce_log
-fill 957 154 997 958 154 997 minecraft:air
-fill 961 154 997 965 154 997 minecraft:air
+fill 957 154 997 965 154 997 minecraft:air
 fill 967 154 997 982 154 997 minecraft:air
 fill 999 154 997 1007 154 997 minecraft:air
 fill 1019 154 997 1033 154 997 minecraft:air
 fill 1044 154 997 1046 154 997 minecraft:air
-fill 959 154 997 960 154 997 minecraft:bricks
 setblock 956 154 997 minecraft:glass_pane
 setblock 1018 154 997 minecraft:mud_bricks
 setblock 1034 154 997 minecraft:mud_bricks
 setblock 966 154 997 minecraft:spruce_log[axis=z]
 setblock 1043 154 997 minecraft:spruce_planks
 setblock 983 154 997 minecraft:white_terracotta
-fill 957 154 998 958 154 998 minecraft:air
-fill 961 154 998 965 154 998 minecraft:air
+fill 957 154 998 965 154 998 minecraft:air
 fill 967 154 998 982 154 998 minecraft:air
 fill 1019 154 998 1033 154 998 minecraft:air
 fill 1044 154 998 1046 154 998 minecraft:air
-fill 959 154 998 960 154 998 minecraft:bricks
 setblock 983 154 998 minecraft:glass_pane
 setblock 1018 154 998 minecraft:glass_pane
 setblock 1034 154 998 minecraft:glass_pane
@@ -188,9 +189,10 @@ setblock 1026 154 999 minecraft:iron_chain[axis=y]
 setblock 956 154 999 minecraft:spruce_log[axis=z]
 setblock 966 154 999 minecraft:spruce_log[axis=z]
 setblock 1043 154 999 minecraft:spruce_planks
-fill 957 154 1000 965 154 1000 minecraft:air
+fill 960 154 1000 965 154 1000 minecraft:air
 fill 1019 154 1000 1033 154 1000 minecraft:air
 fill 1044 154 1000 1046 154 1000 minecraft:air
+fill 957 154 1000 959 154 1000 minecraft:bricks
 setblock 956 154 1000 minecraft:glass_pane
 fill 967 154 1000 968 154 1000 minecraft:glass_pane
 fill 979 154 1000 980 154 1000 minecraft:glass_pane
@@ -206,18 +208,22 @@ setblock 1034 154 1000 minecraft:stripped_spruce_log
 fill 970 154 1000 972 154 1000 minecraft:white_terracotta
 fill 974 154 1000 976 154 1000 minecraft:white_terracotta
 setblock 982 154 1000 minecraft:white_terracotta
-fill 957 154 1001 965 154 1001 minecraft:air
+setblock 958 154 1001 minecraft:air
+fill 960 154 1001 965 154 1001 minecraft:air
 fill 967 154 1001 982 154 1001 minecraft:air
 fill 1019 154 1001 1033 154 1001 minecraft:air
 fill 1044 154 1001 1046 154 1001 minecraft:air
+setblock 957 154 1001 minecraft:bricks
+setblock 959 154 1001 minecraft:bricks
 setblock 956 154 1001 minecraft:glass_pane
 setblock 1018 154 1001 minecraft:mud_bricks
 setblock 1034 154 1001 minecraft:mud_bricks
 setblock 966 154 1001 minecraft:spruce_log[axis=z]
 setblock 1043 154 1001 minecraft:spruce_planks
-fill 957 154 1002 965 154 1002 minecraft:air
+fill 960 154 1002 965 154 1002 minecraft:air
 fill 967 154 1002 982 154 1002 minecraft:air
 fill 1044 154 1002 1046 154 1002 minecraft:air
+fill 957 154 1002 959 154 1002 minecraft:bricks
 fill 1020 154 1002 1021 154 1002 minecraft:glass_pane
 fill 1028 154 1002 1029 154 1002 minecraft:glass_pane
 fill 1032 154 1002 1033 154 1002 minecraft:glass_pane
@@ -248,9 +254,3 @@ fill 1044 154 1004 1046 154 1004 minecraft:air
 setblock 957 154 1004 minecraft:spruce_log[axis=x]
 fill 959 154 1004 962 154 1004 minecraft:spruce_log[axis=x]
 fill 964 154 1004 965 154 1004 minecraft:spruce_log[axis=x]
-setblock 956 154 1004 minecraft:spruce_log[axis=z]
-setblock 958 154 1004 minecraft:spruce_log[axis=z]
-setblock 963 154 1004 minecraft:spruce_log[axis=z]
-setblock 966 154 1004 minecraft:spruce_log[axis=z]
-setblock 1043 154 1004 minecraft:spruce_planks
-fill 1024 154 1004 1027 154 1004 minecraft:spruce_slab[type=top]

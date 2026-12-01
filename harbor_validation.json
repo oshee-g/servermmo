@@ -3,13 +3,13 @@
   "issues": [],
   "lighting": {
     "model": "voxel estimate, night, no skylight; not in-game lighting",
-    "checked_floor_cells": 963,
+    "checked_floor_cells": 965,
     "minimum_estimated_light": 2,
     "unlit_cells": []
   },
   "access": {
     "model": "voxel route coverage and explicit dock contracts; not game physics",
-    "checked_interior_floor_cells": 963,
+    "checked_interior_floor_cells": 965,
     "unreachable_interior_cells": [],
     "checked_skiff_clearance_cells": 864,
     "checked_gangway_lane_cells": 14,
@@ -93,9 +93,18 @@
     },
     "issues": []
   },
-  "build_version": 13,
+  "hearths": {
+    "model": "specified hearth masonry, open voxel flues and reachable appliances; not smoke or fire simulation",
+    "checked_hearths": 2,
+    "checked_masonry_cells": 240,
+    "checked_flue_cells": 74,
+    "checked_service_and_reclaimed_cells": 11,
+    "minimum_estimated_service_light": 6,
+    "issues": []
+  },
+  "build_version": 14,
   "walkable_landmarks": 26,
-  "solid_blocks": 267148,
+  "solid_blocks": 267126,
   "batches": [
     496,
     33,
@@ -103,5 +112,5 @@
   ],
   "min_seconds_at_20tps": 109,
   "functions": 574,
-  "zip_bytes": 324999
+  "zip_bytes": 324970
 }

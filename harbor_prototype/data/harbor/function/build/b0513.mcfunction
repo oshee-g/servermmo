@@ -1,3 +1,6 @@
+fill 996 153 1012 1004 153 1012 minecraft:air
+fill 1006 153 1012 1018 153 1012 minecraft:air
+setblock 995 153 1012 minecraft:lantern
 setblock 1005 153 1012 minecraft:lantern
 setblock 983 153 1012 minecraft:spruce_slab
 setblock 985 153 1012 minecraft:spruce_slab
@@ -86,12 +89,10 @@ setblock 975 153 1026 minecraft:spruce_planks
 setblock 970 153 1026 minecraft:spruce_stairs[facing=east]
 setblock 976 153 1026 minecraft:spruce_stairs[facing=west]
 fill 994 153 1027 1006 153 1027 minecraft:air
-fill 968 153 1027 969 153 1027 minecraft:bricks
 setblock 971 153 1027 minecraft:spruce_planks
 setblock 975 153 1027 minecraft:spruce_planks
 setblock 970 153 1027 minecraft:spruce_stairs[facing=east]
 setblock 976 153 1027 minecraft:spruce_stairs[facing=west]
-fill 968 153 1028 969 153 1028 minecraft:bricks
 setblock 971 153 1028 minecraft:spruce_planks
 setblock 975 153 1028 minecraft:spruce_planks
 setblock 970 153 1028 minecraft:spruce_stairs[facing=east]
@@ -253,4 +254,3 @@ fill 977 154 984 978 154 984 minecraft:stripped_spruce_log
 setblock 981 154 984 minecraft:stripped_spruce_log
 setblock 983 154 984 minecraft:stripped_spruce_log
 setblock 982 154 984 minecraft:white_terracotta
-fill 966 154 985 982 154 985 minecraft:air

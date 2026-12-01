@@ -1,11 +1,3 @@
-setblock 994 147 1024 minecraft:air
-fill 996 147 1024 1004 147 1024 minecraft:air
-setblock 1006 147 1024 minecraft:air
-fill 967 147 1024 968 147 1024 minecraft:glass_pane
-fill 971 147 1024 972 147 1024 minecraft:glass_pane
-fill 975 147 1024 976 147 1024 minecraft:glass_pane
-fill 979 147 1024 980 147 1024 minecraft:glass_pane
-setblock 995 147 1024 minecraft:lantern
 setblock 1005 147 1024 minecraft:lantern
 fill 965 147 1024 966 147 1024 minecraft:stripped_spruce_log
 fill 969 147 1024 970 147 1024 minecraft:stripped_spruce_log
@@ -20,15 +12,11 @@ fill 966 147 1026 980 147 1026 minecraft:air
 fill 994 147 1026 1006 147 1026 minecraft:air
 setblock 965 147 1026 minecraft:glass_pane
 setblock 981 147 1026 minecraft:glass_pane
-fill 966 147 1027 967 147 1027 minecraft:air
-fill 970 147 1027 980 147 1027 minecraft:air
+fill 966 147 1027 980 147 1027 minecraft:air
 fill 994 147 1027 1006 147 1027 minecraft:air
-fill 968 147 1027 969 147 1027 minecraft:bricks
 setblock 965 147 1027 minecraft:glass_pane
 setblock 981 147 1027 minecraft:glass_pane
-fill 966 147 1028 967 147 1028 minecraft:air
-fill 970 147 1028 980 147 1028 minecraft:air
-fill 968 147 1028 969 147 1028 minecraft:bricks
+fill 966 147 1028 980 147 1028 minecraft:air
 setblock 965 147 1028 minecraft:stripped_spruce_log
 setblock 981 147 1028 minecraft:stripped_spruce_log
 fill 966 147 1029 972 147 1029 minecraft:air
@@ -254,3 +242,15 @@ setblock 989 148 1014 minecraft:spruce_fence
 fill 984 148 1014 986 148 1014 minecraft:spruce_stairs[facing=south]
 setblock 982 148 1014 minecraft:stone_brick_wall
 setblock 993 148 1014 minecraft:stone_brick_wall
+setblock 1007 148 1014 minecraft:stone_brick_wall
+setblock 1018 148 1014 minecraft:stone_brick_wall
+fill 994 148 1014 1006 148 1014 minecraft:stone_bricks
+fill 983 148 1015 992 148 1015 minecraft:air
+fill 1008 148 1015 1017 148 1015 minecraft:air
+setblock 982 148 1015 minecraft:stone_brick_wall
+setblock 993 148 1015 minecraft:stone_brick_wall
+setblock 1007 148 1015 minecraft:stone_brick_wall
+setblock 1018 148 1015 minecraft:stone_brick_wall
+fill 994 148 1015 1006 148 1015 minecraft:stone_bricks
+fill 984 148 1016 990 148 1016 minecraft:air
+setblock 992 148 1016 minecraft:air

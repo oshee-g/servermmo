@@ -1,3 +1,6 @@
+setblock 978 145 1039 minecraft:dark_oak_fence
+setblock 1022 145 1039 minecraft:dark_oak_fence
+setblock 1028 145 1039 minecraft:dark_oak_fence
 setblock 972 145 1040 minecraft:dark_oak_fence
 setblock 978 145 1040 minecraft:dark_oak_fence
 setblock 1022 145 1040 minecraft:dark_oak_fence
@@ -47,10 +50,8 @@ setblock 972 145 1055 minecraft:dark_oak_fence
 setblock 978 145 1055 minecraft:dark_oak_fence
 setblock 1022 145 1055 minecraft:dark_oak_fence
 setblock 1028 145 1055 minecraft:dark_oak_fence
-setblock 972 145 1058 minecraft:dark_oak_fence
-setblock 978 145 1058 minecraft:dark_oak_fence
-setblock 1022 145 1058 minecraft:dark_oak_fence
-setblock 1028 145 1058 minecraft:dark_oak_fence
+fill 972 145 1058 978 145 1058 minecraft:dark_oak_fence
+fill 1022 145 1058 1028 145 1058 minecraft:dark_oak_fence
 setblock 1046 146 983 minecraft:stone_bricks
 setblock 1054 146 983 minecraft:stone_bricks
 setblock 1046 146 989 minecraft:stone_bricks
@@ -253,4 +254,3 @@ fill 966 147 1028 967 147 1028 minecraft:air
 fill 970 147 1028 980 147 1028 minecraft:air
 fill 968 147 1028 969 147 1028 minecraft:bricks
 setblock 965 147 1028 minecraft:stripped_spruce_log
-setblock 981 147 1028 minecraft:stripped_spruce_log

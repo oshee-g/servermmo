@@ -45,7 +45,6 @@ setblock 984 153 972 minecraft:dandelion
 setblock 964 153 972 minecraft:spruce_log
 setblock 979 153 973 minecraft:dandelion
 setblock 983 153 973 minecraft:dandelion
-setblock 986 153 975 minecraft:short_grass
 setblock 987 153 976 minecraft:poppy
 setblock 1017 153 979 minecraft:dandelion
 setblock 962 153 981 minecraft:spruce_fence
@@ -76,7 +75,6 @@ setblock 1018 154 957 minecraft:spruce_log
 setblock 1018 154 959 minecraft:short_grass
 setblock 1018 154 967 minecraft:short_grass
 setblock 1029 154 970 minecraft:spruce_log
-setblock 987 154 972 minecraft:short_grass
 setblock 964 154 972 minecraft:spruce_log
 setblock 1018 154 975 minecraft:short_grass
 setblock 989 154 979 minecraft:moss_carpet
@@ -134,7 +132,7 @@ setblock 1018 157 957 minecraft:spruce_log
 fill 1028 157 967 1030 157 967 minecraft:oak_leaves[persistent=true]
 fill 1027 157 968 1031 157 968 minecraft:oak_leaves[persistent=true]
 fill 1026 157 969 1032 157 969 minecraft:oak_leaves[persistent=true]
-setblock 1016 157 970 minecraft:flowering_azalea
+setblock 1016 157 970 minecraft:flowering_azalea_leaves[persistent=true]
 fill 1026 157 970 1028 157 970 minecraft:oak_leaves[persistent=true]
 fill 1030 157 970 1032 157 970 minecraft:oak_leaves[persistent=true]
 setblock 1029 157 970 minecraft:spruce_log
@@ -160,7 +158,7 @@ fill 963 158 970 965 158 970 minecraft:oak_leaves[persistent=true]
 fill 1026 158 970 1028 158 970 minecraft:oak_leaves[persistent=true]
 fill 1030 158 970 1032 158 970 minecraft:oak_leaves[persistent=true]
 setblock 1029 158 970 minecraft:spruce_log
-setblock 991 158 971 minecraft:flowering_azalea
+setblock 991 158 971 minecraft:flowering_azalea_leaves[persistent=true]
 fill 962 158 971 966 158 971 minecraft:oak_leaves[persistent=true]
 fill 1026 158 971 1032 158 971 minecraft:oak_leaves[persistent=true]
 fill 962 158 972 963 158 972 minecraft:oak_leaves[persistent=true]
@@ -254,3 +252,5 @@ setblock 1018 161 957 minecraft:spruce_log
 fill 1015 161 958 1021 161 958 minecraft:oak_leaves[persistent=true]
 fill 1016 161 959 1020 161 959 minecraft:oak_leaves[persistent=true]
 fill 1017 161 960 1019 161 960 minecraft:oak_leaves[persistent=true]
+fill 963 161 969 965 161 969 minecraft:oak_leaves[persistent=true]
+fill 962 161 970 966 161 970 minecraft:oak_leaves[persistent=true]

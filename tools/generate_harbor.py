@@ -15,6 +15,8 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
+BUILD_VERSION = 2
+DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
     'tavern': (-26, -8, 19, 17, 150),
@@ -259,7 +261,7 @@ class Harbor:
         self.set(x-6,y+1,z-4,'campfire[lit=true]')
         for zz in range(z-5,z+4):
             self.set(x+4,y+1,zz,'barrel[facing=west]')
-            self.set(x+4,y+2,zz,'spruce_slab')
+            self.set(x+4,y+2,zz,'spruce_slab[type=top]')
         self.box(x+5,y+1,z-6,x+7,y+3,z-6,'bookshelf')
         for tx,tz in ((x-3,z+3),(x+1,z+3),(x-3,z-1),(x+1,z-1)):
             self.set(tx,y+1,tz,'spruce_fence'); self.set(tx,y+2,tz,'spruce_pressure_plate')
@@ -291,6 +293,11 @@ class Harbor:
         self.box(x-3,y+1,z-1,x+3,y+1,z,'cartography_table')
         for xx in (-5,5):
             for zz in (-1,3): self.set(x+xx,y+1,z+zz,'spruce_stairs[facing=north]')
+        for xx in (x-3,x+3): self.set(xx,y+2,z,'lantern')
+        # Lighting the loft without hanging NBT entities or unsupported fixtures.
+        tx,tz,_,_,ty=SITES['tavern']
+        for xx in (tx-5,tx-1,tx+3):
+            self.set(xx,ty+8,tz-4,'lantern')
         # Warehouse inventory leaves a 3-wide center aisle.
         x,z,_,_,y=SITES['store']
         for xx in range(x-6,x+7):
@@ -317,6 +324,10 @@ class Harbor:
             for zz in range(39,59):
                 for xx in (cx-3,cx+3):
                     if zz not in (42,43,50,51,56,57): self.set(xx,145,zz,'dark_oak_fence')
+            for xx in range(cx-2,cx+3): self.set(xx,145,58,'dark_oak_fence')
+        # Quay safety rail, leaving both loading mouths open.
+        for xx in range(-42,43):
+            if not (22<=abs(xx)<=28): self.set(xx,145,38,'dark_oak_fence')
         # One moored sky-skiff: curved hull, walking deck, mast and furled sail.
         for zz in range(43,59):
             half=min(3,1+(zz-43)//2,1+(58-zz)//2)
@@ -342,6 +353,8 @@ class Harbor:
         for xx in (46,54):
             for zz in (-17,-11): self.column(xx,zz,144,154,'stone_bricks')
         self.box(54,155,-17,54,155,-11,'stone_bricks')
+        # Closed end until a real neighboring island/bridge exists.
+        for zz in range(-16,-11): self.set(57,151,zz,'stone_brick_wall')
         # Walkable lateral access from workshop forecourt to gate.
         for xx in range(33,45):
             for zz in range(-15,-12):
@@ -361,7 +374,16 @@ class Harbor:
         # Internal supported stair spiral is intentionally replaced by a usable ladder shaft.
         self.column(cx,cz+2,y+2,y+12,'ladder[facing=north]')
         self.box(cx+1,y+1,cz+3,cx+2,y+3,cz+4,'air')
-        self.box(cx,y+10,cz+2,cx,y+10,cz+2,'air')
+        self.box(cx+1,y,cz+3,cx+2,y,cz+4,'stone_bricks')
+        self.set(cx,y+10,cz+2,'ladder[facing=north]')
+        # A two-wide stair approach reaches the raised door; formerly a 4-block ledge.
+        for i in range(7):
+            zz=-25-i; top=153+i//2
+            for xx in (-14,-13):
+                self.column(xx,zz,self.heights[xx,zz],top-1,'stone_bricks')
+                self.set(xx,top,zz,'stone_brick_stairs[facing=north]')
+                self.box(xx,top+1,zz,xx,top+3,zz,'air')
+        # An interior half-step provides headroom between the door and ladder shaft.
         for yy in range(y+11,y+14):
             for xx in (cx-3,cx+3):
                 for zz in range(cz-1,cz+2): self.set(xx,yy,zz,'glass_pane')
@@ -419,7 +441,7 @@ class Harbor:
             if x%2: self.set(x,146,z,'barrel')
         for x,z in ((-38,0),(39,-8),(-9,-29),(16,-30)):
             y=self.heights[x,z]
-            self.set(x,y+1,z,'composter[level=8]'); self.set(x,y+2,z,'flowering_azalea')
+            self.set(x,y+1,z,'composter[level=8]'); self.set(x,y+2,z,'flowering_azalea_leaves[persistent=true]')
         # Groundcover restricted to open terrain, with no building or road overwrites.
         for (x,z),y in sorted(self.heights.items()):
             if (x,z) in STREETS or radius(x,z)>.94: continue
@@ -478,18 +500,97 @@ def batches(commands):
     if batch: yield batch
 
 
+def base(block):
+    return block.split('[',1)[0]
+
+
+def full_cube(block):
+    """Full cubes from this prototype's palette (not a global Minecraft registry)."""
+    name=base(block)
+    return (name.endswith(('_planks','_log','_wood','_wool','_terracotta')) or name in {
+        'stone','stone_bricks','mossy_stone_bricks','mossy_cobblestone','andesite',
+        'polished_andesite','tuff','dirt','grass_block','bricks','mud_bricks','calcite',
+        'chiseled_stone_bricks','copper_block','polished_deepslate','smooth_stone',
+        'barrel','blast_furnace','furnace','smoker','bookshelf','crafting_table',
+        'smithing_table','cartography_table'})
+
+
+def full_top(block):
+    name=base(block)
+    if name.endswith('_slab'): return 'type=top' in block or 'type=double' in block
+    if name.endswith('_stairs'): return 'half=top' in block
+    return full_cube(block)
+
+
+def support_problem(world,pos,block):
+    x,y,z=pos; name=base(block); below=world.get((x,y-1,z),'air')
+    if name=='ladder':
+        dx,dz=next(((dx,dz) for face,dx,dz in (('north',0,1),('south',0,-1),('east',-1,0),('west',1,0))
+                    if f'facing={face}' in block),(0,1))
+        if not full_cube(world.get((x+dx,y,z+dz),'air')): return f'ladder backing {pos}'
+    if name in {'short_grass','dandelion','poppy','flowering_azalea'}:
+        if base(below) not in {'grass_block','dirt','coarse_dirt','podzol','rooted_dirt','moss_block','clay'}:
+            return f'plant substrate {pos}: {block} on {below}'
+    need_floor={'lantern','campfire','potted_fern','short_grass','dandelion','poppy',
+                'moss_carpet','spruce_pressure_plate','lightning_rod','grindstone',
+                'sand','gravel','anvil'}
+    if name in need_floor or name.endswith('concrete_powder'):
+        # Fence centers support the standing lanterns and pressure-plate tables used here.
+        center=name in {'lantern','spruce_pressure_plate'} and base(below).endswith(('_fence','_wall'))
+        if not (full_top(below) or center): return f'floor support {pos}: {block} on {below}'
+    return None
+
+
+PASSABLE={'air','short_grass','poppy','dandelion','moss_carpet','ladder','spruce_pressure_plate','lightning_rod'}
+LANDMARKS={
+    'tavern':(-26,151,-1), 'kitchen':(-39,151,0), 'smith':(26,151,0),
+    'guild':(3,157,-28), 'warehouse':(-27,145,32), 'loft':(-20,157,-14),
+    'west_pier':(-25,145,57), 'east_pier':(25,145,57), 'gate':(54,151,-14),
+    'skiff':(34,144,51), 'plaza':(6,151,0), 'balcony':(-26,157,3),
+    'watchtower':(-15,167,-36),
+}
+
+
+def reachable_feet(h):
+    """Approximate two-block clearance with stairs and climbable ladders."""
+    world=h.world
+    def free(x,y,z): return base(world.get((x,y,z),'air')) in PASSABLE
+    def ladder(x,y,z): return base(world.get((x,y,z),'air'))=='ladder'
+    def clear(p):
+        x,y,z=p
+        return free(x,y,z) and free(x,y+1,z)
+    def floor(x,y,z):
+        b=base(world.get((x,y-1,z),'air'))
+        return b not in PASSABLE and not b.endswith(('_fence','_wall')) and b not in {'lantern','potted_fern','campfire'}
+    start=(0,145,36)
+    if not (clear(start) and floor(*start)): return set()
+    seen={start}; queue=deque([start])
+    while queue:
+        x,y,z=queue.popleft()
+        climbing=ladder(x,y,z) or ladder(x,y+1,z)
+        candidates=[]
+        for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+            for dy in (-1,0,1):
+                p=x+dx,y+dy,z+dz
+                if dy==1 and not free(x,y+2,z): continue
+                if floor(*p) or ladder(*p) or ladder(p[0],p[1]+1,p[2]): candidates.append(p)
+        if climbing:
+            for dy in (-1,1):
+                p=x,y+dy,z
+                if floor(*p) or ladder(*p) or ladder(p[0],p[1]+1,p[2]): candidates.append(p)
+        for p in candidates:
+            if p not in seen and clear(p): seen.add(p); queue.append(p)
+    return seen
+
+
 def validate(h):
     problems=[]
     xmin,xmax,ymin,ymax,zmin,zmax=BOUNDS
     solid={p:b for p,b in h.world.items() if b!='air'}
     for (x,y,z),b in solid.items():
         if not (xmin<=x<=xmax and ymin<=y<=ymax and zmin<=z<=zmax): problems.append(f'out of bounds {(x,y,z)}')
-        base=b.split('[')[0]
-        if base in ('sand','gravel','anvil') or base.endswith('concrete_powder'):
-            if (x,y-1,z) not in solid: problems.append(f'gravity support {(x,y,z)} {b}')
-        if base in ('lantern','campfire','potted_fern','short_grass','dandelion','poppy','moss_carpet','spruce_pressure_plate','lightning_rod'):
-            if (x,y-1,z) not in solid: problems.append(f'floor support {(x,y,z)} {b}')
-        if base=='ladder' and (x,y,z+1) not in solid: problems.append(f'ladder backing {(x,y,z)}')
+        problem=support_problem(h.world,(x,y,z),b)
+        if problem: problems.append(problem)
     # Whole solid geometry must be connected to the continuous rock mass, not detached islands.
     seen=set(); start=next(iter(solid)); queue=deque([start]); seen.add(start)
     while queue:
@@ -498,6 +599,9 @@ def validate(h):
             if p in solid and p not in seen: seen.add(p); queue.append(p)
     detached=set(solid)-seen
     if detached: problems.append(f'{len(detached)} disconnected voxels; examples: {sorted(detached)[:10]}')
+    reachable=reachable_feet(h)
+    for name,pos in LANDMARKS.items():
+        if pos not in reachable: problems.append(f'unreachable landmark {name} {pos}')
     return problems
 
 
@@ -508,34 +612,69 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor prototype — one handcrafted port / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.2 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
     for tag in ('load','tick'): (tags/f'{tag}.json').write_text(json.dumps({'values':[f'harbor:{tag}']})+'\n')
     def tell(text): return 'tellraw @a '+json.dumps({'text':'[Порт] '+text,'color':'gold'},ensure_ascii=False)
-    write('load',['scoreboard objectives add harbor_job dummy',tell('Прототип загружен. Сам не строится. /function harbor:start')])
-    # A working marker stays present through pause; reload does not reset any state.
+    write('load',['scoreboard objectives add harbor_job dummy',
+                  'scoreboard players add #active harbor_job 0',
+                  'scoreboard players add #running harbor_job 0',
+                  'scoreboard players add #done harbor_job 0',
+                  'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
+                  'scoreboard players add #total harbor_job 0',
+                  f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
+                  tell('Порт 0.2 загружен. Сам не строится. /function harbor:start')])
+    write('incompatible',['scoreboard players set #running harbor_job 0',
+                          tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 run function harbor:begin',
                    'execute if score #active harbor_job matches 1 if score #running harbor_job matches 0 run function harbor:resume'])
     xmin,xmax,ymin,ymax,zmin,zmax=BOUNDS; ox,oz=ORIGIN
     chunks=[(x*16,z*16) for x in range((xmin+ox)//16,(xmax+ox)//16+1) for z in range((zmin+oz)//16,(zmax+oz)//16+1)]
-    acquire=[]; release=[]
+    acquire=[]; release=[]; ready=['scoreboard players set #ready harbor_job 1']
     for i,(x,z) in enumerate(chunks):
-        acquire.extend([f'execute store success score #chunk{i} harbor_job run forceload query {x} {z}',f'forceload add {x} {z}'])
-        release.append(f'execute if score #chunk{i} harbor_job matches 0 run forceload remove {x} {z}')
-    write('acquire',acquire); write('release',release)
-    write('begin',['function harbor:acquire','scoreboard players set #active harbor_job 1',
-                   'scoreboard players set #running harbor_job 1','scoreboard players set #idx harbor_job 0',
-                   'scoreboard players set #clock harbor_job -40',tell('Начало. Рабочая область X=932..1068, Z=942..1066, Y=92..188 будет ЗАМЕНЕНА.')])
-    write('pause',['scoreboard players set #running harbor_job 0',tell('Пауза. Чанки остаются загружены. /function harbor:resume')])
-    write('resume',['execute if score #active harbor_job matches 1 run scoreboard players set #running harbor_job 1'])
+        acquire.extend([f'scoreboard players set #owned{i} harbor_job 0',
+                        f'execute store success score #chunk{i} harbor_job run forceload query {x} {z}',
+                        f'execute if score #chunk{i} harbor_job matches 0 store success score #owned{i} harbor_job run forceload add {x} {z}',
+                        f'execute if score #chunk{i} harbor_job matches 0 unless score #owned{i} harbor_job matches 1 run scoreboard players set #tickets harbor_job 0'])
+        release.extend([f'execute if score #build_version harbor_job matches {BUILD_VERSION} if score #owned{i} harbor_job matches 1 run forceload remove {x} {z}',
+                        # Version 0.1 did not record owned markers; preserve its old query result.
+                        f'execute unless score #build_version harbor_job matches {BUILD_VERSION} if score #chunk{i} harbor_job matches 0 run forceload remove {x} {z}'])
+        ready.append(f'execute unless loaded {x} 144 {z} run scoreboard players set #ready harbor_job 0')
+    # Acquiring a ticket is not proof that a chunk is ready for block commands.
+    write('acquire',['execute in minecraft:overworld run '+line for line in acquire])
+    write('release',['execute in minecraft:overworld run '+line for line in release])
+    write('check_ready',['execute in minecraft:overworld run '+line for line in ready])
+    begin=['scoreboard players set #active harbor_job 1','scoreboard players set #running harbor_job 0',
+           f'scoreboard players set #build_version harbor_job {BUILD_VERSION}',
+           'scoreboard players set #idx harbor_job 0','scoreboard players set #phase harbor_job 0',
+           'scoreboard players set #done harbor_job 0','scoreboard players set #wait harbor_job 0',
+           'scoreboard players set #clock harbor_job -40','scoreboard players set #tickets harbor_job 1']
+    write('armed',['scoreboard players set #running harbor_job 1',
+                   tell('Жду готовности чанков. Область X=932..1068, Z=942..1066, Y=92..188 будет ЗАМЕНЕНА.')])
+    write('failed',['function harbor:release','scoreboard players set #active harbor_job 0',
+                    'scoreboard players set #running harbor_job 0',
+                    tell('Не удалось принудительно загрузить все чанки. Стройка НЕ началась. Проверь лимит forceload; повтори /function harbor:start.')])
+    write('pause',['execute if score #active harbor_job matches 1 run scoreboard players set #running harbor_job 0',
+                   tell('Пауза. Добавленные чанки остаются загружены до завершения или /function harbor:cancel.')])
+    write('resume',[f'execute if score #active harbor_job matches 1 if score #build_version harbor_job matches {BUILD_VERSION} run function harbor:continue',
+                    f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible'])
+    write('continue',['scoreboard players set #wait harbor_job 0','scoreboard players set #clock harbor_job 0',
+                      'scoreboard players set #running harbor_job 1',tell('Продолжаю с проверкой чанков.')])
     write('cancel',['execute if score #active harbor_job matches 1 run function harbor:abort'])
     write('abort',['scoreboard players set #running harbor_job 0','function harbor:release',
-                    'scoreboard players set #active harbor_job 0',tell('Отменено. Изменённые блоки не восстановлены.')])
+                    'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 0',
+                    tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
-                    'scoreboard players set #active harbor_job 0',tell('Прототип готов. /function harbor:visit')])
-    write('visit',['execute in minecraft:overworld run tp @s 1006 152 1000'])
+                    'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
+                    tell('Порт 0.2 готов. /function harbor:visit')])
+    write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
+                   'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
+    status={'text':'[Порт] ','color':'gold','extra':[]}
+    for label,score in (('активно: ','#active'),(' | работает: ','#running'),(' | этап: ','#phase'),(' | порция: ','#idx'),(' / ','#total'),(' | готово: ','#done')):
+        status['extra'].extend([{'text':label},{'score':{'name':score,'objective':'harbor_job'}}])
+    write('status',['tellraw @s '+json.dumps(status,ensure_ascii=False)])
     clear=[]
     for x in range(xmin,xmax+1):
         for y in range(ymin,ymax+1,40):
@@ -546,29 +685,47 @@ def write_pack(h):
         prev=h.snapshots[stage-1]
         changes={p:b for p,b in h.snapshots[stage].items() if prev.get(p)!=b}
         phases.append((label,commands_for(changes)))
-    dispatch=[]; index=0; counts=[]
-    for label,commands in phases:
+    leaves=[]; index=0; counts=[]
+    for stage,(label,commands) in enumerate(phases,1):
         phase_batches=list(batches(commands)); counts.append(len(phase_batches))
         for j,lines in enumerate(phase_batches):
-            if j==0: lines=[tell(label)]+lines
+            if j==0: lines=[f'scoreboard players set #phase harbor_job {stage}',tell(label)]+lines
             write(f'build/b{index:04}',lines)
-            dispatch.append(f'execute if score #idx harbor_job matches {index} in minecraft:overworld run function harbor:build/b{index:04}')
+            leaves.append(f'execute if score #idx harbor_job matches {index} in minecraft:overworld run function harbor:build/b{index:04}')
             index+=1
-    # Increment is outside batch functions: exactly one batch per dispatch, never a cascade.
+    # Paged dispatch: ~50 score predicates instead of checking all 528 every time.
+    dispatch=[]
+    for stale in (fn/'dispatch').glob('p*.mcfunction'): stale.unlink()
+    for i in range(0,index,DISPATCH_PAGE):
+        name=f'dispatch/p{i//DISPATCH_PAGE:03}'
+        write(name,leaves[i:i+DISPATCH_PAGE])
+        dispatch.append(f'execute if score #idx harbor_job matches {i}..{min(index-1,i+DISPATCH_PAGE-1)} run function harbor:{name}')
+    # Increment happens only after dispatch returns: no index cascade through the pages.
     dispatch+=['scoreboard players add #idx harbor_job 1',f'execute if score #idx harbor_job matches {index}.. run function harbor:finish']
     write('step',dispatch)
-    write('tick',['execute if score #running harbor_job matches 1 run scoreboard players add #clock harbor_job 1',
-                  'execute if score #running harbor_job matches 1 if score #clock harbor_job matches 4.. run function harbor:advance'])
-    write('advance',['scoreboard players set #clock harbor_job 0','execute in minecraft:overworld run function harbor:step'])
-    # acquire/release must always act in the same dimension, even from Nether/console.
-    write('acquire',['execute in minecraft:overworld run '+line for line in acquire])
-    write('release',['execute in minecraft:overworld run '+line for line in release])
+    write('begin',begin+[f'scoreboard players set #total harbor_job {index}','function harbor:acquire',
+                        'execute if score #tickets harbor_job matches 1 run function harbor:armed',
+                        'execute if score #tickets harbor_job matches 0 run function harbor:failed'])
+    write('tick',[f'execute if score #active harbor_job matches 1 if score #build_version harbor_job matches {BUILD_VERSION} if score #running harbor_job matches 1 run scoreboard players add #clock harbor_job 1',
+                  f'execute if score #active harbor_job matches 1 if score #build_version harbor_job matches {BUILD_VERSION} if score #running harbor_job matches 1 if score #clock harbor_job matches 4.. run function harbor:advance'])
+    write('advance',['scoreboard players set #clock harbor_job 0','function harbor:check_ready',
+                     'execute if score #ready harbor_job matches 0 run function harbor:wait',
+                     'execute if score #ready harbor_job matches 1 run scoreboard players set #wait harbor_job 0',
+                     'execute if score #ready harbor_job matches 1 in minecraft:overworld run function harbor:step'])
+    write('wait',['scoreboard players add #wait harbor_job 4',
+                  'execute if score #wait harbor_job matches 200.. run function harbor:timeout'])
+    write('timeout',['scoreboard players set #running harbor_job 0',
+                     tell('Чанки не готовы за 10 секунд ожидания. Пауза, прогресс сохранён. /function harbor:resume или /function harbor:cancel.')])
     archive=ROOT/'harbor_prototype.zip'
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(PACK.rglob('*')):
-            if p.is_file(): z.write(p,p.relative_to(PACK))
-    return {'solid_blocks':sum(b!='air' for b in h.world.values()),'batches':counts,
-            'min_seconds_at_20tps':round(index*4/20),'functions':len(list(fn.rglob('*.mcfunction'))),
+            if p.is_file():
+                info=zipfile.ZipInfo(str(p.relative_to(PACK)), date_time=(2026,12,1,0,0,0))
+                info.compress_type=zipfile.ZIP_DEFLATED
+                info.external_attr=0o644 << 16
+                z.writestr(info,p.read_bytes())
+    return {'build_version':BUILD_VERSION, 'walkable_landmarks':len(LANDMARKS), 'solid_blocks':sum(b!='air' for b in h.world.values()),'batches':counts,
+            'min_seconds_at_20tps':math.ceil(index*4/20)+2,'functions':len(list(fn.rglob('*.mcfunction'))),
             'zip_bytes':archive.stat().st_size}
 
 

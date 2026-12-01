@@ -1,0 +1,16 @@
+execute if score #idx harbor_job matches 512 in minecraft:overworld run function harbor:build/b0512
+execute if score #idx harbor_job matches 513 in minecraft:overworld run function harbor:build/b0513
+execute if score #idx harbor_job matches 514 in minecraft:overworld run function harbor:build/b0514
+execute if score #idx harbor_job matches 515 in minecraft:overworld run function harbor:build/b0515
+execute if score #idx harbor_job matches 516 in minecraft:overworld run function harbor:build/b0516
+execute if score #idx harbor_job matches 517 in minecraft:overworld run function harbor:build/b0517
+execute if score #idx harbor_job matches 518 in minecraft:overworld run function harbor:build/b0518
+execute if score #idx harbor_job matches 519 in minecraft:overworld run function harbor:build/b0519
+execute if score #idx harbor_job matches 520 in minecraft:overworld run function harbor:build/b0520
+execute if score #idx harbor_job matches 521 in minecraft:overworld run function harbor:build/b0521
+execute if score #idx harbor_job matches 522 in minecraft:overworld run function harbor:build/b0522
+execute if score #idx harbor_job matches 523 in minecraft:overworld run function harbor:build/b0523
+execute if score #idx harbor_job matches 524 in minecraft:overworld run function harbor:build/b0524
+execute if score #idx harbor_job matches 525 in minecraft:overworld run function harbor:build/b0525
+execute if score #idx harbor_job matches 526 in minecraft:overworld run function harbor:build/b0526
+execute if score #idx harbor_job matches 527 in minecraft:overworld run function harbor:build/b0527

@@ -1,3 +1,4 @@
+setblock 981 147 1028 minecraft:stripped_spruce_log
 fill 966 147 1029 980 147 1029 minecraft:air
 setblock 965 147 1029 minecraft:stripped_oak_wood
 setblock 981 147 1029 minecraft:stripped_oak_wood
@@ -253,4 +254,3 @@ fill 968 149 1028 969 149 1028 minecraft:bricks
 setblock 965 149 1028 minecraft:spruce_log[axis=z]
 setblock 981 149 1028 minecraft:spruce_log[axis=z]
 fill 966 149 1029 980 149 1029 minecraft:air
-setblock 965 149 1029 minecraft:spruce_log[axis=z]

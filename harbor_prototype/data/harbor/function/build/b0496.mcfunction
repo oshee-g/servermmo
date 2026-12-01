@@ -1,3 +1,4 @@
+scoreboard players set #phase harbor_job 2
 tellraw @a {"text": "[Порт] 2/3: улицы, здания, интерьеры и причалы", "color": "gold"}
 setblock 958 132 1037 minecraft:stripped_dark_oak_log
 setblock 965 132 1037 minecraft:stripped_dark_oak_log

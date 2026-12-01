@@ -1,3 +1,4 @@
+setblock 965 149 1029 minecraft:spruce_log[axis=z]
 setblock 981 149 1029 minecraft:spruce_log[axis=z]
 fill 966 149 1030 980 149 1030 minecraft:air
 setblock 965 149 1030 minecraft:spruce_log[axis=z]
@@ -253,4 +254,3 @@ setblock 978 150 1003 minecraft:stone_bricks
 fill 980 150 1003 981 150 1003 minecraft:stone_bricks
 setblock 983 150 1003 minecraft:stone_bricks
 fill 989 150 1003 994 150 1003 minecraft:stone_bricks
-setblock 996 150 1003 minecraft:stone_bricks

@@ -19,7 +19,7 @@ COLORS={
     'stripped_oak_wood':'#b59b6d','glass_pane':'#91b5ae','bricks':'#b77961',
     'brick_slab':'#b77961','lantern':'#ffcc77','campfire':'#efac5f','copper_block':'#ba7e59',
     'cyan_wool':'#468e9b','orange_wool':'#ce9452','white_wool':'#ece9d9','red_wool':'#b3564d',
-    'oak_leaves':'#58805a','flowering_azalea':'#779d69','barrel':'#987549','bookshelf':'#9e9362',
+    'oak_leaves':'#58805a','flowering_azalea':'#779d69','flowering_azalea_leaves':'#779d69','barrel':'#987549','bookshelf':'#9e9362',
     'polished_deepslate':'#4d5962','iron_chain':'#7e9299','anvil':'#4d5962',
     'short_grass':'#6e9153','poppy':'#c47b62','dandelion':'#e4c86e','moss_carpet':'#719455',
 }
@@ -97,7 +97,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 01',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 02',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155

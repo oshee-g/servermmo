@@ -250,7 +250,7 @@ setblock 981 145 1034 minecraft:spruce_log[axis=z]
 setblock 1012 145 1035 minecraft:stripped_spruce_log
 setblock 971 145 1036 minecraft:spruce_fence
 setblock 974 145 1036 minecraft:spruce_fence
+fill 958 145 1038 971 145 1038 minecraft:dark_oak_fence
+fill 979 145 1038 1021 145 1038 minecraft:dark_oak_fence
+fill 1029 145 1038 1042 145 1038 minecraft:dark_oak_fence
 setblock 972 145 1039 minecraft:dark_oak_fence
-setblock 978 145 1039 minecraft:dark_oak_fence
-setblock 1022 145 1039 minecraft:dark_oak_fence
-setblock 1028 145 1039 minecraft:dark_oak_fence

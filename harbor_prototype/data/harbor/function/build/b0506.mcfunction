@@ -1,3 +1,9 @@
+setblock 957 151 996 minecraft:air
+fill 964 151 996 965 151 996 minecraft:air
+fill 967 151 996 982 151 996 minecraft:air
+fill 1019 151 996 1030 151 996 minecraft:air
+fill 1032 151 996 1038 151 996 minecraft:air
+fill 1040 151 996 1043 151 996 minecraft:air
 fill 1002 151 996 1003 151 996 minecraft:andesite
 setblock 1039 151 996 minecraft:anvil[facing=east]
 fill 958 151 996 963 151 996 minecraft:barrel
@@ -175,6 +181,13 @@ setblock 989 152 966 minecraft:stone_bricks
 setblock 981 152 967 minecraft:stone_bricks
 setblock 989 152 967 minecraft:stone_bricks
 fill 981 152 968 989 152 968 minecraft:stone_bricks
+setblock 986 152 969 minecraft:stone_bricks
+setblock 986 152 970 minecraft:stone_bricks
+setblock 986 152 971 minecraft:stone_bricks
+setblock 986 152 972 minecraft:stone_bricks
+setblock 986 152 973 minecraft:stone_bricks
+setblock 986 152 974 minecraft:stone_bricks
+setblock 986 152 975 minecraft:stone_bricks
 setblock 1046 152 983 minecraft:stone_bricks
 setblock 1054 152 983 minecraft:stone_bricks
 setblock 967 152 984 minecraft:spruce_slab[type=top]
@@ -222,8 +235,8 @@ setblock 1002 152 987 minecraft:andesite
 fill 968 152 987 969 152 987 minecraft:bricks
 setblock 1003 152 987 minecraft:mossy_stone_bricks
 fill 980 152 987 981 152 987 minecraft:spruce_planks
-setblock 978 152 987 minecraft:spruce_slab
 setblock 965 152 987 minecraft:spruce_slab[type=top]
+setblock 978 152 987 minecraft:spruce_slab[type=top]
 setblock 983 152 987 minecraft:spruce_slab[type=top]
 setblock 1001 152 987 minecraft:stone
 fill 998 152 987 999 152 987 minecraft:stone_bricks
@@ -241,16 +254,3 @@ setblock 1021 152 988 minecraft:mud_bricks
 setblock 1023 152 988 minecraft:mud_bricks
 setblock 1025 152 988 minecraft:mud_bricks
 setblock 1027 152 988 minecraft:mud_bricks
-setblock 1029 152 988 minecraft:mud_bricks
-setblock 1031 152 988 minecraft:mud_bricks
-setblock 1033 152 988 minecraft:mud_bricks
-fill 980 152 988 981 152 988 minecraft:spruce_planks
-setblock 978 152 988 minecraft:spruce_slab
-setblock 1020 152 988 minecraft:spruce_slab[type=top]
-setblock 1024 152 988 minecraft:spruce_slab[type=top]
-setblock 1028 152 988 minecraft:spruce_slab[type=top]
-setblock 1032 152 988 minecraft:spruce_slab[type=top]
-setblock 998 152 988 minecraft:stone
-setblock 1000 152 988 minecraft:stone_bricks
-fill 1002 152 988 1003 152 988 minecraft:stone_bricks
-setblock 965 152 988 minecraft:stripped_spruce_log

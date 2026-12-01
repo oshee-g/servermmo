@@ -148,7 +148,7 @@ setblock 1025 151 983 minecraft:short_grass
 setblock 1040 151 983 minecraft:short_grass
 setblock 993 151 983 minecraft:spruce_fence
 setblock 955 151 991 minecraft:spruce_log
-setblock 1039 151 992 minecraft:flowering_azalea
+setblock 1039 151 992 minecraft:flowering_azalea_leaves[persistent=true]
 setblock 990 151 993 minecraft:spruce_stairs[facing=east]
 setblock 1010 151 993 minecraft:spruce_stairs[facing=west]
 setblock 990 151 994 minecraft:spruce_stairs[facing=east]
@@ -239,7 +239,7 @@ setblock 993 152 983 minecraft:spruce_fence
 setblock 955 152 991 minecraft:spruce_log
 fill 999 152 999 1001 152 999 minecraft:chiseled_stone_bricks
 fill 999 152 1000 1001 152 1000 minecraft:chiseled_stone_bricks
-setblock 962 152 1000 minecraft:flowering_azalea
+setblock 962 152 1000 minecraft:flowering_azalea_leaves[persistent=true]
 fill 999 152 1001 1001 152 1001 minecraft:chiseled_stone_bricks
 setblock 1038 152 1004 minecraft:spruce_fence
 fill 1039 152 1009 1041 152 1009 minecraft:oak_leaves[persistent=true]

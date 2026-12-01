@@ -1,13 +1,15 @@
 {
   "checks": "static only; no Minecraft runtime test",
   "issues": [],
-  "solid_blocks": 263493,
+  "build_version": 2,
+  "walkable_landmarks": 13,
+  "solid_blocks": 263609,
   "batches": [
     496,
     27,
     5
   ],
-  "min_seconds_at_20tps": 106,
-  "functions": 542,
-  "zip_bytes": 300390
+  "min_seconds_at_20tps": 108,
+  "functions": 567,
+  "zip_bytes": 310581
 }

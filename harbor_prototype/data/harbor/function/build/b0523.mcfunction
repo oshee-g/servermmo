@@ -1,3 +1,4 @@
+scoreboard players set #phase harbor_job 3
 tellraw @a {"text": "[Порт] 3/3: рынок, освещение и озеленение", "color": "gold"}
 setblock 1040 143 1011 minecraft:spruce_log
 setblock 1039 143 1012 minecraft:spruce_log

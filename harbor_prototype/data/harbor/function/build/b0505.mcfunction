@@ -1,3 +1,4 @@
+setblock 982 150 1026 minecraft:spruce_stairs[facing=west]
 fill 968 150 1027 969 150 1027 minecraft:bricks
 setblock 965 150 1027 minecraft:spruce_planks
 setblock 981 150 1027 minecraft:spruce_planks
@@ -64,16 +65,19 @@ setblock 1054 151 983 minecraft:stone_bricks
 fill 966 151 984 982 151 984 minecraft:spruce_log[axis=x]
 setblock 965 151 984 minecraft:spruce_log[axis=z]
 setblock 983 151 984 minecraft:spruce_log[axis=z]
+setblock 1057 151 984 minecraft:stone_brick_wall
 fill 966 151 985 982 151 985 minecraft:air
 fill 1033 151 985 1044 151 985 minecraft:air
 setblock 965 151 985 minecraft:spruce_log[axis=z]
 setblock 983 151 985 minecraft:spruce_log[axis=z]
+setblock 1057 151 985 minecraft:stone_brick_wall
 fill 966 151 986 978 151 986 minecraft:air
 setblock 982 151 986 minecraft:air
 fill 1033 151 986 1044 151 986 minecraft:air
 fill 979 151 986 981 151 986 minecraft:bookshelf
 setblock 965 151 986 minecraft:spruce_log[axis=z]
 setblock 983 151 986 minecraft:spruce_log[axis=z]
+setblock 1057 151 986 minecraft:stone_brick_wall
 fill 966 151 987 967 151 987 minecraft:air
 fill 970 151 987 977 151 987 minecraft:air
 setblock 979 151 987 minecraft:air
@@ -84,6 +88,7 @@ fill 968 151 987 969 151 987 minecraft:bricks
 setblock 965 151 987 minecraft:spruce_log[axis=z]
 setblock 983 151 987 minecraft:spruce_log[axis=z]
 fill 980 151 987 981 151 987 minecraft:spruce_planks
+setblock 1057 151 987 minecraft:stone_brick_wall
 fill 966 151 988 967 151 988 minecraft:air
 fill 970 151 988 977 151 988 minecraft:air
 setblock 979 151 988 minecraft:air
@@ -97,6 +102,7 @@ setblock 983 151 988 minecraft:spruce_log[axis=z]
 setblock 1018 151 988 minecraft:spruce_log[axis=z]
 setblock 1034 151 988 minecraft:spruce_log[axis=z]
 fill 980 151 988 981 151 988 minecraft:spruce_planks
+setblock 1057 151 988 minecraft:stone_brick_wall
 fill 966 151 989 967 151 989 minecraft:air
 fill 970 151 989 977 151 989 minecraft:air
 setblock 979 151 989 minecraft:air
@@ -248,9 +254,3 @@ setblock 1000 151 995 minecraft:stone
 setblock 999 151 995 minecraft:stone_bricks
 setblock 1001 151 995 minecraft:stone_bricks
 fill 1003 151 995 1004 151 995 minecraft:stone_bricks
-setblock 957 151 996 minecraft:air
-fill 964 151 996 965 151 996 minecraft:air
-fill 967 151 996 982 151 996 minecraft:air
-fill 1019 151 996 1030 151 996 minecraft:air
-fill 1032 151 996 1038 151 996 minecraft:air
-fill 1040 151 996 1043 151 996 minecraft:air

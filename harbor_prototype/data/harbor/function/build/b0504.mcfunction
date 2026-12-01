@@ -1,3 +1,4 @@
+setblock 996 150 1003 minecraft:stone_bricks
 setblock 1004 150 1003 minecraft:stone_bricks
 fill 1006 150 1003 1011 150 1003 minecraft:stone_bricks
 fill 1015 150 1003 1016 150 1003 minecraft:stone_bricks
@@ -253,4 +254,3 @@ setblock 982 150 1025 minecraft:spruce_stairs[facing=west]
 setblock 965 150 1026 minecraft:spruce_planks
 setblock 981 150 1026 minecraft:spruce_planks
 setblock 964 150 1026 minecraft:spruce_stairs[facing=east]
-setblock 982 150 1026 minecraft:spruce_stairs[facing=west]

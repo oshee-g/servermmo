@@ -1,1 +1,2 @@
-execute if score #active harbor_job matches 1 run scoreboard players set #running harbor_job 1
+execute if score #active harbor_job matches 1 if score #build_version harbor_job matches 2 run function harbor:continue
+execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches 2 run function harbor:incompatible

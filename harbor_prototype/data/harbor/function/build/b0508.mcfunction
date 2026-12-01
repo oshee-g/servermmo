@@ -1,3 +1,16 @@
+setblock 968 152 1029 minecraft:spruce_stairs[facing=east]
+setblock 978 152 1029 minecraft:spruce_stairs[facing=west]
+setblock 969 152 1030 minecraft:spruce_planks
+setblock 977 152 1030 minecraft:spruce_planks
+setblock 968 152 1030 minecraft:spruce_stairs[facing=east]
+setblock 978 152 1030 minecraft:spruce_stairs[facing=west]
+setblock 969 152 1031 minecraft:spruce_planks
+setblock 977 152 1031 minecraft:spruce_planks
+setblock 968 152 1031 minecraft:spruce_stairs[facing=east]
+setblock 978 152 1031 minecraft:spruce_stairs[facing=west]
+setblock 969 152 1032 minecraft:spruce_planks
+setblock 977 152 1032 minecraft:spruce_planks
+setblock 968 152 1032 minecraft:spruce_stairs[facing=east]
 setblock 978 152 1032 minecraft:spruce_stairs[facing=west]
 setblock 969 152 1033 minecraft:spruce_planks
 setblock 977 152 1033 minecraft:spruce_planks
@@ -31,6 +44,13 @@ setblock 989 153 966 minecraft:stone_bricks
 setblock 981 153 967 minecraft:stone_bricks
 setblock 989 153 967 minecraft:stone_bricks
 fill 981 153 968 989 153 968 minecraft:stone_bricks
+fill 986 153 969 987 153 969 minecraft:stone_bricks
+fill 986 153 970 987 153 970 minecraft:stone_bricks
+fill 986 153 971 987 153 971 minecraft:stone_bricks
+fill 986 153 972 987 153 972 minecraft:stone_bricks
+fill 986 153 973 987 153 973 minecraft:stone_bricks
+fill 986 153 974 987 153 974 minecraft:stone_brick_stairs[facing=north]
+fill 986 153 975 987 153 975 minecraft:stone_brick_stairs[facing=north]
 setblock 999 153 981 minecraft:andesite
 setblock 1001 153 981 minecraft:andesite
 setblock 1004 153 981 minecraft:mossy_stone_bricks
@@ -234,23 +254,3 @@ fill 971 153 1000 972 153 1000 minecraft:glass_pane
 fill 975 153 1000 976 153 1000 minecraft:glass_pane
 fill 979 153 1000 980 153 1000 minecraft:glass_pane
 setblock 1043 153 1000 minecraft:spruce_slab[type=top]
-fill 969 153 1000 970 153 1000 minecraft:spruce_trapdoor[facing=north,open=true]
-fill 977 153 1000 978 153 1000 minecraft:spruce_trapdoor[facing=north,open=true]
-setblock 981 153 1000 minecraft:spruce_trapdoor[facing=north,open=true]
-setblock 983 153 1000 minecraft:stripped_spruce_log
-setblock 1018 153 1000 minecraft:stripped_spruce_log
-setblock 1034 153 1000 minecraft:stripped_spruce_log
-setblock 982 153 1000 minecraft:white_terracotta
-fill 957 153 1001 965 153 1001 minecraft:air
-fill 1019 153 1001 1033 153 1001 minecraft:air
-setblock 956 153 1001 minecraft:glass_pane
-setblock 966 153 1001 minecraft:glass_pane
-setblock 1018 153 1001 minecraft:mud_bricks
-setblock 1034 153 1001 minecraft:mud_bricks
-setblock 1043 153 1001 minecraft:spruce_slab[type=top]
-fill 957 153 1002 965 153 1002 minecraft:air
-fill 1025 153 1002 1026 153 1002 minecraft:air
-fill 1020 153 1002 1021 153 1002 minecraft:glass_pane
-setblock 1024 153 1002 minecraft:glass_pane
-fill 1028 153 1002 1029 153 1002 minecraft:glass_pane
-fill 1032 153 1002 1033 153 1002 minecraft:glass_pane

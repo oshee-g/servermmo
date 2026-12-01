@@ -1,3 +1,60 @@
+setblock 1012 162 961 minecraft:calcite
+fill 982 162 961 988 162 961 minecraft:stone_bricks
+fill 995 162 962 996 162 962 minecraft:air
+fill 999 162 962 1011 162 962 minecraft:air
+fill 997 162 962 998 162 962 minecraft:bricks
+setblock 994 162 962 minecraft:calcite
+setblock 1012 162 962 minecraft:calcite
+setblock 982 162 962 minecraft:stone_bricks
+setblock 988 162 962 minecraft:stone_bricks
+fill 995 162 963 996 162 963 minecraft:air
+fill 999 162 963 1011 162 963 minecraft:air
+fill 997 162 963 998 162 963 minecraft:bricks
+setblock 982 162 963 minecraft:stone_bricks
+setblock 988 162 963 minecraft:stone_bricks
+setblock 994 162 963 minecraft:stripped_spruce_log
+setblock 1012 162 963 minecraft:stripped_spruce_log
+fill 995 162 964 1011 162 964 minecraft:air
+setblock 994 162 964 minecraft:calcite
+setblock 1012 162 964 minecraft:calcite
+setblock 982 162 964 minecraft:stone_bricks
+setblock 988 162 964 minecraft:stone_bricks
+fill 995 162 965 1011 162 965 minecraft:air
+setblock 994 162 965 minecraft:calcite
+setblock 1012 162 965 minecraft:calcite
+setblock 982 162 965 minecraft:stone_bricks
+setblock 988 162 965 minecraft:stone_bricks
+fill 995 162 966 1011 162 966 minecraft:air
+setblock 994 162 966 minecraft:calcite
+setblock 1012 162 966 minecraft:calcite
+setblock 982 162 966 minecraft:stone_bricks
+setblock 988 162 966 minecraft:stone_bricks
+fill 995 162 967 1011 162 967 minecraft:air
+fill 982 162 967 988 162 967 minecraft:stone_bricks
+setblock 994 162 967 minecraft:stripped_spruce_log
+setblock 1012 162 967 minecraft:stripped_spruce_log
+fill 995 162 968 1011 162 968 minecraft:air
+setblock 994 162 968 minecraft:calcite
+setblock 1012 162 968 minecraft:calcite
+fill 995 162 969 1011 162 969 minecraft:air
+setblock 994 162 969 minecraft:calcite
+setblock 1012 162 969 minecraft:calcite
+fill 995 162 970 1011 162 970 minecraft:air
+setblock 994 162 970 minecraft:calcite
+setblock 1012 162 970 minecraft:calcite
+fill 995 162 971 1011 162 971 minecraft:air
+setblock 994 162 971 minecraft:stripped_spruce_log
+setblock 1012 162 971 minecraft:stripped_spruce_log
+setblock 995 162 972 minecraft:air
+setblock 1011 162 972 minecraft:air
+setblock 994 162 972 minecraft:calcite
+setblock 1012 162 972 minecraft:calcite
+fill 996 162 972 1010 162 972 minecraft:dark_oak_slab[type=top]
+setblock 995 162 973 minecraft:calcite
+fill 1011 162 973 1012 162 973 minecraft:calcite
+fill 996 162 973 1010 162 973 minecraft:dark_oak_slab[type=top]
+setblock 994 162 973 minecraft:stripped_spruce_log
+fill 996 162 974 1010 162 974 minecraft:dark_oak_slab[type=top]
 fill 996 162 975 1010 162 975 minecraft:dark_oak_slab[type=top]
 fill 996 162 976 1010 162 976 minecraft:dark_oak_slab[type=top]
 fill 996 162 977 1010 162 977 minecraft:dark_oak_slab[type=top]
@@ -197,60 +254,3 @@ setblock 980 163 987 minecraft:dark_oak_stairs[facing=west]
 fill 968 163 988 969 163 988 minecraft:bricks
 setblock 979 163 988 minecraft:dark_oak_planks
 setblock 980 163 988 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 989 minecraft:dark_oak_planks
-setblock 979 163 989 minecraft:dark_oak_planks
-setblock 968 163 989 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 989 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 990 minecraft:dark_oak_planks
-setblock 979 163 990 minecraft:dark_oak_planks
-setblock 968 163 990 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 990 minecraft:dark_oak_stairs[facing=west]
-fill 1021 163 991 1022 163 991 minecraft:bricks
-setblock 969 163 991 minecraft:dark_oak_planks
-setblock 979 163 991 minecraft:dark_oak_planks
-setblock 968 163 991 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 991 minecraft:dark_oak_stairs[facing=west]
-fill 1021 163 992 1022 163 992 minecraft:bricks
-setblock 969 163 992 minecraft:dark_oak_planks
-setblock 979 163 992 minecraft:dark_oak_planks
-setblock 968 163 992 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 992 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 993 minecraft:dark_oak_planks
-setblock 979 163 993 minecraft:dark_oak_planks
-setblock 968 163 993 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 993 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 994 minecraft:dark_oak_planks
-setblock 979 163 994 minecraft:dark_oak_planks
-setblock 968 163 994 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 994 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 995 minecraft:dark_oak_planks
-setblock 979 163 995 minecraft:dark_oak_planks
-setblock 968 163 995 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 995 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 996 minecraft:dark_oak_planks
-setblock 979 163 996 minecraft:dark_oak_planks
-setblock 968 163 996 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 996 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 997 minecraft:dark_oak_planks
-setblock 979 163 997 minecraft:dark_oak_planks
-setblock 968 163 997 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 997 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 998 minecraft:dark_oak_planks
-setblock 979 163 998 minecraft:dark_oak_planks
-setblock 968 163 998 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 998 minecraft:dark_oak_stairs[facing=west]
-setblock 969 163 999 minecraft:dark_oak_planks
-setblock 979 163 999 minecraft:dark_oak_planks
-setblock 968 163 999 minecraft:dark_oak_stairs[facing=east]
-setblock 980 163 999 minecraft:dark_oak_stairs[facing=west]
-fill 968 163 1000 972 163 1000 minecraft:dark_oak_planks
-fill 976 163 1000 980 163 1000 minecraft:dark_oak_planks
-fill 973 163 1000 975 163 1000 minecraft:white_terracotta
-fill 968 163 1001 972 163 1001 minecraft:dark_oak_planks
-fill 976 163 1001 980 163 1001 minecraft:dark_oak_planks
-fill 968 163 1002 972 163 1002 minecraft:dark_oak_planks
-fill 976 163 1002 980 163 1002 minecraft:dark_oak_planks
-setblock 968 163 1003 minecraft:dark_oak_planks
-setblock 972 163 1003 minecraft:dark_oak_planks
-setblock 976 163 1003 minecraft:dark_oak_planks
-setblock 980 163 1003 minecraft:dark_oak_planks

@@ -1,5 +1,3 @@
-fill 963 161 969 965 161 969 minecraft:oak_leaves[persistent=true]
-fill 962 161 970 966 161 970 minecraft:oak_leaves[persistent=true]
 fill 961 161 971 967 161 971 minecraft:oak_leaves[persistent=true]
 fill 961 161 972 967 161 972 minecraft:oak_leaves[persistent=true]
 fill 961 161 973 967 161 973 minecraft:oak_leaves[persistent=true]

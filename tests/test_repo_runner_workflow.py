@@ -28,7 +28,10 @@ class RepositoryRunnerWorkflowTests(unittest.TestCase):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         job = workflow.split("  repository-server:\n", 1)[1].split("\n  rcon-test-reward:", 1)[0]
         self.assertNotIn("EXTERNAL_SERVER_ROOT", job)
-        self.assertTrue((ROOT / "server/scripts/run-repository-server.ps1").is_file())
+        manager = (ROOT / "server/scripts/manage-repository-server.ps1").read_text(encoding="utf-8")
+        self.assertIn("Register-VisibleConsoleTask", manager)
+        self.assertIn("LogonType Interactive", manager)
+        self.assertIn("start.bat", manager)
 
 
 if __name__ == "__main__":

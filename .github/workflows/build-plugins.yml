@@ -207,15 +207,6 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $manager = "$env:GITHUB_WORKSPACE\server\scripts\manage-repository-server.ps1"
-          if (Test-Path -LiteralPath $manager -PathType Leaf) {
-            try { & $manager -Mode stop -RepoRoot $env:GITHUB_WORKSPACE }
-            catch {
-              $message = $_.Exception.Message -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
-              Write-Host "::error title=Could not stop repository Paper::$message"
-              throw
-            }
-          }
           $service = Get-Service -Name $env:PAPER_SERVICE -ErrorAction SilentlyContinue
           if ($service -and $service.Status -ne [System.ServiceProcess.ServiceControllerStatus]::Stopped) {
             Write-Host "Stopping '$($service.Name)' before checkout so Paper releases plugin JARs."
@@ -224,6 +215,15 @@ jobs:
             $service.WaitForStatus(
               [System.ServiceProcess.ServiceControllerStatus]::Stopped,
               [TimeSpan]::FromSeconds(120))
+          }
+          $manager = "$env:GITHUB_WORKSPACE\server\scripts\manage-repository-server.ps1"
+          if (Test-Path -LiteralPath $manager -PathType Leaf) {
+            try { & $manager -Mode stop -RepoRoot $env:GITHUB_WORKSPACE }
+            catch {
+              $message = $_.Exception.Message -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+              Write-Host "::error title=Could not stop repository Paper::$message"
+              throw
+            }
           }
           $pluginJars = Get-ChildItem -LiteralPath "$env:GITHUB_WORKSPACE\server\plugins" -Filter 'servermmo-*.jar' -File -ErrorAction SilentlyContinue
           $locked = @()

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('start', 'restart', 'stop')]
+    [ValidateSet('start', 'stop')]
     [string]$Mode,
 
     [Parameter(Mandatory = $true)]
@@ -14,14 +14,12 @@ $ErrorActionPreference = 'Stop'
 $RepoRoot = [System.IO.Path]::GetFullPath($RepoRoot)
 $ServerRoot = Join-Path $RepoRoot 'server'
 $RuntimeRoot = Join-Path $ServerRoot '.runtime'
-$StopRequest = Join-Path $RuntimeRoot 'stop-request'
-$StateFile = Join-Path $RuntimeRoot 'state.txt'
-$Supervisor = Join-Path $ServerRoot 'scripts\run-repository-server.ps1'
 $TaskName = 'ServerMMO-Repository'
 $PropertiesFile = Join-Path $ServerRoot 'server.properties'
 $DownloadScript = Join-Path $ServerRoot 'scripts\download-paper.ps1'
+$JavaCheck = Join-Path $ServerRoot 'scripts\check-java.ps1'
 $PaperJar = Join-Path $ServerRoot 'paper.jar'
-$LogFile = Join-Path $RuntimeRoot 'server-console.log'
+$Launcher = Join-Path $ServerRoot 'start.bat'
 
 if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot '.git'))) {
     throw "The runner checkout is not a Git repository: $RepoRoot"
@@ -53,57 +51,12 @@ function Get-RepoTask {
     return Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
 }
 
-function Wait-RepoStopped([int]$TimeoutSeconds = 180) {
-    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
-    while ((Get-Date) -lt $deadline) {
-        $state = ''
-        if (Test-Path -LiteralPath $StateFile -PathType Leaf) {
-            $state = (Get-Content -LiteralPath $StateFile -Raw).Trim()
-        }
-        $task = Get-RepoTask
-        if ($state -in @('stopped', 'failed') -and ($null -eq $task -or $task.State -ne 'Running')) {
-            return
-        }
-        Start-Sleep -Seconds 2
-    }
-    throw "Repository server did not stop within $TimeoutSeconds seconds; it was not force-killed. Check '$LogFile'."
-}
-
-function Stop-RepoServer {
-    $task = Get-RepoTask
-    if ($null -eq $task) {
-        Write-Host 'Repository server task is not installed.'
-        return
-    }
-
-    $state = if (Test-Path -LiteralPath $StateFile -PathType Leaf) { (Get-Content -LiteralPath $StateFile -Raw).Trim() } else { '' }
-    $portOpen = Test-LocalPort (Get-ServerPort)
-    if ($task.State -eq 'Running' -or ($portOpen -and $state -in @('starting', 'running', 'stopping'))) {
-        Write-Host 'Requesting a graceful Paper shutdown in the repository checkout ...'
-        [System.IO.File]::WriteAllText($StopRequest, 'stop', [System.Text.Encoding]::ASCII)
-        Wait-RepoStopped 180
-    }
-    elseif ($portOpen) {
-        throw 'The repository task is not active, but the Minecraft port is open; refusing to start or stop an unmanaged process.'
-    }
-    else {
-        Write-Host "Repository server task is not running (state: $($task.State))."
-    }
-}
-
 function Stop-LegacyService {
     if ([string]::IsNullOrWhiteSpace($LegacyServiceName)) { return }
     $service = Get-Service -Name $LegacyServiceName -ErrorAction SilentlyContinue
-    if ($null -eq $service) {
-        Write-Host "No existing Paper service named '$LegacyServiceName'; continuing with repository server."
-        return
-    }
-    if ($service.Status -eq [System.ServiceProcess.ServiceControllerStatus]::Stopped) {
-        Write-Host "Existing Paper service '$LegacyServiceName' is already stopped."
-        return
-    }
+    if ($null -eq $service -or $service.Status -eq [System.ServiceProcess.ServiceControllerStatus]::Stopped) { return }
 
-    Write-Host "Stopping existing Paper service '$LegacyServiceName' before switching to the repository checkout ..."
+    Write-Host "Stopping Paper service '$LegacyServiceName' ..."
     Stop-Service -Name $service.Name -ErrorAction Stop
     $service = Get-Service -Name $service.Name
     $service.WaitForStatus(
@@ -111,10 +64,55 @@ function Stop-LegacyService {
         [TimeSpan]::FromSeconds(120))
 }
 
-function Register-RepoTask {
+function Stop-RepoServer {
+    $port = Get-ServerPort
+    $task = Get-RepoTask
+    if (Test-LocalPort $port) {
+        throw "Paper is still running on port $port. Use the visible Paper console and enter 'stop'; rerun the workflow after the port closes. The runner will not force-kill Paper."
+    }
+
+    if ($null -ne $task -and $task.State -eq 'Running') {
+        throw 'The Paper console task is still active although the port is closed. Check the visible console and wait for it to exit; the runner will not terminate it.'
+    }
+}
+
+function Ensure-RepoServerPrerequisites {
     $powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-    $arguments = '-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $Supervisor + '" -RepoRoot "' + $RepoRoot + '"'
-    $action = New-ScheduledTaskAction -Execute $powershell -Argument $arguments -WorkingDirectory $ServerRoot
+    & $powershell -NoProfile -ExecutionPolicy Bypass -File $JavaCheck -JavaPath 'java' -MinMajor 25
+    if ($LASTEXITCODE -ne 0) { throw "Java 25+ preflight failed with exit code $LASTEXITCODE." }
+
+    if (-not (Test-Path -LiteralPath $PaperJar -PathType Leaf)) {
+        Write-Host 'Paper jar is missing; downloading and verifying Paper 26.3 ...'
+        & $powershell -NoProfile -ExecutionPolicy Bypass -File $DownloadScript -Version '26.3' -Destination $PaperJar
+        if ($LASTEXITCODE -ne 0) { throw "Paper download failed with exit code $LASTEXITCODE." }
+    }
+}
+
+function Register-VisibleConsoleTask {
+    if (-not (Test-Path -LiteralPath $Launcher -PathType Leaf)) {
+        throw "Repository launcher is missing: $Launcher"
+    }
+
+    $identity = [System.Security.Principal.WindowsIdentity]::GetCurrent()
+    if ($identity.User.Value -eq 'S-1-5-18') {
+        throw 'The runner is running as LocalSystem and has no interactive desktop. Start it with run.cmd from the signed-in Windows user session to show the Paper console.'
+    }
+
+    $session = Get-CimInstance Win32_ComputerSystem
+    if ([string]::IsNullOrWhiteSpace($session.UserName) -or
+        $session.UserName -ne $identity.Name) {
+        throw "No interactive desktop session matches runner account '$($identity.Name)'. Keep the runner started with run.cmd in the signed-in Windows session."
+    }
+
+    $arguments = '/c ""' + $Launcher + '""'
+    $action = New-ScheduledTaskAction `
+        -Execute $env:ComSpec `
+        -Argument $arguments `
+        -WorkingDirectory $ServerRoot
+    $principal = New-ScheduledTaskPrincipal `
+        -UserId $identity.Name `
+        -LogonType Interactive `
+        -RunLevel Limited
     $settings = New-ScheduledTaskSettingsSet `
         -ExecutionTimeLimit ([TimeSpan]::Zero) `
         -MultipleInstances IgnoreNew `
@@ -122,105 +120,57 @@ function Register-RepoTask {
         -AllowStartIfOnBatteries `
         -DontStopIfGoingOnBatteries
 
-    $identity = [System.Security.Principal.WindowsIdentity]::GetCurrent()
-    if ($identity.User.Value -eq 'S-1-5-18') {
-        $principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
-    }
-    else {
-        $principal = New-ScheduledTaskPrincipal -UserId $identity.Name -LogonType S4U -RunLevel Limited
-    }
-
     Register-ScheduledTask `
         -TaskName $TaskName `
         -Action $action `
         -Principal $principal `
         -Settings $settings `
-        -Description 'Runs Paper from the ServerMMO GitHub Actions repository checkout.' `
+        -Description 'Visible Paper console for the ServerMMO repository checkout.' `
         -Force | Out-Null
-}
-
-function Ensure-RepoServerPrerequisites {
-    $powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-    $javaCheck = Join-Path $ServerRoot 'scripts\check-java.ps1'
-    & $powershell -NoProfile -ExecutionPolicy Bypass -File $javaCheck -JavaPath 'java' -MinMajor 25
-    if ($LASTEXITCODE -ne 0) { throw "Java 25+ preflight failed with exit code $LASTEXITCODE." }
-
-    if (-not (Test-Path -LiteralPath $PaperJar -PathType Leaf)) {
-        Write-Host 'Paper jar is missing in the runner checkout; downloading and verifying the latest configured build ...'
-        & $powershell -NoProfile -ExecutionPolicy Bypass -File $DownloadScript -Version '26.3' -Destination $PaperJar
-        if ($LASTEXITCODE -ne 0) { throw "Paper download failed with exit code $LASTEXITCODE." }
-    }
 }
 
 function Start-RepoServer {
     $port = Get-ServerPort
     $task = Get-RepoTask
-    if ($null -ne $task -and $task.State -eq 'Running') {
-        if (Test-LocalPort $port) {
-            Write-Host "Repository Paper is already listening on port $port."
-            return
-        }
-        throw "The repository server task is already running but port $port is not accepting connections; use restart-repository-server to replace it safely."
+    if ($null -ne $task -and $task.State -eq 'Running' -and (Test-LocalPort $port)) {
+        Write-Host "Repository Paper is already running on port $port; its visible console is open on the Windows desktop."
+        return
     }
 
-    $portWaitDeadline = (Get-Date).AddSeconds(90)
-    while ((Test-LocalPort $port) -and (Get-Date) -lt $portWaitDeadline) {
-        Start-Sleep -Seconds 2
-    }
+    $deadline = (Get-Date).AddSeconds(90)
+    while ((Test-LocalPort $port) -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 2 }
     if (Test-LocalPort $port) {
-        throw "Port $port is still occupied after stopping the existing Paper service; refusing to start a second server."
+        throw "Port $port remains occupied; refusing to start a second Paper server."
     }
 
-    Remove-Item -LiteralPath $StateFile -Force -ErrorAction SilentlyContinue
-    Remove-Item -LiteralPath $StopRequest -Force -ErrorAction SilentlyContinue
+    Register-VisibleConsoleTask
     Start-ScheduledTask -TaskName $TaskName
-    Write-Host "Started scheduled task '$TaskName' from '$ServerRoot'. Waiting for Paper on port $port ..."
+    Write-Host "Started '$TaskName'. A Paper console window should appear on the Windows desktop. Waiting for port $port ..."
 
-    $deadline = (Get-Date).AddMinutes(6)
-    $launchDeadline = (Get-Date).AddSeconds(45)
-    while ((Get-Date) -lt $deadline) {
+    $startupDeadline = (Get-Date).AddMinutes(6)
+    $taskLaunchDeadline = (Get-Date).AddSeconds(45)
+    while ((Get-Date) -lt $startupDeadline) {
         if (Test-LocalPort $port) {
-            Write-Host "Repository Paper is accepting connections on port $port."
-            Write-Host "Supervisor log: $(Join-Path $RuntimeRoot 'server-console.log')"
+            Write-Host "Paper is accepting connections on port $port. Manage it in the visible Paper console."
             return
         }
         $task = Get-RepoTask
-        $state = if (Test-Path -LiteralPath $StateFile) { (Get-Content -LiteralPath $StateFile -Raw).Trim() } else { 'no status' }
-        $taskNotRunning = $null -eq $task -or $task.State -ne 'Running'
-        if ($state -in @('failed', 'stopped') -or ($taskNotRunning -and (Get-Date) -ge $launchDeadline)) {
+        if (($null -eq $task -or $task.State -ne 'Running') -and (Get-Date) -ge $taskLaunchDeadline) {
             $taskInfo = if ($null -ne $task) { Get-ScheduledTaskInfo -TaskName $TaskName -ErrorAction SilentlyContinue } else { $null }
             $result = if ($null -ne $taskInfo) { $taskInfo.LastTaskResult } else { 'no task' }
-            $log = Join-Path $RuntimeRoot 'server-console.log'
-            $tail = if (Test-Path -LiteralPath $log) { (Get-Content -LiteralPath $log -Tail 60 | Out-String).Trim() } else { 'no supervisor log' }
-            throw "Repository server did not open port $port (state: $state, task: $(if ($null -ne $task) { $task.State } else { 'missing' }), last result: $result). Log: $tail"
+            throw "Visible Paper console exited before opening port $port (task result: $result). Check the console window on the Windows desktop."
         }
         Start-Sleep -Seconds 3
     }
-
-    [System.IO.File]::WriteAllText($StopRequest, 'stop', [System.Text.Encoding]::ASCII)
-    try { Wait-RepoStopped 90 } catch { Write-Warning $_.Exception.Message }
-    throw "Repository Paper did not open port $port within six minutes. A graceful stop was requested; inspect '$RuntimeRoot'."
+    throw "Paper did not open port $port within six minutes. Check the visible console window; no process was force-killed."
 }
 
-switch ($Mode) {
-    'stop' {
-        Stop-RepoServer
-    }
-    'start' {
-        Ensure-RepoServerPrerequisites
-        $task = Get-RepoTask
-        if ($null -ne $task -and $task.State -eq 'Running' -and -not (Test-LocalPort (Get-ServerPort))) {
-            throw 'The repository server task is already running but not healthy; use restart-repository-server.'
-        }
-        if ($null -eq $task -or $task.State -ne 'Running') { Register-RepoTask }
-        Stop-LegacyService
-        Start-RepoServer
-    }
-    'restart' {
-        Stop-RepoServer
-        Ensure-RepoServerPrerequisites
-        Register-RepoTask
-        Stop-LegacyService
-        Start-RepoServer
-    }
+if ($Mode -eq 'stop') {
+    Stop-RepoServer
+    return
 }
+
+Stop-RepoServer
+Ensure-RepoServerPrerequisites
+Stop-LegacyService
+Start-RepoServer

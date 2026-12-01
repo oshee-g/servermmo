@@ -1,2 +1,2 @@
-execute if score #active harbor_job matches 1 if score #build_version harbor_job matches 5 run function harbor:continue
-execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches 5 run function harbor:incompatible
+execute if score #active harbor_job matches 1 if score #build_version harbor_job matches 6 run function harbor:continue
+execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches 6 run function harbor:incompatible

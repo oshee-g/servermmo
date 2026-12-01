@@ -5,11 +5,21 @@ setblock 1039 143 1012 minecraft:spruce_log
 setblock 1041 143 1012 minecraft:spruce_log
 setblock 1040 143 1013 minecraft:spruce_log
 setblock 956 143 1016 minecraft:spruce_log
+fill 985 143 1021 991 143 1021 minecraft:stone_bricks
+fill 1010 143 1021 1016 143 1021 minecraft:stone_bricks
 setblock 946 143 1022 minecraft:dandelion
+fill 985 143 1022 991 143 1022 minecraft:stone_bricks
+fill 1010 143 1022 1016 143 1022 minecraft:stone_bricks
 setblock 950 143 1023 minecraft:short_grass
 setblock 954 143 1023 minecraft:short_grass
+fill 985 143 1023 991 143 1023 minecraft:stone_bricks
+fill 1010 143 1023 1016 143 1023 minecraft:stone_bricks
 setblock 951 143 1024 minecraft:short_grass
 setblock 954 143 1024 minecraft:short_grass
+fill 985 143 1024 991 143 1024 minecraft:stone_bricks
+fill 1010 143 1024 1016 143 1024 minecraft:stone_bricks
+fill 985 143 1025 991 143 1025 minecraft:stone_bricks
+fill 1010 143 1025 1016 143 1025 minecraft:stone_bricks
 setblock 952 143 1026 minecraft:moss_carpet
 setblock 948 143 1026 minecraft:poppy
 setblock 950 143 1026 minecraft:short_grass
@@ -33,6 +43,7 @@ setblock 1058 144 1007 minecraft:moss_carpet
 setblock 1050 144 1007 minecraft:poppy
 setblock 1048 144 1007 minecraft:short_grass
 setblock 1054 144 1007 minecraft:short_grass
+setblock 1044 144 1007 minecraft:spruce_fence
 setblock 1047 144 1008 minecraft:dandelion
 setblock 1045 144 1008 minecraft:moss_carpet
 setblock 1059 144 1008 minecraft:short_grass
@@ -127,27 +138,29 @@ setblock 946 144 1021 minecraft:dandelion
 setblock 945 144 1021 minecraft:short_grass
 setblock 956 144 1021 minecraft:short_grass
 setblock 1007 144 1021 minecraft:short_grass
-setblock 1012 144 1021 minecraft:short_grass
-setblock 1014 144 1021 minecraft:short_grass
 setblock 1020 144 1021 minecraft:short_grass
 setblock 1022 144 1021 minecraft:short_grass
-setblock 1010 144 1021 minecraft:spruce_fence
-setblock 1016 144 1021 minecraft:spruce_fence
+fill 985 144 1021 991 144 1021 minecraft:spruce_planks
+fill 1010 144 1021 1016 144 1021 minecraft:spruce_planks
 setblock 1021 144 1022 minecraft:short_grass
 fill 1026 144 1022 1027 144 1022 minecraft:short_grass
 setblock 1033 144 1022 minecraft:short_grass
+fill 985 144 1022 991 144 1022 minecraft:spruce_planks
+fill 1010 144 1022 1016 144 1022 minecraft:spruce_planks
 setblock 1004 144 1023 minecraft:moss_carpet
-setblock 1015 144 1023 minecraft:moss_carpet
 setblock 956 144 1023 minecraft:short_grass
 setblock 1023 144 1023 minecraft:short_grass
 setblock 1027 144 1023 minecraft:short_grass
 setblock 1031 144 1023 minecraft:short_grass
 setblock 1034 144 1023 minecraft:short_grass
-fill 1011 144 1024 1015 144 1024 minecraft:barrel
+fill 985 144 1023 991 144 1023 minecraft:spruce_planks
+fill 1010 144 1023 1016 144 1023 minecraft:spruce_planks
 setblock 957 144 1024 minecraft:short_grass
 setblock 1008 144 1024 minecraft:short_grass
-setblock 1010 144 1025 minecraft:spruce_fence
-setblock 1016 144 1025 minecraft:spruce_fence
+fill 985 144 1024 991 144 1024 minecraft:spruce_planks
+fill 1010 144 1024 1016 144 1024 minecraft:spruce_planks
+fill 985 144 1025 991 144 1025 minecraft:spruce_planks
+fill 1010 144 1025 1016 144 1025 minecraft:spruce_planks
 setblock 1052 145 997 minecraft:short_grass
 setblock 1054 145 997 minecraft:short_grass
 setblock 1050 145 998 minecraft:short_grass
@@ -167,6 +180,7 @@ setblock 1046 145 1002 minecraft:short_grass
 setblock 1057 145 1002 minecraft:short_grass
 setblock 1044 145 1003 minecraft:short_grass
 setblock 1042 145 1005 minecraft:short_grass
+setblock 1044 145 1007 minecraft:spruce_fence
 setblock 1037 145 1010 minecraft:dandelion
 setblock 974 145 1010 minecraft:short_grass
 setblock 974 145 1011 minecraft:dandelion
@@ -222,37 +236,23 @@ setblock 995 145 1019 minecraft:short_grass
 setblock 1050 145 1019 minecraft:short_grass
 setblock 1042 145 1020 minecraft:poppy
 setblock 989 145 1020 minecraft:short_grass
+fill 986 145 1021 990 145 1021 minecraft:air
+fill 1011 145 1021 1015 145 1021 minecraft:air
 setblock 960 145 1021 minecraft:short_grass
-setblock 990 145 1021 minecraft:short_grass
 setblock 1041 145 1021 minecraft:short_grass
-setblock 985 145 1021 minecraft:spruce_fence
-setblock 991 145 1021 minecraft:spruce_fence
-setblock 1010 145 1021 minecraft:spruce_fence
-setblock 1016 145 1021 minecraft:spruce_fence
-setblock 990 145 1023 minecraft:moss_carpet
-fill 987 145 1023 988 145 1023 minecraft:short_grass
-setblock 991 145 1023 minecraft:short_grass
+setblock 985 145 1021 minecraft:stripped_spruce_log
+setblock 991 145 1021 minecraft:stripped_spruce_log
+setblock 1010 145 1021 minecraft:stripped_spruce_log
+setblock 1016 145 1021 minecraft:stripped_spruce_log
+fill 985 145 1022 991 145 1022 minecraft:air
+fill 1010 145 1022 1016 145 1022 minecraft:air
+fill 985 145 1023 991 145 1023 minecraft:air
+fill 1010 145 1023 1016 145 1023 minecraft:air
 fill 993 145 1023 994 145 1023 minecraft:short_grass
 setblock 996 145 1023 minecraft:short_grass
 setblock 1036 145 1023 minecraft:short_grass
 setblock 1041 145 1023 minecraft:short_grass
 fill 1048 145 1023 1049 145 1023 minecraft:short_grass
-fill 986 145 1024 990 145 1024 minecraft:barrel
-setblock 1013 145 1024 minecraft:potted_fern
-setblock 1004 145 1024 minecraft:short_grass
-setblock 1044 145 1024 minecraft:short_grass
-setblock 1048 145 1024 minecraft:short_grass
-setblock 990 145 1025 minecraft:poppy
-setblock 1020 145 1025 minecraft:poppy
-setblock 988 145 1025 minecraft:short_grass
-setblock 993 145 1025 minecraft:short_grass
-setblock 1011 145 1025 minecraft:short_grass
-setblock 1033 145 1025 minecraft:short_grass
-fill 1044 145 1025 1045 145 1025 minecraft:short_grass
-setblock 1048 145 1025 minecraft:short_grass
-setblock 985 145 1025 minecraft:spruce_fence
-setblock 991 145 1025 minecraft:spruce_fence
-setblock 1010 145 1025 minecraft:spruce_fence
-setblock 1016 145 1025 minecraft:spruce_fence
-setblock 1041 145 1026 minecraft:short_grass
-setblock 1043 145 1026 minecraft:short_grass
+setblock 985 145 1024 minecraft:air
+setblock 991 145 1024 minecraft:air
+setblock 1010 145 1024 minecraft:air

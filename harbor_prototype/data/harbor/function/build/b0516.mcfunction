@@ -1,3 +1,60 @@
+fill 995 159 970 1011 159 970 minecraft:air
+setblock 994 159 970 minecraft:glass_pane
+setblock 1012 159 970 minecraft:glass_pane
+fill 995 159 971 1011 159 971 minecraft:air
+setblock 994 159 971 minecraft:stripped_spruce_log
+setblock 1012 159 971 minecraft:stripped_spruce_log
+fill 995 159 972 1011 159 972 minecraft:air
+setblock 994 159 972 minecraft:calcite
+setblock 1012 159 972 minecraft:calcite
+fill 1002 159 973 1003 159 973 minecraft:air
+fill 1011 159 973 1012 159 973 minecraft:calcite
+fill 996 159 973 997 159 973 minecraft:glass_pane
+fill 1000 159 973 1001 159 973 minecraft:glass_pane
+fill 1004 159 973 1005 159 973 minecraft:glass_pane
+fill 1008 159 973 1009 159 973 minecraft:glass_pane
+setblock 995 159 973 minecraft:spruce_trapdoor[facing=north,open=true]
+fill 998 159 973 999 159 973 minecraft:spruce_trapdoor[facing=north,open=true]
+fill 1006 159 973 1007 159 973 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 1010 159 973 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 994 159 973 minecraft:stripped_spruce_log
+setblock 1001 159 975 minecraft:spruce_fence
+setblock 1004 159 975 minecraft:spruce_fence
+setblock 997 159 975 minecraft:stripped_oak_log
+setblock 1009 159 975 minecraft:stripped_oak_log
+setblock 997 159 978 minecraft:stripped_oak_log
+setblock 1009 159 978 minecraft:stripped_oak_log
+fill 967 159 984 968 159 984 minecraft:glass_pane
+fill 971 159 984 972 159 984 minecraft:glass_pane
+fill 975 159 984 976 159 984 minecraft:glass_pane
+fill 979 159 984 980 159 984 minecraft:glass_pane
+setblock 965 159 984 minecraft:stripped_spruce_log
+setblock 969 159 984 minecraft:stripped_spruce_log
+setblock 973 159 984 minecraft:stripped_spruce_log
+setblock 977 159 984 minecraft:stripped_spruce_log
+setblock 981 159 984 minecraft:stripped_spruce_log
+setblock 983 159 984 minecraft:stripped_spruce_log
+setblock 966 159 984 minecraft:white_terracotta
+setblock 970 159 984 minecraft:white_terracotta
+setblock 974 159 984 minecraft:white_terracotta
+setblock 978 159 984 minecraft:white_terracotta
+setblock 982 159 984 minecraft:white_terracotta
+fill 966 159 985 982 159 985 minecraft:air
+setblock 965 159 985 minecraft:white_terracotta
+setblock 983 159 985 minecraft:white_terracotta
+setblock 966 159 986 minecraft:air
+fill 970 159 986 982 159 986 minecraft:air
+fill 967 159 986 969 159 986 minecraft:bricks
+setblock 965 159 986 minecraft:glass_pane
+setblock 983 159 986 minecraft:glass_pane
+setblock 966 159 987 minecraft:air
+setblock 968 159 987 minecraft:air
+fill 970 159 987 971 159 987 minecraft:air
+fill 973 159 987 975 159 987 minecraft:air
+fill 977 159 987 982 159 987 minecraft:air
+setblock 967 159 987 minecraft:bricks
+setblock 969 159 987 minecraft:bricks
+setblock 965 159 987 minecraft:glass_pane
 setblock 983 159 987 minecraft:glass_pane
 setblock 972 159 987 minecraft:spruce_planks
 setblock 976 159 987 minecraft:spruce_planks
@@ -197,60 +254,3 @@ fill 995 160 965 1011 160 965 minecraft:air
 setblock 994 160 965 minecraft:glass_pane
 setblock 1012 160 965 minecraft:glass_pane
 setblock 982 160 965 minecraft:stone_bricks
-setblock 988 160 965 minecraft:stone_bricks
-fill 995 160 966 1011 160 966 minecraft:air
-setblock 994 160 966 minecraft:glass_pane
-setblock 1012 160 966 minecraft:glass_pane
-setblock 982 160 966 minecraft:stone_bricks
-setblock 988 160 966 minecraft:stone_bricks
-fill 995 160 967 1011 160 967 minecraft:air
-fill 982 160 967 988 160 967 minecraft:stone_bricks
-setblock 994 160 967 minecraft:stripped_spruce_log
-setblock 1012 160 967 minecraft:stripped_spruce_log
-fill 995 160 968 1011 160 968 minecraft:air
-setblock 994 160 968 minecraft:calcite
-setblock 1012 160 968 minecraft:calcite
-fill 995 160 969 1011 160 969 minecraft:air
-setblock 994 160 969 minecraft:glass_pane
-setblock 1012 160 969 minecraft:glass_pane
-fill 995 160 970 1011 160 970 minecraft:air
-setblock 994 160 970 minecraft:glass_pane
-setblock 1012 160 970 minecraft:glass_pane
-fill 995 160 971 1011 160 971 minecraft:air
-setblock 994 160 971 minecraft:stripped_spruce_log
-setblock 1012 160 971 minecraft:stripped_spruce_log
-fill 995 160 972 1011 160 972 minecraft:air
-setblock 994 160 972 minecraft:calcite
-setblock 1012 160 972 minecraft:calcite
-setblock 995 160 973 minecraft:calcite
-setblock 999 160 973 minecraft:calcite
-setblock 1003 160 973 minecraft:calcite
-setblock 1007 160 973 minecraft:calcite
-fill 1011 160 973 1012 160 973 minecraft:calcite
-fill 996 160 973 997 160 973 minecraft:glass_pane
-fill 1000 160 973 1001 160 973 minecraft:glass_pane
-fill 1004 160 973 1005 160 973 minecraft:glass_pane
-fill 1008 160 973 1009 160 973 minecraft:glass_pane
-setblock 994 160 973 minecraft:stripped_spruce_log
-setblock 998 160 973 minecraft:stripped_spruce_log
-setblock 1002 160 973 minecraft:stripped_spruce_log
-setblock 1006 160 973 minecraft:stripped_spruce_log
-setblock 1010 160 973 minecraft:stripped_spruce_log
-fill 1001 160 974 1004 160 974 minecraft:spruce_slab[type=top]
-fill 1001 160 975 1004 160 975 minecraft:spruce_slab[type=top]
-setblock 997 160 975 minecraft:stripped_oak_log
-setblock 1009 160 975 minecraft:stripped_oak_log
-setblock 997 160 978 minecraft:stripped_oak_log
-setblock 1009 160 978 minecraft:stripped_oak_log
-fill 966 160 984 982 160 984 minecraft:spruce_log[axis=x]
-setblock 965 160 984 minecraft:spruce_log[axis=z]
-setblock 983 160 984 minecraft:spruce_log[axis=z]
-fill 966 160 985 982 160 985 minecraft:air
-setblock 965 160 985 minecraft:spruce_log[axis=z]
-setblock 983 160 985 minecraft:spruce_log[axis=z]
-setblock 966 160 986 minecraft:air
-fill 970 160 986 982 160 986 minecraft:air
-fill 967 160 986 969 160 986 minecraft:bricks
-setblock 965 160 986 minecraft:spruce_log[axis=z]
-setblock 983 160 986 minecraft:spruce_log[axis=z]
-setblock 966 160 987 minecraft:air

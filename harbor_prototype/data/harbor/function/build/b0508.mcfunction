@@ -192,7 +192,6 @@ setblock 978 153 989 minecraft:lantern
 setblock 1018 153 989 minecraft:mud_bricks
 setblock 1034 153 989 minecraft:mud_bricks
 fill 980 153 989 981 153 989 minecraft:spruce_planks
-setblock 1043 153 989 minecraft:spruce_slab[type=top]
 setblock 1046 153 989 minecraft:stone_bricks
 setblock 1054 153 989 minecraft:stone_bricks
 setblock 965 153 989 minecraft:white_terracotta
@@ -207,7 +206,6 @@ setblock 965 153 990 minecraft:glass_pane
 setblock 983 153 990 minecraft:glass_pane
 setblock 1018 153 990 minecraft:glass_pane
 setblock 1034 153 990 minecraft:glass_pane
-setblock 1043 153 990 minecraft:spruce_slab[type=top]
 fill 980 153 990 981 153 990 minecraft:spruce_stairs[facing=north]
 setblock 1035 153 990 minecraft:stripped_spruce_log
 setblock 1042 153 990 minecraft:stripped_spruce_log
@@ -219,13 +217,11 @@ setblock 965 153 991 minecraft:glass_pane
 setblock 983 153 991 minecraft:glass_pane
 setblock 1018 153 991 minecraft:glass_pane
 setblock 1034 153 991 minecraft:glass_pane
-setblock 1043 153 991 minecraft:spruce_slab[type=top]
 fill 966 153 992 982 153 992 minecraft:air
 fill 1019 153 992 1020 153 992 minecraft:air
 fill 1023 153 992 1025 153 992 minecraft:air
 fill 1027 153 992 1033 153 992 minecraft:air
 fill 1021 153 992 1022 153 992 minecraft:bricks
-setblock 1043 153 992 minecraft:spruce_slab[type=top]
 setblock 965 153 992 minecraft:stripped_spruce_log
 setblock 983 153 992 minecraft:stripped_spruce_log
 setblock 1018 153 992 minecraft:stripped_spruce_log
@@ -234,7 +230,6 @@ fill 966 153 993 982 153 993 minecraft:air
 fill 1019 153 993 1033 153 993 minecraft:air
 setblock 1018 153 993 minecraft:mud_bricks
 setblock 1034 153 993 minecraft:mud_bricks
-setblock 1043 153 993 minecraft:spruce_slab[type=top]
 setblock 965 153 993 minecraft:white_terracotta
 setblock 983 153 993 minecraft:white_terracotta
 fill 967 153 994 977 153 994 minecraft:air
@@ -246,7 +241,6 @@ setblock 983 153 994 minecraft:glass_pane
 setblock 1018 153 994 minecraft:glass_pane
 setblock 1034 153 994 minecraft:glass_pane
 setblock 978 153 994 minecraft:lantern
-setblock 1043 153 994 minecraft:spruce_slab[type=top]
 setblock 957 153 994 minecraft:spruce_trapdoor[facing=south,open=true]
 fill 960 153 994 961 153 994 minecraft:spruce_trapdoor[facing=south,open=true]
 setblock 964 153 994 minecraft:spruce_trapdoor[facing=south,open=true]
@@ -254,3 +248,9 @@ setblock 965 153 994 minecraft:stone_bricks
 setblock 956 153 994 minecraft:stripped_spruce_log
 setblock 966 153 994 minecraft:stripped_spruce_log
 fill 957 153 995 965 153 995 minecraft:air
+fill 967 153 995 982 153 995 minecraft:air
+fill 1019 153 995 1033 153 995 minecraft:air
+setblock 983 153 995 minecraft:glass_pane
+setblock 1018 153 995 minecraft:glass_pane
+setblock 1034 153 995 minecraft:glass_pane
+setblock 956 153 995 minecraft:stone_bricks

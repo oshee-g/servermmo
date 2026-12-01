@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 5
+BUILD_VERSION = 6
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -236,9 +236,17 @@ class Harbor:
             for zz in range(-11,5):
                 self.column(xx,zz,min(self.heights.get((xx,zz),146),149),150,'stone_bricks')
                 self.set(xx,151,zz,'air')
-                self.set(xx,155-(xx-35)//4,zz,'spruce_slab[type=top]')
+                roof_y=157-(xx-35)//4
+                self.set(xx,roof_y-1,zz,'spruce_planks')
+                self.set(xx,roof_y,zz,'spruce_slab[type=top]')
+        # Longitudinal ties and cross-beams are explicit, not a floating sheet.
+        for xx in range(35,44):
+            beam_y=156-(xx-35)//4
+            for zz in (-10,3): self.set(xx,beam_y,zz,'spruce_log[axis=x]')
         for xx in (35,42):
-            for zz in (-10,3): self.column(xx,zz,151,154-(xx-35)//4,'stripped_spruce_log')
+            beam_y=156-(xx-35)//4
+            self.box(xx,beam_y,-11,xx,beam_y,4,'spruce_log[axis=z]')
+            for zz in (-10,3): self.column(xx,zz,151,beam_y-1,'stripped_spruce_log')
         self.box(34,151,-4,34,153,-3,'air')
         self.set(39,151,-4,'anvil[facing=east]')
         self.box(37,151,-9,40,151,-8,'smooth_stone')
@@ -466,16 +474,32 @@ class Harbor:
         self.box(-1,152,-1,1,153,1,'chiseled_stone_bricks')
         self.column(0,0,154,158,'copper_block')
         self.set(0,159,0,'lightning_rod')
-        # Market awnings on lower terrace; central approach remains clear.
+        # Two fitted market stalls on the same working terrace as the street.
+        # Floor replaces grass; decoration below cannot re-grow through planks.
         for cx,color in ((-12,'cyan'),(13,'orange')):
-            cz=23; y=surface(cx,cz)
+            cz=23; y=144
+            for xx in range(cx-3,cx+4):
+                for zz in range(cz-2,cz+3):
+                    ground=self.heights[xx,zz]
+                    self.column(xx,zz,min(ground,y-1),y-1,'stone_bricks')
+                    self.set(xx,y,zz,'spruce_planks')
+                    self.box(xx,y+1,zz,xx,y+4,zz,'air')
             for xx in (cx-3,cx+3):
-                for zz in (cz-2,cz+2): self.column(xx,zz,y+1,y+4,'spruce_fence')
+                for zz in (cz-2,cz+2): self.column(xx,zz,y+1,y+3,'stripped_spruce_log')
+            for zz in (cz-2,cz+2):
+                self.box(cx-3,y+4,zz,cx+3,y+4,zz,'spruce_log[axis=x]')
+            self.box(cx,y+4,cz-2,cx,y+4,cz+2,'spruce_log[axis=z]')
+            # Overlapping cloth courses close the step between ridge and eaves.
             for dx in range(-3,4):
-                self.box(cx+dx,y+5,cz-2,cx+dx,y+5,cz+2, f'{color}_wool' if dx%2 else 'white_wool')
-            for xx in range(cx-2,cx+3): self.set(xx,y+1,cz+1,'barrel')
+                cloth=f'{color}_wool' if dx%2 else 'white_wool'
+                self.box(cx+dx,y+5,cz-2,cx+dx,y+5,cz+2,cloth)
+                if abs(dx)<=1: self.box(cx+dx,y+6,cz-2,cx+dx,y+6,cz+2,cloth)
+                if abs(dx)==3: self.box(cx+dx,y+4,cz-1,cx+dx,y+4,cz+1,cloth)
+            for xx in range(cx-2,cx+3): self.set(xx,y+1,cz+1,'barrel[facing=north]')
+            if color=='cyan': self.set(cx,y+1,cz+1,'cartography_table')
             self.set(cx,y+2,cz+1,'potted_fern')
-        for x,z in ((-7,12),(7,12),(-7,-17),(10,-22),(-39,26),(39,29),(-38,-19),(38,4)):
+            self.pendant(cx,y+3,cz-1,y+4)
+        for x,z in ((-7,12),(7,12),(-7,-17),(10,-22),(-39,26),(39,29),(-38,-19),(44,7)):
             self.lamp(x,self.heights[x,z],z)
         for x,z in ((-25,43),(25,43),(-25,55),(25,55)):
             self.lamp(x,144,z)
@@ -487,7 +511,7 @@ class Harbor:
         for x,z in ((-35,36),(-32,36),(6,35),(8,35),(29,37)):
             self.set(x,145,z,'barrel')
             if x%2: self.set(x,146,z,'barrel')
-        for x,z in ((-38,0),(39,-8),(-9,-29),(16,-30)):
+        for x,z in ((-38,0),(45,-7),(-9,-29),(16,-30)):
             y=self.heights[x,z]
             self.set(x,y+1,z,'composter[level=8]'); self.set(x,y+2,z,'flowering_azalea_leaves[persistent=true]')
         # Groundcover restricted to open terrain, with no building or road overwrites.
@@ -674,7 +698,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.5 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.6 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -687,7 +711,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.5 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.6 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -733,7 +757,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.5 готов. /function harbor:visit')])
+                    tell('Порт 0.6 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -807,8 +831,11 @@ def main():
     from harbor_interiors import audit as audit_interiors
     interiors=audit_interiors(h)
     if interiors['issues']: raise SystemExit('\n'.join(interiors['issues']))
+    from harbor_workspaces import audit as audit_workspaces
+    workspaces=audit_workspaces(h)
+    if workspaces['issues']: raise SystemExit('\n'.join(workspaces['issues']))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

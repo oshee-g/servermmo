@@ -1,3 +1,60 @@
+setblock 967 162 992 minecraft:dark_oak_planks
+setblock 981 162 992 minecraft:dark_oak_planks
+setblock 966 162 992 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 992 minecraft:dark_oak_stairs[facing=west]
+setblock 967 162 993 minecraft:dark_oak_planks
+setblock 981 162 993 minecraft:dark_oak_planks
+setblock 966 162 993 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 993 minecraft:dark_oak_stairs[facing=west]
+setblock 967 162 994 minecraft:dark_oak_planks
+setblock 981 162 994 minecraft:dark_oak_planks
+setblock 966 162 994 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 994 minecraft:dark_oak_stairs[facing=west]
+setblock 967 162 995 minecraft:dark_oak_planks
+setblock 981 162 995 minecraft:dark_oak_planks
+setblock 966 162 995 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 995 minecraft:dark_oak_stairs[facing=west]
+setblock 967 162 996 minecraft:dark_oak_planks
+setblock 981 162 996 minecraft:dark_oak_planks
+setblock 966 162 996 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 996 minecraft:dark_oak_stairs[facing=west]
+setblock 960 162 997 minecraft:brick_slab
+setblock 959 162 997 minecraft:campfire[lit=true]
+setblock 967 162 997 minecraft:dark_oak_planks
+setblock 981 162 997 minecraft:dark_oak_planks
+setblock 966 162 997 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 997 minecraft:dark_oak_stairs[facing=west]
+setblock 967 162 998 minecraft:dark_oak_planks
+setblock 981 162 998 minecraft:dark_oak_planks
+setblock 966 162 998 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 998 minecraft:dark_oak_stairs[facing=west]
+setblock 967 162 999 minecraft:dark_oak_planks
+setblock 981 162 999 minecraft:dark_oak_planks
+setblock 966 162 999 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 999 minecraft:dark_oak_stairs[facing=west]
+fill 967 162 1000 972 162 1000 minecraft:dark_oak_planks
+fill 976 162 1000 981 162 1000 minecraft:dark_oak_planks
+setblock 966 162 1000 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 1000 minecraft:dark_oak_stairs[facing=west]
+fill 973 162 1000 975 162 1000 minecraft:white_terracotta
+fill 967 162 1001 972 162 1001 minecraft:dark_oak_planks
+fill 976 162 1001 981 162 1001 minecraft:dark_oak_planks
+setblock 966 162 1001 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 1001 minecraft:dark_oak_stairs[facing=west]
+fill 968 162 1002 972 162 1002 minecraft:dark_oak_planks
+fill 976 162 1002 980 162 1002 minecraft:dark_oak_planks
+setblock 975 162 1002 minecraft:iron_chain[axis=y]
+setblock 968 162 1003 minecraft:dark_oak_planks
+setblock 972 162 1003 minecraft:dark_oak_planks
+setblock 976 162 1003 minecraft:dark_oak_planks
+setblock 980 162 1003 minecraft:dark_oak_planks
+fill 969 162 1003 971 162 1003 minecraft:glass_pane
+fill 977 162 1003 979 162 1003 minecraft:glass_pane
+fill 995 163 959 997 163 959 minecraft:calcite
+fill 999 163 959 1001 163 959 minecraft:calcite
+fill 1003 163 959 1005 163 959 minecraft:calcite
+fill 1007 163 959 1009 163 959 minecraft:calcite
+setblock 1011 163 959 minecraft:calcite
 setblock 994 163 959 minecraft:stripped_spruce_log
 setblock 998 163 959 minecraft:stripped_spruce_log
 setblock 1002 163 959 minecraft:stripped_spruce_log
@@ -197,60 +254,3 @@ setblock 982 164 966 minecraft:stone_bricks
 setblock 988 164 966 minecraft:stone_bricks
 fill 995 164 967 1011 164 967 minecraft:air
 setblock 994 164 967 minecraft:spruce_log[axis=z]
-setblock 1012 164 967 minecraft:spruce_log[axis=z]
-fill 982 164 967 988 164 967 minecraft:stone_bricks
-fill 995 164 968 1011 164 968 minecraft:air
-setblock 994 164 968 minecraft:spruce_log[axis=z]
-setblock 1012 164 968 minecraft:spruce_log[axis=z]
-fill 995 164 969 1011 164 969 minecraft:air
-setblock 994 164 969 minecraft:spruce_log[axis=z]
-setblock 1012 164 969 minecraft:spruce_log[axis=z]
-fill 995 164 970 1011 164 970 minecraft:air
-setblock 994 164 970 minecraft:spruce_log[axis=z]
-setblock 1012 164 970 minecraft:spruce_log[axis=z]
-fill 995 164 971 1011 164 971 minecraft:air
-setblock 994 164 971 minecraft:spruce_log[axis=z]
-setblock 1012 164 971 minecraft:spruce_log[axis=z]
-fill 995 164 972 1011 164 972 minecraft:air
-setblock 994 164 972 minecraft:spruce_log[axis=z]
-setblock 1012 164 972 minecraft:spruce_log[axis=z]
-fill 995 164 973 1011 164 973 minecraft:spruce_log[axis=x]
-setblock 994 164 973 minecraft:spruce_log[axis=z]
-setblock 1012 164 973 minecraft:spruce_log[axis=z]
-setblock 971 164 983 minecraft:dark_oak_planks
-setblock 977 164 983 minecraft:dark_oak_planks
-setblock 970 164 983 minecraft:dark_oak_stairs[facing=east]
-setblock 978 164 983 minecraft:dark_oak_stairs[facing=west]
-setblock 971 164 984 minecraft:dark_oak_planks
-setblock 977 164 984 minecraft:dark_oak_planks
-setblock 970 164 984 minecraft:dark_oak_stairs[facing=east]
-setblock 978 164 984 minecraft:dark_oak_stairs[facing=west]
-fill 972 164 984 976 164 984 minecraft:white_terracotta
-setblock 971 164 985 minecraft:dark_oak_planks
-setblock 977 164 985 minecraft:dark_oak_planks
-setblock 970 164 985 minecraft:dark_oak_stairs[facing=east]
-setblock 978 164 985 minecraft:dark_oak_stairs[facing=west]
-fill 967 164 986 969 164 986 minecraft:bricks
-setblock 971 164 986 minecraft:dark_oak_planks
-setblock 977 164 986 minecraft:dark_oak_planks
-setblock 970 164 986 minecraft:dark_oak_stairs[facing=east]
-setblock 978 164 986 minecraft:dark_oak_stairs[facing=west]
-setblock 968 164 987 minecraft:air
-setblock 967 164 987 minecraft:bricks
-setblock 969 164 987 minecraft:bricks
-setblock 971 164 987 minecraft:dark_oak_planks
-setblock 977 164 987 minecraft:dark_oak_planks
-setblock 970 164 987 minecraft:dark_oak_stairs[facing=east]
-setblock 978 164 987 minecraft:dark_oak_stairs[facing=west]
-fill 967 164 988 969 164 988 minecraft:bricks
-setblock 971 164 988 minecraft:dark_oak_planks
-setblock 977 164 988 minecraft:dark_oak_planks
-setblock 970 164 988 minecraft:dark_oak_stairs[facing=east]
-setblock 978 164 988 minecraft:dark_oak_stairs[facing=west]
-setblock 971 164 989 minecraft:dark_oak_planks
-setblock 977 164 989 minecraft:dark_oak_planks
-setblock 970 164 989 minecraft:dark_oak_stairs[facing=east]
-setblock 978 164 989 minecraft:dark_oak_stairs[facing=west]
-setblock 971 164 990 minecraft:dark_oak_planks
-setblock 977 164 990 minecraft:dark_oak_planks
-setblock 970 164 990 minecraft:dark_oak_stairs[facing=east]

@@ -23,9 +23,17 @@
     "checked_loft_service_points": 3,
     "issues": []
   },
-  "build_version": 5,
+  "workspaces": {
+    "model": "fixed deck, framing, roof and service point contracts; not game physics",
+    "checked_market_deck_cells": 70,
+    "checked_smith_bench_cells": 8,
+    "checked_smith_roof_cells": 144,
+    "checked_service_points": 27,
+    "issues": []
+  },
+  "build_version": 6,
   "walkable_landmarks": 13,
-  "solid_blocks": 263811,
+  "solid_blocks": 264036,
   "batches": [
     496,
     27,
@@ -33,5 +41,5 @@
   ],
   "min_seconds_at_20tps": 108,
   "functions": 568,
-  "zip_bytes": 311790
+  "zip_bytes": 312868
 }

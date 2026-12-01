@@ -20,6 +20,8 @@ COLORS={
     'hay_block':'#c2a94e','iron_bars':'#7e9299','brick_slab':'#b77961','lantern':'#ffcc77','campfire':'#efac5f','copper_block':'#ba7e59',
     'cyan_wool':'#468e9b','orange_wool':'#ce9452','white_wool':'#ece9d9','red_wool':'#b3564d',
     'oak_leaves':'#58805a','flowering_azalea':'#779d69','flowering_azalea_leaves':'#779d69','barrel':'#987549','bookshelf':'#9e9362',
+    'smooth_stone':'#b6b7b0','blast_furnace':'#596368','furnace':'#757f84',
+    'smoker':'#7f7061','smithing_table':'#746457','cartography_table':'#c6ad7a',
     'polished_deepslate':'#4d5962','iron_chain':'#7e9299','anvil':'#4d5962',
     'short_grass':'#6e9153','poppy':'#c47b62','dandelion':'#e4c86e','moss_carpet':'#719455',
 }
@@ -97,7 +99,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 05',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 06',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -109,6 +111,12 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    market={p:b for p,b in h.world.items() if -17<=p[0]<=18 and 19<=p[2]<=27 and p[1]>=142}
+    render(market,ROOT/'harbor_market_detail.png','MARKET / framed stalls',
+           'Level decks, raised canvas ridges, counters and clear service aisles. Voxel preview, not a game screenshot.',scale=23)
+    smith={p:b for p,b in h.world.items() if 34<=p[0]<=44 and -12<=p[2]<=5 and 149<=p[1]<=153}
+    render(smith,ROOT/'harbor_smith_cutaway.png','SMITH / working yard cutaway',
+           'Roof and upper posts removed for inspection: intact stone bench, furnaces, anvil and workshop doorway.',scale=26)
     plan(h)
     dock={p:b for p,b in h.world.items() if 20<=p[0]<=40 and 140<=p[1] and 38<=p[2]<=66}
     render(dock,ROOT/'harbor_dock_detail.png','EAST PIER / gangway inspection',

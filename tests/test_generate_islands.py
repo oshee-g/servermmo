@@ -8,6 +8,53 @@ from zipfile import ZipFile
 from tools import generate_islands as islands
 
 
+def parse_nbt_root(data):
+    offset = 0
+
+    def take(size):
+        nonlocal offset
+        result = data[offset:offset + size]
+        if len(result) != size:
+            raise ValueError("truncated NBT")
+        offset += size
+        return result
+
+    def read_string():
+        length = int.from_bytes(take(2), "big")
+        return take(length).decode("utf-8")
+
+    def read_value(tag_type):
+        if tag_type == 1:
+            return int.from_bytes(take(1), "big", signed=True)
+        if tag_type == 3:
+            return int.from_bytes(take(4), "big", signed=True)
+        if tag_type == 8:
+            return read_string()
+        if tag_type == 9:
+            element_type = take(1)[0]
+            count = int.from_bytes(take(4), "big", signed=True)
+            if count < 0 or (count and element_type == 0):
+                raise ValueError("invalid NBT list header")
+            return [read_value(element_type) for _ in range(count)]
+        if tag_type == 10:
+            result = {}
+            while True:
+                child_type = take(1)[0]
+                if child_type == 0:
+                    return result
+                child_name = read_string()
+                result[child_name] = read_value(child_type)
+        if tag_type == 11:
+            count = int.from_bytes(take(4), "big", signed=True)
+            return [int.from_bytes(take(4), "big", signed=True) for _ in range(count)]
+        raise ValueError(f"unsupported NBT tag type {tag_type}")
+
+    root_type = take(1)[0]
+    if root_type != 10 or read_string() != "":
+        raise ValueError("structure NBT root must be an unnamed compound")
+    return read_value(root_type)
+
+
 class IslandGeneratorTests(unittest.TestCase):
     def test_source_names_are_exactly_90_unique(self):
         names = islands.read_mob_names()
@@ -39,6 +86,10 @@ class IslandGeneratorTests(unittest.TestCase):
                     self.assertEqual(compressed[:2], b"\x1f\x8b")
                     raw = gzip.decompress(compressed)
                     self.assertEqual(raw[0], islands.TAG_COMPOUND)
+                    parsed = parse_nbt_root(raw)
+                    self.assertEqual(parsed["size"], [islands.WIDTH, islands.HEIGHT, islands.WIDTH])
+                    self.assertTrue(parsed["blocks"])
+                    self.assertEqual(len(parsed["blocks"][0]["pos"]), 3)
                     self.assertGreater(len(raw), len(blocks) * 8)
                     fingerprint = hashlib.sha256(compressed).hexdigest()
                     self.assertNotIn(fingerprint, fingerprints)

@@ -661,14 +661,14 @@ def write_structure(path: Path, blocks: dict[tuple[int, int, int], str], data_ve
     block_payload = bytes((TAG_COMPOUND,)) + struct.pack(">i", len(ordered))
     block_payload += b"".join(
         compound_payload((
-            int_list(pos),
+            tag(TAG_LIST, "pos", int_list(pos)[1:]),
             tag(TAG_INT, "state", struct.pack(">i", palette_ids[block])),
         )) for pos, block in ordered
     )
     root = compound_payload((
         tag(TAG_INT, "DataVersion", struct.pack(">i", data_version)),
         tag(TAG_STRING, "author", nbt_string("ServerMMO procedural island generator")),
-        tag(TAG_LIST, "size", int_list((WIDTH, HEIGHT, WIDTH))),
+        tag(TAG_LIST, "size", int_list((WIDTH, HEIGHT, WIDTH))[1:]),
         tag(TAG_LIST, "palette", palette_payload),
         tag(TAG_LIST, "blocks", block_payload),
         tag(TAG_LIST, "entities", bytes((TAG_COMPOUND,)) + struct.pack(">i", 0)),

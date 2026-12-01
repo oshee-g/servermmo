@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 7
+BUILD_VERSION = 8
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -561,7 +561,7 @@ class Harbor:
             if color=='cyan': self.set(cx,y+1,cz+1,'cartography_table')
             self.set(cx,y+2,cz+1,'potted_fern')
             self.pendant(cx,y+3,cz-1,y+4)
-        for x,z in ((-20,13),(20,13),(-7,-17),(10,-22),(-39,26),(39,29),(-38,-19),(44,7)):
+        for x,z in ((-20,13),(20,13),(-39,26),(39,29),(-38,-19),(44,7)):
             self.lamp(x,self.heights[x,z],z)
         for x,z in ((-25,43),(25,43),(-25,55),(25,55)):
             self.lamp(x,144,z)
@@ -600,6 +600,8 @@ class Harbor:
         self.house('kitchen','stone_bricks','spruce',4)
         self.architecture()
         self.furnishings(); self.harbor(); self.tower()
+        from harbor_upper import build as build_upper
+        build_upper(self)
         self.public_spaces()
         self.tavern_hearth()
         self.interior_lighting()
@@ -698,6 +700,7 @@ LANDMARKS={
     'skiff':(34,144,58), 'plaza':(6,151,0), 'balcony':(-26,157,3),
     'watchtower':(-15,167,-36),
     'promenade':(0,145,26), 'pergola':(-12,148,17), 'port_board':(12,148,16),
+    'guild_court':(3,157,-24), 'tower_link':(-14,154,-22),
 }
 
 
@@ -762,7 +765,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.7 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.8 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -775,7 +778,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.7 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.8 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -821,7 +824,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.7 готов. /function harbor:visit')])
+                    tell('Порт 0.8 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -901,8 +904,11 @@ def main():
     from harbor_public_spaces import audit as audit_public_spaces
     public_spaces=audit_public_spaces(h)
     if public_spaces['issues']: raise SystemExit('\n'.join(public_spaces['issues']))
+    from harbor_upper import audit as audit_upper
+    upper=audit_upper(h)
+    if upper['issues']: raise SystemExit('\n'.join(upper['issues']))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

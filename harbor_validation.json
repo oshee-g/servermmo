@@ -39,15 +39,22 @@
     "minimum_estimated_route_light": 1,
     "issues": []
   },
-  "build_version": 7,
-  "walkable_landmarks": 16,
-  "solid_blocks": 265056,
+  "upper_precinct": {
+    "model": "specified grades, threshold, portico and voxel routes; not player physics",
+    "checked_route_cells": 154,
+    "checked_stair_courses": 6,
+    "minimum_estimated_route_light": 1,
+    "issues": []
+  },
+  "build_version": 8,
+  "walkable_landmarks": 18,
+  "solid_blocks": 265775,
   "batches": [
     496,
-    30,
+    31,
     5
   ],
   "min_seconds_at_20tps": 109,
-  "functions": 571,
-  "zip_bytes": 317476
+  "functions": 572,
+  "zip_bytes": 320021
 }

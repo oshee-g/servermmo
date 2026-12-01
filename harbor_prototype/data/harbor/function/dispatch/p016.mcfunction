@@ -17,3 +17,4 @@ execute if score #idx harbor_job matches 527 in minecraft:overworld run function
 execute if score #idx harbor_job matches 528 in minecraft:overworld run function harbor:build/b0528
 execute if score #idx harbor_job matches 529 in minecraft:overworld run function harbor:build/b0529
 execute if score #idx harbor_job matches 530 in minecraft:overworld run function harbor:build/b0530
+execute if score #idx harbor_job matches 531 in minecraft:overworld run function harbor:build/b0531

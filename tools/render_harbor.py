@@ -11,7 +11,8 @@ ROOT=Path(__file__).resolve().parents[1]
 COLORS={
     'stone': '#777f88', 'andesite':'#929899', 'tuff':'#65736c', 'dirt':'#716050',
     'grass_block':'#6e9153','mossy_cobblestone':'#718365','mossy_stone_bricks':'#7c8977',
-    'stone_bricks':'#9d9f9b','polished_andesite':'#b7bab2','chiseled_stone_bricks':'#b0b4ac',
+    'stone_brick_stairs':'#9d9f9b','stone_brick_slab':'#9d9f9b','stone_brick_wall':'#9d9f9b',
+    'stripped_oak_log':'#b59b6d','stone_bricks':'#9d9f9b','polished_andesite':'#b7bab2','chiseled_stone_bricks':'#b0b4ac',
     'white_terracotta':'#e5d3b6','mud_bricks':'#9b8066','calcite':'#e9e2cb',
     'dark_oak_planks':'#493f37','dark_oak_stairs':'#493f37','dark_oak_slab':'#493f37',
     'spruce_planks':'#937553','spruce_slab':'#937553','spruce_stairs':'#937553',
@@ -86,6 +87,12 @@ def plan(h):
         d.line((*p(-4,z),*p(4,z)),fill='#6c7379',width=3)
     for x0,x1 in ((-18,-7),(7,18)):
         d.rectangle((*p(x0,12),*p(x1,19)),fill='#929491',outline='#d1b882',width=2)
+    d.rectangle((*p(-1,-26),*p(7,-3)),fill='#b4b1a5',outline='#dac6a1',width=2)
+    d.rectangle((*p(-16,-16),*p(12,-13)),fill='#b4b1a5')
+    d.rectangle((*p(-6,-26),*p(12,-22)),fill='#c2bdae',outline='#dac6a1',width=2)
+    d.rectangle((*p(-16,-24),*p(-11,-17)),fill='#b4b1a5',outline='#dac6a1',width=2)
+    for z in (-7,-9,-11,-17,-19,-21):
+        d.line((*p(1,z),*p(5,z)),fill='#6c7379',width=3)
     labels={'tavern':'TAVERN / rooms + hearth','kitchen':'KITCHEN / connected wing','smith':'SMITH / forge + yard','hall':'GUILD / archives','store':'WAREHOUSE'}
     for key,(x,z,ww,dd,y) in SITES.items():
         d.rectangle((*p(x-ww/2,z-dd/2),*p(x+ww/2,z+dd/2)),fill='#765e4a',outline='#e3ceac',width=2)
@@ -104,7 +111,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 07',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 08',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -116,6 +123,9 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    upper={p:b for p,b in h.world.items() if -21<=p[0]<=14 and -43<=p[2]<=-18 and p[1]>=148}
+    render(upper,ROOT/'harbor_upper_detail.png','UPPER HARBOR / guild court',
+           'Level portico court and arched tower link. Lower approaches outside crop. Voxel preview, not a game screenshot.',scale=21)
     civic={p:b for p,b in h.world.items() if -18<=p[0]<=18 and 10<=p[2]<=28 and 140<=p[1]<=154}
     render(civic,ROOT/'harbor_civic_detail.png','HARBOR / civic terraces',
            'Six-course stair, retained side courts, west pergola and east port board. Voxel preview, not a game screenshot.',scale=21)

@@ -14,6 +14,6 @@ execute if score #idx harbor_job matches 384..415 run function harbor:dispatch/p
 execute if score #idx harbor_job matches 416..447 run function harbor:dispatch/p013
 execute if score #idx harbor_job matches 448..479 run function harbor:dispatch/p014
 execute if score #idx harbor_job matches 480..511 run function harbor:dispatch/p015
-execute if score #idx harbor_job matches 512..530 run function harbor:dispatch/p016
+execute if score #idx harbor_job matches 512..531 run function harbor:dispatch/p016
 scoreboard players add #idx harbor_job 1
-execute if score #idx harbor_job matches 531.. run function harbor:finish
+execute if score #idx harbor_job matches 532.. run function harbor:finish

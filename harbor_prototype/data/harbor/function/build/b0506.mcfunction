@@ -1,3 +1,5 @@
+fill 995 150 999 1005 150 999 minecraft:stone_bricks
+fill 1007 150 999 1011 150 999 minecraft:stone_bricks
 setblock 1018 150 999 minecraft:stone_bricks
 fill 1034 150 999 1047 150 999 minecraft:stone_bricks
 fill 956 150 1000 960 150 1000 minecraft:bricks
@@ -252,5 +254,3 @@ setblock 983 150 1009 minecraft:stone_bricks
 fill 985 150 1009 986 150 1009 minecraft:stone_bricks
 setblock 991 150 1009 minecraft:stone_bricks
 fill 993 150 1009 995 150 1009 minecraft:stone_bricks
-fill 997 150 1009 1003 150 1009 minecraft:stone_bricks
-fill 1005 150 1009 1007 150 1009 minecraft:stone_bricks

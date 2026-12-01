@@ -45,6 +45,8 @@ fill 968 149 1036 977 149 1036 minecraft:spruce_slab
 setblock 1032 149 1054 minecraft:iron_chain[axis=y]
 setblock 1038 149 1054 minecraft:iron_chain[axis=y]
 setblock 1035 149 1054 minecraft:spruce_log
+setblock 985 150 974 minecraft:stone_bricks
+setblock 985 150 975 minecraft:stone_bricks
 fill 984 150 976 987 150 976 minecraft:stone_bricks
 fill 984 150 977 987 150 977 minecraft:stone_bricks
 fill 1043 150 977 1048 150 977 minecraft:stone_bricks
@@ -252,5 +254,3 @@ setblock 956 150 999 minecraft:stone_bricks
 setblock 966 150 999 minecraft:stone_bricks
 setblock 983 150 999 minecraft:stone_bricks
 fill 989 150 999 993 150 999 minecraft:stone_bricks
-fill 995 150 999 1005 150 999 minecraft:stone_bricks
-fill 1007 150 999 1011 150 999 minecraft:stone_bricks

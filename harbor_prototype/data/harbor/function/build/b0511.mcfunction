@@ -1,3 +1,14 @@
+setblock 959 152 1002 minecraft:bricks
+setblock 1019 152 1002 minecraft:mud_bricks
+fill 1023 152 1002 1024 152 1002 minecraft:mud_bricks
+setblock 1027 152 1002 minecraft:mud_bricks
+setblock 1031 152 1002 minecraft:mud_bricks
+fill 1020 152 1002 1021 152 1002 minecraft:spruce_log[axis=x]
+fill 1028 152 1002 1029 152 1002 minecraft:spruce_log[axis=x]
+fill 1032 152 1002 1033 152 1002 minecraft:spruce_log[axis=x]
+setblock 956 152 1002 minecraft:stripped_spruce_log
+setblock 966 152 1002 minecraft:stripped_spruce_log
+setblock 1018 152 1002 minecraft:stripped_spruce_log
 setblock 1022 152 1002 minecraft:stripped_spruce_log
 setblock 1030 152 1002 minecraft:stripped_spruce_log
 setblock 1034 152 1002 minecraft:stripped_spruce_log
@@ -154,16 +165,17 @@ setblock 989 153 965 minecraft:stone_bricks
 setblock 981 153 966 minecraft:stone_bricks
 setblock 989 153 966 minecraft:stone_bricks
 setblock 981 153 967 minecraft:stone_bricks
+fill 986 153 967 987 153 967 minecraft:stone_bricks
 setblock 989 153 967 minecraft:stone_bricks
 fill 981 153 968 989 153 968 minecraft:stone_bricks
-fill 986 153 969 987 153 969 minecraft:stone_bricks
-fill 986 153 970 987 153 970 minecraft:stone_bricks
-fill 986 153 971 987 153 971 minecraft:stone_bricks
-fill 986 153 972 987 153 972 minecraft:stone_bricks
-fill 986 153 973 987 153 973 minecraft:stone_bricks
-fill 986 153 974 987 153 974 minecraft:stone_brick_stairs[facing=north]
+fill 985 153 969 988 153 969 minecraft:stone_bricks
+fill 985 153 970 988 153 970 minecraft:stone_bricks
+fill 985 153 971 988 153 971 minecraft:stone_bricks
+fill 985 153 972 988 153 972 minecraft:stone_bricks
+fill 985 153 973 988 153 973 minecraft:stone_bricks
+fill 985 153 974 988 153 974 minecraft:stone_bricks
 fill 999 153 974 1006 153 974 minecraft:stone_bricks
-fill 986 153 975 987 153 975 minecraft:stone_brick_stairs[facing=north]
+fill 985 153 975 988 153 975 minecraft:stone_bricks
 fill 999 153 975 1005 153 975 minecraft:stone_bricks
 fill 984 153 976 989 153 976 minecraft:stone_bricks
 fill 999 153 976 1005 153 976 minecraft:stone_bricks
@@ -242,15 +254,3 @@ fill 979 153 986 981 153 986 minecraft:bookshelf
 fill 967 153 986 969 153 986 minecraft:bricks
 setblock 965 153 986 minecraft:glass_pane
 setblock 983 153 986 minecraft:glass_pane
-setblock 1057 153 986 minecraft:iron_bars
-setblock 1018 153 986 minecraft:stone_brick_stairs[facing=west]
-fill 984 153 986 1017 153 986 minecraft:stone_bricks
-setblock 966 153 987 minecraft:air
-setblock 968 153 987 minecraft:air
-fill 970 153 987 979 153 987 minecraft:air
-setblock 982 153 987 minecraft:air
-fill 1019 153 987 1056 153 987 minecraft:air
-setblock 967 153 987 minecraft:bricks
-setblock 969 153 987 minecraft:bricks
-setblock 965 153 987 minecraft:glass_pane
-setblock 983 153 987 minecraft:glass_pane

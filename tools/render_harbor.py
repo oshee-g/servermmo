@@ -68,7 +68,7 @@ def render(voxels,path,title,subtitle,scale=8):
     draw.rectangle((0,0,w,112),fill='#111f2d')
     draw.text((52,24),title,font=font(31),fill='#f1e8d2')
     draw.text((53,72),subtitle,font=font(16),fill='#9eb5c2')
-    draw.text((52,height-73),'VOXEL PREVIEW / not an in-game screenshot. Stairs, fences and panes shown as full blocks.',font=font(16),fill='#9eb5c2')
+    draw.text((52,height-73),'VOXEL PREVIEW / not an in-game screenshot. Stairs, fences, panes and ladders shown as full blocks.',font=font(16),fill='#9eb5c2')
     draw.text((52,height-46),'Source: tools/generate_harbor.py  |  One prototype, no auto-build on reload',font=font(15),fill='#718b9c')
     image.save(path)
 
@@ -128,7 +128,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.14',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.15',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -140,6 +140,19 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    tower={p:b for p,b in h.world.items() if -20<=p[0]<=-10 and -41<=p[2]<=-24 and p[1]>=151}
+    render(tower,ROOT/'harbor_watchtower_detail.png','WATCHTOWER / guarded approach and lookout',
+           'Three exterior rises, protected ladder landing and observation windows. Terrain cropped. Simplified voxel preview, not a game screenshot.',scale=25)
+    lower_tower={p:b for p,b in h.world.items()
+                 if -19<=p[0]<=-11 and -40<=p[2]<=-25 and 153<=p[1]<=165
+                 and (p[1]<=156 or (p[0]<-12 and p[2]<-33) or p[2]>=-32)}
+    render(lower_tower,ROOT/'harbor_watchtower_lower.png','WATCHTOWER / guardroom cutaway',
+           'Upper floor and front/right walls removed: threshold step, desk, bench and ladder base. Shapes simplified, not a game screenshot.',scale=30)
+    gallery={p:b for p,b in h.world.items()
+             if -18<=p[0]<=-12 and -39<=p[2]<=-33 and 166<=p[1]<=170
+             and (p[1]==166 or (p[0]<-12 and p[2]<-33)) and not b.startswith('ladder')}
+    render(gallery,ROOT/'harbor_watchtower_gallery.png','WATCHTOWER / ladder landing inspection',
+           'Ladder omitted to expose floor opening; roof and front/right walls cut away. Side guards leave the north exit open. Not a game screenshot.',scale=36)
     forge_section={p:b for p,b in h.world.items()
                    if 19<=p[0]<=24 and -12<=p[2]<=-7 and 150<=p[1]<=166
                    and (p[0]<=22 or p[1]<=150)}

@@ -3,13 +3,13 @@
   "issues": [],
   "lighting": {
     "model": "voxel estimate, night, no skylight; not in-game lighting",
-    "checked_floor_cells": 965,
+    "checked_floor_cells": 978,
     "minimum_estimated_light": 2,
     "unlit_cells": []
   },
   "access": {
     "model": "voxel route coverage and explicit dock contracts; not game physics",
-    "checked_interior_floor_cells": 965,
+    "checked_interior_floor_cells": 978,
     "unreachable_interior_cells": [],
     "checked_skiff_clearance_cells": 864,
     "checked_gangway_lane_cells": 14,
@@ -43,7 +43,7 @@
     "model": "specified grades, threshold, portico and voxel routes; not player physics",
     "checked_route_cells": 154,
     "checked_stair_courses": 6,
-    "minimum_estimated_route_light": 1,
+    "minimum_estimated_route_light": 3,
     "issues": []
   },
   "cargo_yard": {
@@ -102,9 +102,19 @@
     "minimum_estimated_service_light": 6,
     "issues": []
   },
-  "build_version": 14,
+  "watchtower": {
+    "model": "specified tower steps, voxel routes, windows and ladder guards; not player collision or fall simulation",
+    "checked_route_cells": 67,
+    "checked_approach_rail_cells": 14,
+    "checked_ladder_cells": 11,
+    "checked_landing_guard_cells": 2,
+    "checked_window_cells": 47,
+    "minimum_estimated_route_light": 6,
+    "issues": []
+  },
+  "build_version": 15,
   "walkable_landmarks": 26,
-  "solid_blocks": 267126,
+  "solid_blocks": 267192,
   "batches": [
     496,
     33,
@@ -112,5 +122,5 @@
   ],
   "min_seconds_at_20tps": 109,
   "functions": 574,
-  "zip_bytes": 324970
+  "zip_bytes": 325487
 }

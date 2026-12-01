@@ -34,12 +34,13 @@ def interior_cells(h):
                     if (full_top(h.world.get((x,floor,z),'air'))
                             and all(base(h.world.get((x,floor+dy,z),'air')) in PASSABLE for dy in (1,2))):
                         cells[p]=name+('_loft' if floor!=y else '')
-    # Include the watchtower gallery.
-    for x in range(-17,-12):
-        for z in range(-38,-33):
-            if full_top(h.world.get((x,166,z),'air')):
-                if all(base(h.world.get((x,y,z),'air')) in PASSABLE for y in (167,168)):
-                    cells[x,167,z]='watchtower'
+    # Include both tower rooms, not only the upstairs gallery.
+    for floor,room in ((157,'watchtower_lower'),(166,'watchtower')):
+        for x in range(-17,-12):
+            for z in range(-38,-33):
+                if full_top(h.world.get((x,floor,z),'air')):
+                    if all(base(h.world.get((x,y,z),'air')) in PASSABLE for y in (floor+1,floor+2)):
+                        cells[x,floor+1,z]=room
     return cells
 
 

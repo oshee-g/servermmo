@@ -219,10 +219,8 @@ setblock 1018 155 957 minecraft:spruce_log
 setblock 1017 155 964 minecraft:short_grass
 setblock 988 155 966 minecraft:short_grass
 setblock 1029 155 970 minecraft:spruce_log
-setblock 988 155 971 minecraft:short_grass
 setblock 1017 155 971 minecraft:short_grass
 setblock 964 155 972 minecraft:spruce_log
-setblock 988 155 975 minecraft:short_grass
 setblock 991 155 978 minecraft:dandelion
 setblock 1017 155 978 minecraft:moss_carpet
 setblock 962 155 981 minecraft:lantern
@@ -254,3 +252,5 @@ fill 1030 157 970 1032 157 970 minecraft:oak_leaves[persistent=true]
 setblock 1029 157 970 minecraft:spruce_log
 setblock 991 157 971 minecraft:composter[level=8]
 fill 1026 157 971 1032 157 971 minecraft:oak_leaves[persistent=true]
+fill 1027 157 972 1031 157 972 minecraft:oak_leaves[persistent=true]
+setblock 964 157 972 minecraft:spruce_log

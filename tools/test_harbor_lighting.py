@@ -18,7 +18,9 @@ class LightingTests(unittest.TestCase):
 
     def test_previously_missing_lights_are_detected(self):
         broken=Harbor(); broken.world=dict(self.h.world)
-        for p in ((26,153,-8),(26,153,-1),(-27,147,29),(-15,169,-36)):
+        # The new lower-room and stair lights can also illuminate the gallery.
+        for p in ((26,153,-8),(26,153,-1),(-27,147,29),(-15,169,-36),
+                  (-15,162,-37),(-15,157,-28),(-12,157,-28)):
             broken.world[p]='air'
         result=audit(broken)
         rooms={item['room'] for item in result['unlit_cells']}

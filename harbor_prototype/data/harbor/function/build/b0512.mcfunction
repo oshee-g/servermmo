@@ -1,3 +1,15 @@
+setblock 1057 153 986 minecraft:iron_bars
+setblock 1018 153 986 minecraft:stone_brick_stairs[facing=west]
+fill 984 153 986 1017 153 986 minecraft:stone_bricks
+setblock 966 153 987 minecraft:air
+setblock 968 153 987 minecraft:air
+fill 970 153 987 979 153 987 minecraft:air
+setblock 982 153 987 minecraft:air
+fill 1019 153 987 1056 153 987 minecraft:air
+setblock 967 153 987 minecraft:bricks
+setblock 969 153 987 minecraft:bricks
+setblock 965 153 987 minecraft:glass_pane
+setblock 983 153 987 minecraft:glass_pane
 setblock 1057 153 987 minecraft:iron_bars
 fill 980 153 987 981 153 987 minecraft:spruce_planks
 setblock 1018 153 987 minecraft:stone_brick_stairs[facing=west]
@@ -242,15 +254,3 @@ setblock 982 153 1008 minecraft:lantern
 setblock 1012 153 1008 minecraft:lantern
 setblock 1022 153 1008 minecraft:lantern
 setblock 1032 153 1008 minecraft:lantern
-setblock 1040 153 1008 minecraft:lantern
-setblock 1047 153 1008 minecraft:lantern
-fill 955 153 1009 965 153 1009 minecraft:air
-fill 994 153 1009 1006 153 1009 minecraft:air
-fill 994 153 1010 1006 153 1010 minecraft:air
-fill 994 153 1011 1006 153 1011 minecraft:air
-setblock 982 153 1012 minecraft:air
-setblock 984 153 1012 minecraft:air
-setblock 986 153 1012 minecraft:air
-setblock 988 153 1012 minecraft:air
-setblock 990 153 1012 minecraft:air
-fill 992 153 1012 994 153 1012 minecraft:air

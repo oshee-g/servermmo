@@ -1,3 +1,15 @@
+setblock 1040 153 1008 minecraft:lantern
+setblock 1047 153 1008 minecraft:lantern
+fill 955 153 1009 965 153 1009 minecraft:air
+fill 994 153 1009 1006 153 1009 minecraft:air
+fill 994 153 1010 1006 153 1010 minecraft:air
+fill 994 153 1011 1006 153 1011 minecraft:air
+setblock 982 153 1012 minecraft:air
+setblock 984 153 1012 minecraft:air
+setblock 986 153 1012 minecraft:air
+setblock 988 153 1012 minecraft:air
+setblock 990 153 1012 minecraft:air
+fill 992 153 1012 994 153 1012 minecraft:air
 fill 996 153 1012 1004 153 1012 minecraft:air
 fill 1006 153 1012 1018 153 1012 minecraft:air
 setblock 995 153 1012 minecraft:lantern
@@ -151,23 +163,30 @@ setblock 981 154 966 minecraft:stone_bricks
 setblock 989 154 966 minecraft:stone_bricks
 fill 994 154 966 1012 154 966 minecraft:stone_bricks
 setblock 981 154 967 minecraft:stone_bricks
+fill 986 154 967 987 154 967 minecraft:stone_bricks
 setblock 989 154 967 minecraft:stone_bricks
 fill 994 154 967 1012 154 967 minecraft:stone_bricks
 fill 981 154 968 989 154 968 minecraft:stone_bricks
 fill 994 154 968 1012 154 968 minecraft:stone_bricks
-fill 986 154 969 987 154 969 minecraft:stone_bricks
+fill 985 154 969 988 154 969 minecraft:stone_bricks
 fill 994 154 969 1012 154 969 minecraft:stone_bricks
-fill 986 154 970 987 154 970 minecraft:stone_bricks
+fill 985 154 970 988 154 970 minecraft:stone_bricks
 fill 994 154 970 1012 154 970 minecraft:stone_bricks
-fill 986 154 971 987 154 971 minecraft:stone_bricks
+fill 985 154 971 988 154 971 minecraft:stone_bricks
 fill 994 154 971 1012 154 971 minecraft:stone_bricks
-fill 986 154 972 987 154 972 minecraft:stone_brick_stairs[facing=north]
+fill 985 154 972 988 154 972 minecraft:stone_bricks
 fill 994 154 972 1012 154 972 minecraft:stone_bricks
 fill 986 154 973 987 154 973 minecraft:stone_brick_stairs[facing=north]
+setblock 985 154 973 minecraft:stone_bricks
+setblock 988 154 973 minecraft:stone_bricks
 fill 994 154 973 1012 154 973 minecraft:stone_bricks
 fill 986 154 974 987 154 974 minecraft:air
+setblock 985 154 974 minecraft:stone_brick_wall
+setblock 988 154 974 minecraft:stone_brick_wall
 fill 994 154 974 1012 154 974 minecraft:stone_bricks
 fill 986 154 975 987 154 975 minecraft:air
+setblock 985 154 975 minecraft:stone_brick_wall
+setblock 988 154 975 minecraft:stone_brick_wall
 fill 994 154 975 1012 154 975 minecraft:stone_bricks
 fill 985 154 976 988 154 976 minecraft:air
 setblock 984 154 976 minecraft:stone_bricks
@@ -235,22 +254,3 @@ fill 992 154 984 994 154 984 minecraft:bookshelf
 fill 990 154 984 991 154 984 minecraft:chiseled_stone_bricks
 setblock 1011 154 984 minecraft:chiseled_stone_bricks
 setblock 1016 154 984 minecraft:chiseled_stone_bricks
-fill 967 154 984 968 154 984 minecraft:glass_pane
-fill 971 154 984 972 154 984 minecraft:glass_pane
-fill 975 154 984 976 154 984 minecraft:glass_pane
-fill 979 154 984 980 154 984 minecraft:glass_pane
-setblock 1057 154 984 minecraft:iron_bars
-setblock 1026 154 984 minecraft:lantern
-setblock 984 154 984 minecraft:stone_brick_wall
-setblock 989 154 984 minecraft:stone_brick_wall
-fill 995 154 984 999 154 984 minecraft:stone_brick_wall
-fill 1007 154 984 1010 154 984 minecraft:stone_brick_wall
-fill 1012 154 984 1015 154 984 minecraft:stone_brick_wall
-fill 1017 154 984 1018 154 984 minecraft:stone_brick_wall
-fill 965 154 984 966 154 984 minecraft:stripped_spruce_log
-fill 969 154 984 970 154 984 minecraft:stripped_spruce_log
-fill 973 154 984 974 154 984 minecraft:stripped_spruce_log
-fill 977 154 984 978 154 984 minecraft:stripped_spruce_log
-setblock 981 154 984 minecraft:stripped_spruce_log
-setblock 983 154 984 minecraft:stripped_spruce_log
-setblock 982 154 984 minecraft:white_terracotta

@@ -1,5 +1,3 @@
-fill 1027 157 972 1031 157 972 minecraft:oak_leaves[persistent=true]
-setblock 964 157 972 minecraft:spruce_log
 fill 1028 157 973 1030 157 973 minecraft:oak_leaves[persistent=true]
 fill 967 157 983 968 157 983 minecraft:spruce_slab[type=top]
 fill 971 157 983 972 157 983 minecraft:spruce_slab[type=top]

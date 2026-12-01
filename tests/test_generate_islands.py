@@ -1,5 +1,7 @@
 import gzip
 import hashlib
+import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,7 +58,7 @@ def parse_nbt_root(data):
 
 
 class IslandGeneratorTests(unittest.TestCase):
-    def test_source_names_are_exactly_90_unique(self):
+    def test_legacy_structure_generator_catalog_remains_available(self):
         names = islands.read_mob_names()
         self.assertEqual(len(names), 90)
         self.assertEqual(len(set(names)), 90)
@@ -99,24 +101,35 @@ class IslandGeneratorTests(unittest.TestCase):
         self.assertEqual(islands.parse_pack_format("121.0"), (121, 0))
         self.assertEqual(islands.parse_pack_format("81"), (81, 0))
 
-    def test_build_scheduler_queues_the_next_island(self):
-        source = (islands.ROOT / "tools" / "generate_islands.py").read_text(encoding="utf-8")
-        self.assertIn('"schedule function servermmo:build/next 2t replace",', source)
-        with ZipFile(islands.ROOT / "servermmo-islands-datapack.zip") as archive:
-            function = archive.read("data/servermmo/function/build/place_current.mcfunction").decode("utf-8")
-            tick = archive.read("data/servermmo/function/tick.mcfunction").decode("utf-8")
-            queue = archive.read("data/servermmo/function/build/queue.mcfunction").decode("utf-8")
-            build_all = archive.read("data/servermmo/function/build/all.mcfunction").decode("utf-8")
-            build_one = archive.read("data/servermmo/function/build/island_01.mcfunction").decode("utf-8")
-            teleport = archive.read("data/servermmo/function/teleport/target_01.mcfunction").decode("utf-8")
-            teleport_entry = archive.read("data/servermmo/function/teleport/island_01.mcfunction").decode("utf-8")
-        self.assertIn("schedule function servermmo:build/next 2t replace", function)
-        self.assertIn("sm_island_tp=1..90", tick)
-        self.assertIn("servermmo.island_origin", queue)
-        self.assertIn("set @s sm_island 91", build_all)
-        self.assertIn("function servermmo:build/start", build_one)
-        self.assertIn("run tp @s", teleport)
-        self.assertIn("function servermmo:teleport/dispatch", teleport_entry)
+    def test_pack_contains_all_100_islands_and_valid_function_references(self):
+        root = islands.ROOT
+        modules = sorted((root / "island_gen" / "isles").glob("i[0-9][0-9][0-9].py"))
+        self.assertEqual([p.stem for p in modules], [f"i{i:03d}" for i in range(1, 101)])
+
+        with ZipFile(root / "servermmo-islands-datapack.zip") as archive:
+            names = set(archive.namelist())
+            functions = {name for name in names
+                         if name.startswith("data/islands/function/") and name.endswith(".mcfunction")}
+            locations = {"islands:" + name[len("data/islands/function/"):-len(".mcfunction")]
+                         for name in functions}
+            island_entries = {name for name in functions
+                              if re.fullmatch(r"data/islands/function/i/\d{3}/go\.mcfunction", name)}
+            self.assertEqual(len(island_entries), 100)
+            self.assertIn("data/islands/function/tp/100.mcfunction", functions)
+            self.assertIn("pack.mcmeta", names)
+            meta = json.loads(archive.read("pack.mcmeta"))
+            self.assertEqual(meta["pack"]["description"], "100 летающих островов v4")
+            start = archive.read("data/islands/function/start.mcfunction").decode("utf-8")
+            self.assertIn("Начинаю постройку 100 островов", start)
+            self.assertIn("function islands:i/001/go", start)
+
+            missing = set()
+            for name in functions:
+                text = archive.read(name).decode("utf-8")
+                for location in re.findall(r"\bfunction\s+(islands:[a-z0-9_./-]+)", text):
+                    if location not in locations:
+                        missing.add((name, location))
+            self.assertEqual(missing, set())
 
     def test_install_uses_repository_relative_paths(self):
         root = islands.ROOT

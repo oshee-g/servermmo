@@ -21,6 +21,8 @@ class RepositoryRunnerWorkflowTests(unittest.TestCase):
         self.assertIn("runs-on: [self-hosted, Windows, X64, servermmo]", workflow)
         self.assertIn("manage-repository-server.ps1", workflow)
         self.assertIn("clean: false", workflow)
+        job = workflow.split("  repository-server:\n", 1)[1].split("\n  rcon-test-reward:", 1)[0]
+        self.assertLess(job.index("Stop Paper before updating locked repository files"), job.index("Checkout repository without cleaning persistent server files"))
 
     def test_repository_server_is_independent_of_external_deploy_variable(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")

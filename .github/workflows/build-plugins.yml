@@ -202,7 +202,27 @@ jobs:
     env:
       PAPER_SERVICE: ${{ vars.PAPER_SERVICE || 'ServerMMO' }}
     steps:
+      - name: Stop Paper before updating locked repository files
+        if: inputs.mode != 'stop-repository-server'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $manager = "$env:GITHUB_WORKSPACE\server\scripts\manage-repository-server.ps1"
+          if (Test-Path -LiteralPath $manager -PathType Leaf) {
+            & $manager -Mode stop -RepoRoot $env:GITHUB_WORKSPACE
+          }
+          $service = Get-Service -Name $env:PAPER_SERVICE -ErrorAction SilentlyContinue
+          if ($service -and $service.Status -ne [System.ServiceProcess.ServiceControllerStatus]::Stopped) {
+            Write-Host "Stopping '$($service.Name)' before checkout so Paper releases plugin JARs."
+            Stop-Service -Name $service.Name -ErrorAction Stop
+            $service = Get-Service -Name $service.Name
+            $service.WaitForStatus(
+              [System.ServiceProcess.ServiceControllerStatus]::Stopped,
+              [TimeSpan]::FromSeconds(120))
+          }
+
       - name: Checkout repository without cleaning persistent server files
+        if: inputs.mode != 'stop-repository-server'
         uses: actions/checkout@v4
         with:
           clean: false
@@ -213,12 +233,17 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $mode = switch ('${{ inputs.mode }}') {
             'start-repository-server' { 'start' }
-            'restart-repository-server' { 'restart' }
+            'restart-repository-server' { 'start' }
             'stop-repository-server' { 'stop' }
             default { throw 'Unsupported repository server action.' }
           }
           try {
-            & "$env:GITHUB_WORKSPACE\server\scripts\manage-repository-server.ps1" `
+            $manager = "$env:GITHUB_WORKSPACE\server\scripts\manage-repository-server.ps1"
+            if ($mode -eq 'stop' -and -not (Test-Path -LiteralPath $manager -PathType Leaf)) {
+              Write-Host 'Repository server supervisor is not installed; nothing to stop.'
+              exit 0
+            }
+            & $manager `
               -Mode $mode `
               -RepoRoot $env:GITHUB_WORKSPACE `
               -LegacyServiceName $env:PAPER_SERVICE

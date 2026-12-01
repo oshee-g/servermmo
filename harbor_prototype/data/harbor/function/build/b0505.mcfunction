@@ -1,20 +1,3 @@
-setblock 996 149 1014 minecraft:andesite
-setblock 1004 149 1014 minecraft:andesite
-fill 1016 149 1014 1017 149 1014 minecraft:potted_fern
-setblock 989 149 1014 minecraft:spruce_pressure_plate
-fill 994 149 1014 995 149 1014 minecraft:stone_bricks
-fill 997 149 1014 1003 149 1014 minecraft:stone_bricks
-fill 1005 149 1014 1006 149 1014 minecraft:stone_bricks
-fill 982 149 1015 993 149 1015 minecraft:air
-fill 1007 149 1015 1018 149 1015 minecraft:air
-setblock 996 149 1015 minecraft:andesite
-setblock 1004 149 1015 minecraft:andesite
-fill 997 149 1015 1003 149 1015 minecraft:stone_brick_stairs[facing=north]
-fill 994 149 1015 995 149 1015 minecraft:stone_bricks
-fill 1005 149 1015 1006 149 1015 minecraft:stone_bricks
-setblock 982 149 1016 minecraft:air
-fill 984 149 1016 990 149 1016 minecraft:air
-fill 992 149 1016 994 149 1016 minecraft:air
 fill 996 149 1016 1004 149 1016 minecraft:air
 fill 1006 149 1016 1016 149 1016 minecraft:air
 setblock 1018 149 1016 minecraft:air
@@ -254,3 +237,20 @@ setblock 996 150 997 minecraft:stone_bricks
 fill 999 150 997 1000 150 997 minecraft:stone_bricks
 fill 1006 150 997 1011 150 997 minecraft:stone_bricks
 setblock 1018 150 997 minecraft:stone_bricks
+fill 1034 150 997 1047 150 997 minecraft:stone_bricks
+setblock 988 150 998 minecraft:polished_andesite
+setblock 994 150 998 minecraft:polished_andesite
+setblock 1006 150 998 minecraft:polished_andesite
+setblock 1012 150 998 minecraft:polished_andesite
+fill 957 150 998 965 150 998 minecraft:spruce_planks
+fill 967 150 998 982 150 998 minecraft:spruce_planks
+fill 1019 150 998 1033 150 998 minecraft:spruce_planks
+setblock 956 150 998 minecraft:stone_bricks
+setblock 966 150 998 minecraft:stone_bricks
+setblock 983 150 998 minecraft:stone_bricks
+fill 989 150 998 993 150 998 minecraft:stone_bricks
+fill 995 150 998 1005 150 998 minecraft:stone_bricks
+fill 1007 150 998 1011 150 998 minecraft:stone_bricks
+setblock 1018 150 998 minecraft:stone_bricks
+fill 1034 150 998 1047 150 998 minecraft:stone_bricks
+setblock 988 150 999 minecraft:polished_andesite

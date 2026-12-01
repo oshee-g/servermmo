@@ -1,42 +1,3 @@
-setblock 956 153 1004 minecraft:stripped_spruce_log
-setblock 958 153 1004 minecraft:stripped_spruce_log
-setblock 963 153 1004 minecraft:stripped_spruce_log
-setblock 967 153 1004 minecraft:stripped_spruce_log
-setblock 981 153 1004 minecraft:stripped_spruce_log
-fill 955 153 1005 982 153 1005 minecraft:air
-setblock 994 153 1005 minecraft:air
-fill 996 153 1005 1004 153 1005 minecraft:air
-fill 1006 153 1005 1046 153 1005 minecraft:air
-setblock 995 153 1005 minecraft:lantern
-setblock 1005 153 1005 minecraft:lantern
-fill 955 153 1006 957 153 1006 minecraft:air
-fill 959 153 1006 982 153 1006 minecraft:air
-fill 994 153 1006 1046 153 1006 minecraft:air
-fill 955 153 1007 982 153 1007 minecraft:air
-fill 994 153 1007 1046 153 1007 minecraft:air
-fill 955 153 1008 965 153 1008 minecraft:air
-fill 967 153 1008 981 153 1008 minecraft:air
-fill 994 153 1008 1006 153 1008 minecraft:air
-setblock 966 153 1008 minecraft:lantern
-setblock 982 153 1008 minecraft:lantern
-setblock 1012 153 1008 minecraft:lantern
-setblock 1022 153 1008 minecraft:lantern
-setblock 1032 153 1008 minecraft:lantern
-setblock 1040 153 1008 minecraft:lantern
-setblock 1047 153 1008 minecraft:lantern
-fill 955 153 1009 965 153 1009 minecraft:air
-fill 994 153 1009 1006 153 1009 minecraft:air
-fill 994 153 1010 1006 153 1010 minecraft:air
-fill 994 153 1011 1006 153 1011 minecraft:air
-setblock 982 153 1012 minecraft:air
-setblock 984 153 1012 minecraft:air
-setblock 986 153 1012 minecraft:air
-setblock 988 153 1012 minecraft:air
-setblock 990 153 1012 minecraft:air
-fill 992 153 1012 994 153 1012 minecraft:air
-fill 996 153 1012 1004 153 1012 minecraft:air
-fill 1006 153 1012 1018 153 1012 minecraft:air
-setblock 995 153 1012 minecraft:lantern
 setblock 1005 153 1012 minecraft:lantern
 setblock 983 153 1012 minecraft:spruce_slab
 setblock 985 153 1012 minecraft:spruce_slab
@@ -254,3 +215,42 @@ setblock 984 154 982 minecraft:stone_brick_wall
 setblock 989 154 982 minecraft:stone_brick_wall
 fill 999 154 982 1000 154 982 minecraft:stone_bricks
 fill 1006 154 982 1007 154 982 minecraft:stone_bricks
+setblock 1043 154 982 minecraft:stripped_spruce_log
+setblock 1048 154 982 minecraft:stripped_spruce_log
+fill 1044 154 982 1047 154 982 minecraft:white_terracotta
+fill 985 154 983 988 154 983 minecraft:air
+fill 1045 154 983 1046 154 983 minecraft:air
+fill 1001 154 983 1005 154 983 minecraft:stone_brick_stairs[facing=north]
+setblock 984 154 983 minecraft:stone_brick_wall
+setblock 989 154 983 minecraft:stone_brick_wall
+fill 999 154 983 1000 154 983 minecraft:stone_bricks
+fill 1006 154 983 1007 154 983 minecraft:stone_bricks
+setblock 1054 154 983 minecraft:stone_bricks
+setblock 1057 154 983 minecraft:stone_bricks
+fill 985 154 984 988 154 984 minecraft:air
+fill 1000 154 984 1006 154 984 minecraft:air
+fill 1043 154 984 1056 154 984 minecraft:air
+fill 992 154 984 994 154 984 minecraft:bookshelf
+fill 990 154 984 991 154 984 minecraft:chiseled_stone_bricks
+setblock 1011 154 984 minecraft:chiseled_stone_bricks
+setblock 1016 154 984 minecraft:chiseled_stone_bricks
+fill 967 154 984 968 154 984 minecraft:glass_pane
+fill 971 154 984 972 154 984 minecraft:glass_pane
+fill 975 154 984 976 154 984 minecraft:glass_pane
+fill 979 154 984 980 154 984 minecraft:glass_pane
+setblock 1057 154 984 minecraft:iron_bars
+setblock 1026 154 984 minecraft:lantern
+setblock 984 154 984 minecraft:stone_brick_wall
+setblock 989 154 984 minecraft:stone_brick_wall
+fill 995 154 984 999 154 984 minecraft:stone_brick_wall
+fill 1007 154 984 1010 154 984 minecraft:stone_brick_wall
+fill 1012 154 984 1015 154 984 minecraft:stone_brick_wall
+fill 1017 154 984 1018 154 984 minecraft:stone_brick_wall
+fill 965 154 984 966 154 984 minecraft:stripped_spruce_log
+fill 969 154 984 970 154 984 minecraft:stripped_spruce_log
+fill 973 154 984 974 154 984 minecraft:stripped_spruce_log
+fill 977 154 984 978 154 984 minecraft:stripped_spruce_log
+setblock 981 154 984 minecraft:stripped_spruce_log
+setblock 983 154 984 minecraft:stripped_spruce_log
+setblock 982 154 984 minecraft:white_terracotta
+fill 966 154 985 982 154 985 minecraft:air

@@ -76,9 +76,26 @@
     "minimum_estimated_route_light": 9,
     "issues": []
   },
-  "build_version": 12,
+  "facades": {
+    "model": "solid wall backing and recorded exterior trim with protected voxel routes; not game attachment physics",
+    "registered_windows": 63,
+    "intact_glazed_windows": 63,
+    "excluded_window_groups_by_reason": {
+      "entry overlap": 7,
+      "shared wall": 4,
+      "service facade": 6
+    },
+    "installed_trim_blocks": 248,
+    "omitted_groups_by_reason": {
+      "existing circulation": 58,
+      "occupied exterior": 5,
+      "no full backing": 2
+    },
+    "issues": []
+  },
+  "build_version": 13,
   "walkable_landmarks": 26,
-  "solid_blocks": 266900,
+  "solid_blocks": 267148,
   "batches": [
     496,
     33,
@@ -86,5 +103,5 @@
   ],
   "min_seconds_at_20tps": 109,
   "functions": 574,
-  "zip_bytes": 324047
+  "zip_bytes": 324999
 }

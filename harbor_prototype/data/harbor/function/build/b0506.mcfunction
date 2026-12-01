@@ -1,20 +1,3 @@
-fill 1034 150 997 1047 150 997 minecraft:stone_bricks
-setblock 988 150 998 minecraft:polished_andesite
-setblock 994 150 998 minecraft:polished_andesite
-setblock 1006 150 998 minecraft:polished_andesite
-setblock 1012 150 998 minecraft:polished_andesite
-fill 957 150 998 965 150 998 minecraft:spruce_planks
-fill 967 150 998 982 150 998 minecraft:spruce_planks
-fill 1019 150 998 1033 150 998 minecraft:spruce_planks
-setblock 956 150 998 minecraft:stone_bricks
-setblock 966 150 998 minecraft:stone_bricks
-setblock 983 150 998 minecraft:stone_bricks
-fill 989 150 998 993 150 998 minecraft:stone_bricks
-fill 995 150 998 1005 150 998 minecraft:stone_bricks
-fill 1007 150 998 1011 150 998 minecraft:stone_bricks
-setblock 1018 150 998 minecraft:stone_bricks
-fill 1034 150 998 1047 150 998 minecraft:stone_bricks
-setblock 988 150 999 minecraft:polished_andesite
 setblock 994 150 999 minecraft:polished_andesite
 setblock 1006 150 999 minecraft:polished_andesite
 setblock 1012 150 999 minecraft:polished_andesite
@@ -254,3 +237,20 @@ setblock 1011 150 1009 minecraft:andesite
 setblock 1015 150 1009 minecraft:andesite
 fill 1021 150 1009 1022 150 1009 minecraft:andesite
 fill 1025 150 1009 1027 150 1009 minecraft:andesite
+setblock 971 150 1009 minecraft:mossy_stone_bricks
+fill 973 150 1009 974 150 1009 minecraft:mossy_stone_bricks
+setblock 977 150 1009 minecraft:mossy_stone_bricks
+setblock 987 150 1009 minecraft:mossy_stone_bricks
+setblock 1010 150 1009 minecraft:mossy_stone_bricks
+fill 1018 150 1009 1019 150 1009 minecraft:mossy_stone_bricks
+setblock 1023 150 1009 minecraft:mossy_stone_bricks
+setblock 992 150 1009 minecraft:polished_andesite
+setblock 1008 150 1009 minecraft:polished_andesite
+setblock 972 150 1009 minecraft:stone
+setblock 979 150 1009 minecraft:stone
+setblock 981 150 1009 minecraft:stone
+setblock 984 150 1009 minecraft:stone
+setblock 988 150 1009 minecraft:stone
+setblock 990 150 1009 minecraft:stone
+setblock 1014 150 1009 minecraft:stone
+setblock 1016 150 1009 minecraft:stone

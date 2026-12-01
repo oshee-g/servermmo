@@ -1,20 +1,3 @@
-fill 1019 151 1002 1024 151 1002 minecraft:spruce_log[axis=x]
-fill 1027 151 1002 1033 151 1002 minecraft:spruce_log[axis=x]
-setblock 956 151 1002 minecraft:spruce_log[axis=z]
-setblock 966 151 1002 minecraft:spruce_log[axis=z]
-setblock 1018 151 1002 minecraft:spruce_log[axis=z]
-setblock 1034 151 1002 minecraft:spruce_log[axis=z]
-setblock 1047 151 1002 minecraft:stone_brick_wall
-fill 957 151 1003 965 151 1003 minecraft:air
-fill 967 151 1003 982 151 1003 minecraft:air
-fill 994 151 1003 1006 151 1003 minecraft:air
-fill 1036 151 1003 1041 151 1003 minecraft:air
-fill 1043 151 1003 1046 151 1003 minecraft:air
-setblock 956 151 1003 minecraft:spruce_log[axis=z]
-setblock 966 151 1003 minecraft:spruce_log[axis=z]
-setblock 1047 151 1003 minecraft:stone_brick_wall
-setblock 1035 151 1003 minecraft:stripped_spruce_log
-setblock 1042 151 1003 minecraft:stripped_spruce_log
 fill 960 151 1004 961 151 1004 minecraft:air
 fill 968 151 1004 980 151 1004 minecraft:air
 setblock 982 151 1004 minecraft:air
@@ -254,3 +237,20 @@ setblock 1054 152 983 minecraft:stone_bricks
 setblock 1057 152 983 minecraft:stone_bricks
 fill 1043 152 984 1056 152 984 minecraft:air
 setblock 1026 152 984 minecraft:chiseled_stone_bricks
+setblock 1037 152 984 minecraft:chiseled_stone_bricks
+setblock 1057 152 984 minecraft:iron_bars
+fill 967 152 984 968 152 984 minecraft:spruce_log[axis=x]
+fill 971 152 984 972 152 984 minecraft:spruce_log[axis=x]
+fill 975 152 984 976 152 984 minecraft:spruce_log[axis=x]
+fill 979 152 984 980 152 984 minecraft:spruce_log[axis=x]
+setblock 1025 152 984 minecraft:stone_brick_wall
+fill 1027 152 984 1030 152 984 minecraft:stone_brick_wall
+fill 984 152 984 1024 152 984 minecraft:stone_bricks
+setblock 965 152 984 minecraft:stripped_spruce_log
+setblock 969 152 984 minecraft:stripped_spruce_log
+setblock 973 152 984 minecraft:stripped_spruce_log
+setblock 977 152 984 minecraft:stripped_spruce_log
+setblock 981 152 984 minecraft:stripped_spruce_log
+setblock 983 152 984 minecraft:stripped_spruce_log
+setblock 966 152 984 minecraft:white_terracotta
+setblock 970 152 984 minecraft:white_terracotta

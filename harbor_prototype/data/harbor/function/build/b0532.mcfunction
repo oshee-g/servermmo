@@ -1,3 +1,29 @@
+setblock 972 152 967 minecraft:short_grass
+setblock 1034 152 967 minecraft:short_grass
+setblock 1036 152 967 minecraft:short_grass
+setblock 965 152 968 minecraft:short_grass
+setblock 966 152 969 minecraft:short_grass
+setblock 972 152 969 minecraft:short_grass
+setblock 1036 152 969 minecraft:short_grass
+setblock 967 152 970 minecraft:short_grass
+setblock 971 152 970 minecraft:short_grass
+setblock 1036 152 970 minecraft:short_grass
+setblock 1029 152 970 minecraft:spruce_log
+setblock 971 152 971 minecraft:short_grass
+setblock 974 152 971 minecraft:short_grass
+setblock 974 152 972 minecraft:short_grass
+setblock 964 152 972 minecraft:spruce_log
+setblock 970 152 973 minecraft:short_grass
+setblock 972 152 973 minecraft:short_grass
+setblock 974 152 974 minecraft:moss_carpet
+setblock 970 152 974 minecraft:short_grass
+setblock 972 152 974 minecraft:short_grass
+fill 977 152 974 978 152 974 minecraft:short_grass
+setblock 978 152 975 minecraft:dandelion
+setblock 982 152 975 minecraft:dandelion
+fill 973 152 975 974 152 975 minecraft:short_grass
+setblock 983 152 975 minecraft:short_grass
+setblock 1040 152 975 minecraft:short_grass
 fill 979 152 976 982 152 976 minecraft:short_grass
 setblock 1019 152 976 minecraft:short_grass
 setblock 978 152 977 minecraft:moss_carpet
@@ -69,10 +95,51 @@ setblock 979 153 973 minecraft:dandelion
 setblock 983 153 973 minecraft:dandelion
 setblock 1017 153 979 minecraft:dandelion
 setblock 962 153 981 minecraft:spruce_fence
+setblock 966 153 983 minecraft:spruce_trapdoor[facing=south,open=true]
+fill 969 153 983 970 153 983 minecraft:spruce_trapdoor[facing=south,open=true]
+fill 973 153 983 974 153 983 minecraft:spruce_trapdoor[facing=south,open=true]
+fill 977 153 983 978 153 983 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 981 153 983 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 964 153 985 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1034 153 987 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 964 153 988 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 153 988 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 153 989 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1017 153 989 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 153 989 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1035 153 989 minecraft:spruce_trapdoor[facing=west,open=true]
 setblock 955 153 991 minecraft:spruce_log
+setblock 964 153 992 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1017 153 992 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 153 992 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1035 153 992 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1017 153 993 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 957 153 993 minecraft:spruce_trapdoor[facing=south,open=true]
+fill 960 153 993 961 153 993 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 964 153 993 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 984 153 993 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1035 153 993 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 955 153 995 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1017 153 996 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 153 996 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1017 153 997 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 153 997 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 955 153 998 minecraft:spruce_trapdoor[facing=east,open=true]
 fill 999 153 999 1001 153 999 minecraft:chiseled_stone_bricks
+setblock 955 153 999 minecraft:spruce_trapdoor[facing=east,open=true]
 fill 999 153 1000 1001 153 1000 minecraft:chiseled_stone_bricks
+setblock 1017 153 1000 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 153 1000 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1035 153 1000 minecraft:spruce_trapdoor[facing=west,open=true]
 fill 999 153 1001 1001 153 1001 minecraft:chiseled_stone_bricks
+setblock 969 153 1001 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 978 153 1001 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 981 153 1001 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 955 153 1002 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1019 153 1003 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 1022 153 1003 minecraft:spruce_trapdoor[facing=north,open=true]
+fill 1030 153 1003 1031 153 1003 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 1034 153 1003 minecraft:spruce_trapdoor[facing=north,open=true]
 fill 1039 153 1010 1041 153 1010 minecraft:oak_leaves[persistent=true]
 fill 1038 153 1011 1042 153 1011 minecraft:oak_leaves[persistent=true]
 fill 955 153 1012 957 153 1012 minecraft:oak_leaves[persistent=true]
@@ -100,8 +167,49 @@ fill 997 154 979 998 154 979 minecraft:short_grass
 fill 1008 154 979 1009 154 979 minecraft:short_grass
 setblock 1011 154 979 minecraft:short_grass
 setblock 962 154 981 minecraft:spruce_fence
+setblock 966 154 983 minecraft:spruce_trapdoor[facing=south,open=true]
+fill 969 154 983 970 154 983 minecraft:spruce_trapdoor[facing=south,open=true]
+fill 973 154 983 974 154 983 minecraft:spruce_trapdoor[facing=south,open=true]
+fill 977 154 983 978 154 983 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 981 154 983 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 964 154 985 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1034 154 987 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 964 154 988 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 154 988 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 154 989 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1017 154 989 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 154 989 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1035 154 989 minecraft:spruce_trapdoor[facing=west,open=true]
 setblock 955 154 991 minecraft:spruce_log
+setblock 964 154 992 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1017 154 992 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 154 992 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1035 154 992 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1017 154 993 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 957 154 993 minecraft:spruce_trapdoor[facing=south,open=true]
+fill 960 154 993 961 154 993 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 964 154 993 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 984 154 993 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1035 154 993 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 955 154 995 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1017 154 996 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 154 996 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1017 154 997 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 154 997 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 955 154 998 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 955 154 999 minecraft:spruce_trapdoor[facing=east,open=true]
 setblock 1000 154 1000 minecraft:copper_block
+setblock 1017 154 1000 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 984 154 1000 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1035 154 1000 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 969 154 1001 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 978 154 1001 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 981 154 1001 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 955 154 1002 minecraft:spruce_trapdoor[facing=east,open=true]
+setblock 1019 154 1003 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 1022 154 1003 minecraft:spruce_trapdoor[facing=north,open=true]
+fill 1030 154 1003 1031 154 1003 minecraft:spruce_trapdoor[facing=north,open=true]
+setblock 1034 154 1003 minecraft:spruce_trapdoor[facing=north,open=true]
 fill 955 154 1013 957 154 1013 minecraft:oak_leaves[persistent=true]
 fill 954 154 1014 958 154 1014 minecraft:oak_leaves[persistent=true]
 fill 954 154 1015 958 154 1015 minecraft:oak_leaves[persistent=true]
@@ -146,111 +254,3 @@ fill 1030 157 970 1032 157 970 minecraft:oak_leaves[persistent=true]
 setblock 1029 157 970 minecraft:spruce_log
 setblock 991 157 971 minecraft:composter[level=8]
 fill 1026 157 971 1032 157 971 minecraft:oak_leaves[persistent=true]
-fill 1027 157 972 1031 157 972 minecraft:oak_leaves[persistent=true]
-setblock 964 157 972 minecraft:spruce_log
-fill 1028 157 973 1030 157 973 minecraft:oak_leaves[persistent=true]
-fill 954 157 989 956 157 989 minecraft:oak_leaves[persistent=true]
-fill 953 157 990 957 157 990 minecraft:oak_leaves[persistent=true]
-fill 953 157 991 954 157 991 minecraft:oak_leaves[persistent=true]
-fill 956 157 991 957 157 991 minecraft:oak_leaves[persistent=true]
-setblock 955 157 991 minecraft:spruce_log
-fill 953 157 992 957 157 992 minecraft:oak_leaves[persistent=true]
-fill 954 157 993 956 157 993 minecraft:oak_leaves[persistent=true]
-setblock 1000 157 1000 minecraft:copper_block
-setblock 1018 158 957 minecraft:spruce_log
-fill 1028 158 967 1030 158 967 minecraft:oak_leaves[persistent=true]
-fill 1027 158 968 1031 158 968 minecraft:oak_leaves[persistent=true]
-fill 1026 158 969 1032 158 969 minecraft:oak_leaves[persistent=true]
-fill 963 158 970 965 158 970 minecraft:oak_leaves[persistent=true]
-fill 1026 158 970 1028 158 970 minecraft:oak_leaves[persistent=true]
-fill 1030 158 970 1032 158 970 minecraft:oak_leaves[persistent=true]
-setblock 1029 158 970 minecraft:spruce_log
-setblock 991 158 971 minecraft:flowering_azalea_leaves[persistent=true]
-fill 962 158 971 966 158 971 minecraft:oak_leaves[persistent=true]
-fill 1026 158 971 1032 158 971 minecraft:oak_leaves[persistent=true]
-fill 962 158 972 963 158 972 minecraft:oak_leaves[persistent=true]
-fill 965 158 972 966 158 972 minecraft:oak_leaves[persistent=true]
-fill 1027 158 972 1031 158 972 minecraft:oak_leaves[persistent=true]
-setblock 964 158 972 minecraft:spruce_log
-fill 962 158 973 966 158 973 minecraft:oak_leaves[persistent=true]
-fill 1028 158 973 1030 158 973 minecraft:oak_leaves[persistent=true]
-fill 963 158 974 965 158 974 minecraft:oak_leaves[persistent=true]
-fill 954 158 988 956 158 988 minecraft:oak_leaves[persistent=true]
-fill 953 158 989 957 158 989 minecraft:oak_leaves[persistent=true]
-fill 952 158 990 958 158 990 minecraft:oak_leaves[persistent=true]
-fill 952 158 991 954 158 991 minecraft:oak_leaves[persistent=true]
-fill 956 158 991 958 158 991 minecraft:oak_leaves[persistent=true]
-setblock 955 158 991 minecraft:spruce_log
-fill 952 158 992 958 158 992 minecraft:oak_leaves[persistent=true]
-fill 953 158 993 957 158 993 minecraft:oak_leaves[persistent=true]
-fill 954 158 994 956 158 994 minecraft:oak_leaves[persistent=true]
-setblock 1000 158 1000 minecraft:copper_block
-fill 1017 159 955 1019 159 955 minecraft:oak_leaves[persistent=true]
-fill 1016 159 956 1020 159 956 minecraft:oak_leaves[persistent=true]
-fill 1016 159 957 1017 159 957 minecraft:oak_leaves[persistent=true]
-fill 1019 159 957 1020 159 957 minecraft:oak_leaves[persistent=true]
-setblock 1018 159 957 minecraft:spruce_log
-fill 1016 159 958 1020 159 958 minecraft:oak_leaves[persistent=true]
-fill 1017 159 959 1019 159 959 minecraft:oak_leaves[persistent=true]
-fill 1028 159 967 1030 159 967 minecraft:oak_leaves[persistent=true]
-fill 1027 159 968 1031 159 968 minecraft:oak_leaves[persistent=true]
-fill 963 159 969 965 159 969 minecraft:oak_leaves[persistent=true]
-fill 1026 159 969 1032 159 969 minecraft:oak_leaves[persistent=true]
-fill 962 159 970 966 159 970 minecraft:oak_leaves[persistent=true]
-fill 1026 159 970 1032 159 970 minecraft:oak_leaves[persistent=true]
-fill 961 159 971 967 159 971 minecraft:oak_leaves[persistent=true]
-fill 1026 159 971 1032 159 971 minecraft:oak_leaves[persistent=true]
-fill 961 159 972 963 159 972 minecraft:oak_leaves[persistent=true]
-fill 965 159 972 967 159 972 minecraft:oak_leaves[persistent=true]
-fill 1027 159 972 1031 159 972 minecraft:oak_leaves[persistent=true]
-setblock 964 159 972 minecraft:spruce_log
-fill 961 159 973 967 159 973 minecraft:oak_leaves[persistent=true]
-fill 1028 159 973 1030 159 973 minecraft:oak_leaves[persistent=true]
-fill 962 159 974 966 159 974 minecraft:oak_leaves[persistent=true]
-fill 963 159 975 965 159 975 minecraft:oak_leaves[persistent=true]
-fill 954 159 988 956 159 988 minecraft:oak_leaves[persistent=true]
-fill 953 159 989 957 159 989 minecraft:oak_leaves[persistent=true]
-fill 952 159 990 958 159 990 minecraft:oak_leaves[persistent=true]
-fill 952 159 991 954 159 991 minecraft:oak_leaves[persistent=true]
-fill 956 159 991 958 159 991 minecraft:oak_leaves[persistent=true]
-setblock 955 159 991 minecraft:spruce_log
-fill 952 159 992 958 159 992 minecraft:oak_leaves[persistent=true]
-fill 953 159 993 957 159 993 minecraft:oak_leaves[persistent=true]
-fill 954 159 994 956 159 994 minecraft:oak_leaves[persistent=true]
-setblock 1000 159 1000 minecraft:lightning_rod
-fill 1017 160 954 1019 160 954 minecraft:oak_leaves[persistent=true]
-fill 1016 160 955 1020 160 955 minecraft:oak_leaves[persistent=true]
-fill 1015 160 956 1021 160 956 minecraft:oak_leaves[persistent=true]
-fill 1015 160 957 1017 160 957 minecraft:oak_leaves[persistent=true]
-fill 1019 160 957 1021 160 957 minecraft:oak_leaves[persistent=true]
-setblock 1018 160 957 minecraft:spruce_log
-fill 1015 160 958 1021 160 958 minecraft:oak_leaves[persistent=true]
-fill 1016 160 959 1020 160 959 minecraft:oak_leaves[persistent=true]
-fill 1017 160 960 1019 160 960 minecraft:oak_leaves[persistent=true]
-fill 1028 160 968 1030 160 968 minecraft:oak_leaves[persistent=true]
-fill 963 160 969 965 160 969 minecraft:oak_leaves[persistent=true]
-fill 1027 160 969 1031 160 969 minecraft:oak_leaves[persistent=true]
-fill 962 160 970 966 160 970 minecraft:oak_leaves[persistent=true]
-fill 1027 160 970 1031 160 970 minecraft:oak_leaves[persistent=true]
-fill 961 160 971 967 160 971 minecraft:oak_leaves[persistent=true]
-fill 1027 160 971 1031 160 971 minecraft:oak_leaves[persistent=true]
-fill 961 160 972 963 160 972 minecraft:oak_leaves[persistent=true]
-fill 965 160 972 967 160 972 minecraft:oak_leaves[persistent=true]
-fill 1028 160 972 1030 160 972 minecraft:oak_leaves[persistent=true]
-setblock 964 160 972 minecraft:spruce_log
-fill 961 160 973 967 160 973 minecraft:oak_leaves[persistent=true]
-fill 962 160 974 966 160 974 minecraft:oak_leaves[persistent=true]
-fill 963 160 975 965 160 975 minecraft:oak_leaves[persistent=true]
-fill 954 160 988 956 160 988 minecraft:oak_leaves[persistent=true]
-fill 953 160 989 957 160 989 minecraft:oak_leaves[persistent=true]
-fill 952 160 990 958 160 990 minecraft:oak_leaves[persistent=true]
-fill 952 160 991 958 160 991 minecraft:oak_leaves[persistent=true]
-fill 952 160 992 958 160 992 minecraft:oak_leaves[persistent=true]
-fill 953 160 993 957 160 993 minecraft:oak_leaves[persistent=true]
-fill 954 160 994 956 160 994 minecraft:oak_leaves[persistent=true]
-fill 1017 161 954 1019 161 954 minecraft:oak_leaves[persistent=true]
-fill 1016 161 955 1020 161 955 minecraft:oak_leaves[persistent=true]
-fill 1015 161 956 1021 161 956 minecraft:oak_leaves[persistent=true]
-fill 1015 161 957 1017 161 957 minecraft:oak_leaves[persistent=true]
-fill 1019 161 957 1021 161 957 minecraft:oak_leaves[persistent=true]
-setblock 1018 161 957 minecraft:spruce_log

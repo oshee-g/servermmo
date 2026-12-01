@@ -1,20 +1,3 @@
-setblock 968 151 987 minecraft:campfire[lit=true,signal_fire=true,facing=east]
-setblock 969 151 987 minecraft:iron_bars
-setblock 1057 151 987 minecraft:iron_bars
-setblock 965 151 987 minecraft:spruce_log[axis=z]
-setblock 983 151 987 minecraft:spruce_log[axis=z]
-fill 980 151 987 981 151 987 minecraft:spruce_planks
-setblock 1030 151 987 minecraft:stone_brick_stairs[facing=west]
-fill 984 151 987 1029 151 987 minecraft:stone_bricks
-setblock 966 151 988 minecraft:air
-fill 970 151 988 977 151 988 minecraft:air
-setblock 979 151 988 minecraft:air
-setblock 982 151 988 minecraft:air
-fill 1043 151 988 1056 151 988 minecraft:air
-setblock 978 151 988 minecraft:barrel[facing=west]
-fill 967 151 988 969 151 988 minecraft:bricks
-setblock 1057 151 988 minecraft:iron_bars
-fill 1019 151 988 1033 151 988 minecraft:spruce_log[axis=x]
 setblock 965 151 988 minecraft:spruce_log[axis=z]
 setblock 983 151 988 minecraft:spruce_log[axis=z]
 setblock 1018 151 988 minecraft:spruce_log[axis=z]
@@ -254,3 +237,20 @@ fill 1025 151 1002 1026 151 1002 minecraft:air
 fill 1035 151 1002 1046 151 1002 minecraft:air
 setblock 958 151 1002 minecraft:cauldron
 setblock 960 151 1002 minecraft:crafting_table
+fill 1019 151 1002 1024 151 1002 minecraft:spruce_log[axis=x]
+fill 1027 151 1002 1033 151 1002 minecraft:spruce_log[axis=x]
+setblock 956 151 1002 minecraft:spruce_log[axis=z]
+setblock 966 151 1002 minecraft:spruce_log[axis=z]
+setblock 1018 151 1002 minecraft:spruce_log[axis=z]
+setblock 1034 151 1002 minecraft:spruce_log[axis=z]
+setblock 1047 151 1002 minecraft:stone_brick_wall
+fill 957 151 1003 965 151 1003 minecraft:air
+fill 967 151 1003 982 151 1003 minecraft:air
+fill 994 151 1003 1006 151 1003 minecraft:air
+fill 1036 151 1003 1041 151 1003 minecraft:air
+fill 1043 151 1003 1046 151 1003 minecraft:air
+setblock 956 151 1003 minecraft:spruce_log[axis=z]
+setblock 966 151 1003 minecraft:spruce_log[axis=z]
+setblock 1047 151 1003 minecraft:stone_brick_wall
+setblock 1035 151 1003 minecraft:stripped_spruce_log
+setblock 1042 151 1003 minecraft:stripped_spruce_log

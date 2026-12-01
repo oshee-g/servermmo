@@ -128,7 +128,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.12',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.13',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -143,6 +143,9 @@ def main():
     tavern_front={p:b for p,b in h.world.items() if -46<=p[0]<=-16 and -17<=p[2]<=11 and p[1]>=145}
     render(tavern_front,ROOT/'harbor_tavern_front.png','TAVERN / frontage and service court',
            'Clear main porch, balcony seating and stepped outdoor kitchen yard. Context cropped. Voxel preview, not a game screenshot.',scale=22)
+    facades={p:b for p,b in h.world.items() if -46<=p[0]<=-16 and -3<=p[2]<=5 and 149<=p[1]<=160}
+    render(facades,ROOT/'harbor_facade_detail.png','FACADES / solid window sills and external shutters',
+           'Front wall slice; roofs and most interior blocks cropped. Shapes simplified, not an in-game screenshot.',scale=30)
     gate={p:b for p,b in h.world.items() if 32<=p[0]<=58 and -25<=p[2]<=8 and p[1]>=139}
     render(gate,ROOT/'harbor_gate_detail.png','EAST HARBOR / closed bridge gate',
            'Guard lodge, gallery around the workshop and sealed future exit. Approaches cropped. Voxel preview, not a game screenshot.',scale=23)

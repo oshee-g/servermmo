@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 12
+BUILD_VERSION = 13
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -86,6 +86,10 @@ class Harbor:
         self.heights = {}
         self.snapshots = {}
         self.stage = 1
+        self.facade_exclusions = []
+        self.facade_windows = []
+        self.facade_trim = []
+        self.facade_omissions = []
 
     def set(self,x,y,z,block):
         pos=(int(x),int(y),int(z))
@@ -168,19 +172,35 @@ class Harbor:
                 for z in (z0,z1): self.set(x,yy,z,'spruce_log[axis=x]')
             for z in range(z0,z1+1):
                 for x in (x0,x1): self.set(x,yy,z,'spruce_log[axis=z]')
-        # Recessed, shuttered windows; glazing is not part of a solid wall interior.
+        # Glazing and full sills stay in the wall; safe exterior trim is added last.
         for yy in ([y+3,y+8] if loft else [y+3]):
-            for x in range(x0+2,x1-1,4):
+            for bay_x in range(x0+2,x1-1,4):
                 for z,face in ((z0,'south'),(z1,'north')):
+                    x=bay_x
+                    # Shift the upper-left front bay clear of the balcony corner rail.
+                    if key=='tavern' and loft and yy==y+8 and z==z1 and x==x0+2: x+=1
+                    reason=('service facade' if z==z1 and key in {'store','kitchen'} else
+                            'entry overlap' if z==z1 and any(xx in (cx-1,cx) for xx in range(x-1,x+3)) else None)
+                    if reason:
+                        self.facade_exclusions.append({'site':key,'origin':(x,yy,z),'reason':reason})
+                        continue
                     self.box(x,yy,z,x+1,yy+1,z,'glass_pane')
-                    self.set(x,yy-1,z,'spruce_slab[type=top]')
+                    self.box(x,yy-1,z,x+1,yy-1,z,'spruce_log[axis=x]')
                     for xx in (x-1,x+2):
-                        self.set(xx,yy,z,f'spruce_trapdoor[facing={face},open=true]')
+                        self.box(xx,yy,z,xx,yy+1,z,'stripped_spruce_log')
+                    self.facade_windows.append({'site':key,'origin':(x,yy,z),'axis':'x',
+                                                'normal':(0,-1 if z==z0 else 1)})
         for yy in ([y+3,y+8] if loft else [y+3]):
             for zz in range(z0+2,z1-1,4):
                 for xx in (x0,x1):
+                    shared=(key=='kitchen' and xx==x1) or (key=='tavern' and xx==x0 and yy==y+3 and zz+1>=-6)
+                    if shared:
+                        self.facade_exclusions.append({'site':key,'origin':(xx,yy,zz),'reason':'shared wall'})
+                        continue
                     self.box(xx,yy,zz,xx,yy+1,zz+1,'glass_pane')
-                    self.box(xx,yy-1,zz,xx,yy-1,zz+1,'spruce_slab[type=top]')
+                    self.box(xx,yy-1,zz,xx,yy-1,zz+1,'spruce_log[axis=z]')
+                    self.facade_windows.append({'site':key,'origin':(xx,yy,zz),'axis':'z',
+                                                'normal':(-1 if xx==x0 else 1,0)})
         # Two-wide, three-high front entry remains open and usable.
         self.box(cx-1,y+1,z1,cx,y+3,z1,'air')
         if key not in {'store','tavern','kitchen'}:
@@ -573,6 +593,8 @@ class Harbor:
         build_tavern(self)
         self.snapshots[2]=dict(self.world)
         self.stage=3; self.decor()
+        from harbor_facades import finish
+        finish(self)
         self.snapshots[3]=dict(self.world)
         return self
 
@@ -735,7 +757,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.12 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.13 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -748,7 +770,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.12 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.13 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -794,7 +816,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.12 готов. /function harbor:visit')])
+                    tell('Порт 0.13 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -889,8 +911,11 @@ def main():
     from harbor_skiff import audit as audit_skiff
     skiff=audit_skiff(h)
     if skiff['issues']: raise SystemExit('\n'.join(skiff['issues']))
+    from harbor_facades import audit as audit_facades
+    facades=audit_facades(h)
+    if facades['issues']: raise SystemExit('\n'.join(facades['issues']))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,'tavern_courts':tavern,'skiff':skiff,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,'tavern_courts':tavern,'skiff':skiff,'facades':facades,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

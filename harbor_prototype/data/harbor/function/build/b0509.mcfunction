@@ -1,3 +1,22 @@
+fill 967 153 995 982 153 995 minecraft:air
+fill 1019 153 995 1033 153 995 minecraft:air
+setblock 983 153 995 minecraft:glass_pane
+setblock 1018 153 995 minecraft:glass_pane
+setblock 1034 153 995 minecraft:glass_pane
+setblock 1043 153 995 minecraft:spruce_slab[type=top]
+setblock 956 153 995 minecraft:stone_bricks
+setblock 966 153 995 minecraft:stone_bricks
+fill 957 153 996 965 153 996 minecraft:air
+fill 967 153 996 982 153 996 minecraft:air
+fill 1019 153 996 1034 153 996 minecraft:air
+setblock 956 153 996 minecraft:glass_pane
+setblock 966 153 996 minecraft:glass_pane
+setblock 1043 153 996 minecraft:spruce_slab[type=top]
+setblock 983 153 996 minecraft:stripped_spruce_log
+setblock 1018 153 996 minecraft:stripped_spruce_log
+fill 957 153 997 958 153 997 minecraft:air
+fill 961 153 997 982 153 997 minecraft:air
+fill 1019 153 997 1034 153 997 minecraft:air
 fill 959 153 997 960 153 997 minecraft:bricks
 setblock 956 153 997 minecraft:glass_pane
 setblock 1018 153 997 minecraft:mud_bricks
@@ -235,22 +254,3 @@ setblock 982 154 984 minecraft:white_terracotta
 fill 966 154 985 982 154 985 minecraft:air
 setblock 965 154 985 minecraft:white_terracotta
 setblock 983 154 985 minecraft:white_terracotta
-fill 966 154 986 982 154 986 minecraft:air
-setblock 965 154 986 minecraft:glass_pane
-setblock 983 154 986 minecraft:glass_pane
-setblock 1054 154 986 minecraft:iron_chain[axis=y]
-fill 966 154 987 967 154 987 minecraft:air
-fill 970 154 987 979 154 987 minecraft:air
-setblock 982 154 987 minecraft:air
-fill 968 154 987 969 154 987 minecraft:bricks
-setblock 965 154 987 minecraft:glass_pane
-setblock 983 154 987 minecraft:glass_pane
-fill 980 154 987 981 154 987 minecraft:spruce_planks
-fill 966 154 988 967 154 988 minecraft:air
-fill 970 154 988 979 154 988 minecraft:air
-setblock 982 154 988 minecraft:air
-fill 968 154 988 969 154 988 minecraft:bricks
-fill 1020 154 988 1021 154 988 minecraft:glass_pane
-fill 1024 154 988 1025 154 988 minecraft:glass_pane
-fill 1028 154 988 1029 154 988 minecraft:glass_pane
-fill 1032 154 988 1033 154 988 minecraft:glass_pane

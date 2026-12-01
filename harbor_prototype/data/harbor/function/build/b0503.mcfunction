@@ -54,24 +54,34 @@ fill 966 150 985 982 150 985 minecraft:spruce_planks
 setblock 965 150 985 minecraft:stone_bricks
 setblock 983 150 985 minecraft:stone_bricks
 fill 1033 150 985 1057 150 985 minecraft:stone_bricks
-fill 966 150 986 982 150 986 minecraft:spruce_planks
+fill 967 150 986 971 150 986 minecraft:bricks
+setblock 966 150 986 minecraft:spruce_planks
+fill 972 150 986 982 150 986 minecraft:spruce_planks
 setblock 965 150 986 minecraft:stone_bricks
 setblock 983 150 986 minecraft:stone_bricks
 fill 1033 150 986 1057 150 986 minecraft:stone_bricks
-fill 966 150 987 982 150 987 minecraft:spruce_planks
+setblock 967 150 987 minecraft:bricks
+fill 969 150 987 971 150 987 minecraft:bricks
+setblock 968 150 987 minecraft:hay_block[axis=y]
+setblock 966 150 987 minecraft:spruce_planks
+fill 972 150 987 982 150 987 minecraft:spruce_planks
 setblock 965 150 987 minecraft:stone_bricks
 setblock 983 150 987 minecraft:stone_bricks
 fill 1033 150 987 1057 150 987 minecraft:stone_bricks
+fill 967 150 988 971 150 988 minecraft:bricks
 setblock 997 150 988 minecraft:polished_andesite
-fill 966 150 988 982 150 988 minecraft:spruce_planks
+setblock 966 150 988 minecraft:spruce_planks
+fill 972 150 988 982 150 988 minecraft:spruce_planks
 setblock 965 150 988 minecraft:stone_bricks
 setblock 983 150 988 minecraft:stone_bricks
 setblock 996 150 988 minecraft:stone_bricks
 fill 1018 150 988 1034 150 988 minecraft:stone_bricks
 fill 1043 150 988 1057 150 988 minecraft:stone_bricks
+fill 967 150 989 971 150 989 minecraft:bricks
 fill 995 150 989 996 150 989 minecraft:polished_andesite
 setblock 1005 150 989 minecraft:polished_andesite
-fill 966 150 989 982 150 989 minecraft:spruce_planks
+setblock 966 150 989 minecraft:spruce_planks
+fill 972 150 989 982 150 989 minecraft:spruce_planks
 fill 1019 150 989 1033 150 989 minecraft:spruce_planks
 setblock 965 150 989 minecraft:stone_bricks
 setblock 983 150 989 minecraft:stone_bricks
@@ -244,13 +254,3 @@ setblock 1006 150 1002 minecraft:polished_andesite
 setblock 1012 150 1002 minecraft:polished_andesite
 fill 957 150 1002 965 150 1002 minecraft:spruce_planks
 fill 999 150 1002 1001 150 1002 minecraft:stone_brick_stairs[facing=north]
-setblock 956 150 1002 minecraft:stone_bricks
-setblock 966 150 1002 minecraft:stone_bricks
-fill 989 150 1002 993 150 1002 minecraft:stone_bricks
-fill 995 150 1002 998 150 1002 minecraft:stone_bricks
-fill 1002 150 1002 1005 150 1002 minecraft:stone_bricks
-fill 1007 150 1002 1011 150 1002 minecraft:stone_bricks
-fill 1018 150 1002 1043 150 1002 minecraft:stone_bricks
-setblock 972 150 1003 minecraft:andesite
-fill 975 150 1003 976 150 1003 minecraft:andesite
-setblock 982 150 1003 minecraft:andesite

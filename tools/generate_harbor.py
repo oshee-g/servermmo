@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 4
+BUILD_VERSION = 5
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -208,10 +208,11 @@ class Harbor:
                 else: block=f'{roof}_planks' if roof in ('dark_oak','spruce') else roof
                 self.set(cx+dx,yy,zz,block)
         # Stone chimney, supported from the foundation to the roof.
-        chx,chz=x0+3,z0+3; chy=y+height+7
-        self.box(chx,y+1,chz,chx+1,chy,chz+1,'bricks')
-        self.set(chx,chy+1,chz,'campfire[lit=true]')
-        self.set(chx+1,chy+1,chz,'brick_slab')
+        if key!='tavern':
+            chx,chz=x0+3,z0+3; chy=y+height+7
+            self.box(chx,y+1,chz,chx+1,chy,chz+1,'bricks')
+            self.set(chx,chy+1,chz,'campfire[lit=true]')
+            self.set(chx+1,chy+1,chz,'brick_slab')
 
     def architecture(self):
         # Tavern kitchen wing joins the main room through an actual internal opening.
@@ -260,8 +261,6 @@ class Harbor:
     def furnishings(self):
         # Tavern: hearth, long bar, shelving, five separate tables and upstairs rooms.
         x,z,_,_,y=SITES['tavern']
-        self.box(x-6,y+1,z-5,x-5,y+2,z-3,'bricks')
-        self.set(x-6,y+1,z-4,'campfire[lit=true]')
         for zz in range(z-5,z+4):
             self.set(x+4,y+1,zz,'barrel[facing=west]')
             self.set(x+4,y+2,zz,'spruce_slab[type=top]')
@@ -271,7 +270,7 @@ class Harbor:
             for dx,face in ((-1,'east'),(1,'west')): self.set(tx+dx,y+1,tz,f'spruce_stairs[facing={face}]')
         for xx in range(x-6,x+3,4):
             self.box(xx,y+7,z-5,xx,y+9,z,'spruce_planks')
-            self.set(xx+1,y+7,z-4,'barrel')
+            self.set(xx+1,y+7,z if xx==x-6 else z-4,'barrel')
             self.box(xx+1,y+7,z-3,xx+2,y+7,z-2,'red_wool')
             self.set(xx+1,y+7,z-1,'bookshelf')
         for zz in (z-3,z+2): self.set(x+4,y+3,zz,'lantern')
@@ -300,7 +299,7 @@ class Harbor:
         # Lighting the loft without hanging NBT entities or unsupported fixtures.
         tx,tz,_,_,ty=SITES['tavern']
         for xx in (tx-5,tx-1,tx+3):
-            self.set(xx,ty+8,tz-4,'lantern')
+            self.set(xx,ty+8,tz if xx==tx-5 else tz-4,'lantern')
         # Warehouse inventory leaves a 3-wide center aisle.
         x,z,_,_,y=SITES['store']
         for xx in range(x-6,x+7):
@@ -405,6 +404,23 @@ class Harbor:
         self.column(cx,cz,y+20,y+23,'spruce_fence')
         self.box(cx+1,y+22,cz,cx+3,y+23,cz,'cyan_wool')
 
+    def tavern_hearth(self):
+        # A masonry-lined, genuinely hollow flue replaces the old solid stack.
+        # Finish after room partitions so no furniture can cut through its shell.
+        self.box(-33,150,-14,-29,150,-11,'bricks')
+        self.box(-33,151,-14,-31,167,-12,'bricks')
+        self.box(-32,152,-13,-32,168,-13,'air')
+        # Signal-fire substrate gives the lower campfire a taller smoke column.
+        # Actual particles and their distance still need an in-game check.
+        self.set(-32,150,-13,'hay_block[axis=y]')
+        self.set(-32,151,-13,'campfire[lit=true,signal_fire=true,facing=east]')
+        # East-facing mouth with a low grate, a brick lintel and hearth apron.
+        self.box(-31,151,-13,-31,152,-13,'air')
+        self.set(-31,151,-13,'iron_bars')
+        self.column(-32,-11,151,152,'bricks')
+        for x in (-33,-31):
+            for z in (-14,-12): self.set(x,168,z,'brick_slab')
+
     def pendant(self,x,y,z,ceiling):
         self.column(x,z,y+1,ceiling-1,'iron_chain[axis=y]')
         self.set(x,y,z,'lantern[hanging=true]')
@@ -498,6 +514,7 @@ class Harbor:
         self.house('kitchen','stone_bricks','spruce',4)
         self.architecture()
         self.furnishings(); self.harbor(); self.tower()
+        self.tavern_hearth()
         self.interior_lighting()
         self.snapshots[2]=dict(self.world)
         self.stage=3; self.decor()
@@ -545,7 +562,7 @@ def full_cube(block):
         'polished_andesite','tuff','dirt','grass_block','bricks','mud_bricks','calcite',
         'chiseled_stone_bricks','copper_block','polished_deepslate','smooth_stone',
         'barrel','blast_furnace','furnace','smoker','bookshelf','crafting_table',
-        'smithing_table','cartography_table'})
+        'smithing_table','cartography_table','hay_block'})
 
 
 def full_top(block):
@@ -657,7 +674,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.4 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.5 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -670,7 +687,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.4 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.5 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -716,7 +733,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.4 готов. /function harbor:visit')])
+                    tell('Порт 0.5 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -787,8 +804,11 @@ def main():
     from harbor_access import audit as audit_access
     access=audit_access(h)
     if access['issues']: raise SystemExit('\n'.join(access['issues']))
+    from harbor_interiors import audit as audit_interiors
+    interiors=audit_interiors(h)
+    if interiors['issues']: raise SystemExit('\n'.join(interiors['issues']))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

@@ -1,3 +1,26 @@
+setblock 966 154 986 minecraft:air
+fill 970 154 986 982 154 986 minecraft:air
+fill 967 154 986 969 154 986 minecraft:bricks
+setblock 965 154 986 minecraft:glass_pane
+setblock 983 154 986 minecraft:glass_pane
+setblock 1054 154 986 minecraft:iron_chain[axis=y]
+setblock 966 154 987 minecraft:air
+setblock 968 154 987 minecraft:air
+fill 970 154 987 979 154 987 minecraft:air
+setblock 982 154 987 minecraft:air
+setblock 967 154 987 minecraft:bricks
+setblock 969 154 987 minecraft:bricks
+setblock 965 154 987 minecraft:glass_pane
+setblock 983 154 987 minecraft:glass_pane
+fill 980 154 987 981 154 987 minecraft:spruce_planks
+setblock 966 154 988 minecraft:air
+fill 970 154 988 979 154 988 minecraft:air
+setblock 982 154 988 minecraft:air
+fill 967 154 988 969 154 988 minecraft:bricks
+fill 1020 154 988 1021 154 988 minecraft:glass_pane
+fill 1024 154 988 1025 154 988 minecraft:glass_pane
+fill 1028 154 988 1029 154 988 minecraft:glass_pane
+fill 1032 154 988 1033 154 988 minecraft:glass_pane
 setblock 1019 154 988 minecraft:mud_bricks
 setblock 1023 154 988 minecraft:mud_bricks
 setblock 1027 154 988 minecraft:mud_bricks
@@ -231,26 +254,3 @@ fill 1032 154 1057 1038 154 1057 minecraft:white_wool
 fill 994 155 959 1012 155 959 minecraft:stone_bricks
 fill 981 155 960 989 155 960 minecraft:stone_bricks
 fill 994 155 960 1012 155 960 minecraft:stone_bricks
-setblock 981 155 961 minecraft:stone_bricks
-setblock 989 155 961 minecraft:stone_bricks
-fill 994 155 961 1012 155 961 minecraft:stone_bricks
-setblock 981 155 962 minecraft:stone_bricks
-setblock 989 155 962 minecraft:stone_bricks
-fill 994 155 962 1012 155 962 minecraft:stone_bricks
-setblock 981 155 963 minecraft:stone_bricks
-setblock 989 155 963 minecraft:stone_bricks
-fill 994 155 963 1012 155 963 minecraft:stone_bricks
-setblock 981 155 964 minecraft:stone_bricks
-setblock 989 155 964 minecraft:stone_bricks
-fill 994 155 964 1012 155 964 minecraft:stone_bricks
-setblock 981 155 965 minecraft:stone_bricks
-setblock 989 155 965 minecraft:stone_bricks
-fill 994 155 965 1012 155 965 minecraft:stone_bricks
-setblock 981 155 966 minecraft:stone_bricks
-setblock 989 155 966 minecraft:stone_bricks
-fill 994 155 966 1012 155 966 minecraft:stone_bricks
-setblock 981 155 967 minecraft:stone_bricks
-setblock 989 155 967 minecraft:stone_bricks
-fill 994 155 967 1012 155 967 minecraft:stone_bricks
-fill 981 155 968 989 155 968 minecraft:stone_bricks
-fill 994 155 968 1012 155 968 minecraft:stone_bricks

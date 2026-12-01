@@ -17,7 +17,7 @@ COLORS={
     'spruce_planks':'#937553','spruce_slab':'#937553','spruce_stairs':'#937553',
     'spruce_log':'#5f4f3c','stripped_spruce_log':'#b2946b','stripped_dark_oak_log':'#665239',
     'stripped_oak_wood':'#b59b6d','glass_pane':'#91b5ae','bricks':'#b77961',
-    'brick_slab':'#b77961','lantern':'#ffcc77','campfire':'#efac5f','copper_block':'#ba7e59',
+    'hay_block':'#c2a94e','iron_bars':'#7e9299','brick_slab':'#b77961','lantern':'#ffcc77','campfire':'#efac5f','copper_block':'#ba7e59',
     'cyan_wool':'#468e9b','orange_wool':'#ce9452','white_wool':'#ece9d9','red_wool':'#b3564d',
     'oak_leaves':'#58805a','flowering_azalea':'#779d69','flowering_azalea_leaves':'#779d69','barrel':'#987549','bookshelf':'#9e9362',
     'polished_deepslate':'#4d5962','iron_chain':'#7e9299','anvil':'#4d5962',
@@ -97,13 +97,18 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 04',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 05',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
          and ((p[2]<0 and p[0]<-17) or p[1]<=150)}
     render(cut,ROOT/'harbor_tavern_cutaway.png','TAVERN / ground-floor cutaway',
            'Roof and upper storey removed for inspection. Bar, hearth, seating and staircase use the same voxel data.',scale=23)
+    section={p:b for p,b in h.world.items()
+             if -34<=p[0]<=-29 and -15<=p[2]<=-10 and 149<=p[1]<=169
+             and (p[0]<=-32 or p[1]<=152)}
+    render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
+           'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
     plan(h)
     dock={p:b for p,b in h.world.items() if 20<=p[0]<=40 and 140<=p[1] and 38<=p[2]<=66}
     render(dock,ROOT/'harbor_dock_detail.png','EAST PIER / gangway inspection',

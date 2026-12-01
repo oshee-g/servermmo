@@ -76,10 +76,15 @@ function Stop-RepoServer {
         return
     }
 
-    if ($task.State -eq 'Running') {
+    $state = if (Test-Path -LiteralPath $StateFile -PathType Leaf) { (Get-Content -LiteralPath $StateFile -Raw).Trim() } else { '' }
+    $portOpen = Test-LocalPort (Get-ServerPort)
+    if ($task.State -eq 'Running' -or ($portOpen -and $state -in @('starting', 'running', 'stopping'))) {
         Write-Host 'Requesting a graceful Paper shutdown in the repository checkout ...'
         [System.IO.File]::WriteAllText($StopRequest, 'stop', [System.Text.Encoding]::ASCII)
         Wait-RepoStopped 180
+    }
+    elseif ($portOpen) {
+        throw 'The repository task is not active, but the Minecraft port is open; refusing to start or stop an unmanaged process.'
     }
     else {
         Write-Host "Repository server task is not running (state: $($task.State))."
@@ -172,6 +177,7 @@ function Start-RepoServer {
     Write-Host "Started scheduled task '$TaskName' from '$ServerRoot'. Waiting for Paper on port $port ..."
 
     $deadline = (Get-Date).AddMinutes(6)
+    $launchDeadline = (Get-Date).AddSeconds(45)
     while ((Get-Date) -lt $deadline) {
         if (Test-LocalPort $port) {
             Write-Host "Repository Paper is accepting connections on port $port."
@@ -179,11 +185,14 @@ function Start-RepoServer {
             return
         }
         $task = Get-RepoTask
-        if ($null -eq $task -or $task.State -ne 'Running') {
-            $state = if (Test-Path -LiteralPath $StateFile) { (Get-Content -LiteralPath $StateFile -Raw).Trim() } else { 'no status' }
+        $state = if (Test-Path -LiteralPath $StateFile) { (Get-Content -LiteralPath $StateFile -Raw).Trim() } else { 'no status' }
+        $taskNotRunning = $null -eq $task -or $task.State -ne 'Running'
+        if ($state -in @('failed', 'stopped') -or ($taskNotRunning -and (Get-Date) -ge $launchDeadline)) {
+            $taskInfo = if ($null -ne $task) { Get-ScheduledTaskInfo -TaskName $TaskName -ErrorAction SilentlyContinue } else { $null }
+            $result = if ($null -ne $taskInfo) { $taskInfo.LastTaskResult } else { 'no task' }
             $log = Join-Path $RuntimeRoot 'server-console.log'
-            if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log -Tail 60 | ForEach-Object { Write-Host $_ } }
-            throw "Repository server task exited before opening port $port (state: $state)."
+            $tail = if (Test-Path -LiteralPath $log) { (Get-Content -LiteralPath $log -Tail 60 | Out-String).Trim() } else { 'no supervisor log' }
+            throw "Repository server did not open port $port (state: $state, task: $(if ($null -ne $task) { $task.State } else { 'missing' }), last result: $result). Log: $tail"
         }
         Start-Sleep -Seconds 3
     }

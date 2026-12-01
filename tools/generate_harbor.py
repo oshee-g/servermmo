@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 6
+BUILD_VERSION = 7
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -238,7 +238,7 @@ class Harbor:
                 self.set(xx,151,zz,'air')
                 roof_y=157-(xx-35)//4
                 self.set(xx,roof_y-1,zz,'spruce_planks')
-                self.set(xx,roof_y,zz,'spruce_slab[type=top]')
+                self.set(xx,roof_y,zz,'spruce_slab')
         # Longitudinal ties and cross-beams are explicit, not a floating sheet.
         for xx in range(35,44):
             beam_y=156-(xx-35)//4
@@ -412,6 +412,68 @@ class Harbor:
         self.column(cx,cz,y+20,y+23,'spruce_fence')
         self.box(cx+1,y+22,cz,cx+3,y+23,cz,'cyan_wool')
 
+    def public_spaces(self):
+        # Recompose the whole plaza-to-market connection, not just its centre line.
+        # Six paired stair/tread courses, with broad level upper/lower approaches.
+        for z in range(3,28):
+            floor=150 if z<=13 else 150-(z-12)//2 if z<=24 else 144
+            step=z in (13,15,17,19,21,23)
+            for x in range(-6,7):
+                ground=self.heights[x,z]
+                self.column(x,z,min(ground,floor)-2,floor,'stone_bricks')
+                self.box(x,floor+1,z,x,155,z,'air')
+                if abs(x)<=3:
+                    block='stone_brick_stairs[facing=north]' if step else 'polished_andesite' if z in (12,24,25,26,27) else 'stone_bricks'
+                    self.set(x,floor,z,block)
+                elif abs(x)==4: self.set(x,floor,z,'andesite')
+            if 10<=z<=24 and z not in (17,18):
+                for x in (-5,5): self.set(x,floor+1,z,'stone_brick_wall')
+        for z,floor in ((5,150),(12,150),(24,144)):
+            for x in (-5,5):
+                self.column(x,z,floor+1,floor+2,'chiseled_stone_bricks')
+                self.set(x,floor+3,z,'lantern')
+        # Two cut-in side courts at the intermediate landing, with retained uphill soil.
+        for side in (-1,1):
+            for u in range(7,19):
+                x=side*u
+                for z in range(12,20):
+                    self.column(x,z,min(self.heights[x,z],147)-2,147,'stone_bricks')
+                    self.box(x,148,z,x,155,z,'air')
+                    if u not in (7,18) and z not in (12,19): self.set(x,147,z,'andesite')
+                    if z==12:
+                        self.column(x,z,148,150,'stone_bricks')
+                        self.set(x,151,z,'stone_brick_wall')
+                    elif z==19 or u==18 or (u==7 and z not in (17,18)):
+                        self.set(x,148,z,'stone_brick_wall')
+            for z in (17,18):
+                self.set(side*6,147,z,'stone_bricks')
+                self.box(side*6,148,z,side*6,151,z,'air')
+        # West court: an open slatted pergola, not another enclosed house.
+        for x in (-17,-9):
+            for z in (13,16): self.column(x,z,148,151,'stripped_spruce_log')
+        for z in (13,16): self.box(-17,152,z,-9,152,z,'spruce_log[axis=x]')
+        for x in (-17,-15,-13,-11,-9): self.box(x,153,12,x,153,17,'spruce_slab')
+        for x in (-16,-15,-14): self.set(x,148,14,'spruce_stairs[facing=south]')
+        self.set(-11,148,14,'spruce_fence'); self.set(-11,149,14,'spruce_pressure_plate')
+        self.pendant(-13,151,13,152)
+        for x in (-16,-9):
+            self.set(x,148,18,'chiseled_stone_bricks'); self.set(x,149,18,'potted_fern')
+        # East court: board/map desk and a compact, separate cargo bay.
+        for x in (10,15): self.column(x,13,148,151,'stripped_dark_oak_log')
+        self.box(10,152,13,15,152,13,'dark_oak_slab')
+        self.box(11,149,13,14,150,13,'dark_oak_planks')
+        self.set(11,150,13,'white_wool'); self.set(13,150,13,'cyan_wool')
+        self.set(12,148,14,'cartography_table')
+        self.set(14,148,14,'lectern[facing=south]')
+        for x in (9,10,11): self.set(x,148,18,'spruce_stairs[facing=north]')
+        for x,z in ((16,16),(17,16),(17,17)):
+            self.set(x,148,z,'barrel')
+        self.set(17,149,16,'barrel')
+        for x in (16,17):
+            self.set(x,148,14,'chiseled_stone_bricks')
+            self.set(x,149,14,'potted_fern')
+        self.set(12,151,13,'lantern')
+
     def tavern_hearth(self):
         # A masonry-lined, genuinely hollow flue replaces the old solid stack.
         # Finish after room partitions so no furniture can cut through its shell.
@@ -499,7 +561,7 @@ class Harbor:
             if color=='cyan': self.set(cx,y+1,cz+1,'cartography_table')
             self.set(cx,y+2,cz+1,'potted_fern')
             self.pendant(cx,y+3,cz-1,y+4)
-        for x,z in ((-7,12),(7,12),(-7,-17),(10,-22),(-39,26),(39,29),(-38,-19),(44,7)):
+        for x,z in ((-20,13),(20,13),(-7,-17),(10,-22),(-39,26),(39,29),(-38,-19),(44,7)):
             self.lamp(x,self.heights[x,z],z)
         for x,z in ((-25,43),(25,43),(-25,55),(25,55)):
             self.lamp(x,144,z)
@@ -538,6 +600,7 @@ class Harbor:
         self.house('kitchen','stone_bricks','spruce',4)
         self.architecture()
         self.furnishings(); self.harbor(); self.tower()
+        self.public_spaces()
         self.tavern_hearth()
         self.interior_lighting()
         self.snapshots[2]=dict(self.world)
@@ -634,6 +697,7 @@ LANDMARKS={
     'west_pier':(-25,145,57), 'east_pier':(25,145,57), 'gate':(54,151,-14),
     'skiff':(34,144,58), 'plaza':(6,151,0), 'balcony':(-26,157,3),
     'watchtower':(-15,167,-36),
+    'promenade':(0,145,26), 'pergola':(-12,148,17), 'port_board':(12,148,16),
 }
 
 
@@ -698,7 +762,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.6 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.7 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -711,7 +775,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.6 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.7 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -757,7 +821,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.6 готов. /function harbor:visit')])
+                    tell('Порт 0.7 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -834,8 +898,11 @@ def main():
     from harbor_workspaces import audit as audit_workspaces
     workspaces=audit_workspaces(h)
     if workspaces['issues']: raise SystemExit('\n'.join(workspaces['issues']))
+    from harbor_public_spaces import audit as audit_public_spaces
+    public_spaces=audit_public_spaces(h)
+    if public_spaces['issues']: raise SystemExit('\n'.join(public_spaces['issues']))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

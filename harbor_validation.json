@@ -31,15 +31,23 @@
     "checked_service_points": 27,
     "issues": []
   },
-  "build_version": 6,
-  "walkable_landmarks": 13,
-  "solid_blocks": 264036,
+  "public_spaces": {
+    "model": "specified grades, clear headroom and voxel routes; not player physics",
+    "checked_stair_courses": 6,
+    "checked_route_cells": 196,
+    "height_difference": 6,
+    "minimum_estimated_route_light": 1,
+    "issues": []
+  },
+  "build_version": 7,
+  "walkable_landmarks": 16,
+  "solid_blocks": 265056,
   "batches": [
     496,
-    27,
+    30,
     5
   ],
-  "min_seconds_at_20tps": 108,
-  "functions": 568,
-  "zip_bytes": 312868
+  "min_seconds_at_20tps": 109,
+  "functions": 571,
+  "zip_bytes": 317476
 }

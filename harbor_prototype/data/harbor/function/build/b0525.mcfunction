@@ -1,256 +1,76 @@
-setblock 1031 149 1007 minecraft:dandelion
-setblock 1032 149 1007 minecraft:short_grass
-setblock 1038 149 1007 minecraft:short_grass
-setblock 956 149 1009 minecraft:moss_carpet
-setblock 961 149 1009 minecraft:short_grass
-fill 1039 149 1010 1041 149 1010 minecraft:oak_leaves[persistent=true]
-fill 1038 149 1011 1042 149 1011 minecraft:oak_leaves[persistent=true]
-fill 1038 149 1012 1039 149 1012 minecraft:oak_leaves[persistent=true]
-fill 1041 149 1012 1042 149 1012 minecraft:oak_leaves[persistent=true]
-setblock 1040 149 1012 minecraft:spruce_log
-fill 1038 149 1013 1042 149 1013 minecraft:oak_leaves[persistent=true]
-fill 1039 149 1014 1041 149 1014 minecraft:oak_leaves[persistent=true]
-setblock 956 149 1015 minecraft:spruce_log
-setblock 985 149 1021 minecraft:cyan_wool
-setblock 987 149 1021 minecraft:cyan_wool
-setblock 989 149 1021 minecraft:cyan_wool
-setblock 991 149 1021 minecraft:cyan_wool
-setblock 1010 149 1021 minecraft:orange_wool
-setblock 1012 149 1021 minecraft:orange_wool
-setblock 1014 149 1021 minecraft:orange_wool
-setblock 1016 149 1021 minecraft:orange_wool
-setblock 986 149 1021 minecraft:white_wool
-setblock 988 149 1021 minecraft:white_wool
-setblock 990 149 1021 minecraft:white_wool
-setblock 1011 149 1021 minecraft:white_wool
-setblock 1013 149 1021 minecraft:white_wool
-setblock 1015 149 1021 minecraft:white_wool
-setblock 985 149 1022 minecraft:cyan_wool
-setblock 987 149 1022 minecraft:cyan_wool
-setblock 989 149 1022 minecraft:cyan_wool
-setblock 991 149 1022 minecraft:cyan_wool
-setblock 1010 149 1022 minecraft:orange_wool
-setblock 1012 149 1022 minecraft:orange_wool
-setblock 1014 149 1022 minecraft:orange_wool
-setblock 1016 149 1022 minecraft:orange_wool
-setblock 986 149 1022 minecraft:white_wool
-setblock 988 149 1022 minecraft:white_wool
-setblock 990 149 1022 minecraft:white_wool
-setblock 1011 149 1022 minecraft:white_wool
-setblock 1013 149 1022 minecraft:white_wool
-setblock 1015 149 1022 minecraft:white_wool
-setblock 985 149 1023 minecraft:cyan_wool
-setblock 987 149 1023 minecraft:cyan_wool
-setblock 989 149 1023 minecraft:cyan_wool
-setblock 991 149 1023 minecraft:cyan_wool
-setblock 1010 149 1023 minecraft:orange_wool
-setblock 1012 149 1023 minecraft:orange_wool
-setblock 1014 149 1023 minecraft:orange_wool
-setblock 1016 149 1023 minecraft:orange_wool
-setblock 986 149 1023 minecraft:white_wool
-setblock 988 149 1023 minecraft:white_wool
-setblock 990 149 1023 minecraft:white_wool
-setblock 1011 149 1023 minecraft:white_wool
-setblock 1013 149 1023 minecraft:white_wool
-setblock 1015 149 1023 minecraft:white_wool
-setblock 985 149 1024 minecraft:cyan_wool
-setblock 987 149 1024 minecraft:cyan_wool
-setblock 989 149 1024 minecraft:cyan_wool
-setblock 991 149 1024 minecraft:cyan_wool
-setblock 1010 149 1024 minecraft:orange_wool
-setblock 1012 149 1024 minecraft:orange_wool
-setblock 1014 149 1024 minecraft:orange_wool
-setblock 1016 149 1024 minecraft:orange_wool
-setblock 986 149 1024 minecraft:white_wool
-setblock 988 149 1024 minecraft:white_wool
-setblock 990 149 1024 minecraft:white_wool
-setblock 1011 149 1024 minecraft:white_wool
-setblock 1013 149 1024 minecraft:white_wool
-setblock 1015 149 1024 minecraft:white_wool
-setblock 985 149 1025 minecraft:cyan_wool
-setblock 987 149 1025 minecraft:cyan_wool
-setblock 989 149 1025 minecraft:cyan_wool
-setblock 991 149 1025 minecraft:cyan_wool
-setblock 1010 149 1025 minecraft:orange_wool
-setblock 1012 149 1025 minecraft:orange_wool
-setblock 1014 149 1025 minecraft:orange_wool
-setblock 1016 149 1025 minecraft:orange_wool
-setblock 986 149 1025 minecraft:white_wool
-setblock 988 149 1025 minecraft:white_wool
-setblock 990 149 1025 minecraft:white_wool
-setblock 1011 149 1025 minecraft:white_wool
-setblock 1013 149 1025 minecraft:white_wool
-setblock 1015 149 1025 minecraft:white_wool
-setblock 961 149 1026 minecraft:lantern
-setblock 1039 149 1029 minecraft:lantern
-setblock 975 149 1043 minecraft:lantern
-setblock 1025 149 1043 minecraft:lantern
-setblock 975 149 1055 minecraft:lantern
-setblock 1025 149 1055 minecraft:lantern
-setblock 1021 150 969 minecraft:short_grass
-setblock 1029 150 969 minecraft:spruce_log
-setblock 1023 150 970 minecraft:short_grass
-setblock 1028 150 970 minecraft:spruce_log
-setblock 1030 150 970 minecraft:spruce_log
-setblock 1024 150 971 minecraft:dandelion
-setblock 964 150 971 minecraft:spruce_log
-setblock 1029 150 971 minecraft:spruce_log
-setblock 963 150 972 minecraft:spruce_log
-setblock 965 150 972 minecraft:spruce_log
-setblock 1027 150 973 minecraft:moss_carpet
-setblock 1023 150 973 minecraft:short_grass
-setblock 964 150 973 minecraft:spruce_log
-setblock 1022 150 974 minecraft:moss_carpet
-setblock 1027 150 974 minecraft:short_grass
-setblock 956 150 975 minecraft:short_grass
-setblock 1024 150 975 minecraft:short_grass
-setblock 1028 150 975 minecraft:short_grass
-setblock 1026 150 977 minecraft:short_grass
-setblock 957 150 978 minecraft:moss_carpet
-setblock 953 150 978 minecraft:short_grass
-setblock 956 150 978 minecraft:short_grass
-fill 1024 150 978 1025 150 978 minecraft:short_grass
-setblock 956 150 979 minecraft:short_grass
-setblock 1027 150 980 minecraft:moss_carpet
-setblock 951 150 980 minecraft:short_grass
-setblock 1024 150 981 minecraft:short_grass
-setblock 953 150 982 minecraft:short_grass
-setblock 1042 150 982 minecraft:short_grass
-setblock 1008 150 983 minecraft:short_grass
-setblock 1011 150 983 minecraft:short_grass
-setblock 993 150 983 minecraft:spruce_fence
-setblock 954 150 984 minecraft:moss_carpet
-setblock 949 150 984 minecraft:short_grass
-setblock 959 150 984 minecraft:short_grass
-setblock 991 150 984 minecraft:short_grass
-setblock 994 150 984 minecraft:short_grass
-setblock 1042 150 984 minecraft:short_grass
-setblock 959 150 985 minecraft:moss_carpet
-setblock 954 150 986 minecraft:moss_carpet
-setblock 959 150 986 minecraft:short_grass
-setblock 952 150 987 minecraft:moss_carpet
-setblock 948 150 989 minecraft:short_grass
-setblock 950 150 989 minecraft:short_grass
-setblock 954 150 989 minecraft:short_grass
-setblock 949 150 990 minecraft:short_grass
-setblock 955 150 990 minecraft:spruce_log
-setblock 954 150 991 minecraft:spruce_log
-setblock 956 150 991 minecraft:spruce_log
-setblock 955 150 992 minecraft:spruce_log
-setblock 950 150 993 minecraft:short_grass
-setblock 951 150 994 minecraft:short_grass
-setblock 950 150 997 minecraft:short_grass
-fill 1039 150 1009 1041 150 1009 minecraft:oak_leaves[persistent=true]
-fill 1038 150 1010 1042 150 1010 minecraft:oak_leaves[persistent=true]
-fill 1037 150 1011 1043 150 1011 minecraft:oak_leaves[persistent=true]
-fill 1037 150 1012 1039 150 1012 minecraft:oak_leaves[persistent=true]
-fill 1041 150 1012 1043 150 1012 minecraft:oak_leaves[persistent=true]
-setblock 1040 150 1012 minecraft:spruce_log
-fill 955 150 1013 957 150 1013 minecraft:oak_leaves[persistent=true]
-fill 1037 150 1013 1043 150 1013 minecraft:oak_leaves[persistent=true]
-fill 954 150 1014 958 150 1014 minecraft:oak_leaves[persistent=true]
-fill 1038 150 1014 1042 150 1014 minecraft:oak_leaves[persistent=true]
-fill 954 150 1015 955 150 1015 minecraft:oak_leaves[persistent=true]
-fill 957 150 1015 958 150 1015 minecraft:oak_leaves[persistent=true]
-fill 1039 150 1015 1041 150 1015 minecraft:oak_leaves[persistent=true]
-setblock 956 150 1015 minecraft:spruce_log
-fill 954 150 1016 958 150 1016 minecraft:oak_leaves[persistent=true]
-fill 955 150 1017 957 150 1017 minecraft:oak_leaves[persistent=true]
-setblock 987 150 1021 minecraft:cyan_wool
-setblock 989 150 1021 minecraft:cyan_wool
-setblock 1012 150 1021 minecraft:orange_wool
-setblock 1014 150 1021 minecraft:orange_wool
-setblock 988 150 1021 minecraft:white_wool
-setblock 1013 150 1021 minecraft:white_wool
-setblock 987 150 1022 minecraft:cyan_wool
-setblock 989 150 1022 minecraft:cyan_wool
-setblock 1012 150 1022 minecraft:orange_wool
-setblock 1014 150 1022 minecraft:orange_wool
-setblock 988 150 1022 minecraft:white_wool
-setblock 1013 150 1022 minecraft:white_wool
-setblock 987 150 1023 minecraft:cyan_wool
-setblock 989 150 1023 minecraft:cyan_wool
-setblock 1012 150 1023 minecraft:orange_wool
-setblock 1014 150 1023 minecraft:orange_wool
-setblock 988 150 1023 minecraft:white_wool
-setblock 1013 150 1023 minecraft:white_wool
-setblock 987 150 1024 minecraft:cyan_wool
-setblock 989 150 1024 minecraft:cyan_wool
-setblock 1012 150 1024 minecraft:orange_wool
-setblock 1014 150 1024 minecraft:orange_wool
-setblock 988 150 1024 minecraft:white_wool
-setblock 1013 150 1024 minecraft:white_wool
-setblock 987 150 1025 minecraft:cyan_wool
-setblock 989 150 1025 minecraft:cyan_wool
-setblock 1012 150 1025 minecraft:orange_wool
-setblock 1014 150 1025 minecraft:orange_wool
-setblock 988 150 1025 minecraft:white_wool
-setblock 1013 150 1025 minecraft:white_wool
-setblock 1021 151 960 minecraft:short_grass
-setblock 1025 151 960 minecraft:short_grass
-setblock 1025 151 961 minecraft:short_grass
-setblock 1022 151 962 minecraft:short_grass
-setblock 1025 151 962 minecraft:short_grass
-setblock 1023 151 963 minecraft:moss_carpet
-setblock 1027 151 963 minecraft:poppy
-setblock 1030 151 963 minecraft:short_grass
-setblock 1032 151 963 minecraft:short_grass
-fill 1023 151 964 1024 151 964 minecraft:moss_carpet
-setblock 1031 151 965 minecraft:poppy
-setblock 1022 151 965 minecraft:short_grass
-setblock 1029 151 965 minecraft:short_grass
-setblock 1020 151 966 minecraft:short_grass
-setblock 1026 151 966 minecraft:short_grass
-setblock 1028 151 966 minecraft:short_grass
-fill 1025 151 967 1026 151 967 minecraft:short_grass
-setblock 1028 151 967 minecraft:short_grass
-setblock 1030 151 967 minecraft:short_grass
-setblock 1032 151 967 minecraft:short_grass
-setblock 1025 151 968 minecraft:moss_carpet
-fill 1027 151 968 1028 151 968 minecraft:short_grass
-fill 1026 151 970 1027 151 970 minecraft:short_grass
-setblock 1034 151 970 minecraft:short_grass
-setblock 1029 151 970 minecraft:spruce_log
-setblock 961 151 971 minecraft:short_grass
-setblock 1028 151 971 minecraft:short_grass
-setblock 1029 151 972 minecraft:dandelion
-setblock 961 151 972 minecraft:moss_carpet
-setblock 964 151 972 minecraft:spruce_log
-setblock 959 151 973 minecraft:dandelion
-setblock 1031 151 973 minecraft:dandelion
-setblock 960 151 973 minecraft:short_grass
-setblock 963 151 973 minecraft:short_grass
-setblock 1034 151 973 minecraft:short_grass
-setblock 1028 151 974 minecraft:short_grass
-setblock 1036 151 974 minecraft:short_grass
-setblock 968 151 975 minecraft:moss_carpet
-setblock 1034 151 975 minecraft:poppy
-setblock 965 151 975 minecraft:short_grass
-setblock 1030 151 975 minecraft:short_grass
-setblock 966 151 976 minecraft:short_grass
-setblock 1031 151 976 minecraft:short_grass
-setblock 1033 151 976 minecraft:short_grass
-setblock 961 151 977 minecraft:poppy
-setblock 1034 151 977 minecraft:short_grass
-setblock 959 151 978 minecraft:short_grass
-setblock 1036 151 978 minecraft:short_grass
-setblock 1043 151 978 minecraft:short_grass
-setblock 964 151 979 minecraft:moss_carpet
-setblock 1044 151 979 minecraft:poppy
-fill 961 151 979 963 151 979 minecraft:short_grass
-setblock 965 151 979 minecraft:short_grass
-setblock 977 151 979 minecraft:short_grass
-fill 1039 151 979 1040 151 979 minecraft:short_grass
-setblock 959 151 980 minecraft:short_grass
-setblock 1039 151 980 minecraft:short_grass
-setblock 1044 151 980 minecraft:short_grass
-setblock 1019 151 981 minecraft:dandelion
-setblock 991 151 981 minecraft:short_grass
-setblock 996 151 981 minecraft:short_grass
-setblock 1015 151 981 minecraft:short_grass
-setblock 1044 151 981 minecraft:short_grass
-setblock 962 151 981 minecraft:spruce_fence
-setblock 1030 151 982 minecraft:poppy
-setblock 1015 151 982 minecraft:short_grass
-fill 1018 151 982 1019 151 982 minecraft:short_grass
-setblock 1038 151 982 minecraft:short_grass
+fill 981 171 964 989 171 964 minecraft:dark_oak_planks
+fill 1002 171 964 1004 171 964 minecraft:dark_oak_planks
+fill 981 171 965 989 171 965 minecraft:dark_oak_planks
+setblock 1003 171 965 minecraft:dark_oak_planks
+setblock 1002 171 965 minecraft:glass_pane
+setblock 1004 171 965 minecraft:glass_pane
+fill 981 171 966 989 171 966 minecraft:dark_oak_planks
+setblock 1003 171 966 minecraft:dark_oak_planks
+setblock 1002 171 966 minecraft:glass_pane
+setblock 1004 171 966 minecraft:glass_pane
+fill 981 171 967 989 171 967 minecraft:dark_oak_planks
+setblock 1003 171 967 minecraft:dark_oak_planks
+setblock 1002 171 967 minecraft:glass_pane
+setblock 1004 171 967 minecraft:glass_pane
+fill 981 171 968 989 171 968 minecraft:dark_oak_planks
+fill 1002 171 968 1004 171 968 minecraft:dark_oak_planks
+fill 982 172 961 988 172 961 minecraft:dark_oak_planks
+setblock 998 172 962 minecraft:brick_slab
+setblock 997 172 962 minecraft:campfire[lit=true]
+fill 982 172 962 988 172 962 minecraft:dark_oak_planks
+fill 982 172 963 988 172 963 minecraft:dark_oak_planks
+fill 982 172 964 988 172 964 minecraft:dark_oak_planks
+fill 1002 172 964 1004 172 964 minecraft:dark_oak_planks
+fill 982 172 965 988 172 965 minecraft:dark_oak_planks
+fill 1002 172 965 1004 172 965 minecraft:dark_oak_planks
+fill 982 172 966 988 172 966 minecraft:dark_oak_planks
+fill 1002 172 966 1004 172 966 minecraft:dark_oak_planks
+fill 982 172 967 988 172 967 minecraft:dark_oak_planks
+fill 1002 172 967 1004 172 967 minecraft:dark_oak_planks
+fill 1002 172 968 1004 172 968 minecraft:dark_oak_planks
+fill 983 173 962 987 173 962 minecraft:dark_oak_planks
+fill 983 173 963 987 173 963 minecraft:dark_oak_planks
+fill 1001 173 963 1005 173 963 minecraft:dark_oak_slab
+fill 983 173 964 987 173 964 minecraft:dark_oak_planks
+fill 1001 173 964 1005 173 964 minecraft:dark_oak_slab
+fill 983 173 965 987 173 965 minecraft:dark_oak_planks
+fill 1001 173 965 1005 173 965 minecraft:dark_oak_slab
+fill 983 173 966 987 173 966 minecraft:dark_oak_planks
+fill 1001 173 966 1005 173 966 minecraft:dark_oak_slab
+fill 1001 173 967 1005 173 967 minecraft:dark_oak_slab
+fill 1001 173 968 1005 173 968 minecraft:dark_oak_slab
+fill 1001 173 969 1005 173 969 minecraft:dark_oak_slab
+fill 984 174 963 986 174 963 minecraft:dark_oak_planks
+fill 984 174 964 986 174 964 minecraft:dark_oak_planks
+fill 1002 174 964 1004 174 964 minecraft:dark_oak_slab
+fill 984 174 965 986 174 965 minecraft:dark_oak_planks
+fill 1002 174 965 1004 174 965 minecraft:dark_oak_slab
+fill 1002 174 966 1004 174 966 minecraft:dark_oak_slab
+fill 1002 174 967 1004 174 967 minecraft:dark_oak_slab
+fill 1002 174 968 1004 174 968 minecraft:dark_oak_slab
+setblock 985 175 964 minecraft:dark_oak_planks
+setblock 985 176 964 minecraft:spruce_fence
+setblock 985 177 964 minecraft:spruce_fence
+fill 986 178 964 988 178 964 minecraft:cyan_wool
+setblock 985 178 964 minecraft:spruce_fence
+fill 986 179 964 988 179 964 minecraft:cyan_wool
+setblock 985 179 964 minecraft:spruce_fence
+setblock 985 158 966 minecraft:ladder[facing=north]
+setblock 985 159 966 minecraft:ladder[facing=north]
+setblock 985 160 966 minecraft:ladder[facing=north]
+setblock 985 161 966 minecraft:ladder[facing=north]
+setblock 985 162 966 minecraft:ladder[facing=north]
+setblock 985 163 966 minecraft:ladder[facing=north]
+setblock 985 164 966 minecraft:ladder[facing=north]
+setblock 985 165 966 minecraft:ladder[facing=north]
+setblock 985 166 966 minecraft:ladder[facing=north]
+setblock 985 167 966 minecraft:ladder[facing=north]
+setblock 985 168 966 minecraft:ladder[facing=north]
+setblock 973 147 1029 minecraft:lantern[hanging=true]
+setblock 987 151 1013 minecraft:lantern[hanging=true]
+setblock 1054 153 986 minecraft:lantern[hanging=true]
+setblock 1026 153 992 minecraft:lantern[hanging=true]
+setblock 1026 153 999 minecraft:lantern[hanging=true]
+setblock 980 159 997 minecraft:lantern[hanging=true]
+setblock 975 160 1002 minecraft:lantern[hanging=true]
+setblock 985 169 964 minecraft:lantern[hanging=true]

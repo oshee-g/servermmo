@@ -21,7 +21,7 @@ COLORS={
     'cyan_wool':'#468e9b','orange_wool':'#ce9452','white_wool':'#ece9d9','red_wool':'#b3564d',
     'oak_leaves':'#58805a','flowering_azalea':'#779d69','flowering_azalea_leaves':'#779d69','barrel':'#987549','bookshelf':'#9e9362',
     'smooth_stone':'#b6b7b0','blast_furnace':'#596368','furnace':'#757f84',
-    'smoker':'#7f7061','smithing_table':'#746457','cartography_table':'#c6ad7a',
+    'lectern':'#a08756','smoker':'#7f7061','smithing_table':'#746457','cartography_table':'#c6ad7a',
     'polished_deepslate':'#4d5962','iron_chain':'#7e9299','anvil':'#4d5962',
     'short_grass':'#6e9153','poppy':'#c47b62','dandelion':'#e4c86e','moss_carpet':'#719455',
 }
@@ -81,6 +81,11 @@ def plan(h):
     from generate_harbor import STREETS
     for x,z in STREETS:
         xx,zz=p(x,z); d.rectangle((xx,zz,xx+scale,zz+scale),fill='#c4b59b')
+    d.rectangle((*p(-6,3),*p(6,27)),fill='#b4b1a5',outline='#dac6a1',width=2)
+    for z in (13,15,17,19,21,23):
+        d.line((*p(-4,z),*p(4,z)),fill='#6c7379',width=3)
+    for x0,x1 in ((-18,-7),(7,18)):
+        d.rectangle((*p(x0,12),*p(x1,19)),fill='#929491',outline='#d1b882',width=2)
     labels={'tavern':'TAVERN / rooms + hearth','kitchen':'KITCHEN / connected wing','smith':'SMITH / forge + yard','hall':'GUILD / archives','store':'WAREHOUSE'}
     for key,(x,z,ww,dd,y) in SITES.items():
         d.rectangle((*p(x-ww/2,z-dd/2),*p(x+ww/2,z+dd/2)),fill='#765e4a',outline='#e3ceac',width=2)
@@ -99,7 +104,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 06',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 07',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -111,6 +116,9 @@ def main():
              and (p[0]<=-32 or p[1]<=152)}
     render(section,ROOT/'harbor_hearth_section.png','TAVERN / hollow chimney section',
            'East jacket cut away: lower signal fire, open vertical flue, brick shell and roof outlet. Not a game screenshot.',scale=24)
+    civic={p:b for p,b in h.world.items() if -18<=p[0]<=18 and 10<=p[2]<=28 and 140<=p[1]<=154}
+    render(civic,ROOT/'harbor_civic_detail.png','HARBOR / civic terraces',
+           'Six-course stair, retained side courts, west pergola and east port board. Voxel preview, not a game screenshot.',scale=21)
     market={p:b for p,b in h.world.items() if -17<=p[0]<=18 and 19<=p[2]<=27 and p[1]>=142}
     render(market,ROOT/'harbor_market_detail.png','MARKET / framed stalls',
            'Level decks, raised canvas ridges, counters and clear service aisles. Voxel preview, not a game screenshot.',scale=23)

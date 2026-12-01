@@ -30,6 +30,10 @@ class WorkspaceTests(unittest.TestCase):
         self.assertTrue(any('missing roof backing' in s for s in issues))
         self.assertTrue(any('broken canopy post' in s for s in issues))
 
+    def test_roof_half_slab_cannot_float_above_its_backing(self):
+        h=self.broken(); h.world[39,156,-5]='spruce_slab[type=top]'
+        self.assertTrue(any('missing roof skin' in s for s in audit(h)['issues']))
+
     def test_lowered_market_floor_is_detected(self):
         h=self.broken(); h.world[13,144,23]='air'
         self.assertTrue(any('market missing deck' in s for s in audit(h)['issues']))

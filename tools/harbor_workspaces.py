@@ -35,7 +35,7 @@ def audit(h):
     for x in range(35,44):
         y=157-(x-35)//4
         for z in range(-11,5):
-            expect((x,y,z),'spruce_slab[type=top]','smith missing roof skin')
+            expect((x,y,z),'spruce_slab','smith missing roof skin')
             backing='spruce_log[axis=z]' if x in (35,42) else 'spruce_log[axis=x]' if z in (-10,3) else 'spruce_planks'
             expect((x,y-1,z),backing,'smith missing roof backing or beam')
             roof_cells+=1

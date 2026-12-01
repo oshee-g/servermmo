@@ -773,9 +773,9 @@ def validate():
 # Запись файлов датапака
 # ----------------------------------------------------------------------------
 def write_datapack(total_sprinkle, issues, fixes, remaining, signatures):
-    os.makedirs(os.path.join(DP, "data", NS, "functions", "islands"), exist_ok=True)
-    os.makedirs(os.path.join(DP, "data", NS, "functions", "bridges"), exist_ok=True)
-    os.makedirs(os.path.join(DP, "data", "minecraft", "tags", "functions"), exist_ok=True)
+    os.makedirs(os.path.join(DP, "data", NS, "function", "islands"), exist_ok=True)
+    os.makedirs(os.path.join(DP, "data", NS, "function", "bridges"), exist_ok=True)
+    os.makedirs(os.path.join(DP, "data", "minecraft", "tags", "function"), exist_ok=True)
 
     # pack.mcmeta
     with open(os.path.join(DP, "pack.mcmeta"), "w", encoding="utf-8") as f:
@@ -787,14 +787,14 @@ def write_datapack(total_sprinkle, issues, fixes, remaining, signatures):
     # функции островов (3 этапа)
     for iid in island_ids:
         for st in (1, 2, 3):
-            fn = os.path.join(DP, "data", NS, "functions", "islands", "%s_s%d.mcfunction" % (fid(iid), st))
+            fn = os.path.join(DP, "data", NS, "function", "islands", "%s_s%d.mcfunction" % (fid(iid), st))
             with open(fn, "w", encoding="utf-8") as f:
                 f.write("# этап %d острова %s\n" % (st, fid(iid)))
                 f.write("\n".join(stages_out[iid][st]))
                 f.write("\n")
 
     # load
-    with open(os.path.join(DP, "data", NS, "functions", "load.mcfunction"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DP, "data", NS, "function", "load.mcfunction"), "w", encoding="utf-8") as f:
         f.write(
             "scoreboard objectives add mmo_timer dummy\n"
             "scoreboard objectives add mmo_phase dummy\n"
@@ -807,10 +807,10 @@ def write_datapack(total_sprinkle, issues, fixes, remaining, signatures):
             "function mmo:welcome\n"
         )
     # welcome
-    with open(os.path.join(DP, "data", NS, "functions", "welcome.mcfunction"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DP, "data", NS, "function", "welcome.mcfunction"), "w", encoding="utf-8") as f:
         f.write('tellraw @a ["",{"text":"MMO Архипелаг: ","color":"gold"},{"text":"100 островов начинают появляться по одному. Иди в центр (0,102,0).","color":"white"}]\n')
     # tick
-    with open(os.path.join(DP, "data", NS, "functions", "tick.mcfunction"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DP, "data", NS, "function", "tick.mcfunction"), "w", encoding="utf-8") as f:
         f.write(
             "scoreboard players add #g mmo_timer 1\n"
             "execute if score #g mmo_run matches 1 if score #g mmo_phase matches 0 if score #g mmo_timer matches 40.. run function mmo:phase_islands\n"
@@ -819,7 +819,7 @@ def write_datapack(total_sprinkle, issues, fixes, remaining, signatures):
         )
     # phase dispatchers
     for phase, st, target in (("phase_islands", 1, 1), ("phase_build", 2, 2), ("phase_decor", 3, 3)):
-        with open(os.path.join(DP, "data", NS, "functions", "%s.mcfunction" % phase), "w", encoding="utf-8") as f:
+        with open(os.path.join(DP, "data", NS, "function", "%s.mcfunction" % phase), "w", encoding="utf-8") as f:
             f.write("# этап %d: по одному острову раз в ~2 сек\n" % st)
             f.write("execute if score #g mmo_idx matches 0 run function mmo:islands/hub_s%d\n" % st)
             for i in range(N):
@@ -835,11 +835,11 @@ def write_datapack(total_sprinkle, issues, fixes, remaining, signatures):
             f.write("scoreboard players set #g mmo_timer 0\n")
 
     # finish
-    with open(os.path.join(DP, "data", NS, "functions", "finish.mcfunction"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DP, "data", NS, "function", "finish.mcfunction"), "w", encoding="utf-8") as f:
         f.write('tellraw @a ["",{"text":"MMO: ","color":"gold"},{"text":"все 100 островов построены и соединены мостами!","color":"green"}]\n')
         f.write("scoreboard players set #g mmo_run 0\n")
     # start / pause
-    with open(os.path.join(DP, "data", NS, "functions", "start.mcfunction"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DP, "data", NS, "function", "start.mcfunction"), "w", encoding="utf-8") as f:
         f.write(
             "scoreboard players set #g mmo_timer 0\n"
             "scoreboard players set #g mmo_phase 0\n"
@@ -847,13 +847,13 @@ def write_datapack(total_sprinkle, issues, fixes, remaining, signatures):
             "scoreboard players set #g mmo_run 1\n"
             'tellraw @a ["",{"text":"MMO: старт генерации островов.","color":"yellow"}]\n'
         )
-    with open(os.path.join(DP, "data", NS, "functions", "pause.mcfunction"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DP, "data", NS, "function", "pause.mcfunction"), "w", encoding="utf-8") as f:
         f.write('scoreboard players set #g mmo_run 0\ntellraw @a ["",{"text":"MMO: пауза.","color":"gray"}]\n')
 
     # tags
-    with open(os.path.join(DP, "data", "minecraft", "tags", "functions", "tick.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DP, "data", "minecraft", "tags", "function", "tick.json"), "w", encoding="utf-8") as f:
         f.write('{"values":["mmo:tick"]}')
-    with open(os.path.join(DP, "data", "minecraft", "tags", "functions", "load.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DP, "data", "minecraft", "tags", "function", "load.json"), "w", encoding="utf-8") as f:
         f.write('{"values":["mmo:load"]}')
 
     # отчёт валидации

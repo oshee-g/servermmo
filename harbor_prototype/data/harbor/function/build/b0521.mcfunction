@@ -1,6 +1,3 @@
-setblock 1019 158 988 minecraft:spruce_stairs[facing=east]
-setblock 1033 158 988 minecraft:spruce_stairs[facing=west]
-setblock 965 158 988 minecraft:stripped_spruce_log
 setblock 983 158 988 minecraft:stripped_spruce_log
 fill 966 158 989 967 158 989 minecraft:air
 fill 969 158 989 971 158 989 minecraft:air
@@ -254,3 +251,6 @@ fill 1010 159 978 1012 159 978 minecraft:air
 setblock 997 159 978 minecraft:stripped_oak_log
 setblock 1009 159 978 minecraft:stripped_oak_log
 fill 999 159 979 1007 159 979 minecraft:air
+fill 999 159 980 1007 159 980 minecraft:air
+fill 999 159 981 1007 159 981 minecraft:air
+fill 967 159 984 968 159 984 minecraft:glass_pane

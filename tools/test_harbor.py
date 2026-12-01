@@ -81,9 +81,14 @@ class HarborTests(unittest.TestCase):
     def test_attachment_regressions(self):
         for p in ((-22,153,-11),(-22,153,-6)):
             below=p[0],p[1]-1,p[2]
-            self.assertEqual(self.h.world[below],'spruce_slab[type=top]')
-            broken=dict(self.h.world); broken[below]='spruce_slab'
-            self.assertIsNotNone(support_problem(broken,p,'lantern'))
+            self.assertEqual(self.h.world[below],'spruce_slab[type=bottom]')
+            # The low counter cannot support a standing lamp at Y=153.
+            # Its replacement hangs from the loft instead; preserve both checks.
+            self.assertIsNotNone(support_problem(self.h.world,p,'lantern'))
+            self.assertEqual(self.h.world[p],'lantern[hanging=true]')
+            self.assertIsNone(support_problem(self.h.world,p,self.h.world[p]))
+            broken=dict(self.h.world); broken[p[0],p[1]+1,p[2]]='air'
+            self.assertIsNotNone(support_problem(broken,p,self.h.world[p]))
         for y in range(158,169): self.assertEqual(self.h.world[-15,y,-34],'ladder[facing=north]')
         broken=Harbor(); broken.world=dict(self.h.world)
         for x in (-14,-13):

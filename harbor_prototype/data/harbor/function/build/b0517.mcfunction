@@ -1,6 +1,3 @@
-setblock 955 155 1004 minecraft:spruce_stairs[facing=east]
-setblock 957 155 1004 minecraft:stone_bricks
-fill 964 155 1004 965 155 1004 minecraft:stone_bricks
 setblock 967 155 1004 minecraft:stripped_spruce_log
 setblock 981 155 1004 minecraft:stripped_spruce_log
 fill 994 155 1005 1006 155 1005 minecraft:air
@@ -254,3 +251,6 @@ setblock 1022 156 990 minecraft:air
 fill 1024 156 990 1033 156 990 minecraft:air
 setblock 1021 156 990 minecraft:bricks
 setblock 1023 156 990 minecraft:bricks
+fill 1036 156 990 1038 156 990 minecraft:spruce_log[axis=x]
+setblock 1018 156 990 minecraft:spruce_log[axis=z]
+fill 1034 156 990 1035 156 990 minecraft:spruce_log[axis=z]

@@ -1,6 +1,3 @@
-fill 999 159 980 1007 159 980 minecraft:air
-fill 999 159 981 1007 159 981 minecraft:air
-fill 967 159 984 968 159 984 minecraft:glass_pane
 fill 971 159 984 972 159 984 minecraft:glass_pane
 fill 975 159 984 976 159 984 minecraft:glass_pane
 fill 979 159 984 980 159 984 minecraft:glass_pane
@@ -254,3 +251,6 @@ setblock 1012 160 972 minecraft:calcite
 fill 999 160 973 1001 160 973 minecraft:calcite
 fill 1003 160 973 1005 160 973 minecraft:calcite
 fill 1011 160 973 1012 160 973 minecraft:calcite
+fill 996 160 973 997 160 973 minecraft:glass_pane
+fill 1008 160 973 1009 160 973 minecraft:glass_pane
+fill 994 160 973 995 160 973 minecraft:stripped_spruce_log

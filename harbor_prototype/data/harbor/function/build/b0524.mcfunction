@@ -1,6 +1,3 @@
-setblock 984 161 987 minecraft:dark_oak_stairs[facing=west]
-setblock 1026 161 987 minecraft:spruce_slab[type=top]
-setblock 1025 161 987 minecraft:spruce_stairs[facing=east]
 setblock 1027 161 987 minecraft:spruce_stairs[facing=west]
 fill 967 161 988 969 161 988 minecraft:bricks
 setblock 965 161 988 minecraft:dark_oak_planks
@@ -254,3 +251,6 @@ setblock 982 162 987 minecraft:dark_oak_stairs[facing=west]
 fill 967 162 988 969 162 988 minecraft:bricks
 setblock 981 162 988 minecraft:dark_oak_planks
 setblock 966 162 988 minecraft:dark_oak_stairs[facing=east]
+setblock 982 162 988 minecraft:dark_oak_stairs[facing=west]
+fill 1021 162 989 1023 162 989 minecraft:bricks
+setblock 967 162 989 minecraft:dark_oak_planks

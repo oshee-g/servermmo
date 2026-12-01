@@ -1,6 +1,3 @@
-fill 1036 156 990 1038 156 990 minecraft:spruce_log[axis=x]
-setblock 1018 156 990 minecraft:spruce_log[axis=z]
-fill 1034 156 990 1035 156 990 minecraft:spruce_log[axis=z]
 fill 966 156 990 979 156 990 minecraft:spruce_planks
 setblock 982 156 990 minecraft:spruce_planks
 fill 1039 156 990 1042 156 990 minecraft:spruce_slab
@@ -254,3 +251,6 @@ setblock 994 157 972 minecraft:spruce_log[axis=z]
 setblock 1012 157 972 minecraft:spruce_log[axis=z]
 fill 986 157 973 987 157 973 minecraft:air
 fill 1002 157 973 1003 157 973 minecraft:air
+fill 995 157 973 1001 157 973 minecraft:spruce_log[axis=x]
+fill 1004 157 973 1011 157 973 minecraft:spruce_log[axis=x]
+setblock 994 157 973 minecraft:spruce_log[axis=z]

@@ -1,6 +1,3 @@
-fill 981 171 962 989 171 962 minecraft:dark_oak_planks
-fill 981 171 963 989 171 963 minecraft:dark_oak_planks
-fill 981 171 964 989 171 964 minecraft:dark_oak_planks
 fill 1002 171 964 1004 171 964 minecraft:dark_oak_planks
 fill 981 171 965 989 171 965 minecraft:dark_oak_planks
 setblock 1003 171 965 minecraft:dark_oak_planks
@@ -112,7 +109,9 @@ setblock 979 148 1033 minecraft:lantern[hanging=true]
 setblock 987 151 1013 minecraft:lantern[hanging=true]
 setblock 1046 153 979 minecraft:lantern[hanging=true]
 setblock 1054 153 986 minecraft:lantern[hanging=true]
+setblock 978 153 989 minecraft:lantern[hanging=true]
 setblock 1026 153 992 minecraft:lantern[hanging=true]
+setblock 978 153 994 minecraft:lantern[hanging=true]
 setblock 1026 153 999 minecraft:lantern[hanging=true]
 setblock 958 153 1006 minecraft:lantern[hanging=true]
 setblock 974 154 1003 minecraft:lantern[hanging=true]

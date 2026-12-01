@@ -1,10 +1,3 @@
-setblock 1054 155 983 minecraft:stone_bricks
-setblock 1057 155 983 minecraft:stone_bricks
-fill 984 155 984 989 155 984 minecraft:air
-fill 995 155 984 1010 155 984 minecraft:air
-setblock 1012 155 984 minecraft:air
-fill 992 155 984 994 155 984 minecraft:bookshelf
-setblock 990 155 984 minecraft:chiseled_stone_bricks
 setblock 1011 155 984 minecraft:chiseled_stone_bricks
 setblock 1016 155 984 minecraft:chiseled_stone_bricks
 setblock 991 155 984 minecraft:potted_fern
@@ -52,11 +45,13 @@ setblock 1034 155 988 minecraft:spruce_log[axis=z]
 fill 980 155 988 981 155 988 minecraft:spruce_stairs[facing=north]
 setblock 1054 155 988 minecraft:stone_bricks
 setblock 1057 155 988 minecraft:stone_bricks
-fill 966 155 989 982 155 989 minecraft:air
+fill 966 155 989 977 155 989 minecraft:air
+fill 979 155 989 982 155 989 minecraft:air
 fill 999 155 989 1007 155 989 minecraft:air
 fill 1019 155 989 1020 155 989 minecraft:air
 fill 1024 155 989 1033 155 989 minecraft:air
 fill 1021 155 989 1023 155 989 minecraft:bricks
+setblock 978 155 989 minecraft:iron_chain[axis=y]
 setblock 965 155 989 minecraft:spruce_log[axis=z]
 setblock 983 155 989 minecraft:spruce_log[axis=z]
 setblock 1018 155 989 minecraft:spruce_log[axis=z]
@@ -119,8 +114,10 @@ fill 1039 155 993 1041 155 993 minecraft:spruce_planks
 setblock 1043 155 993 minecraft:spruce_slab
 setblock 955 155 993 minecraft:spruce_stairs[facing=east]
 setblock 967 155 993 minecraft:spruce_stairs[facing=west]
-fill 968 155 994 982 155 994 minecraft:air
+fill 968 155 994 977 155 994 minecraft:air
+fill 979 155 994 982 155 994 minecraft:air
 fill 1019 155 994 1033 155 994 minecraft:air
+setblock 978 155 994 minecraft:iron_chain[axis=y]
 setblock 983 155 994 minecraft:spruce_log[axis=z]
 setblock 1018 155 994 minecraft:spruce_log[axis=z]
 setblock 1034 155 994 minecraft:spruce_log[axis=z]
@@ -254,3 +251,6 @@ setblock 966 155 1004 minecraft:spruce_planks
 fill 1039 155 1004 1041 155 1004 minecraft:spruce_planks
 fill 958 155 1004 963 155 1004 minecraft:spruce_slab
 setblock 1043 155 1004 minecraft:spruce_slab
+setblock 955 155 1004 minecraft:spruce_stairs[facing=east]
+setblock 957 155 1004 minecraft:stone_bricks
+fill 964 155 1004 965 155 1004 minecraft:stone_bricks

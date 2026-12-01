@@ -1,6 +1,3 @@
-setblock 963 157 998 minecraft:spruce_stairs[facing=west]
-fill 966 157 999 982 157 999 minecraft:air
-setblock 965 157 999 minecraft:spruce_log[axis=z]
 setblock 983 157 999 minecraft:spruce_log[axis=z]
 setblock 960 157 999 minecraft:spruce_planks
 setblock 962 157 999 minecraft:spruce_planks
@@ -254,3 +251,6 @@ setblock 972 158 988 minecraft:spruce_planks
 setblock 976 158 988 minecraft:spruce_planks
 setblock 1020 158 988 minecraft:spruce_planks
 setblock 1032 158 988 minecraft:spruce_planks
+setblock 1019 158 988 minecraft:spruce_stairs[facing=east]
+setblock 1033 158 988 minecraft:spruce_stairs[facing=west]
+setblock 965 158 988 minecraft:stripped_spruce_log

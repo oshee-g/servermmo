@@ -128,13 +128,22 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.17',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 0.18',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
          and ((p[2]<0 and p[0]<-17) or p[1]<=150)}
     render(cut,ROOT/'harbor_tavern_cutaway.png','TAVERN / ground-floor cutaway',
            'Roof and upper storey removed for inspection. Bar, hearth, seating and staircase use the same voxel data.',scale=23)
+    # A narrow, tall crop isolates the revised furniture from the surrounding room.
+    from harbor_taproom import TABLES, SEATS, BAR, CAPS, STAIRS
+    taproom_furniture=set(TABLES)|set(SEATS)|set(BAR)|set(CAPS)|set(STAIRS)
+    taproom={p:b for p,b in h.world.items()
+             if -31<=p[0]<=-17 and -13<=p[2]<=1 and 149<=p[1]<=156
+             and (p in taproom_furniture
+                  or (p[1] in (149,156) and (p[2] in (-12,-11,-6,-5,-2,-1,0) or p[0] in (-21,-19,-17))))}
+    render(taproom,ROOT/'harbor_taproom_detail.png','TAVERN / low bar, seating and loft stair',
+           'Bottom slabs join the barrels; benches back away from the tables; hanging lanterns and both stair lanes are modelled. Voxels, not a screenshot.',scale=31)
     section={p:b for p,b in h.world.items()
              if -34<=p[0]<=-29 and -15<=p[2]<=-10 and 149<=p[1]<=169
              and (p[0]<=-32 or p[1]<=152)}

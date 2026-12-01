@@ -1,6 +1,3 @@
-fill 996 160 973 997 160 973 minecraft:glass_pane
-fill 1008 160 973 1009 160 973 minecraft:glass_pane
-fill 994 160 973 995 160 973 minecraft:stripped_spruce_log
 setblock 998 160 973 minecraft:stripped_spruce_log
 setblock 1002 160 973 minecraft:stripped_spruce_log
 fill 1006 160 973 1007 160 973 minecraft:stripped_spruce_log
@@ -254,3 +251,6 @@ setblock 969 161 987 minecraft:bricks
 setblock 965 161 987 minecraft:dark_oak_planks
 setblock 983 161 987 minecraft:dark_oak_planks
 setblock 964 161 987 minecraft:dark_oak_stairs[facing=east]
+setblock 984 161 987 minecraft:dark_oak_stairs[facing=west]
+setblock 1026 161 987 minecraft:spruce_slab[type=top]
+setblock 1025 161 987 minecraft:spruce_stairs[facing=east]

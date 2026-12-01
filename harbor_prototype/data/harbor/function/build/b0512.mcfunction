@@ -1,12 +1,3 @@
-setblock 1047 153 979 minecraft:air
-setblock 1043 153 979 minecraft:glass_pane
-setblock 1048 153 979 minecraft:glass_pane
-fill 984 153 979 989 153 979 minecraft:stone_bricks
-fill 999 153 979 1007 153 979 minecraft:stone_bricks
-fill 1044 153 980 1047 153 980 minecraft:air
-setblock 1043 153 980 minecraft:glass_pane
-setblock 1048 153 980 minecraft:glass_pane
-fill 984 153 980 989 153 980 minecraft:stone_bricks
 fill 999 153 980 1007 153 980 minecraft:stone_bricks
 fill 1044 153 981 1047 153 981 minecraft:air
 fill 984 153 981 989 153 981 minecraft:stone_bricks
@@ -107,7 +98,6 @@ fill 1024 153 989 1033 153 989 minecraft:air
 fill 1044 153 989 1046 153 989 minecraft:air
 fill 1021 153 989 1023 153 989 minecraft:bricks
 setblock 968 153 989 minecraft:lantern
-setblock 978 153 989 minecraft:lantern
 setblock 1018 153 989 minecraft:mud_bricks
 setblock 1034 153 989 minecraft:mud_bricks
 fill 980 153 989 981 153 989 minecraft:spruce_planks
@@ -178,7 +168,6 @@ fill 962 153 994 963 153 994 minecraft:glass_pane
 setblock 983 153 994 minecraft:glass_pane
 setblock 1018 153 994 minecraft:glass_pane
 setblock 1034 153 994 minecraft:glass_pane
-setblock 978 153 994 minecraft:lantern
 setblock 965 153 994 minecraft:stone_bricks
 fill 956 153 994 957 153 994 minecraft:stripped_spruce_log
 fill 960 153 994 961 153 994 minecraft:stripped_spruce_log
@@ -254,3 +243,14 @@ fill 1044 153 1001 1046 153 1001 minecraft:air
 setblock 957 153 1001 minecraft:bricks
 setblock 959 153 1001 minecraft:bricks
 setblock 956 153 1001 minecraft:glass_pane
+setblock 1018 153 1001 minecraft:mud_bricks
+setblock 1034 153 1001 minecraft:mud_bricks
+setblock 966 153 1001 minecraft:stone_bricks
+fill 960 153 1002 965 153 1002 minecraft:air
+fill 967 153 1002 982 153 1002 minecraft:air
+fill 1025 153 1002 1026 153 1002 minecraft:air
+fill 1044 153 1002 1046 153 1002 minecraft:air
+fill 957 153 1002 959 153 1002 minecraft:bricks
+fill 1020 153 1002 1021 153 1002 minecraft:glass_pane
+fill 1028 153 1002 1029 153 1002 minecraft:glass_pane
+fill 1032 153 1002 1033 153 1002 minecraft:glass_pane

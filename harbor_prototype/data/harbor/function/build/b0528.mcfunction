@@ -1,6 +1,3 @@
-setblock 998 167 968 minecraft:dark_oak_planks
-setblock 1008 167 968 minecraft:dark_oak_planks
-setblock 997 167 968 minecraft:dark_oak_stairs[facing=east]
 setblock 1009 167 968 minecraft:dark_oak_stairs[facing=west]
 setblock 998 167 969 minecraft:dark_oak_planks
 setblock 1008 167 969 minecraft:dark_oak_planks
@@ -254,3 +251,6 @@ setblock 1022 170 990 minecraft:air
 setblock 958 170 1001 minecraft:air
 fill 981 171 960 989 171 960 minecraft:dark_oak_planks
 fill 981 171 961 989 171 961 minecraft:dark_oak_planks
+fill 981 171 962 989 171 962 minecraft:dark_oak_planks
+fill 981 171 963 989 171 963 minecraft:dark_oak_planks
+fill 981 171 964 989 171 964 minecraft:dark_oak_planks

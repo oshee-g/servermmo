@@ -1,3 +1,31 @@
+fill 986 155 969 987 155 969 minecraft:stone_bricks
+fill 994 155 969 1012 155 969 minecraft:stone_bricks
+fill 986 155 970 987 155 970 minecraft:stone_brick_stairs[facing=north]
+fill 994 155 970 1012 155 970 minecraft:stone_bricks
+fill 986 155 971 987 155 971 minecraft:stone_brick_stairs[facing=north]
+fill 994 155 971 1012 155 971 minecraft:stone_bricks
+fill 986 155 972 987 155 972 minecraft:air
+fill 994 155 972 1012 155 972 minecraft:stone_bricks
+fill 986 155 973 987 155 973 minecraft:air
+fill 994 155 973 1012 155 973 minecraft:stone_bricks
+fill 986 155 974 987 155 974 minecraft:air
+setblock 1000 155 974 minecraft:andesite
+setblock 999 155 974 minecraft:mossy_stone_bricks
+fill 1005 155 974 1006 155 974 minecraft:mossy_stone_bricks
+fill 1001 155 974 1003 155 974 minecraft:stone_brick_stairs[facing=north]
+setblock 1004 155 974 minecraft:stone_bricks
+fill 986 155 975 987 155 975 minecraft:air
+setblock 997 155 975 minecraft:stone_bricks
+setblock 1009 155 975 minecraft:stone_bricks
+setblock 997 155 978 minecraft:stone_bricks
+setblock 1009 155 978 minecraft:stone_bricks
+setblock 1054 155 983 minecraft:stone_bricks
+fill 966 155 984 982 155 984 minecraft:spruce_log[axis=x]
+setblock 965 155 984 minecraft:spruce_log[axis=z]
+setblock 983 155 984 minecraft:spruce_log[axis=z]
+setblock 1054 155 984 minecraft:stone_bricks
+fill 966 155 985 982 155 985 minecraft:air
+setblock 965 155 985 minecraft:spruce_log[axis=z]
 setblock 983 155 985 minecraft:spruce_log[axis=z]
 setblock 1054 155 985 minecraft:stone_bricks
 fill 966 155 986 982 155 986 minecraft:air
@@ -186,7 +214,7 @@ fill 968 155 1027 969 155 1027 minecraft:bricks
 fill 968 155 1028 969 155 1028 minecraft:bricks
 fill 1018 155 1035 1021 155 1035 minecraft:spruce_log[axis=x]
 fill 1012 155 1035 1017 155 1035 minecraft:spruce_planks
-setblock 1035 155 1050 minecraft:spruce_log
+setblock 1035 155 1057 minecraft:spruce_log
 fill 994 156 959 1012 156 959 minecraft:stone_bricks
 fill 995 156 960 1011 156 960 minecraft:spruce_planks
 fill 981 156 960 989 156 960 minecraft:stone_bricks
@@ -226,31 +254,3 @@ fill 995 156 967 1011 156 967 minecraft:spruce_planks
 setblock 981 156 967 minecraft:stone_bricks
 fill 986 156 967 987 156 967 minecraft:stone_bricks
 setblock 989 156 967 minecraft:stone_bricks
-setblock 994 156 967 minecraft:stone_bricks
-setblock 1012 156 967 minecraft:stone_bricks
-fill 995 156 968 1011 156 968 minecraft:spruce_planks
-fill 981 156 968 989 156 968 minecraft:stone_bricks
-setblock 994 156 968 minecraft:stone_bricks
-setblock 1012 156 968 minecraft:stone_bricks
-fill 995 156 969 1011 156 969 minecraft:spruce_planks
-fill 986 156 969 987 156 969 minecraft:stone_brick_stairs[facing=north]
-setblock 994 156 969 minecraft:stone_bricks
-setblock 1012 156 969 minecraft:stone_bricks
-fill 986 156 970 987 156 970 minecraft:air
-fill 995 156 970 1011 156 970 minecraft:spruce_planks
-setblock 994 156 970 minecraft:stone_bricks
-setblock 1012 156 970 minecraft:stone_bricks
-fill 986 156 971 987 156 971 minecraft:air
-fill 995 156 971 1011 156 971 minecraft:spruce_planks
-setblock 994 156 971 minecraft:stone_bricks
-setblock 1012 156 971 minecraft:stone_bricks
-fill 986 156 972 987 156 972 minecraft:air
-fill 995 156 972 1011 156 972 minecraft:spruce_planks
-setblock 994 156 972 minecraft:stone_bricks
-setblock 1012 156 972 minecraft:stone_bricks
-fill 986 156 973 987 156 973 minecraft:air
-fill 994 156 973 1012 156 973 minecraft:stone_bricks
-fill 986 156 974 987 156 974 minecraft:air
-fill 986 156 975 987 156 975 minecraft:air
-setblock 997 156 975 minecraft:stone_bricks
-setblock 1009 156 975 minecraft:stone_bricks

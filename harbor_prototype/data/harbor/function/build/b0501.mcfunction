@@ -1,3 +1,9 @@
+setblock 958 145 1037 minecraft:dark_oak_fence
+setblock 1042 145 1037 minecraft:dark_oak_fence
+fill 958 145 1038 971 145 1038 minecraft:dark_oak_fence
+fill 979 145 1038 1021 145 1038 minecraft:dark_oak_fence
+fill 1029 145 1038 1042 145 1038 minecraft:dark_oak_fence
+setblock 972 145 1039 minecraft:dark_oak_fence
 setblock 978 145 1039 minecraft:dark_oak_fence
 setblock 1022 145 1039 minecraft:dark_oak_fence
 setblock 1028 145 1039 minecraft:dark_oak_fence
@@ -9,6 +15,14 @@ setblock 972 145 1041 minecraft:dark_oak_fence
 setblock 978 145 1041 minecraft:dark_oak_fence
 setblock 1022 145 1041 minecraft:dark_oak_fence
 setblock 1028 145 1041 minecraft:dark_oak_fence
+setblock 972 145 1042 minecraft:dark_oak_fence
+setblock 978 145 1042 minecraft:dark_oak_fence
+setblock 1022 145 1042 minecraft:dark_oak_fence
+setblock 1028 145 1042 minecraft:dark_oak_fence
+setblock 972 145 1043 minecraft:dark_oak_fence
+setblock 978 145 1043 minecraft:dark_oak_fence
+setblock 1022 145 1043 minecraft:dark_oak_fence
+setblock 1028 145 1043 minecraft:dark_oak_fence
 setblock 972 145 1044 minecraft:dark_oak_fence
 setblock 978 145 1044 minecraft:dark_oak_fence
 setblock 1022 145 1044 minecraft:dark_oak_fence
@@ -33,7 +47,14 @@ setblock 972 145 1049 minecraft:dark_oak_fence
 setblock 978 145 1049 minecraft:dark_oak_fence
 setblock 1022 145 1049 minecraft:dark_oak_fence
 setblock 1028 145 1049 minecraft:dark_oak_fence
-setblock 1035 145 1050 minecraft:spruce_log
+setblock 972 145 1050 minecraft:dark_oak_fence
+setblock 978 145 1050 minecraft:dark_oak_fence
+setblock 1022 145 1050 minecraft:dark_oak_fence
+setblock 1028 145 1050 minecraft:dark_oak_fence
+setblock 972 145 1051 minecraft:dark_oak_fence
+setblock 978 145 1051 minecraft:dark_oak_fence
+setblock 1022 145 1051 minecraft:dark_oak_fence
+setblock 1028 145 1051 minecraft:dark_oak_fence
 setblock 972 145 1052 minecraft:dark_oak_fence
 setblock 978 145 1052 minecraft:dark_oak_fence
 setblock 1022 145 1052 minecraft:dark_oak_fence
@@ -49,9 +70,16 @@ setblock 1028 145 1054 minecraft:dark_oak_fence
 setblock 972 145 1055 minecraft:dark_oak_fence
 setblock 978 145 1055 minecraft:dark_oak_fence
 setblock 1022 145 1055 minecraft:dark_oak_fence
-setblock 1028 145 1055 minecraft:dark_oak_fence
+fill 1028 145 1055 1033 145 1055 minecraft:dark_oak_fence
+setblock 972 145 1056 minecraft:dark_oak_fence
+setblock 978 145 1056 minecraft:dark_oak_fence
+setblock 1022 145 1056 minecraft:dark_oak_fence
+setblock 972 145 1057 minecraft:dark_oak_fence
+setblock 978 145 1057 minecraft:dark_oak_fence
+setblock 1022 145 1057 minecraft:dark_oak_fence
+setblock 1035 145 1057 minecraft:spruce_log
 fill 972 145 1058 978 145 1058 minecraft:dark_oak_fence
-fill 1022 145 1058 1028 145 1058 minecraft:dark_oak_fence
+fill 1022 145 1058 1033 145 1058 minecraft:dark_oak_fence
 setblock 1046 146 983 minecraft:stone_bricks
 setblock 1054 146 983 minecraft:stone_bricks
 setblock 1046 146 989 minecraft:stone_bricks
@@ -170,11 +198,11 @@ setblock 972 146 1047 minecraft:stripped_dark_oak_log
 setblock 978 146 1047 minecraft:stripped_dark_oak_log
 setblock 1022 146 1047 minecraft:stripped_dark_oak_log
 setblock 1028 146 1047 minecraft:stripped_dark_oak_log
-setblock 1035 146 1050 minecraft:spruce_log
 setblock 972 146 1055 minecraft:stripped_dark_oak_log
 setblock 978 146 1055 minecraft:stripped_dark_oak_log
 setblock 1022 146 1055 minecraft:stripped_dark_oak_log
 setblock 1028 146 1055 minecraft:stripped_dark_oak_log
+setblock 1035 146 1057 minecraft:spruce_log
 setblock 972 146 1058 minecraft:stripped_dark_oak_log
 setblock 978 146 1058 minecraft:stripped_dark_oak_log
 setblock 1022 146 1058 minecraft:stripped_dark_oak_log
@@ -226,31 +254,3 @@ setblock 1000 147 1014 minecraft:stone_bricks
 fill 1002 147 1014 1003 147 1014 minecraft:stone_bricks
 setblock 998 147 1015 minecraft:andesite
 setblock 1003 147 1015 minecraft:andesite
-fill 999 147 1015 1001 147 1015 minecraft:stone_brick_stairs[facing=north]
-setblock 997 147 1015 minecraft:stone_bricks
-setblock 1002 147 1015 minecraft:stone_bricks
-fill 967 147 1024 968 147 1024 minecraft:glass_pane
-fill 971 147 1024 972 147 1024 minecraft:glass_pane
-fill 975 147 1024 976 147 1024 minecraft:glass_pane
-fill 979 147 1024 980 147 1024 minecraft:glass_pane
-setblock 966 147 1024 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 969 147 1024 970 147 1024 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 973 147 1024 974 147 1024 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 977 147 1024 978 147 1024 minecraft:spruce_trapdoor[facing=south,open=true]
-setblock 981 147 1024 minecraft:spruce_trapdoor[facing=south,open=true]
-setblock 965 147 1024 minecraft:stripped_spruce_log
-fill 966 147 1025 980 147 1025 minecraft:air
-setblock 965 147 1025 minecraft:stripped_oak_wood
-setblock 981 147 1025 minecraft:stripped_oak_wood
-fill 966 147 1026 980 147 1026 minecraft:air
-setblock 965 147 1026 minecraft:glass_pane
-setblock 981 147 1026 minecraft:glass_pane
-fill 966 147 1027 967 147 1027 minecraft:air
-fill 970 147 1027 980 147 1027 minecraft:air
-fill 968 147 1027 969 147 1027 minecraft:bricks
-setblock 965 147 1027 minecraft:glass_pane
-setblock 981 147 1027 minecraft:glass_pane
-fill 966 147 1028 967 147 1028 minecraft:air
-fill 970 147 1028 980 147 1028 minecraft:air
-fill 968 147 1028 969 147 1028 minecraft:bricks
-setblock 965 147 1028 minecraft:stripped_spruce_log

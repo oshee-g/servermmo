@@ -15,7 +15,7 @@ ORIGIN = (1000, 1000)
 BOUNDS = (-68, 68, 92, 188, -58, 66)
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
-BUILD_VERSION = 3
+BUILD_VERSION = 4
 DISPATCH_PAGE = 32
 # Local x, z, width, depth, floor height. Pads also provide walkable shoulders.
 SITES = {
@@ -326,22 +326,31 @@ class Harbor:
                     self.set(xx,147,zz,'dark_oak_slab')
             for zz in range(39,59):
                 for xx in (cx-3,cx+3):
-                    if zz not in (42,43,50,51,56,57): self.set(xx,145,zz,'dark_oak_fence')
+                    # Only the east pier's actual two-wide gangway is open.
+                    if not (cx==25 and xx==28 and zz in (56,57)):
+                        self.set(xx,145,zz,'dark_oak_fence')
             for xx in range(cx-2,cx+3): self.set(xx,145,58,'dark_oak_fence')
         # Quay safety rail, leaving both loading mouths open.
         for xx in range(-42,43):
             if not (22<=abs(xx)<=28): self.set(xx,145,38,'dark_oak_fence')
+        # Close the exposed short ends of the quay as well as its seaward edge.
+        for xx in (-42,42):
+            for zz in range(35,39): self.set(xx,145,zz,'dark_oak_fence')
         # One moored sky-skiff: curved hull, walking deck, mast and furled sail.
-        for zz in range(43,59):
-            half=min(3,1+(zz-43)//2,1+(58-zz)//2)
+        for zz in range(50,66):
+            half=min(3,1+(zz-50)//2,1+(65-zz)//2)
             for xx in range(-half,half+1):
                 self.set(35+xx,141,zz,'dark_oak_planks')
                 if abs(xx)==half: self.column(35+xx,zz,142,144,'spruce_planks')
                 else: self.set(35+xx,143,zz,'spruce_planks')
-        self.box(29,144,49,33,144,50,'spruce_slab[type=top]')
-        self.column(35,50,144,155,'spruce_log')
-        self.box(31,153,50,39,153,50,'spruce_log[axis=x]')
-        self.box(32,154,50,38,154,50,'white_wool')
+        self.box(29,144,56,33,144,57,'spruce_slab[type=top]')
+        # Piled edge beams carry the rails without stealing either walking lane.
+        for zz in (55,58):
+            self.box(29,144,zz,33,144,zz,'spruce_slab[type=top]')
+            self.box(29,145,zz,33,145,zz,'dark_oak_fence')
+        self.column(35,57,144,155,'spruce_log')
+        self.box(31,153,57,39,153,57,'spruce_log[axis=x]')
+        self.box(32,154,57,38,154,57,'white_wool')
         # Suspended working crane on a broad quay-side base.
         self.box(9,144,32,15,144,38,'stone_bricks')
         self.column(12,35,145,155,'stripped_spruce_log')
@@ -582,7 +591,7 @@ LANDMARKS={
     'tavern':(-26,151,-1), 'kitchen':(-39,151,0), 'smith':(26,151,0),
     'guild':(3,157,-28), 'warehouse':(-27,145,32), 'loft':(-20,157,-14),
     'west_pier':(-25,145,57), 'east_pier':(25,145,57), 'gate':(54,151,-14),
-    'skiff':(34,144,51), 'plaza':(6,151,0), 'balcony':(-26,157,3),
+    'skiff':(34,144,58), 'plaza':(6,151,0), 'balcony':(-26,157,3),
     'watchtower':(-15,167,-36),
 }
 
@@ -648,7 +657,7 @@ def write_pack(h):
     def write(name,lines):
         p=fn/f'{name}.mcfunction'; p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text('\n'.join(lines)+'\n')
-    meta={'pack':{'description':'Harbor 0.3 — Northwind / ручной запуск',
+    meta={'pack':{'description':'Harbor 0.4 — Northwind / ручной запуск',
                   'min_format':[121,0],'max_format':[121,0]}}
     (PACK/'pack.mcmeta').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     tags=PACK/'data/minecraft/tags/function'; tags.mkdir(parents=True,exist_ok=True)
@@ -661,7 +670,7 @@ def write_pack(h):
                   'scoreboard players add #idx harbor_job 0','scoreboard players add #phase harbor_job 0',
                   'scoreboard players add #total harbor_job 0',
                   f'execute if score #active harbor_job matches 1 unless score #build_version harbor_job matches {BUILD_VERSION} run function harbor:incompatible',
-                  tell('Порт 0.3 загружен. Сам не строится. /function harbor:start')])
+                  tell('Порт 0.4 загружен. Сам не строится. /function harbor:start')])
     write('incompatible',['scoreboard players set #running harbor_job 0',
                           tell('Задание другой версии остановлено. /function harbor:cancel, затем /function harbor:start. Продолжать старые порции нельзя.')])
     write('start',['execute unless score #active harbor_job matches 1 unless score #done harbor_job matches 1 run function harbor:begin',
@@ -707,7 +716,7 @@ def write_pack(h):
                     tell('Отменено. Изменённые блоки не восстановлены.')])
     write('finish',['scoreboard players set #running harbor_job 0','function harbor:release',
                     'scoreboard players set #active harbor_job 0','scoreboard players set #done harbor_job 1',
-                    tell('Порт 0.3 готов. /function harbor:visit')])
+                    tell('Порт 0.4 готов. /function harbor:visit')])
     write('visit',['execute if score #done harbor_job matches 1 unless score #active harbor_job matches 1 in minecraft:overworld run tp @s 1006 152 1000',
                    'execute unless score #done harbor_job matches 1 run tellraw @s {"text":"[Порт] Сначала дождись завершения стройки. /function harbor:status","color":"yellow"}'])
     status={'text':'[Порт] ','color':'gold','extra':[]}
@@ -775,8 +784,11 @@ def main():
     from harbor_lighting import audit
     lighting=audit(h)
     if lighting['unlit_cells']: raise SystemExit(f'Unlit interior cells in estimate: {lighting["unlit_cells"][:8]}')
+    from harbor_access import audit as audit_access
+    access=audit_access(h)
+    if access['issues']: raise SystemExit('\n'.join(access['issues']))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

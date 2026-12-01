@@ -7,9 +7,18 @@
     "minimum_estimated_light": 1,
     "unlit_cells": []
   },
-  "build_version": 3,
+  "access": {
+    "model": "voxel route coverage and explicit dock contracts; not game physics",
+    "checked_interior_floor_cells": 972,
+    "unreachable_interior_cells": [],
+    "checked_skiff_clearance_cells": 864,
+    "checked_gangway_lane_cells": 14,
+    "checked_dock_rail_cells": 175,
+    "issues": []
+  },
+  "build_version": 4,
   "walkable_landmarks": 13,
-  "solid_blocks": 263705,
+  "solid_blocks": 263751,
   "batches": [
     496,
     27,
@@ -17,5 +26,5 @@
   ],
   "min_seconds_at_20tps": 108,
   "functions": 568,
-  "zip_bytes": 311359
+  "zip_bytes": 311402
 }

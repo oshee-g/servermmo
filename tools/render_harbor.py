@@ -97,7 +97,7 @@ def plan(h):
 
 def main():
     h=Harbor().build()
-    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 03',
+    render(h.world,ROOT/'harbor_overview.png','NORTHWIND HARBOR / prototype 04',
            'Three terraces / timber-framed tavern / guild hall / watchtower / workshop / working sky docks')
     # Front half and upper storey/roof removed to expose the actual tavern interior.
     cut={p:b for p,b in h.world.items() if -36<=p[0]<=-17 and -17<=p[2]<=1 and 149<=p[1]<=155
@@ -105,6 +105,9 @@ def main():
     render(cut,ROOT/'harbor_tavern_cutaway.png','TAVERN / ground-floor cutaway',
            'Roof and upper storey removed for inspection. Bar, hearth, seating and staircase use the same voxel data.',scale=23)
     plan(h)
+    dock={p:b for p,b in h.world.items() if 20<=p[0]<=40 and 140<=p[1] and 38<=p[2]<=66}
+    render(dock,ROOT/'harbor_dock_detail.png','EAST PIER / gangway inspection',
+           'Two clear lanes, aligned pier opening and edge rails. Voxel geometry, not an in-game screenshot.',scale=22)
 
 
 if __name__=='__main__': main()

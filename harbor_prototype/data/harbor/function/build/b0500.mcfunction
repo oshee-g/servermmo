@@ -90,81 +90,81 @@ fill 972 144 1042 978 144 1042 minecraft:spruce_planks
 fill 1022 144 1042 1028 144 1042 minecraft:spruce_planks
 fill 972 144 1043 978 144 1043 minecraft:spruce_planks
 fill 1022 144 1043 1028 144 1043 minecraft:spruce_planks
-setblock 1034 144 1043 minecraft:spruce_planks
-setblock 1036 144 1043 minecraft:spruce_planks
 fill 972 144 1044 978 144 1044 minecraft:spruce_planks
 fill 1022 144 1044 1028 144 1044 minecraft:spruce_planks
-setblock 1034 144 1044 minecraft:spruce_planks
-setblock 1036 144 1044 minecraft:spruce_planks
 fill 972 144 1045 978 144 1045 minecraft:spruce_planks
 fill 1022 144 1045 1028 144 1045 minecraft:spruce_planks
-setblock 1033 144 1045 minecraft:spruce_planks
-setblock 1037 144 1045 minecraft:spruce_planks
 fill 972 144 1046 978 144 1046 minecraft:spruce_planks
 fill 1022 144 1046 1028 144 1046 minecraft:spruce_planks
-setblock 1033 144 1046 minecraft:spruce_planks
-setblock 1037 144 1046 minecraft:spruce_planks
 fill 973 144 1047 977 144 1047 minecraft:spruce_planks
 fill 1023 144 1047 1027 144 1047 minecraft:spruce_planks
-setblock 1032 144 1047 minecraft:spruce_planks
-setblock 1038 144 1047 minecraft:spruce_planks
 setblock 972 144 1047 minecraft:stripped_dark_oak_log
 setblock 978 144 1047 minecraft:stripped_dark_oak_log
 setblock 1022 144 1047 minecraft:stripped_dark_oak_log
 setblock 1028 144 1047 minecraft:stripped_dark_oak_log
 fill 972 144 1048 978 144 1048 minecraft:spruce_planks
 fill 1022 144 1048 1028 144 1048 minecraft:spruce_planks
-setblock 1032 144 1048 minecraft:spruce_planks
-setblock 1038 144 1048 minecraft:spruce_planks
 fill 972 144 1049 978 144 1049 minecraft:spruce_planks
 fill 1022 144 1049 1028 144 1049 minecraft:spruce_planks
-setblock 1038 144 1049 minecraft:spruce_planks
-fill 1029 144 1049 1033 144 1049 minecraft:spruce_slab[type=top]
-setblock 1035 144 1050 minecraft:spruce_log
 fill 972 144 1050 978 144 1050 minecraft:spruce_planks
 fill 1022 144 1050 1028 144 1050 minecraft:spruce_planks
-setblock 1038 144 1050 minecraft:spruce_planks
-fill 1029 144 1050 1033 144 1050 minecraft:spruce_slab[type=top]
+setblock 1034 144 1050 minecraft:spruce_planks
+setblock 1036 144 1050 minecraft:spruce_planks
 fill 972 144 1051 978 144 1051 minecraft:spruce_planks
 fill 1022 144 1051 1028 144 1051 minecraft:spruce_planks
-setblock 1032 144 1051 minecraft:spruce_planks
-setblock 1038 144 1051 minecraft:spruce_planks
+setblock 1034 144 1051 minecraft:spruce_planks
+setblock 1036 144 1051 minecraft:spruce_planks
 fill 972 144 1052 978 144 1052 minecraft:spruce_planks
 fill 1022 144 1052 1028 144 1052 minecraft:spruce_planks
-setblock 1032 144 1052 minecraft:spruce_planks
-setblock 1038 144 1052 minecraft:spruce_planks
+setblock 1033 144 1052 minecraft:spruce_planks
+setblock 1037 144 1052 minecraft:spruce_planks
 fill 972 144 1053 978 144 1053 minecraft:spruce_planks
 fill 1022 144 1053 1028 144 1053 minecraft:spruce_planks
-setblock 1032 144 1053 minecraft:spruce_planks
-setblock 1038 144 1053 minecraft:spruce_planks
+setblock 1033 144 1053 minecraft:spruce_planks
+setblock 1037 144 1053 minecraft:spruce_planks
 fill 972 144 1054 978 144 1054 minecraft:spruce_planks
 fill 1022 144 1054 1028 144 1054 minecraft:spruce_planks
 setblock 1032 144 1054 minecraft:spruce_planks
 setblock 1038 144 1054 minecraft:spruce_planks
 fill 973 144 1055 977 144 1055 minecraft:spruce_planks
 fill 1023 144 1055 1027 144 1055 minecraft:spruce_planks
-setblock 1033 144 1055 minecraft:spruce_planks
-setblock 1037 144 1055 minecraft:spruce_planks
+setblock 1038 144 1055 minecraft:spruce_planks
+fill 1029 144 1055 1033 144 1055 minecraft:spruce_slab[type=top]
 setblock 972 144 1055 minecraft:stripped_dark_oak_log
 setblock 978 144 1055 minecraft:stripped_dark_oak_log
 setblock 1022 144 1055 minecraft:stripped_dark_oak_log
 setblock 1028 144 1055 minecraft:stripped_dark_oak_log
 fill 972 144 1056 978 144 1056 minecraft:spruce_planks
 fill 1022 144 1056 1028 144 1056 minecraft:spruce_planks
-setblock 1033 144 1056 minecraft:spruce_planks
-setblock 1037 144 1056 minecraft:spruce_planks
+setblock 1038 144 1056 minecraft:spruce_planks
+fill 1029 144 1056 1033 144 1056 minecraft:spruce_slab[type=top]
+setblock 1035 144 1057 minecraft:spruce_log
 fill 972 144 1057 978 144 1057 minecraft:spruce_planks
 fill 1022 144 1057 1028 144 1057 minecraft:spruce_planks
-setblock 1034 144 1057 minecraft:spruce_planks
-setblock 1036 144 1057 minecraft:spruce_planks
+setblock 1038 144 1057 minecraft:spruce_planks
+fill 1029 144 1057 1033 144 1057 minecraft:spruce_slab[type=top]
 fill 973 144 1058 977 144 1058 minecraft:spruce_planks
 fill 1023 144 1058 1027 144 1058 minecraft:spruce_planks
-setblock 1034 144 1058 minecraft:spruce_planks
-setblock 1036 144 1058 minecraft:spruce_planks
+setblock 1038 144 1058 minecraft:spruce_planks
+fill 1029 144 1058 1033 144 1058 minecraft:spruce_slab[type=top]
 setblock 972 144 1058 minecraft:stripped_dark_oak_log
 setblock 978 144 1058 minecraft:stripped_dark_oak_log
 setblock 1022 144 1058 minecraft:stripped_dark_oak_log
 setblock 1028 144 1058 minecraft:stripped_dark_oak_log
+setblock 1032 144 1059 minecraft:spruce_planks
+setblock 1038 144 1059 minecraft:spruce_planks
+setblock 1032 144 1060 minecraft:spruce_planks
+setblock 1038 144 1060 minecraft:spruce_planks
+setblock 1032 144 1061 minecraft:spruce_planks
+setblock 1038 144 1061 minecraft:spruce_planks
+setblock 1033 144 1062 minecraft:spruce_planks
+setblock 1037 144 1062 minecraft:spruce_planks
+setblock 1033 144 1063 minecraft:spruce_planks
+setblock 1037 144 1063 minecraft:spruce_planks
+setblock 1034 144 1064 minecraft:spruce_planks
+setblock 1036 144 1064 minecraft:spruce_planks
+setblock 1034 144 1065 minecraft:spruce_planks
+setblock 1036 144 1065 minecraft:spruce_planks
 setblock 1046 145 983 minecraft:stone_bricks
 setblock 1054 145 983 minecraft:stone_bricks
 setblock 1046 145 989 minecraft:stone_bricks
@@ -247,10 +247,10 @@ fill 966 145 1034 969 145 1034 minecraft:spruce_log[axis=x]
 fill 976 145 1034 980 145 1034 minecraft:spruce_log[axis=x]
 setblock 965 145 1034 minecraft:spruce_log[axis=z]
 setblock 981 145 1034 minecraft:spruce_log[axis=z]
+setblock 958 145 1035 minecraft:dark_oak_fence
+setblock 1042 145 1035 minecraft:dark_oak_fence
 setblock 1012 145 1035 minecraft:stripped_spruce_log
+setblock 958 145 1036 minecraft:dark_oak_fence
+setblock 1042 145 1036 minecraft:dark_oak_fence
 setblock 971 145 1036 minecraft:spruce_fence
 setblock 974 145 1036 minecraft:spruce_fence
-fill 958 145 1038 971 145 1038 minecraft:dark_oak_fence
-fill 979 145 1038 1021 145 1038 minecraft:dark_oak_fence
-fill 1029 145 1038 1042 145 1038 minecraft:dark_oak_fence
-setblock 972 145 1039 minecraft:dark_oak_fence

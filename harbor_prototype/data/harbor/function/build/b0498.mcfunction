@@ -21,34 +21,34 @@ setblock 972 141 1040 minecraft:stripped_dark_oak_log
 setblock 978 141 1040 minecraft:stripped_dark_oak_log
 setblock 1022 141 1040 minecraft:stripped_dark_oak_log
 setblock 1028 141 1040 minecraft:stripped_dark_oak_log
-fill 1034 141 1043 1036 141 1043 minecraft:dark_oak_planks
-fill 1034 141 1044 1036 141 1044 minecraft:dark_oak_planks
-fill 1033 141 1045 1037 141 1045 minecraft:dark_oak_planks
-fill 1033 141 1046 1037 141 1046 minecraft:dark_oak_planks
-fill 1032 141 1047 1038 141 1047 minecraft:dark_oak_planks
 setblock 972 141 1047 minecraft:stripped_dark_oak_log
 setblock 978 141 1047 minecraft:stripped_dark_oak_log
 setblock 1022 141 1047 minecraft:stripped_dark_oak_log
 setblock 1028 141 1047 minecraft:stripped_dark_oak_log
-fill 1032 141 1048 1038 141 1048 minecraft:dark_oak_planks
-fill 1032 141 1049 1038 141 1049 minecraft:dark_oak_planks
-fill 1032 141 1050 1038 141 1050 minecraft:dark_oak_planks
-fill 1032 141 1051 1038 141 1051 minecraft:dark_oak_planks
-fill 1032 141 1052 1038 141 1052 minecraft:dark_oak_planks
-fill 1032 141 1053 1038 141 1053 minecraft:dark_oak_planks
+fill 1034 141 1050 1036 141 1050 minecraft:dark_oak_planks
+fill 1034 141 1051 1036 141 1051 minecraft:dark_oak_planks
+fill 1033 141 1052 1037 141 1052 minecraft:dark_oak_planks
+fill 1033 141 1053 1037 141 1053 minecraft:dark_oak_planks
 fill 1032 141 1054 1038 141 1054 minecraft:dark_oak_planks
-fill 1033 141 1055 1037 141 1055 minecraft:dark_oak_planks
+fill 1032 141 1055 1038 141 1055 minecraft:dark_oak_planks
 setblock 972 141 1055 minecraft:stripped_dark_oak_log
 setblock 978 141 1055 minecraft:stripped_dark_oak_log
 setblock 1022 141 1055 minecraft:stripped_dark_oak_log
 setblock 1028 141 1055 minecraft:stripped_dark_oak_log
-fill 1033 141 1056 1037 141 1056 minecraft:dark_oak_planks
-fill 1034 141 1057 1036 141 1057 minecraft:dark_oak_planks
-fill 1034 141 1058 1036 141 1058 minecraft:dark_oak_planks
+fill 1032 141 1056 1038 141 1056 minecraft:dark_oak_planks
+fill 1032 141 1057 1038 141 1057 minecraft:dark_oak_planks
+fill 1032 141 1058 1038 141 1058 minecraft:dark_oak_planks
 setblock 972 141 1058 minecraft:stripped_dark_oak_log
 setblock 978 141 1058 minecraft:stripped_dark_oak_log
 setblock 1022 141 1058 minecraft:stripped_dark_oak_log
 setblock 1028 141 1058 minecraft:stripped_dark_oak_log
+fill 1032 141 1059 1038 141 1059 minecraft:dark_oak_planks
+fill 1032 141 1060 1038 141 1060 minecraft:dark_oak_planks
+fill 1032 141 1061 1038 141 1061 minecraft:dark_oak_planks
+fill 1033 141 1062 1037 141 1062 minecraft:dark_oak_planks
+fill 1033 141 1063 1037 141 1063 minecraft:dark_oak_planks
+fill 1034 141 1064 1036 141 1064 minecraft:dark_oak_planks
+fill 1034 141 1065 1036 141 1065 minecraft:dark_oak_planks
 fill 965 142 1024 981 142 1024 minecraft:stone_bricks
 fill 965 142 1025 981 142 1025 minecraft:stone_bricks
 fill 965 142 1026 981 142 1026 minecraft:stone_bricks
@@ -78,50 +78,50 @@ setblock 972 142 1040 minecraft:stripped_dark_oak_log
 setblock 978 142 1040 minecraft:stripped_dark_oak_log
 setblock 1022 142 1040 minecraft:stripped_dark_oak_log
 setblock 1028 142 1040 minecraft:stripped_dark_oak_log
-setblock 1034 142 1043 minecraft:spruce_planks
-setblock 1036 142 1043 minecraft:spruce_planks
-setblock 1034 142 1044 minecraft:spruce_planks
-setblock 1036 142 1044 minecraft:spruce_planks
-setblock 1033 142 1045 minecraft:spruce_planks
-setblock 1037 142 1045 minecraft:spruce_planks
-setblock 1033 142 1046 minecraft:spruce_planks
-setblock 1037 142 1046 minecraft:spruce_planks
-setblock 1032 142 1047 minecraft:spruce_planks
-setblock 1038 142 1047 minecraft:spruce_planks
 setblock 972 142 1047 minecraft:stripped_dark_oak_log
 setblock 978 142 1047 minecraft:stripped_dark_oak_log
 setblock 1022 142 1047 minecraft:stripped_dark_oak_log
 setblock 1028 142 1047 minecraft:stripped_dark_oak_log
-setblock 1032 142 1048 minecraft:spruce_planks
-setblock 1038 142 1048 minecraft:spruce_planks
-setblock 1032 142 1049 minecraft:spruce_planks
-setblock 1038 142 1049 minecraft:spruce_planks
-setblock 1032 142 1050 minecraft:spruce_planks
-setblock 1038 142 1050 minecraft:spruce_planks
-setblock 1032 142 1051 minecraft:spruce_planks
-setblock 1038 142 1051 minecraft:spruce_planks
-setblock 1032 142 1052 minecraft:spruce_planks
-setblock 1038 142 1052 minecraft:spruce_planks
-setblock 1032 142 1053 minecraft:spruce_planks
-setblock 1038 142 1053 minecraft:spruce_planks
+setblock 1034 142 1050 minecraft:spruce_planks
+setblock 1036 142 1050 minecraft:spruce_planks
+setblock 1034 142 1051 minecraft:spruce_planks
+setblock 1036 142 1051 minecraft:spruce_planks
+setblock 1033 142 1052 minecraft:spruce_planks
+setblock 1037 142 1052 minecraft:spruce_planks
+setblock 1033 142 1053 minecraft:spruce_planks
+setblock 1037 142 1053 minecraft:spruce_planks
 setblock 1032 142 1054 minecraft:spruce_planks
 setblock 1038 142 1054 minecraft:spruce_planks
-setblock 1033 142 1055 minecraft:spruce_planks
-setblock 1037 142 1055 minecraft:spruce_planks
+setblock 1032 142 1055 minecraft:spruce_planks
+setblock 1038 142 1055 minecraft:spruce_planks
 setblock 972 142 1055 minecraft:stripped_dark_oak_log
 setblock 978 142 1055 minecraft:stripped_dark_oak_log
 setblock 1022 142 1055 minecraft:stripped_dark_oak_log
 setblock 1028 142 1055 minecraft:stripped_dark_oak_log
-setblock 1033 142 1056 minecraft:spruce_planks
-setblock 1037 142 1056 minecraft:spruce_planks
-setblock 1034 142 1057 minecraft:spruce_planks
-setblock 1036 142 1057 minecraft:spruce_planks
-setblock 1034 142 1058 minecraft:spruce_planks
-setblock 1036 142 1058 minecraft:spruce_planks
+setblock 1032 142 1056 minecraft:spruce_planks
+setblock 1038 142 1056 minecraft:spruce_planks
+setblock 1032 142 1057 minecraft:spruce_planks
+setblock 1038 142 1057 minecraft:spruce_planks
+setblock 1032 142 1058 minecraft:spruce_planks
+setblock 1038 142 1058 minecraft:spruce_planks
 setblock 972 142 1058 minecraft:stripped_dark_oak_log
 setblock 978 142 1058 minecraft:stripped_dark_oak_log
 setblock 1022 142 1058 minecraft:stripped_dark_oak_log
 setblock 1028 142 1058 minecraft:stripped_dark_oak_log
+setblock 1032 142 1059 minecraft:spruce_planks
+setblock 1038 142 1059 minecraft:spruce_planks
+setblock 1032 142 1060 minecraft:spruce_planks
+setblock 1038 142 1060 minecraft:spruce_planks
+setblock 1032 142 1061 minecraft:spruce_planks
+setblock 1038 142 1061 minecraft:spruce_planks
+setblock 1033 142 1062 minecraft:spruce_planks
+setblock 1037 142 1062 minecraft:spruce_planks
+setblock 1033 142 1063 minecraft:spruce_planks
+setblock 1037 142 1063 minecraft:spruce_planks
+setblock 1034 142 1064 minecraft:spruce_planks
+setblock 1036 142 1064 minecraft:spruce_planks
+setblock 1034 142 1065 minecraft:spruce_planks
+setblock 1036 142 1065 minecraft:spruce_planks
 fill 965 143 1024 981 143 1024 minecraft:stone_bricks
 fill 965 143 1025 981 143 1025 minecraft:stone_bricks
 fill 965 143 1026 981 143 1026 minecraft:stone_bricks
@@ -179,64 +179,64 @@ fill 972 143 1042 978 143 1042 minecraft:spruce_planks
 fill 1022 143 1042 1028 143 1042 minecraft:spruce_planks
 fill 972 143 1043 978 143 1043 minecraft:spruce_planks
 fill 1022 143 1043 1028 143 1043 minecraft:spruce_planks
-fill 1034 143 1043 1036 143 1043 minecraft:spruce_planks
 fill 972 143 1044 978 143 1044 minecraft:spruce_planks
 fill 1022 143 1044 1028 143 1044 minecraft:spruce_planks
-fill 1034 143 1044 1036 143 1044 minecraft:spruce_planks
 fill 972 143 1045 978 143 1045 minecraft:spruce_planks
 fill 1022 143 1045 1028 143 1045 minecraft:spruce_planks
-fill 1033 143 1045 1037 143 1045 minecraft:spruce_planks
 fill 972 143 1046 978 143 1046 minecraft:spruce_planks
 fill 1022 143 1046 1028 143 1046 minecraft:spruce_planks
-fill 1033 143 1046 1037 143 1046 minecraft:spruce_planks
 fill 973 143 1047 977 143 1047 minecraft:spruce_planks
 fill 1023 143 1047 1027 143 1047 minecraft:spruce_planks
-fill 1032 143 1047 1038 143 1047 minecraft:spruce_planks
 setblock 972 143 1047 minecraft:stripped_dark_oak_log
 setblock 978 143 1047 minecraft:stripped_dark_oak_log
 setblock 1022 143 1047 minecraft:stripped_dark_oak_log
 setblock 1028 143 1047 minecraft:stripped_dark_oak_log
 fill 972 143 1048 978 143 1048 minecraft:spruce_planks
 fill 1022 143 1048 1028 143 1048 minecraft:spruce_planks
-fill 1032 143 1048 1038 143 1048 minecraft:spruce_planks
 fill 972 143 1049 978 143 1049 minecraft:spruce_planks
 fill 1022 143 1049 1028 143 1049 minecraft:spruce_planks
-fill 1032 143 1049 1038 143 1049 minecraft:spruce_planks
 fill 972 143 1050 978 143 1050 minecraft:spruce_planks
 fill 1022 143 1050 1028 143 1050 minecraft:spruce_planks
-fill 1032 143 1050 1038 143 1050 minecraft:spruce_planks
+fill 1034 143 1050 1036 143 1050 minecraft:spruce_planks
 fill 972 143 1051 978 143 1051 minecraft:spruce_planks
 fill 1022 143 1051 1028 143 1051 minecraft:spruce_planks
-fill 1032 143 1051 1038 143 1051 minecraft:spruce_planks
+fill 1034 143 1051 1036 143 1051 minecraft:spruce_planks
 fill 972 143 1052 978 143 1052 minecraft:spruce_planks
 fill 1022 143 1052 1028 143 1052 minecraft:spruce_planks
-fill 1032 143 1052 1038 143 1052 minecraft:spruce_planks
+fill 1033 143 1052 1037 143 1052 minecraft:spruce_planks
 fill 972 143 1053 978 143 1053 minecraft:spruce_planks
 fill 1022 143 1053 1028 143 1053 minecraft:spruce_planks
-fill 1032 143 1053 1038 143 1053 minecraft:spruce_planks
+fill 1033 143 1053 1037 143 1053 minecraft:spruce_planks
 fill 972 143 1054 978 143 1054 minecraft:spruce_planks
 fill 1022 143 1054 1028 143 1054 minecraft:spruce_planks
 fill 1032 143 1054 1038 143 1054 minecraft:spruce_planks
 fill 973 143 1055 977 143 1055 minecraft:spruce_planks
 fill 1023 143 1055 1027 143 1055 minecraft:spruce_planks
-fill 1033 143 1055 1037 143 1055 minecraft:spruce_planks
+fill 1032 143 1055 1038 143 1055 minecraft:spruce_planks
 setblock 972 143 1055 minecraft:stripped_dark_oak_log
 setblock 978 143 1055 minecraft:stripped_dark_oak_log
 setblock 1022 143 1055 minecraft:stripped_dark_oak_log
 setblock 1028 143 1055 minecraft:stripped_dark_oak_log
 fill 972 143 1056 978 143 1056 minecraft:spruce_planks
 fill 1022 143 1056 1028 143 1056 minecraft:spruce_planks
-fill 1033 143 1056 1037 143 1056 minecraft:spruce_planks
+fill 1032 143 1056 1038 143 1056 minecraft:spruce_planks
 fill 972 143 1057 978 143 1057 minecraft:spruce_planks
 fill 1022 143 1057 1028 143 1057 minecraft:spruce_planks
-fill 1034 143 1057 1036 143 1057 minecraft:spruce_planks
+fill 1032 143 1057 1038 143 1057 minecraft:spruce_planks
 fill 973 143 1058 977 143 1058 minecraft:spruce_planks
 fill 1023 143 1058 1027 143 1058 minecraft:spruce_planks
-fill 1034 143 1058 1036 143 1058 minecraft:spruce_planks
+fill 1032 143 1058 1038 143 1058 minecraft:spruce_planks
 setblock 972 143 1058 minecraft:stripped_dark_oak_log
 setblock 978 143 1058 minecraft:stripped_dark_oak_log
 setblock 1022 143 1058 minecraft:stripped_dark_oak_log
 setblock 1028 143 1058 minecraft:stripped_dark_oak_log
+fill 1032 143 1059 1038 143 1059 minecraft:spruce_planks
+fill 1032 143 1060 1038 143 1060 minecraft:spruce_planks
+fill 1032 143 1061 1038 143 1061 minecraft:spruce_planks
+fill 1033 143 1062 1037 143 1062 minecraft:spruce_planks
+fill 1033 143 1063 1037 143 1063 minecraft:spruce_planks
+fill 1034 143 1064 1036 143 1064 minecraft:spruce_planks
+fill 1034 143 1065 1036 143 1065 minecraft:spruce_planks
 setblock 1046 144 983 minecraft:stone_bricks
 setblock 1054 144 983 minecraft:stone_bricks
 setblock 1046 144 989 minecraft:stone_bricks

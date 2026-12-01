@@ -1,3 +1,31 @@
+setblock 976 158 992 minecraft:spruce_planks
+setblock 1020 158 992 minecraft:spruce_planks
+setblock 1032 158 992 minecraft:spruce_planks
+setblock 1019 158 992 minecraft:spruce_stairs[facing=east]
+setblock 1033 158 992 minecraft:spruce_stairs[facing=west]
+setblock 965 158 992 minecraft:stripped_spruce_log
+setblock 983 158 992 minecraft:stripped_spruce_log
+fill 966 158 993 982 158 993 minecraft:air
+setblock 1020 158 993 minecraft:spruce_planks
+setblock 1032 158 993 minecraft:spruce_planks
+setblock 961 158 993 minecraft:spruce_slab[type=top]
+setblock 1019 158 993 minecraft:spruce_stairs[facing=east]
+setblock 1033 158 993 minecraft:spruce_stairs[facing=west]
+setblock 965 158 993 minecraft:white_terracotta
+setblock 983 158 993 minecraft:white_terracotta
+fill 966 158 994 982 158 994 minecraft:air
+setblock 965 158 994 minecraft:glass_pane
+setblock 983 158 994 minecraft:glass_pane
+setblock 1020 158 994 minecraft:spruce_planks
+setblock 1032 158 994 minecraft:spruce_planks
+setblock 961 158 994 minecraft:spruce_slab[type=top]
+setblock 1019 158 994 minecraft:spruce_stairs[facing=east]
+setblock 1033 158 994 minecraft:spruce_stairs[facing=west]
+fill 966 158 995 982 158 995 minecraft:air
+setblock 965 158 995 minecraft:glass_pane
+setblock 983 158 995 minecraft:glass_pane
+setblock 1020 158 995 minecraft:spruce_planks
+setblock 1032 158 995 minecraft:spruce_planks
 setblock 961 158 995 minecraft:spruce_slab[type=top]
 setblock 1019 158 995 minecraft:spruce_stairs[facing=east]
 setblock 1033 158 995 minecraft:spruce_stairs[facing=west]
@@ -226,31 +254,3 @@ fill 969 159 990 971 159 990 minecraft:air
 fill 973 159 990 975 159 990 minecraft:air
 fill 977 159 990 982 159 990 minecraft:air
 setblock 965 159 990 minecraft:glass_pane
-setblock 983 159 990 minecraft:glass_pane
-setblock 968 159 990 minecraft:spruce_planks
-setblock 972 159 990 minecraft:spruce_planks
-setblock 976 159 990 minecraft:spruce_planks
-setblock 1022 159 990 minecraft:spruce_planks
-setblock 1030 159 990 minecraft:spruce_planks
-setblock 1021 159 990 minecraft:spruce_stairs[facing=east]
-setblock 1031 159 990 minecraft:spruce_stairs[facing=west]
-fill 966 159 991 967 159 991 minecraft:air
-fill 969 159 991 971 159 991 minecraft:air
-fill 973 159 991 975 159 991 minecraft:air
-fill 977 159 991 982 159 991 minecraft:air
-fill 1021 159 991 1022 159 991 minecraft:bricks
-setblock 965 159 991 minecraft:glass_pane
-setblock 983 159 991 minecraft:glass_pane
-setblock 968 159 991 minecraft:spruce_planks
-setblock 972 159 991 minecraft:spruce_planks
-setblock 976 159 991 minecraft:spruce_planks
-setblock 1030 159 991 minecraft:spruce_planks
-setblock 1031 159 991 minecraft:spruce_stairs[facing=west]
-fill 966 159 992 967 159 992 minecraft:air
-fill 969 159 992 971 159 992 minecraft:air
-fill 973 159 992 975 159 992 minecraft:air
-fill 977 159 992 982 159 992 minecraft:air
-fill 1021 159 992 1022 159 992 minecraft:bricks
-setblock 968 159 992 minecraft:spruce_planks
-setblock 972 159 992 minecraft:spruce_planks
-setblock 976 159 992 minecraft:spruce_planks

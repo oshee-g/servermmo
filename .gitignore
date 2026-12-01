@@ -6,6 +6,7 @@ server/world_the_end/
 server/logs/
 server/crash-reports/
 server/cache/
+server/.runtime/
 server/libraries/
 server/versions/
 server/plugins/*/

@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Choose plugin deployment or a one-off RCON build action.
+        description: Choose plugin deployment, a one-off RCON action, or manage the repository server.
         required: true
         type: choice
         options:
@@ -30,6 +30,9 @@ on:
           - redstone-quest
           - snow-island
           - stop-server
+          - start-repository-server
+          - restart-repository-server
+          - stop-repository-server
         default: build-and-deploy
 
 permissions:
@@ -117,6 +120,8 @@ jobs:
           # The build job may have pushed the newly built JARs after this run's
           # original commit. Resolve the branch head after that job completes.
           ref: ${{ github.ref_name }}
+          # Keep the ignored world/runtime directory in the persistent runner checkout.
+          clean: false
 
       - name: Deploy plugins and resource pack, then start Paper
         shell: powershell
@@ -188,6 +193,35 @@ jobs:
           }
           Write-Host "Paper service '$($service.Name)' is stopped."
 
+  repository-server:
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'start-repository-server' || inputs.mode == 'restart-repository-server' || inputs.mode == 'stop-repository-server') && github.ref == 'refs/heads/arena/01a107fb-servermmo'
+    runs-on: [self-hosted, Windows, X64, servermmo]
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    env:
+      PAPER_SERVICE: ${{ vars.PAPER_SERVICE || 'ServerMMO' }}
+    steps:
+      - name: Checkout repository without cleaning persistent server files
+        uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - name: Manage Paper from the repository checkout
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $mode = switch ('${{ inputs.mode }}') {
+            'start-repository-server' { 'start' }
+            'restart-repository-server' { 'restart' }
+            'stop-repository-server' { 'stop' }
+            default { throw 'Unsupported repository server action.' }
+          }
+          & "$env:GITHUB_WORKSPACE\server\scripts\manage-repository-server.ps1" `
+            -Mode $mode `
+            -RepoRoot $env:GITHUB_WORKSPACE `
+            -LegacyServiceName $env:PAPER_SERVICE
+
   rcon-test-reward:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'rcon-test-reward' && github.ref == 'refs/heads/arena/01a107fb-servermmo'
     runs-on: [self-hosted, Windows, X64, servermmo]
@@ -197,6 +231,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Do not let checkout clean remove the persistent runner world.
+          clean: false
 
       - name: Set up Node.js for the tested RCON client
         uses: actions/setup-node@v4
@@ -231,6 +268,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Do not let checkout clean remove the persistent runner world.
+          clean: false
 
       - name: Set up Node.js for RCON
         uses: actions/setup-node@v4
@@ -265,6 +305,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Do not let checkout clean remove the persistent runner world.
+          clean: false
 
       - name: Set up Node.js for RCON
         uses: actions/setup-node@v4
@@ -299,6 +342,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Do not let checkout clean remove the persistent runner world.
+          clean: false
 
       - name: Set up Node.js for RCON
         uses: actions/setup-node@v4
@@ -333,6 +379,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Do not let checkout clean remove the persistent runner world.
+          clean: false
 
       - name: Set up Node.js for RCON
         uses: actions/setup-node@v4
@@ -367,6 +416,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Do not let checkout clean remove the persistent runner world.
+          clean: false
 
       - name: Set up Node.js for RCON
         uses: actions/setup-node@v4
@@ -401,6 +453,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Do not let checkout clean remove the persistent runner world.
+          clean: false
 
       - name: Set up Node.js for RCON
         uses: actions/setup-node@v4

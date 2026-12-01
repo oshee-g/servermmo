@@ -1,0 +1,33 @@
+from pathlib import Path
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / ".github" / "workflows" / "build-plugins.yml"
+
+
+class RepositoryRunnerWorkflowTests(unittest.TestCase):
+    def test_repository_server_modes_run_on_self_hosted_runner(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        for mode in (
+            "start-repository-server",
+            "restart-repository-server",
+            "stop-repository-server",
+        ):
+            with self.subTest(mode=mode):
+                self.assertIn(f"- {mode}", workflow)
+                self.assertIn(f"inputs.mode == '{mode}'", workflow)
+
+        self.assertIn("runs-on: [self-hosted, Windows, X64, servermmo]", workflow)
+        self.assertIn("manage-repository-server.ps1", workflow)
+        self.assertIn("clean: false", workflow)
+
+    def test_repository_server_is_independent_of_external_deploy_variable(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        job = workflow.split("  repository-server:\n", 1)[1].split("\n  rcon-test-reward:", 1)[0]
+        self.assertNotIn("EXTERNAL_SERVER_ROOT", job)
+        self.assertTrue((ROOT / "server/scripts/run-repository-server.ps1").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

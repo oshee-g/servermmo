@@ -39,45 +39,19 @@ Write-ServerLog "Starting repository server from '$ServerRoot'."
 
 $processInfo = [System.Diagnostics.ProcessStartInfo]::new()
 $processInfo.FileName = $env:ComSpec
-$processInfo.Arguments = '/d /c ""' + $Launcher + '""'
+$processInfo.Arguments = '/d /c ""' + $Launcher + '" >> "' + $LogFile + '" 2>&1"'
 $processInfo.WorkingDirectory = $ServerRoot
 $processInfo.UseShellExecute = $false
 $processInfo.CreateNoWindow = $true
 $processInfo.RedirectStandardInput = $true
-$processInfo.RedirectStandardOutput = $true
-$processInfo.RedirectStandardError = $true
-$processInfo.StandardOutputEncoding = [System.Text.Encoding]::UTF8
-$processInfo.StandardErrorEncoding = [System.Text.Encoding]::UTF8
 
 $process = [System.Diagnostics.Process]::new()
 $process.StartInfo = $processInfo
-$outputQueue = [System.Collections.Concurrent.ConcurrentQueue[string]]::new()
-$outputHandler = [System.Diagnostics.DataReceivedEventHandler]{
-    param($sender, $eventArgs)
-    if ($null -ne $eventArgs.Data) { $outputQueue.Enqueue($eventArgs.Data) }
-}
-$errorHandler = [System.Diagnostics.DataReceivedEventHandler]{
-    param($sender, $eventArgs)
-    if ($null -ne $eventArgs.Data) { $outputQueue.Enqueue($eventArgs.Data) }
-}
-$process.add_OutputDataReceived($outputHandler)
-$process.add_ErrorDataReceived($errorHandler)
-
-function Flush-ServerOutput {
-    $line = $null
-    while ($outputQueue.TryDequeue([ref]$line)) {
-        Write-ServerLog $line
-        $line = $null
-    }
-}
-
 $stopSent = $false
 try {
     if (-not $process.Start()) {
         throw 'Could not start start.bat.'
     }
-    $process.BeginOutputReadLine()
-    $process.BeginErrorReadLine()
     Set-State 'running'
     Write-ServerLog ("Launcher started (PID {0})." -f $process.Id)
 
@@ -91,13 +65,10 @@ try {
             $stopSent = $true
         }
         Start-Sleep -Seconds 1
-        Flush-ServerOutput
         $process.Refresh()
     }
 
     $process.WaitForExit()
-    $process.WaitForExit(5000) | Out-Null
-    Flush-ServerOutput
     if ($stopSent -or $process.ExitCode -eq 0) {
         Set-State 'stopped'
         Write-ServerLog ("Server launcher exited with code {0}." -f $process.ExitCode)

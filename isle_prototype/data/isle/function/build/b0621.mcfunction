@@ -1,0 +1,4 @@
+fill 5021 88 5029 5028 127 5032 minecraft:air
+fill 5021 88 5033 5028 127 5036 minecraft:air
+fill 5021 88 5037 5028 127 5040 minecraft:air
+fill 5021 88 5041 5028 127 5044 minecraft:air

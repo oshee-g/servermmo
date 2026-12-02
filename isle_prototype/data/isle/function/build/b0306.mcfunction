@@ -1,0 +1,4 @@
+fill 4949 128 4941 4956 167 4944 minecraft:air
+fill 4949 128 4945 4956 167 4948 minecraft:air
+fill 4949 128 4949 4956 167 4952 minecraft:air
+fill 4949 128 4953 4956 167 4956 minecraft:air

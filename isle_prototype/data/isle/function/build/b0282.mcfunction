@@ -1,0 +1,8 @@
+fill 4941 168 4921 4948 190 4924 minecraft:air
+fill 4941 168 4925 4948 190 4928 minecraft:air
+fill 4941 168 4929 4948 190 4932 minecraft:air
+fill 4941 168 4933 4948 190 4936 minecraft:air
+fill 4941 168 4937 4948 190 4940 minecraft:air
+fill 4941 168 4941 4948 190 4944 minecraft:air
+fill 4941 168 4945 4948 190 4948 minecraft:air
+fill 4941 168 4949 4948 190 4952 minecraft:air

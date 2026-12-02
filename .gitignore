@@ -3,6 +3,9 @@
 __pycache__/
 *.pyc
 
+# Local Minecraft engine-test sandbox (server jars, world saves, logs)
+mc-engine-test/
+
 # Compiled class file
 *.class
 

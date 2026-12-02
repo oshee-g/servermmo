@@ -80,7 +80,9 @@ def build(h):
 def audit(h):
     world=h.world; issues=[]; route=set(); reachable=reachable_feet(h)
     def expect(p,b,label):
-        if world.get(p)!=b: issues.append(f'{label} {p}: {world.get(p,"air")}')
+        got=world.get(p,'air')
+        ok = got==b if '[' in b else base(got)==base(b)
+        if not ok: issues.append(f'{label} {p}: {got}')
     for z,y in GRADES.items():
         for x in range(1,6):
             expected='stone_brick_stairs[facing=north]' if z in STEPS else 'polished_andesite'
@@ -116,11 +118,11 @@ def audit(h):
         for y in range(155,158): expect((x,y,-24),'stone_bricks','tower arch broken pier')
     for x in range(-16,-10):
         expect((x,158,-24),'stone_bricks','tower arch broken lintel')
-        expect((x,159,-24),'stone_brick_slab','tower arch broken cap')
+        expect((x,159,-24),'stone_brick_slab[type=bottom]','tower arch broken cap')
     for x in (-3,9):
         for z in (-25,-22):
             for y in range(157,162): expect((x,y,z),'stripped_oak_log','guild portico broken post')
-            expect((x,162,z),'dark_oak_slab','guild portico floating roof slab')
+            expect((x,162,z),'dark_oak_slab[type=bottom]','guild portico floating roof slab')
     for x in range(-2,9):
         for z in range(-28,-21):
             expect((x,162,z),'dark_oak_planks','guild portico missing roof core')

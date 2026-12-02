@@ -1,6 +1,6 @@
 """Guild interior layout, archive service aisles and portico-junction regressions."""
 import unittest
-from generate_harbor import Harbor, full_cube, reachable_feet
+from generate_harbor import Harbor, base, full_cube, reachable_feet
 from harbor_facades import panes
 from harbor_guild import (MAP, SHELVES, FLOOR, FURNITURE, BEAMS, PENDANTS,
                           routes, build, audit)
@@ -86,7 +86,7 @@ class GuildTests(unittest.TestCase):
                 for p in panes(window): self.assertEqual(self.h.world[p],'glass_pane')
         for x in range(-2,9):
             self.assertEqual(self.h.world[x,162,-28],'dark_oak_planks')
-            self.assertEqual(self.h.world[x,163,-28],'dark_oak_slab')
+            self.assertEqual(base(self.h.world[x,163,-28]),'dark_oak_slab')
         for x in (2,3): self.assertTrue(full_cube(self.h.world[x,156,-27]))
 
     def test_three_high_entry_and_both_map_working_sides(self):

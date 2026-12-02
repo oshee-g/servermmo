@@ -106,7 +106,9 @@ def build(h):
 def audit(h):
     world=h.world; issues=[]; reachable=reachable_feet(h)
     def expect(p,b,label):
-        if world.get(p)!=b: issues.append(f'{label} {p}: {world.get(p,"air")}')
+        got=world.get(p,'air')
+        ok = got==b if '[' in b else base(got)==base(b)
+        if not ok: issues.append(f'{label} {p}: {got}')
     road={(x,151,z) for x in range(7,47) for z in (5,6,7)}
     gallery={(x,151,z) for x in (44,45,46) for z in range(-11,6)}
     north={(x,151,z) for x in range(33,44) for z in (-15,-14,-13)}

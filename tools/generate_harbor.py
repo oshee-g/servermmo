@@ -730,6 +730,7 @@ class Harbor:
         from harbor_facades import finish
         layer('D_facades', lambda: finish(self))
         layer('Z_fix_barrel_facing', self.fix_barrel_facing)
+        layer('Z_fix_half_states', self.fix_half_block_states)
         self.snapshots[3] = dict(self.world)
         return self
 
@@ -770,6 +771,53 @@ class Harbor:
             best_score = max(scores.values())
             best = next(n for n,_,_ in dirs if scores[n] == best_score)
             self.world[(x,y,z)] = 'barrel[facing=%s]' % best
+
+    def fix_half_block_states(self):
+        """Set explicit half-block position (slab type=top/bottom, trapdoor
+        half=top/bottom) so no block relies on a registry default.
+
+        Slabs: a floor/walkable surface is type=bottom (solid below, air above);
+        a ceiling/roof underside is type=top (air below, solid/beam above). For
+        awning/roof skins with air on both sides, the lower layer (slab above)
+        is the underside -> top, the upper layer (slab below) is the surface ->
+        bottom.
+        Trapdoors: in a two-high opening the lower cell (trapdoor above) is
+        half=bottom, the upper (trapdoor below) is half=top."""
+        w = self.world
+        for (x,y,z),b in list(w.items()):
+            name = base(b)
+            if name.endswith('_slab') and 'type=' not in b:
+                above = w.get((x,y+1,z),'air')
+                below = w.get((x,y-1,z),'air')
+                if full_cube(below) and not full_cube(above):
+                    t = 'bottom'
+                elif full_cube(above) and not full_cube(below):
+                    t = 'top'
+                elif full_cube(above) and full_cube(below):
+                    t = 'bottom'
+                else:
+                    # air on both sides: awning/roof skin layer
+                    if base(above).endswith('_slab'):
+                        t = 'top'        # underside, slab layer above
+                    elif base(below).endswith('_slab'):
+                        t = 'bottom'     # surface, slab layer below
+                    else:
+                        u2 = w.get((x,y+2,z),'air'); d2 = w.get((x,y-2,z),'air')
+                        t = 'top' if full_cube(u2) else 'bottom'
+                w[(x,y,z)] = f'{b}[type={t}]'
+            elif name.endswith('_trapdoor') and 'half=' not in b:
+                above = w.get((x,y+1,z),'air')
+                below = w.get((x,y-1,z),'air')
+                if base(above).endswith('_trapdoor'):
+                    h = 'bottom'   # lower cell of a two-high opening
+                elif base(below).endswith('_trapdoor'):
+                    h = 'top'      # upper cell
+                else:
+                    h = 'bottom'
+                head, rest = b.split('[',1)
+                props = rest.rstrip(']').split(',')
+                props.append(f'half={h}')
+                w[(x,y,z)] = f'{head}[{",".join(props)}]'
 
 
 def commands_for(changes):

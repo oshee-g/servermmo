@@ -1,3 +1,15 @@
+setblock 988 149 1021 minecraft:white_wool
+setblock 990 149 1021 minecraft:white_wool
+setblock 1011 149 1021 minecraft:white_wool
+setblock 1013 149 1021 minecraft:white_wool
+setblock 1015 149 1021 minecraft:white_wool
+setblock 985 149 1022 minecraft:cyan_wool
+setblock 987 149 1022 minecraft:cyan_wool
+setblock 989 149 1022 minecraft:cyan_wool
+setblock 991 149 1022 minecraft:cyan_wool
+setblock 1010 149 1022 minecraft:orange_wool
+setblock 1012 149 1022 minecraft:orange_wool
+setblock 1014 149 1022 minecraft:orange_wool
 setblock 1016 149 1022 minecraft:orange_wool
 setblock 986 149 1022 minecraft:white_wool
 setblock 988 149 1022 minecraft:white_wool
@@ -49,6 +61,9 @@ setblock 1013 149 1025 minecraft:white_wool
 setblock 1015 149 1025 minecraft:white_wool
 setblock 961 149 1026 minecraft:lantern
 setblock 1039 149 1029 minecraft:lantern
+fill 968 149 1034 977 149 1034 minecraft:spruce_slab[type=bottom]
+fill 968 149 1035 977 149 1035 minecraft:spruce_slab[type=bottom]
+fill 968 149 1036 977 149 1036 minecraft:spruce_slab[type=bottom]
 setblock 1021 150 969 minecraft:short_grass
 setblock 1029 150 969 minecraft:spruce_log
 setblock 1023 150 970 minecraft:short_grass
@@ -239,18 +254,3 @@ fill 1039 151 1009 1041 151 1009 minecraft:oak_leaves[persistent=true]
 fill 1038 151 1010 1042 151 1010 minecraft:oak_leaves[persistent=true]
 fill 1037 151 1011 1043 151 1011 minecraft:oak_leaves[persistent=true]
 fill 955 151 1012 957 151 1012 minecraft:oak_leaves[persistent=true]
-fill 1037 151 1012 1039 151 1012 minecraft:oak_leaves[persistent=true]
-fill 1041 151 1012 1043 151 1012 minecraft:oak_leaves[persistent=true]
-setblock 1040 151 1012 minecraft:spruce_log
-fill 954 151 1013 958 151 1013 minecraft:oak_leaves[persistent=true]
-fill 1037 151 1013 1043 151 1013 minecraft:oak_leaves[persistent=true]
-fill 953 151 1014 959 151 1014 minecraft:oak_leaves[persistent=true]
-fill 1038 151 1014 1042 151 1014 minecraft:oak_leaves[persistent=true]
-fill 953 151 1015 955 151 1015 minecraft:oak_leaves[persistent=true]
-fill 957 151 1015 959 151 1015 minecraft:oak_leaves[persistent=true]
-fill 1039 151 1015 1041 151 1015 minecraft:oak_leaves[persistent=true]
-setblock 956 151 1015 minecraft:spruce_log
-fill 953 151 1016 959 151 1016 minecraft:oak_leaves[persistent=true]
-fill 954 151 1017 958 151 1017 minecraft:oak_leaves[persistent=true]
-fill 955 151 1018 957 151 1018 minecraft:oak_leaves[persistent=true]
-setblock 988 152 951 minecraft:short_grass

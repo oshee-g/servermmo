@@ -61,7 +61,9 @@ def build(h):
 def audit(h):
     world=h.world; issues=[]; reachable=reachable_feet(h)
     def expect(p,b,label):
-        if world.get(p)!=b: issues.append(f'{label} {p}: {world.get(p,"air")}')
+        got=world.get(p,'air')
+        ok = got==b if '[' in b else base(got)==base(b)
+        if not ok: issues.append(f'{label} {p}: {got}')
     entry={(x,151,z) for x in range(-28,-24) for z in range(1,8)}|{(x,151,0) for x in (-27,-26)}
     front={(x,151,z) for x in range(-34,-17) for z in (5,6,7)}
     kitchen={(x,151,z) for x in range(-40,-31) for z in (5,6,7)}|{(x,151,4) for x in (-40,-39)}

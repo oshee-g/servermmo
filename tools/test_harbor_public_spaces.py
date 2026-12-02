@@ -1,6 +1,6 @@
 """Regression tests for the full civic-spine redesign."""
 import unittest
-from generate_harbor import Harbor, support_problem
+from generate_harbor import Harbor, base, support_problem
 from harbor_public_spaces import audit, FLOORS, STAIR_COURSES
 
 
@@ -46,7 +46,7 @@ class PublicSpaceTests(unittest.TestCase):
         for x in (-17,-15,-13,-11,-9):
             for z in (13,16):
                 self.assertEqual(self.h.world[x,152,z],'spruce_log[axis=x]')
-                self.assertEqual(self.h.world[x,153,z],'spruce_slab')
+                self.assertEqual(base(self.h.world[x,153,z]),'spruce_slab')
         p=(-13,151,13)
         self.assertIsNone(support_problem(self.h.world,p,self.h.world[p]))
         h=self.broken(); h.world.pop((-13,152,13))

@@ -74,7 +74,8 @@ def audit(h):
     if not hasattr(h,'facade_clearance'): issues.append('facade missing protected-clearance inventory')
     for item in h.facade_trim:
         p=item['position']
-        if h.world.get(p)!=item['block']: issues.append(f'facade changed trim {p}')
+        got=h.world.get(p,'air')
+        if got!=item['block'] and base(got)!=base(item['block']): issues.append(f'facade changed trim {p}')
         if not full_cube(h.world.get(item['support'],'air')): issues.append(f'facade unsupported trim {p}')
         if p in getattr(h,'facade_clearance',set()): issues.append(f'facade trim blocks protected clearance {p}')
     return {'model':'solid wall backing and recorded exterior trim with protected voxel routes; not game attachment physics',

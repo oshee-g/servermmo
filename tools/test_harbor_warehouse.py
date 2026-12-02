@@ -1,6 +1,6 @@
 """Warehouse storage faces, rack supports and all six loading lanes."""
 import unittest
-from generate_harbor import Harbor, reachable_feet, support_problem
+from generate_harbor import Harbor, base, reachable_feet, support_problem
 from harbor_facades import panes
 from harbor_warehouse import (BAYS, BARRELS, FRAMES, SPINE, AISLES, PENDANTS,
                               FIXTURES, audit, build)
@@ -89,7 +89,7 @@ class WarehouseTests(unittest.TestCase):
                 for p in panes(window): self.assertEqual(self.h.world[p],'glass_pane')
         for x in (-32,-23):
             for y in (145,146,147): self.assertEqual(self.h.world[x,y,34],'stripped_spruce_log')
-            self.assertEqual(self.h.world[x,149,36],'spruce_slab')
+            self.assertEqual(base(self.h.world[x,149,36]),'spruce_slab')
         for x in range(-31,-23): self.assertEqual(self.h.world[x,148,34],'spruce_log[axis=x]')
 
     def test_receiving_workpoints_stay_beside_not_inside_the_loading_spine(self):

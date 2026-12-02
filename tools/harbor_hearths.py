@@ -33,7 +33,7 @@ def masonry(spec):
     result[x,floor+1,z+1]='iron_bars'
     result[x,floor+2,z+1]='air'
     for xx in (x-1,x+1):
-        for zz in (z-1,z+1): result[xx,top+1,zz]='brick_slab'
+        for zz in (z-1,z+1): result[xx,top+1,zz]='brick_slab[type=bottom]'
     return result
 
 
@@ -62,7 +62,8 @@ def audit(h):
         x,z,floor,top=spec
         for p,b in masonry(spec).items():
             masonry_cells+=1
-            if world.get(p,'air')!=b: issues.append(f'{name} broken hearth masonry {p}')
+            got=world.get(p,'air')
+            if got!=b and base(got)!=base(b): issues.append(f'{name} broken hearth masonry {p}')
         if world.get((x,floor+1,z))!=fire_block(): issues.append(f'{name} missing lower hearth fire')
         if not full_cube(world.get((x,floor,z),'air')): issues.append(f'{name} unsupported fire')
         for y in range(floor+2,189):

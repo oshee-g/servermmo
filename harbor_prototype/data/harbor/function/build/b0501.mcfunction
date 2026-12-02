@@ -74,8 +74,8 @@ fill 966 145 1031 980 145 1031 minecraft:air
 setblock 982 145 1031 minecraft:air
 fill 984 145 1031 991 145 1031 minecraft:air
 fill 993 145 1031 1023 145 1031 minecraft:air
-setblock 983 145 1031 minecraft:barrel[facing=south]
-setblock 992 145 1031 minecraft:barrel[facing=south]
+setblock 983 145 1031 minecraft:barrel[facing=north]
+setblock 992 145 1031 minecraft:barrel[facing=north]
 setblock 965 145 1031 minecraft:spruce_log[axis=z]
 setblock 981 145 1031 minecraft:spruce_log[axis=z]
 fill 970 145 1032 976 145 1032 minecraft:air

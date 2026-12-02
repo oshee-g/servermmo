@@ -3,9 +3,9 @@
   "issues": [],
   "tree": {
     "method": "tree: stem layer A (terrain/foundations) then ordered branch layers; each new layer checked against all prior layers; branch-over-branch overlap reworks the prior layer before insertion",
-    "branch_count": 61,
+    "branch_count": 62,
     "trunk_layers": 6,
-    "total_reworked_cells": 2811,
+    "total_reworked_cells": 3653,
     "branches": [
       {
         "branch": "A_terrain",
@@ -142,7 +142,7 @@
       {
         "branch": "C_architecture",
         "trunk": false,
-        "cells": 1559,
+        "cells": 1168,
         "reworked_cells": 193,
         "conflicts_with": [
           "B_path",
@@ -180,7 +180,7 @@
       {
         "branch": "C_harbor",
         "trunk": false,
-        "cells": 2337,
+        "cells": 2325,
         "reworked_cells": 28,
         "conflicts_with": [
           "B_path"
@@ -196,7 +196,7 @@
       {
         "branch": "C_upper_structure",
         "trunk": false,
-        "cells": 3365,
+        "cells": 3316,
         "reworked_cells": 272,
         "conflicts_with": [
           "B_path",
@@ -225,7 +225,7 @@
       {
         "branch": "C_public_spaces",
         "trunk": false,
-        "cells": 6137,
+        "cells": 6101,
         "reworked_cells": 173,
         "conflicts_with": [
           "B_path"
@@ -234,7 +234,7 @@
       {
         "branch": "C_tavern_hearth",
         "trunk": false,
-        "cells": 174,
+        "cells": 170,
         "reworked_cells": 115,
         "conflicts_with": [
           "A_foundation/tavern",
@@ -265,7 +265,7 @@
       {
         "branch": "C_cargo_structure",
         "trunk": false,
-        "cells": 141,
+        "cells": 111,
         "reworked_cells": 76,
         "conflicts_with": [
           "B_path",
@@ -315,7 +315,7 @@
       {
         "branch": "C_gate_structure",
         "trunk": false,
-        "cells": 3037,
+        "cells": 2959,
         "reworked_cells": 74,
         "conflicts_with": [
           "B_path",
@@ -344,7 +344,7 @@
       {
         "branch": "C_tavernext_structure",
         "trunk": false,
-        "cells": 1291,
+        "cells": 1273,
         "reworked_cells": 72,
         "conflicts_with": [
           "B_path",
@@ -548,7 +548,7 @@
       {
         "branch": "D_facades",
         "trunk": false,
-        "cells": 248,
+        "cells": 24,
         "reworked_cells": 20,
         "conflicts_with": [
           "C_cargo_terrain",
@@ -569,6 +569,23 @@
           "E_gate_fixtures",
           "E_skiff_fixtures",
           "E_tavernext_fixtures"
+        ]
+      },
+      {
+        "branch": "Z_fix_half_states",
+        "trunk": false,
+        "cells": 842,
+        "reworked_cells": 842,
+        "conflicts_with": [
+          "C_architecture",
+          "C_cargo_structure",
+          "C_gate_structure",
+          "C_harbor",
+          "C_public_spaces",
+          "C_tavern_hearth",
+          "C_tavernext_structure",
+          "C_upper_structure",
+          "D_facades"
         ]
       }
     ]
@@ -725,5 +742,5 @@
   ],
   "min_seconds_at_20tps": 110,
   "functions": 576,
-  "zip_bytes": 327390
+  "zip_bytes": 328966
 }

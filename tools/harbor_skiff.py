@@ -54,7 +54,7 @@ def build_structure(h):
 def build_fixtures(h):
     for z in (59,60): h.set(37,145,z,'barrel')
     h.set(33,145,60,'cartography_table')
-    h.set(35,146,64,'grindstone[face=floor,facing=north]')
+    h.set(35,146,64,'grindstone[face=floor,facing=south]')
 
 
 def build_lights(h):
@@ -88,7 +88,7 @@ def audit(h):
         expect((35,y,54),'spruce_log[axis=x]' if y==153 else 'spruce_log','skiff broken mast')
     for x in (32,38):
         for y in range(146,153): expect((x,y,54),'iron_chain[axis=y]','skiff broken rigging')
-    expect((35,146,64),'grindstone[face=floor,facing=north]','skiff missing helm display')
+    expect((35,146,64),'grindstone[face=floor,facing=south]','skiff missing helm display')
     expect((33,145,60),'cartography_table','skiff missing chart table')
     for z in (59,60):
         if base(world.get((37,145,z),'air'))!='barrel': issues.append(f'skiff missing cargo {(37,145,z)}')

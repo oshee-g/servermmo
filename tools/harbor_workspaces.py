@@ -5,7 +5,9 @@ from generate_harbor import PASSABLE, base, reachable_feet
 def audit(h):
     world=h.world; issues=[]; reachable=reachable_feet(h)
     def expect(p,block,label):
-        if world.get(p)!=block: issues.append(f'{label} {p}: {world.get(p,"air")}')
+        got=world.get(p,'air')
+        ok = got==block if '[' in block else base(got)==base(block)
+        if not ok: issues.append(f'{label} {p}: {got}')
     service=[]
     for cx,color in ((-12,'cyan'),(13,'orange')):
         for x in range(cx-3,cx+4):
@@ -35,7 +37,7 @@ def audit(h):
     for x in range(35,44):
         y=157-(x-35)//4
         for z in range(-11,5):
-            expect((x,y,z),'spruce_slab','smith missing roof skin')
+            expect((x,y,z),'spruce_slab[type=bottom]','smith missing roof skin')
             backing='spruce_log[axis=z]' if x in (35,42) else 'spruce_log[axis=x]' if z in (-10,3) else 'spruce_planks'
             expect((x,y-1,z),backing,'smith missing roof backing or beam')
             roof_cells+=1

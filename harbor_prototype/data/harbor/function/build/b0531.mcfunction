@@ -118,29 +118,41 @@ fill 1010 147 1022 1012 147 1022 minecraft:air
 fill 1014 147 1022 1016 147 1022 minecraft:air
 fill 985 147 1023 991 147 1023 minecraft:air
 fill 1010 147 1023 1016 147 1023 minecraft:air
-setblock 966 147 1023 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 969 147 1023 970 147 1023 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 973 147 1023 974 147 1023 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 977 147 1023 978 147 1023 minecraft:spruce_trapdoor[facing=south,open=true]
-setblock 981 147 1023 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 966 147 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=bottom]
+fill 969 147 1023 970 147 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=bottom]
+fill 973 147 1023 974 147 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=bottom]
+fill 977 147 1023 978 147 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=bottom]
+setblock 981 147 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=bottom]
 fill 985 147 1024 991 147 1024 minecraft:air
 fill 1010 147 1024 1016 147 1024 minecraft:air
 fill 986 147 1025 990 147 1025 minecraft:air
 fill 1011 147 1025 1015 147 1025 minecraft:air
-setblock 964 147 1025 minecraft:spruce_trapdoor[facing=east,open=true]
-setblock 982 147 1025 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 147 1025 minecraft:spruce_trapdoor[facing=east,open=true,half=bottom]
+setblock 982 147 1025 minecraft:spruce_trapdoor[facing=west,open=true,half=bottom]
 setblock 985 147 1025 minecraft:stripped_spruce_log
 setblock 991 147 1025 minecraft:stripped_spruce_log
 setblock 1010 147 1025 minecraft:stripped_spruce_log
 setblock 1016 147 1025 minecraft:stripped_spruce_log
 setblock 961 147 1026 minecraft:spruce_fence
-setblock 964 147 1028 minecraft:spruce_trapdoor[facing=east,open=true]
-setblock 982 147 1028 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 147 1028 minecraft:spruce_trapdoor[facing=east,open=true,half=bottom]
+setblock 982 147 1028 minecraft:spruce_trapdoor[facing=west,open=true,half=bottom]
 setblock 1039 147 1029 minecraft:spruce_fence
-setblock 964 147 1029 minecraft:spruce_trapdoor[facing=east,open=true]
-setblock 982 147 1029 minecraft:spruce_trapdoor[facing=west,open=true]
-setblock 964 147 1032 minecraft:spruce_trapdoor[facing=east,open=true]
-setblock 982 147 1032 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 147 1029 minecraft:spruce_trapdoor[facing=east,open=true,half=bottom]
+setblock 982 147 1029 minecraft:spruce_trapdoor[facing=west,open=true,half=bottom]
+setblock 964 147 1032 minecraft:spruce_trapdoor[facing=east,open=true,half=bottom]
+setblock 982 147 1032 minecraft:spruce_trapdoor[facing=west,open=true,half=bottom]
+setblock 978 147 1040 minecraft:dark_oak_slab[type=bottom]
+setblock 1028 147 1040 minecraft:dark_oak_slab[type=bottom]
+setblock 972 147 1047 minecraft:dark_oak_slab[type=bottom]
+setblock 978 147 1047 minecraft:dark_oak_slab[type=bottom]
+setblock 1022 147 1047 minecraft:dark_oak_slab[type=bottom]
+setblock 1028 147 1047 minecraft:dark_oak_slab[type=bottom]
+setblock 972 147 1055 minecraft:dark_oak_slab[type=bottom]
+setblock 1022 147 1055 minecraft:dark_oak_slab[type=bottom]
+setblock 972 147 1058 minecraft:dark_oak_slab[type=bottom]
+setblock 978 147 1058 minecraft:dark_oak_slab[type=bottom]
+setblock 1022 147 1058 minecraft:dark_oak_slab[type=bottom]
+setblock 1028 147 1058 minecraft:dark_oak_slab[type=bottom]
 setblock 1047 148 989 minecraft:short_grass
 fill 1052 148 989 1053 148 989 minecraft:short_grass
 setblock 1044 148 990 minecraft:short_grass
@@ -187,11 +199,11 @@ setblock 1010 148 1023 minecraft:orange_wool
 setblock 1016 148 1023 minecraft:orange_wool
 setblock 988 148 1023 minecraft:spruce_log[axis=z]
 setblock 1013 148 1023 minecraft:spruce_log[axis=z]
-setblock 966 148 1023 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 969 148 1023 970 148 1023 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 973 148 1023 974 148 1023 minecraft:spruce_trapdoor[facing=south,open=true]
-fill 977 148 1023 978 148 1023 minecraft:spruce_trapdoor[facing=south,open=true]
-setblock 981 148 1023 minecraft:spruce_trapdoor[facing=south,open=true]
+setblock 966 148 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=top]
+fill 969 148 1023 970 148 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=top]
+fill 973 148 1023 974 148 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=top]
+fill 977 148 1023 978 148 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=top]
+setblock 981 148 1023 minecraft:spruce_trapdoor[facing=south,open=true,half=top]
 fill 986 148 1024 987 148 1024 minecraft:air
 fill 989 148 1024 990 148 1024 minecraft:air
 fill 1011 148 1024 1012 148 1024 minecraft:air
@@ -208,17 +220,17 @@ fill 1010 148 1025 1012 148 1025 minecraft:spruce_log[axis=x]
 fill 1014 148 1025 1016 148 1025 minecraft:spruce_log[axis=x]
 setblock 988 148 1025 minecraft:spruce_log[axis=z]
 setblock 1013 148 1025 minecraft:spruce_log[axis=z]
-setblock 964 148 1025 minecraft:spruce_trapdoor[facing=east,open=true]
-setblock 982 148 1025 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 148 1025 minecraft:spruce_trapdoor[facing=east,open=true,half=top]
+setblock 982 148 1025 minecraft:spruce_trapdoor[facing=west,open=true,half=top]
 setblock 961 148 1026 minecraft:spruce_fence
-setblock 964 148 1028 minecraft:spruce_trapdoor[facing=east,open=true]
-setblock 982 148 1028 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 148 1028 minecraft:spruce_trapdoor[facing=east,open=true,half=top]
+setblock 982 148 1028 minecraft:spruce_trapdoor[facing=west,open=true,half=top]
 setblock 1039 148 1029 minecraft:spruce_fence
-setblock 964 148 1029 minecraft:spruce_trapdoor[facing=east,open=true]
-setblock 982 148 1029 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 148 1029 minecraft:spruce_trapdoor[facing=east,open=true,half=top]
+setblock 982 148 1029 minecraft:spruce_trapdoor[facing=west,open=true,half=top]
 setblock 1021 148 1032 minecraft:barrel[facing=north]
-setblock 964 148 1032 minecraft:spruce_trapdoor[facing=east,open=true]
-setblock 982 148 1032 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 964 148 1032 minecraft:spruce_trapdoor[facing=east,open=true,half=top]
+setblock 982 148 1032 minecraft:spruce_trapdoor[facing=west,open=true,half=top]
 setblock 949 149 993 minecraft:short_grass
 setblock 950 149 998 minecraft:short_grass
 setblock 957 149 1010 minecraft:barrel[facing=east]
@@ -242,15 +254,3 @@ setblock 1012 149 1021 minecraft:orange_wool
 setblock 1014 149 1021 minecraft:orange_wool
 setblock 1016 149 1021 minecraft:orange_wool
 setblock 986 149 1021 minecraft:white_wool
-setblock 988 149 1021 minecraft:white_wool
-setblock 990 149 1021 minecraft:white_wool
-setblock 1011 149 1021 minecraft:white_wool
-setblock 1013 149 1021 minecraft:white_wool
-setblock 1015 149 1021 minecraft:white_wool
-setblock 985 149 1022 minecraft:cyan_wool
-setblock 987 149 1022 minecraft:cyan_wool
-setblock 989 149 1022 minecraft:cyan_wool
-setblock 991 149 1022 minecraft:cyan_wool
-setblock 1010 149 1022 minecraft:orange_wool
-setblock 1012 149 1022 minecraft:orange_wool
-setblock 1014 149 1022 minecraft:orange_wool

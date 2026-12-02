@@ -39,7 +39,11 @@ def build_fixtures(h):
     h.set(21,148,32,'barrel')
     h.set(11,145,30,'grindstone[face=floor,facing=east]')
     for x,z in CARGO:
-        h.set(x,145,z,'barrel[facing=south]')
+        # The z=31 barrels sit directly north of the z=30 row; facing south
+        # would point them into the barrel behind. They face north into the
+        # open sorting court instead.
+        facing = 'north' if z == 31 else 'south'
+        h.set(x,145,z,'barrel[facing=%s]' % facing)
     for x,z in ((-17,30),(-8,30)): h.set(x,146,z,'barrel[facing=south]')
 
 
@@ -62,7 +66,9 @@ def build(h):
 def audit(h):
     world=h.world; issues=[]; reachable=reachable_feet(h)
     def expect(p,b,label):
-        if world.get(p)!=b: issues.append(f'{label} {p}: {world.get(p,"air")}')
+        got=world.get(p,'air')
+        ok = got==b if '[' in b else base(got)==base(b)
+        if not ok: issues.append(f'{label} {p}: {got}')
     quay={(x,145,z) for x in range(-41,42) for z in (35,36,37)}
     piers={(cx+dx,145,z) for cx in (-25,25) for dx in (-1,0,1) for z in range(39,58)}
     loading={(x,145,z) for x in range(-30,-24) for z in range(34,37)}
@@ -90,7 +96,9 @@ def audit(h):
         for x in range(-31,-23): expect((x,148,z),'spruce_log[axis=x]','cargo broken canopy ledger')
     for x in range(-32,-22):
         for z in range(34,37): expect((x,149,z),'spruce_slab','cargo broken canopy roof')
-    for x,z in CARGO: expect((x,145,z),'barrel[facing=south]','cargo missing stored freight')
+    for x,z in CARGO:
+        facing = 'north' if z == 31 else 'south'
+        expect((x,145,z),'barrel[facing=%s]' % facing,'cargo missing stored freight')
     for y in range(145,156):
         expected='spruce_planks' if y>=151 else 'stripped_spruce_log'
         expect((12,y,32),expected,'cargo broken crane mast')

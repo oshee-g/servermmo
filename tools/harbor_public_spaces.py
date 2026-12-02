@@ -12,7 +12,9 @@ FLOORS={**{z:150 for z in range(3,14)},14:149,15:149,16:148,17:148,
 def audit(h):
     world=h.world; issues=[]; reachable=reachable_feet(h); route=[]
     def expect(p,b,label):
-        if world.get(p)!=b: issues.append(f'{label} {p}: {world.get(p,"air")}')
+        got=world.get(p,'air')
+        ok = got==b if '[' in b else base(got)==base(b)
+        if not ok: issues.append(f'{label} {p}: {got}')
     for z,floor in FLOORS.items():
         for x in range(-3,4):
             if z in STAIR_COURSES: expected='stone_brick_stairs[facing=north]'

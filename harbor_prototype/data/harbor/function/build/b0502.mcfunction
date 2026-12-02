@@ -170,7 +170,7 @@ setblock 1033 146 1063 minecraft:dark_oak_fence
 setblock 1037 146 1063 minecraft:dark_oak_fence
 setblock 1034 146 1064 minecraft:dark_oak_fence
 setblock 1036 146 1064 minecraft:dark_oak_fence
-setblock 1035 146 1064 minecraft:grindstone[face=floor,facing=north]
+setblock 1035 146 1064 minecraft:grindstone[face=floor,facing=south]
 fill 1034 146 1065 1036 146 1065 minecraft:dark_oak_fence
 setblock 1048 147 977 minecraft:stone_bricks
 fill 1006 147 982 1007 147 982 minecraft:stone_bricks

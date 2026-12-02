@@ -10,7 +10,7 @@ GRADES={**{z:150 for z in range(-6,-2)},-7:151,-8:151,-9:152,-10:152,
 STEPS={-7,-9,-11,-17,-19,-21}
 
 
-def build(h):
+def build_structure(h):
     def platform(x0,x1,z0,z1,y):
         for x in range(x0,x1+1):
             for z in range(z0,z1+1):
@@ -57,14 +57,24 @@ def build(h):
     for x in range(2,5):
         for z in range(-25,-22):
             h.set(x,156,z,'chiseled_stone_bricks' if (x,z)!=(3,-24) else 'polished_andesite')
-    for x,z,y in ((-1,-8,151),(7,-8,151),(-1,-20,155),(7,-20,155),
-                  (-10,-16,153),(11,-16,153),(-5,-24,156),(11,-24,156)):
-        h.column(x,z,y+1,y+2,'chiseled_stone_bricks')
-        h.set(x,y+3,z,'lantern')
+
+
+def build_fixtures(h):
     # An archive-side waiting niche and an east bench, off the cross-route.
     h.box(-8,154,-16,-6,155,-16,'bookshelf')
     h.set(-9,154,-16,'chiseled_stone_bricks'); h.set(-9,155,-16,'potted_fern')
     for x in (9,10): h.set(x,154,-14,'spruce_stairs[facing=west]')
+
+
+def build_lights(h):
+    for x,z,y in ((-1,-8,151),(7,-8,151),(-1,-20,155),(7,-20,155),
+                  (-10,-16,153),(11,-16,153),(-5,-24,156),(11,-24,156)):
+        h.column(x,z,y+1,y+2,'chiseled_stone_bricks')
+        h.set(x,y+3,z,'lantern')
+
+
+def build(h):
+    build_structure(h); build_fixtures(h); build_lights(h)
 
 
 def audit(h):

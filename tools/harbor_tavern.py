@@ -6,7 +6,7 @@ YARD_GRADES={5:150,6:150,7:150,8:150,9:149,10:148,11:148}
 LIGHTS=((-34,8,150),(-18,8,150),(-45,10,148),(-35,11,148))
 
 
-def build(h):
+def build_structure(h):
     def pave(x,z,y):
         h.column(x,z,min(h.heights[x,z],y)-1,y,'stone_bricks')
         h.box(x,y+1,z,x,y+4,z,'air')
@@ -30,21 +30,32 @@ def build(h):
     for z in (4,6): h.box(-42,154,z,-37,154,z,'spruce_log[axis=x]')
     for x in (-42,-37): h.box(x,154,4,x,154,6,'spruce_log[axis=z]')
     h.box(-42,155,4,-37,155,6,'spruce_slab')
-    h.pendant(-42,153,6,154)
-    h.pendant(-26,154,3,156)
+    for x in (-32,-20):
+        h.set(x,151,8,'chiseled_stone_bricks')
+
+
+def build_fixtures(h):
     # Outdoor waste/supplies, no longer a decorative planter in the kitchen aisle.
     h.set(-44,149,10,'composter[level=8]')
     h.set(-44,150,10,'flowering_azalea_leaves[persistent=true]')
     for x in (-43,-37): h.set(x,149,10,'barrel')
     h.set(-36,149,10,'cauldron')
-    for x,z,y in LIGHTS:
-        h.column(x,z,y+1,y+2,'chiseled_stone_bricks'); h.set(x,y+3,z,'lantern')
-    for x in (-32,-20):
-        h.set(x,151,8,'chiseled_stone_bricks'); h.set(x,152,8,'potted_fern')
+    for x in (-32,-20): h.set(x,152,8,'potted_fern')
     # Balcony dining remains outside the front walking strip and the two-wide door.
     h.set(-29,157,2,'spruce_fence'); h.set(-29,158,2,'spruce_pressure_plate')
     h.set(-30,157,2,'spruce_stairs[facing=east]'); h.set(-28,157,2,'spruce_stairs[facing=west]')
     for x in (-22,-21,-20): h.set(x,157,2,'spruce_stairs[facing=north]')
+
+
+def build_lights(h):
+    h.pendant(-42,153,6,154)
+    h.pendant(-26,154,3,156)
+    for x,z,y in LIGHTS:
+        h.column(x,z,y+1,y+2,'chiseled_stone_bricks'); h.set(x,y+3,z,'lantern')
+
+
+def build(h):
+    build_structure(h); build_fixtures(h); build_lights(h)
 
 
 def audit(h):

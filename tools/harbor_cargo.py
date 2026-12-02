@@ -6,35 +6,44 @@ QUAY_LIGHTS=(-40,-31,-17,-7,0,7,17,31,40)
 CARGO=((-17,30),(-16,30),(-15,30),(-17,31),(-8,30),(-7,30),(-8,31))
 
 
-def build(h):
+def build_terrain(h):
     # A level sorting court behind the quay, not cargo scattered across its lanes.
     for x in range(-18,24):
         for z in range(29,35):
             h.column(x,z,min(h.heights[x,z],144)-2,144,'stone_bricks')
             h.box(x,145,z,x,147,z,'air')
             h.set(x,144,z,'polished_andesite' if z in (33,34) or -2<=x<=2 else 'andesite')
+
+
+def build_structure(h):
     # Crane is wholly behind the three-wide public quay route at Z=35..37.
     h.box(9,144,29,15,144,34,'stone_bricks')
     h.column(12,32,145,155,'stripped_spruce_log')
     h.box(12,155,32,21,155,32,'spruce_log[axis=x]')
     for i in range(1,6): h.box(12,150+i,32,12+i,150+i,32,'spruce_planks')
     h.column(21,32,149,154,'iron_chain[axis=y]')
-    h.set(21,148,32,'barrel')
     h.box(13,145,30,14,146,30,'stone_bricks')
-    h.set(11,145,30,'grindstone[face=floor,facing=east]')
     # Flush hazard strip indicates a static suspended-load display, not an interlock.
     for x in range(19,24):
         for z in range(29,33):
             if z==29 or x in (19,23):
                 h.set(x,144,z,'yellow_wool' if (x+z)%2 else 'black_wool')
-    for x,z in CARGO:
-        h.set(x,145,z,'barrel[facing=south]')
-    for x,z in ((-17,30),(-8,30)): h.set(x,146,z,'barrel[facing=south]')
     # Ten-wide braced canopy: all posts stay on the warehouse wall, not the quay.
     for x in (-32,-23): h.column(x,34,145,147,'stripped_spruce_log')
     for z in (34,36): h.box(-32,148,z,-23,148,z,'spruce_log[axis=x]')
     for x in (-32,-23): h.box(x,148,34,x,148,36,'spruce_log[axis=z]')
     h.box(-32,149,34,-23,149,36,'spruce_slab')
+
+
+def build_fixtures(h):
+    h.set(21,148,32,'barrel')
+    h.set(11,145,30,'grindstone[face=floor,facing=east]')
+    for x,z in CARGO:
+        h.set(x,145,z,'barrel[facing=south]')
+    for x,z in ((-17,30),(-8,30)): h.set(x,146,z,'barrel[facing=south]')
+
+
+def build_lights(h):
     for x in (-32,-23): h.pendant(x,147,36,148)
     # Rail-mounted light piers do not consume any of the three walking lanes.
     for x in QUAY_LIGHTS:
@@ -44,6 +53,10 @@ def build(h):
         for x,z in ((cx-3,40),(cx+3,55)):
             h.set(x,147,z,'dark_oak_planks')
             h.set(x,148,z,'lantern')
+
+
+def build(h):
+    build_terrain(h); build_structure(h); build_fixtures(h); build_lights(h)
 
 
 def audit(h):

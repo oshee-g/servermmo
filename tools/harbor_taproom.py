@@ -36,14 +36,24 @@ def routes():
     return entry|front|central|table_sides|bar|approach|seat_approaches()
 
 
-def build(h):
+def build_structure(h):
     # Remove only the old furniture, never clear the hearth, wall planes or stairs.
     for p in LEGACY: h.set(*p,'air')
+
+
+def build_fixtures(h):
     for inventory in (TABLES,TOPS,SEATS,BAR,CAPS):
         for p,b in inventory.items(): h.set(*p,b)
-    # Bottom slabs sit directly on the barrels. Lights now hang from the loft
-    # joists instead of pretending to stand on the upper face of a lower slab.
+
+
+def build_lights(h):
+    # Lights now hang from the loft joists instead of pretending to stand on the
+    # upper face of a lower slab.
     for x,y,z in PENDANTS: h.pendant(x,y,z,156)
+
+
+def build(h):
+    build_structure(h); build_fixtures(h); build_lights(h)
 
 
 def audit(h):

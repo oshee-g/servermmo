@@ -34,15 +34,26 @@ def routes():
     return entry|side|cross|rear|shelf_front|map_work|waiting|reception
 
 
-def build(h):
+def build_structure(h):
     # Only the interior: preserve all wall-plane windows and the exterior portico.
     h.box(-5,157,-40,11,163,-29,'air')
     # The portico roof projects one row into the room at Y=162/163.
     h.box(-5,157,-28,11,161,-28,'air')
     h.box(-5,156,-40,11,156,-28,'spruce_planks')
-    for inventory in (FLOOR,MAP,SHELVES,FURNITURE,CLOTH,BEAMS):
+    for p,b in BEAMS.items(): h.set(*p,b)
+
+
+def build_fixtures(h):
+    for inventory in (FLOOR,MAP,SHELVES,FURNITURE,CLOTH):
         for p,b in inventory.items(): h.set(*p,b)
+
+
+def build_lights(h):
     for x,y,z in PENDANTS: h.pendant(x,y,z,164)
+
+
+def build(h):
+    build_structure(h); build_fixtures(h); build_lights(h)
 
 
 def audit(h):

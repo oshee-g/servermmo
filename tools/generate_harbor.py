@@ -79,6 +79,44 @@ def surface(x,z):
     return round(y)
 
 
+class Tree:
+    """Layered build tree (метод дерева): ствол + ветки, committed в порядке
+    зависимостей. Каждая новая ветка проверяется против всех предыдущих слоёв;
+    пересечение ветка-ветка — конфликт, разрешённый переделкой предыдущей ветки
+    (ее клетка перерабатывается, чтобы освободить место), после чего новая
+    ветка вставляется. Пересечение с стволом (terrain) — нормальное строительство."""
+    TRUNK = 'A_terrain'
+
+    def __init__(self, world):
+        self.world = world
+        self.owner = {}      # cell -> branch name
+        self.branches = []   # (name, cells, revisions, is_trunk)
+
+    def commit(self, name, writes, is_trunk=False):
+        """Commit one layer's writes. Every written cell is checked against the
+        owner recorded by all prior layers (the tree). A branch-over-branch
+        overlap is a conflict: the new layer wins the cell, and the conflicting
+        cell is reworked out of the prior branch's record (it no longer claims
+        that cell). Trunk-over-anything and branch-over-trunk are ordinary
+        construction and never conflict."""
+        revisions = []
+        for pos, block in writes.items():
+            prev = self.owner.get(pos)
+            if prev is not None and prev != name:
+                if not is_trunk and prev != self.TRUNK:
+                    revisions.append((prev, pos))
+                    # Rework the prior branch: drop the cell it no longer owns.
+                    for i in range(len(self.branches) - 1, -1, -1):
+                        bname, cells, _r, _t = self.branches[i]
+                        if bname == prev:
+                            cells.pop(pos, None)
+                            break
+            self.world[pos] = block
+            self.owner[pos] = name
+        self.branches.append((name, dict(writes), revisions, is_trunk))
+        return revisions
+
+
 class Harbor:
     def __init__(self):
         self.world = {}
@@ -86,6 +124,7 @@ class Harbor:
         self.heights = {}
         self.snapshots = {}
         self.stage = 1
+        self.build_tree = Tree(self.world)
         self.facade_exclusions = []
         self.facade_windows = []
         self.facade_trim = []
@@ -103,6 +142,21 @@ class Harbor:
 
     def column(self,x,z,y0,y1,b):
         for y in range(y0,y1+1): self.set(x,y,z,b)
+
+    def commit_layer(self, name, build_fn, is_trunk=False):
+        """Build a branch into the world, then commit it through the tree with
+        conflict checking. The branch's written cells (delta) are checked against
+        all prior layers; branch-over-branch overlaps revise the prior branch."""
+        before = dict(self.world)
+        build_fn()
+        writes = {}
+        for pos, block in self.world.items():
+            if before.get(pos) != block:
+                writes[pos] = block
+        for pos in before:
+            if pos not in self.world:
+                writes[pos] = 'air'
+        return self.build_tree.commit(name, writes, is_trunk)
 
     def terrain(self):
         for x in range(-66,67):
@@ -149,12 +203,16 @@ class Harbor:
                     for dx in (-1,0,1): self.set(x+dx,y,z,f'stone_brick_stairs[facing={face}]')
                 prev=x,z,y
 
-    def house(self,key,wall,roof,height,loft=False):
+    def house_foundation(self,key):
         cx,cz,w,d,y=SITES[key]; hx=w//2; hz=d//2
         x0,x1,z0,z1=cx-hx,cx+hx,cz-hz,cz+hz
         # Rubble foundation is embedded into terrain rather than raised above it.
         self.box(x0,y-2,z0,x1,y,z1,'stone_bricks')
         self.box(x0+1,y,z0+1,x1-1,y,z1-1,'spruce_planks')
+
+    def house_structure(self,key,wall,roof,height,loft=False):
+        cx,cz,w,d,y=SITES[key]; hx=w//2; hz=d//2
+        x0,x1,z0,z1=cx-hx,cx+hx,cz-hz,cz+hz
         for yy in range(y+1,y+height+1):
             for x in range(x0,x1+1):
                 for z in (z0,z1): self.set(x,yy,z,wall)
@@ -172,6 +230,37 @@ class Harbor:
                 for z in (z0,z1): self.set(x,yy,z,'spruce_log[axis=x]')
             for z in range(z0,z1+1):
                 for x in (x0,x1): self.set(x,yy,z,'spruce_log[axis=z]')
+        # Two-wide, three-high front entry remains open and usable.
+        self.box(cx-1,y+1,z1,cx,y+3,z1,'air')
+        if key not in {'store','tavern','kitchen'}:
+            self.box(cx-2,y+4,z1+1,cx+1,y+4,z1+2,'spruce_slab[type=top]')
+            for x in (cx-2,cx+1): self.column(x,z1+2,y+1,y+3,'spruce_fence')
+        # Loft floor and a real interior staircase with 2 blocks of headroom.
+        if loft:
+            self.box(x0+1,y+6,z0+1,x1-1,y+6,z1-1,'spruce_planks')
+            self.box(x1-3,y+6,z0+1,x1-1,y+6,z0+8,'air')
+            for i in range(6):
+                zz=z0+8-i
+                self.box(x1-3,y+1,zz,x1-2,y+i,zz,'spruce_planks') if i else None
+                self.box(x1-3,y+i+1,zz,x1-2,y+i+1,zz,'spruce_stairs[facing=north]')
+            # Bridge from stair top to loft proper.
+            self.box(x1-3,y+6,z0+1,x1-2,y+6,z0+2,'spruce_planks')
+        # Tall gables filled behind stepped roofs, generous eaves, capped ridge.
+        for dx in range(-hx-1,hx+2):
+            rise=(hx+1-abs(dx))//2
+            yy=y+height+1+rise
+            for zz in (z0,z1):
+                if abs(dx)<=hx:
+                    self.column(cx+dx,zz,y+height+1,yy-1,wall)
+            for zz in range(z0-1,z1+2):
+                if dx==0: block=f'{roof}_slab[type=top]'
+                elif (hx+1-abs(dx))%2==0: block=f'{roof}_stairs[facing={"east" if dx<0 else "west"}]'
+                else: block=f'{roof}_planks' if roof in ('dark_oak','spruce') else roof
+                self.set(cx+dx,yy,zz,block)
+
+    def house_windows(self,key,wall,roof,height,loft=False):
+        cx,cz,w,d,y=SITES[key]; hx=w//2; hz=d//2
+        x0,x1,z0,z1=cx-hx,cx+hx,cz-hz,cz+hz
         # Glazing and full sills stay in the wall; safe exterior trim is added last.
         for yy in ([y+3,y+8] if loft else [y+3]):
             for bay_x in range(x0+2,x1-1,4):
@@ -201,33 +290,6 @@ class Harbor:
                     self.box(xx,yy-1,zz,xx,yy-1,zz+1,'spruce_log[axis=z]')
                     self.facade_windows.append({'site':key,'origin':(xx,yy,zz),'axis':'z',
                                                 'normal':(-1 if xx==x0 else 1,0)})
-        # Two-wide, three-high front entry remains open and usable.
-        self.box(cx-1,y+1,z1,cx,y+3,z1,'air')
-        if key not in {'store','tavern','kitchen'}:
-            self.box(cx-2,y+4,z1+1,cx+1,y+4,z1+2,'spruce_slab[type=top]')
-            for x in (cx-2,cx+1): self.column(x,z1+2,y+1,y+3,'spruce_fence')
-        # Loft floor and a real interior staircase with 2 blocks of headroom.
-        if loft:
-            self.box(x0+1,y+6,z0+1,x1-1,y+6,z1-1,'spruce_planks')
-            self.box(x1-3,y+6,z0+1,x1-1,y+6,z0+8,'air')
-            for i in range(6):
-                zz=z0+8-i
-                self.box(x1-3,y+1,zz,x1-2,y+i,zz,'spruce_planks') if i else None
-                self.box(x1-3,y+i+1,zz,x1-2,y+i+1,zz,'spruce_stairs[facing=north]')
-            # Bridge from stair top to loft proper.
-            self.box(x1-3,y+6,z0+1,x1-2,y+6,z0+2,'spruce_planks')
-        # Tall gables filled behind stepped roofs, generous eaves, capped ridge.
-        for dx in range(-hx-1,hx+2):
-            rise=(hx+1-abs(dx))//2
-            yy=y+height+1+rise
-            for zz in (z0,z1):
-                if abs(dx)<=hx:
-                    self.column(cx+dx,zz,y+height+1,yy-1,wall)
-            for zz in range(z0-1,z1+2):
-                if dx==0: block=f'{roof}_slab[type=top]'
-                elif (hx+1-abs(dx))%2==0: block=f'{roof}_stairs[facing={"east" if dx<0 else "west"}]'
-                else: block=f'{roof}_planks' if roof in ('dark_oak','spruce') else roof
-                self.set(cx+dx,yy,zz,block)
 
     def architecture(self):
         # Tavern kitchen wing joins the main room through an actual internal opening.
@@ -281,7 +343,7 @@ class Harbor:
         self.box(-30,145,34,-25,147,34,'air')
         self.box(-31,148,34,-24,148,35,'spruce_log[axis=x]')
 
-    def furnishings(self):
+    def furnishings_fixtures(self):
         # Tavern: hearth, long bar, shelving, five separate tables and upstairs rooms.
         x,z,_,_,y=SITES['tavern']
         for zz in range(z-5,z+4):
@@ -296,11 +358,9 @@ class Harbor:
             self.set(xx+1,y+7,z if xx==x-6 else z-4,'barrel')
             self.box(xx+1,y+7,z-3,xx+2,y+7,z-2,'red_wool')
             self.set(xx+1,y+7,z-1,'bookshelf')
-        for zz in (z-3,z+2): self.set(x+4,y+3,zz,'lantern')
         # Kitchen wing: range, prep counter and larder, separate from the main hall.
         kx,kz,_,_,ky=SITES['kitchen']
         for xx in range(kx-3,kx+3): self.set(xx,ky+1,kz-4,'barrel')
-        self.set(kx-2,ky+2,kz-4,'lantern')
         self.set(kx-3,ky+1,kz+2,'smoker[facing=east]')
         self.set(kx-3,ky+1,kz+3,'cauldron')
         self.set(kx-1,ky+1,kz+3,'crafting_table')
@@ -318,11 +378,6 @@ class Harbor:
         self.box(x-3,y+1,z-1,x+3,y+1,z,'cartography_table')
         for xx in (-5,5):
             for zz in (-1,3): self.set(x+xx,y+1,z+zz,'spruce_stairs[facing=north]')
-        for xx in (x-3,x+3): self.set(xx,y+2,z,'lantern')
-        # Lighting the loft without hanging NBT entities or unsupported fixtures.
-        tx,tz,_,_,ty=SITES['tavern']
-        for xx in (tx-5,tx-1,tx+3):
-            self.set(xx,ty+8,tz if xx==tx-5 else tz-4,'lantern')
         # Warehouse inventory leaves a 3-wide center aisle.
         x,z,_,_,y=SITES['store']
         for xx in range(x-6,x+7):
@@ -330,6 +385,18 @@ class Harbor:
                 if abs(xx-x)>2:
                     self.set(xx,y+1,zz,'barrel')
                     if noise(xx,1,zz)%2: self.set(xx,y+2,zz,'barrel')
+
+    def furnishings_lights(self):
+        # Lighting the loft without hanging NBT entities or unsupported fixtures.
+        x,z,_,_,y=SITES['tavern']
+        for zz in (z-3,z+2): self.set(x+4,y+3,zz,'lantern')
+        kx,kz,_,_,ky=SITES['kitchen']
+        self.set(kx-2,ky+2,kz-4,'lantern')
+        x,z,_,_,y=SITES['hall']
+        for xx in (x-3,x+3): self.set(xx,y+2,z,'lantern')
+        tx,tz,_,_,ty=SITES['tavern']
+        for xx in (tx-5,tx-1,tx+3):
+            self.set(xx,ty+8,tz if xx==tx-5 else tz-4,'lantern')
 
     def harbor(self):
         # Quay connects to the island, then two piers extend into the void.
@@ -507,7 +574,7 @@ class Harbor:
             yy=self.heights.get((x+dx,z+dz),y)
             self.column(x+dx,z+dz,yy,y,'spruce_log')
 
-    def decor(self):
+    def decor_structure(self):
         # Dry stone monument at plaza center leaves streets on either side.
         self.box(-2,151,-2,2,151,2,'polished_andesite')
         self.box(-1,152,-1,1,153,1,'chiseled_stone_bricks')
@@ -534,20 +601,33 @@ class Harbor:
                 self.box(cx+dx,y+5,cz-2,cx+dx,y+5,cz+2,cloth)
                 if abs(dx)<=1: self.box(cx+dx,y+6,cz-2,cx+dx,y+6,cz+2,cloth)
                 if abs(dx)==3: self.box(cx+dx,y+4,cz-1,cx+dx,y+4,cz+1,cloth)
+        # Benches along the promenade; all deliberately placed and supported.
+        for x in (-10,10):
+            for z in (-7,-6,-5): self.set(x,151,z,'spruce_stairs[facing=east]' if x<0 else 'spruce_stairs[facing=west]')
+
+    def decor_fixtures(self):
+        # Market stall cargo and dockside planters; deliberately placed.
+        for cx,color in ((-12,'cyan'),(13,'orange')):
+            cz=23; y=144
             for xx in range(cx-2,cx+3): self.set(xx,y+1,cz+1,'barrel[facing=north]')
             if color=='cyan': self.set(cx,y+1,cz+1,'cartography_table')
+        for x,z in ((49,4),(-9,-29),(16,-30)):
+            y=self.heights[x,z]
+            self.set(x,y+1,z,'composter[level=8]')
+
+    def decor_lights(self):
+        # Market stall greenery, lamps, trees and groundcover.
+        for cx,color in ((-12,'cyan'),(13,'orange')):
+            cz=23; y=144
             self.set(cx,y+2,cz+1,'potted_fern')
             self.pendant(cx,y+3,cz-1,y+4)
         for x,z in ((-20,13),(20,13),(-39,26),(39,29),(-38,-19)):
             self.lamp(x,self.heights[x,z],z)
         for x,z,h in ((-45,-9,9),(-36,-28,10),(29,-30,8),(40,12,8),(-44,15,8),(18,-43,8)):
             self.tree(x,z,h)
-        # Benches, planters, dock cargo; all deliberately placed and supported.
-        for x in (-10,10):
-            for z in (-7,-6,-5): self.set(x,151,z,'spruce_stairs[facing=east]' if x<0 else 'spruce_stairs[facing=west]')
         for x,z in ((49,4),(-9,-29),(16,-30)):
             y=self.heights[x,z]
-            self.set(x,y+1,z,'composter[level=8]'); self.set(x,y+2,z,'flowering_azalea_leaves[persistent=true]')
+            self.set(x,y+2,z,'flowering_azalea_leaves[persistent=true]')
         # Groundcover restricted to open terrain, with no building or road overwrites.
         for (x,z),y in sorted(self.heights.items()):
             if (x,z) in STREETS or radius(x,z)>.94: continue
@@ -562,46 +642,113 @@ class Harbor:
             elif n==18: self.set(x,y+1,z,'moss_carpet')
 
     def build(self):
-        self.terrain()
-        self.stage=2
-        self.path()
-        self.house('tavern','white_terracotta','dark_oak',10,loft=True)
-        self.house('smith','mud_bricks','spruce',6)
-        self.house('hall','calcite','dark_oak',8)
-        self.house('store','stripped_oak_wood','spruce',5)
-        self.house('kitchen','stone_bricks','spruce',4)
-        self.architecture()
-        self.furnishings(); self.harbor(); self.tower()
-        from harbor_upper import build as build_upper
-        build_upper(self)
-        self.public_spaces()
-        self.tavern_hearth()
-        self.interior_lighting()
-        from harbor_cargo import build as build_cargo
-        build_cargo(self)
-        from harbor_skiff import build as build_skiff
-        build_skiff(self)
-        from harbor_gate import build as build_gate
-        build_gate(self)
-        from harbor_tavern import build as build_tavern
-        build_tavern(self)
-        from harbor_hearths import build as build_hearths
-        build_hearths(self)
-        from harbor_watchtower import build as build_watchtower
-        build_watchtower(self)
-        from harbor_guild import build as build_guild
-        build_guild(self)
-        from harbor_warehouse import build as build_warehouse
-        build_warehouse(self)
-        from harbor_taproom import build as build_taproom
-        build_taproom(self)
-        self.snapshots[2]=dict(self.world)
-        self.stage=3; self.decor()
+        """Build the whole island as a tree of ordered layers (метод дерева).
+        Stem layer A (terrain + house foundations) is committed first; every
+        later branch layer is checked against all prior layers. A branch-over-
+        branch overlap is a conflict: the new layer wins the cell and the prior
+        branch's claim on it is reworked away (see Tree.commit)."""
+        self.tree_revisions = []
+        def layer(name, fn, is_trunk=False):
+            revs = self.commit_layer(name, fn, is_trunk=is_trunk)
+            self.tree_revisions.extend((name, *r) for r in revs)
+
+        # --- Stem layer A: terrain (base) ---
+        layer('A_terrain', self.terrain, is_trunk=True)
+        self.stage = 2
+        # --- Ground routes sit on the trunk ---
+        layer('B_path', self.path)
+        # --- Stem layer A per house: foundation/floor ---
+        for key in ('tavern', 'smith', 'hall', 'store', 'kitchen'):
+            layer(f'A_foundation/{key}', lambda k=key: self.house_foundation(k), is_trunk=True)
+        # --- Ordered branch layers per house: structure, then glazing ---
+        house_specs = {'tavern': ('white_terracotta', 'dark_oak', 10, True),
+                       'smith': ('mud_bricks', 'spruce', 6, False),
+                       'hall': ('calcite', 'dark_oak', 8, False),
+                       'store': ('stripped_oak_wood', 'spruce', 5, False),
+                       'kitchen': ('stone_bricks', 'spruce', 4, False)}
+        for key, (wall, roof, height, loft) in house_specs.items():
+            layer(f'B_structure/{key}',
+                  lambda k=key, w=wall, r=roof, h=height, l=loft:
+                  self.house_structure(k, w, r, h, l))
+            layer(f'D_windows/{key}',
+                  lambda k=key, w=wall, r=roof, h=height, l=loft:
+                  self.house_windows(k, w, r, h, l))
+        layer('C_architecture', self.architecture)
+        layer('E_furnishings_fixtures', self.furnishings_fixtures)
+        layer('E_furnishings_lights', self.furnishings_lights)
+        layer('C_harbor', self.harbor)
+        layer('C_tower', self.tower)
+        from harbor_upper import build_structure as upper_struct, build_fixtures as upper_fix, build_lights as upper_lights
+        layer('C_upper_structure', lambda: upper_struct(self))
+        layer('E_upper_fixtures', lambda: upper_fix(self))
+        layer('E_upper_lights', lambda: upper_lights(self))
+        layer('C_public_spaces', self.public_spaces)
+        layer('C_tavern_hearth', self.tavern_hearth)
+        layer('E_interior_lighting', self.interior_lighting)
+        from harbor_cargo import build_terrain as cargo_t, build_structure as cargo_s, build_fixtures as cargo_f, build_lights as cargo_l
+        layer('C_cargo_terrain', lambda: cargo_t(self))
+        layer('C_cargo_structure', lambda: cargo_s(self))
+        layer('E_cargo_fixtures', lambda: cargo_f(self))
+        layer('E_cargo_lights', lambda: cargo_l(self))
+        from harbor_skiff import build_structure as skiff_s, build_fixtures as skiff_f, build_lights as skiff_l
+        layer('C_skiff_structure', lambda: skiff_s(self))
+        layer('E_skiff_fixtures', lambda: skiff_f(self))
+        layer('E_skiff_lights', lambda: skiff_l(self))
+        from harbor_gate import build_structure as gate_s, build_fixtures as gate_f, build_lights as gate_l
+        layer('C_gate_structure', lambda: gate_s(self))
+        layer('E_gate_fixtures', lambda: gate_f(self))
+        layer('E_gate_lights', lambda: gate_l(self))
+        from harbor_tavern import build_structure as tavern_s, build_fixtures as tavern_f, build_lights as tavern_l
+        layer('C_tavernext_structure', lambda: tavern_s(self))
+        layer('E_tavernext_fixtures', lambda: tavern_f(self))
+        layer('E_tavernext_lights', lambda: tavern_l(self))
+        from harbor_hearths import build_structure as hearth_s, build_fixtures as hearth_f
+        layer('C_hearths_structure', lambda: hearth_s(self))
+        layer('E_hearths_fixtures', lambda: hearth_f(self))
+        from harbor_watchtower import build_structure as wt_s, build_fixtures as wt_f, build_windows as wt_w, build_lights as wt_l
+        layer('C_watchtower_structure', lambda: wt_s(self))
+        layer('E_watchtower_fixtures', lambda: wt_f(self))
+        layer('D_watchtower_windows', lambda: wt_w(self))
+        layer('E_watchtower_lights', lambda: wt_l(self))
+        from harbor_guild import build_structure as guild_s, build_fixtures as guild_f, build_lights as guild_l
+        layer('C_guild_structure', lambda: guild_s(self))
+        layer('E_guild_fixtures', lambda: guild_f(self))
+        layer('E_guild_lights', lambda: guild_l(self))
+        from harbor_warehouse import build_structure as wh_s, build_fixtures as wh_f, build_lights as wh_l
+        layer('C_warehouse_structure', lambda: wh_s(self))
+        layer('E_warehouse_fixtures', lambda: wh_f(self))
+        layer('E_warehouse_lights', lambda: wh_l(self))
+        from harbor_taproom import build_structure as tr_s, build_fixtures as tr_f, build_lights as tr_l
+        layer('C_taproom_structure', lambda: tr_s(self))
+        layer('E_taproom_fixtures', lambda: tr_f(self))
+        layer('E_taproom_lights', lambda: tr_l(self))
+        self.snapshots[2] = dict(self.world)
+        self.stage = 3
+        layer('C_decor_structure', self.decor_structure)
+        layer('E_decor_fixtures', self.decor_fixtures)
+        layer('E_decor_lights', self.decor_lights)
         from harbor_facades import finish
-        finish(self)
-        self.fix_barrel_facing()
-        self.snapshots[3]=dict(self.world)
+        layer('D_facades', lambda: finish(self))
+        layer('Z_fix_barrel_facing', self.fix_barrel_facing)
+        self.snapshots[3] = dict(self.world)
         return self
+
+    def tree_report(self):
+        """Describe the layer tree: each committed branch, its cell count, and
+        the branch-over-branch conflicts that forced a prior-layer rework."""
+        t=self.build_tree
+        branches=[]
+        for name,cells,revisions,is_trunk in t.branches:
+            branches.append({'branch':name,'trunk':is_trunk,'cells':len(cells),
+                             'reworked_cells':len(revisions),
+                             'conflicts_with':sorted({r[0] for r in revisions})})
+        return {'method':'tree: stem layer A (terrain/foundations) then ordered '
+                         'branch layers; each new layer checked against all prior '
+                         'layers; branch-over-branch overlap reworks the prior '
+                         'layer before insertion',
+                'branch_count':len(branches),'trunk_layers':sum(1 for b in branches if b['trunk']),
+                'total_reworked_cells':sum(b['reworked_cells'] for b in branches),
+                'branches':branches}
 
     def fix_barrel_facing(self):
         """Barrels without facing default to north in-game; point each toward an
@@ -956,7 +1103,7 @@ def main():
     taproom=audit_taproom(h)
     if taproom["issues"]: raise SystemExit("\n".join(taproom["issues"]))
     stats=write_pack(h)
-    report={'checks':'static only; no Minecraft runtime test','issues':problems,'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,'tavern_courts':tavern,'skiff':skiff,'facades':facades,'hearths':hearths,'watchtower':watchtower,'guild':guild,'warehouse':warehouse,'taproom':taproom,**stats}
+    report={'checks':'static only; no Minecraft runtime test','issues':problems,'tree':h.tree_report(),'lighting':lighting,'access':access,'interiors':interiors,'workspaces':workspaces,'public_spaces':public_spaces,'upper_precinct':upper,'cargo_yard':cargo,'east_gate':gate,'tavern_courts':tavern,'skiff':skiff,'facades':facades,'hearths':hearths,'watchtower':watchtower,'guild':guild,'warehouse':warehouse,'taproom':taproom,**stats}
     (ROOT/'harbor_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

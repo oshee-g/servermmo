@@ -22,13 +22,25 @@ BEAMS={(x,149,z):'spruce_log[axis=x]' for x in range(-35,-18) for z in (27,29,33
 PENDANTS=((-27,148,29),(-33,148,27),(-21,148,27),(-33,148,33),(-21,148,33))
 
 
-def build(h):
+def build_structure(h):
     # Wall planes, the loading lintel and the external canopy are not cleared.
     h.box(-34,145,25,-20,148,33,'air')
     h.box(-34,144,25,-20,144,33,'spruce_planks')
-    for inventory in (FLOOR,FRAMES,BARRELS,FIXTURES,BEAMS):
+    for inventory in (FLOOR,FRAMES,BEAMS):
         for p,b in inventory.items(): h.set(*p,b)
+
+
+def build_fixtures(h):
+    for inventory in (BARRELS,FIXTURES):
+        for p,b in inventory.items(): h.set(*p,b)
+
+
+def build_lights(h):
     for p in PENDANTS: h.set(*p,'lantern[hanging=true]')
+
+
+def build(h):
+    build_structure(h); build_fixtures(h); build_lights(h)
 
 
 def audit(h):

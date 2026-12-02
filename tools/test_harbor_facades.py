@@ -23,7 +23,7 @@ class FacadeTests(unittest.TestCase):
         self.assertGreater(result['installed_trim_blocks'],200)
 
     def test_base_windows_have_solid_wall_sills(self):
-        h=Harbor(); h.house('smith','mud_bricks','spruce',6)
+        h=Harbor(); h.house_foundation('smith'); h.house_structure('smith','mud_bricks','spruce',6); h.house_windows('smith','mud_bricks','spruce',6)
         for w in h.facade_windows:
             x,y,z=w['origin']; ax,az=(1,0) if w['axis']=='x' else (0,1)
             for p in panes(w): self.assertEqual(h.world[p],'glass_pane')
@@ -61,7 +61,7 @@ class FacadeTests(unittest.TestCase):
         self.assertEqual(reasons,{'shared wall','entry overlap','service facade'})
 
     def test_finish_never_overwrites_existing_exterior(self):
-        h=Harbor(); h.house('smith','mud_bricks','spruce',6)
+        h=Harbor(); h.house_foundation('smith'); h.house_structure('smith','mud_bricks','spruce',6); h.house_windows('smith','mud_bricks','spruce',6)
         w=h.facade_windows[0]; x,y,z=w['origin']; p=(x-1,y,z-1)
         h.world[p]='stone_bricks'; h.stage=3; finish(h)
         self.assertEqual(h.world[p],'stone_bricks')

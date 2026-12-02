@@ -19,7 +19,7 @@ def rails():
     return result
 
 
-def build(h):
+def build_structure(h):
     for z in range(50,66):
         half=half_width(z)
         h.set(35,139,z,'dark_oak_log[axis=z]')
@@ -49,10 +49,20 @@ def build(h):
         if x!=35: h.set(x,154,54,'white_wool')
     h.box(36,156,54,37,157,54,'cyan_wool')
     for x in (32,38): h.column(x,54,146,152,'iron_chain[axis=y]')
+
+
+def build_fixtures(h):
     for z in (59,60): h.set(37,145,z,'barrel')
     h.set(33,145,60,'cartography_table')
     h.set(35,146,64,'grindstone[face=floor,facing=north]')
+
+
+def build_lights(h):
     for x,y,z in LAMPS: h.set(x,y,z,'lantern')
+
+
+def build(h):
+    build_structure(h); build_fixtures(h); build_lights(h)
 
 
 def audit(h):

@@ -1,6 +1,578 @@
 {
   "checks": "static only; no Minecraft runtime test",
   "issues": [],
+  "tree": {
+    "method": "tree: stem layer A (terrain/foundations) then ordered branch layers; each new layer checked against all prior layers; branch-over-branch overlap reworks the prior layer before insertion",
+    "branch_count": 61,
+    "trunk_layers": 6,
+    "total_reworked_cells": 2811,
+    "branches": [
+      {
+        "branch": "A_terrain",
+        "trunk": true,
+        "cells": 254232,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "B_path",
+        "trunk": false,
+        "cells": 916,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "A_foundation/tavern",
+        "trunk": true,
+        "cells": 949,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "A_foundation/smith",
+        "trunk": true,
+        "cells": 745,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "A_foundation/hall",
+        "trunk": true,
+        "cells": 800,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "A_foundation/store",
+        "trunk": true,
+        "cells": 475,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "A_foundation/kitchen",
+        "trunk": true,
+        "cells": 313,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "B_structure/tavern",
+        "trunk": false,
+        "cells": 3132,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "D_windows/tavern",
+        "trunk": false,
+        "cells": 180,
+        "reworked_cells": 182,
+        "conflicts_with": [
+          "B_structure/tavern"
+        ]
+      },
+      {
+        "branch": "B_structure/smith",
+        "trunk": false,
+        "cells": 1712,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "D_windows/smith",
+        "trunk": false,
+        "cells": 92,
+        "reworked_cells": 92,
+        "conflicts_with": [
+          "B_structure/smith"
+        ]
+      },
+      {
+        "branch": "B_structure/hall",
+        "trunk": false,
+        "cells": 2398,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "D_windows/hall",
+        "trunk": false,
+        "cells": 84,
+        "reworked_cells": 84,
+        "conflicts_with": [
+          "B_structure/hall"
+        ]
+      },
+      {
+        "branch": "B_structure/store",
+        "trunk": false,
+        "cells": 999,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "D_windows/store",
+        "trunk": false,
+        "cells": 56,
+        "reworked_cells": 56,
+        "conflicts_with": [
+          "B_structure/store"
+        ]
+      },
+      {
+        "branch": "B_structure/kitchen",
+        "trunk": false,
+        "cells": 581,
+        "reworked_cells": 81,
+        "conflicts_with": [
+          "B_structure/tavern",
+          "D_windows/tavern"
+        ]
+      },
+      {
+        "branch": "D_windows/kitchen",
+        "trunk": false,
+        "cells": 30,
+        "reworked_cells": 30,
+        "conflicts_with": [
+          "B_structure/kitchen"
+        ]
+      },
+      {
+        "branch": "C_architecture",
+        "trunk": false,
+        "cells": 1559,
+        "reworked_cells": 193,
+        "conflicts_with": [
+          "B_path",
+          "B_structure/hall",
+          "B_structure/kitchen",
+          "B_structure/smith",
+          "B_structure/store",
+          "B_structure/tavern"
+        ]
+      },
+      {
+        "branch": "E_furnishings_fixtures",
+        "trunk": false,
+        "cells": 90,
+        "reworked_cells": 210,
+        "conflicts_with": [
+          "B_structure/hall",
+          "B_structure/kitchen",
+          "B_structure/smith",
+          "B_structure/store",
+          "B_structure/tavern"
+        ]
+      },
+      {
+        "branch": "E_furnishings_lights",
+        "trunk": false,
+        "cells": 4,
+        "reworked_cells": 8,
+        "conflicts_with": [
+          "B_structure/hall",
+          "B_structure/kitchen",
+          "B_structure/tavern"
+        ]
+      },
+      {
+        "branch": "C_harbor",
+        "trunk": false,
+        "cells": 2337,
+        "reworked_cells": 28,
+        "conflicts_with": [
+          "B_path"
+        ]
+      },
+      {
+        "branch": "C_tower",
+        "trunk": false,
+        "cells": 843,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "C_upper_structure",
+        "trunk": false,
+        "cells": 3365,
+        "reworked_cells": 272,
+        "conflicts_with": [
+          "B_path",
+          "B_structure/hall",
+          "C_architecture"
+        ]
+      },
+      {
+        "branch": "E_upper_fixtures",
+        "trunk": false,
+        "cells": 10,
+        "reworked_cells": 10,
+        "conflicts_with": [
+          "C_upper_structure"
+        ]
+      },
+      {
+        "branch": "E_upper_lights",
+        "trunk": false,
+        "cells": 24,
+        "reworked_cells": 24,
+        "conflicts_with": [
+          "C_upper_structure"
+        ]
+      },
+      {
+        "branch": "C_public_spaces",
+        "trunk": false,
+        "cells": 6137,
+        "reworked_cells": 173,
+        "conflicts_with": [
+          "B_path"
+        ]
+      },
+      {
+        "branch": "C_tavern_hearth",
+        "trunk": false,
+        "cells": 174,
+        "reworked_cells": 115,
+        "conflicts_with": [
+          "A_foundation/tavern",
+          "B_structure/tavern",
+          "E_furnishings_fixtures"
+        ]
+      },
+      {
+        "branch": "E_interior_lighting",
+        "trunk": false,
+        "cells": 86,
+        "reworked_cells": 64,
+        "conflicts_with": [
+          "B_structure/smith",
+          "B_structure/store",
+          "B_structure/tavern"
+        ]
+      },
+      {
+        "branch": "C_cargo_terrain",
+        "trunk": false,
+        "cells": 1399,
+        "reworked_cells": 138,
+        "conflicts_with": [
+          "B_path"
+        ]
+      },
+      {
+        "branch": "C_cargo_structure",
+        "trunk": false,
+        "cells": 141,
+        "reworked_cells": 76,
+        "conflicts_with": [
+          "B_path",
+          "B_structure/store",
+          "C_cargo_terrain"
+        ]
+      },
+      {
+        "branch": "E_cargo_fixtures",
+        "trunk": false,
+        "cells": 10,
+        "reworked_cells": 10,
+        "conflicts_with": [
+          "C_cargo_terrain"
+        ]
+      },
+      {
+        "branch": "E_cargo_lights",
+        "trunk": false,
+        "cells": 37,
+        "reworked_cells": 13,
+        "conflicts_with": [
+          "C_harbor"
+        ]
+      },
+      {
+        "branch": "C_skiff_structure",
+        "trunk": false,
+        "cells": 426,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "E_skiff_fixtures",
+        "trunk": false,
+        "cells": 2,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "E_skiff_lights",
+        "trunk": false,
+        "cells": 4,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "C_gate_structure",
+        "trunk": false,
+        "cells": 3037,
+        "reworked_cells": 74,
+        "conflicts_with": [
+          "B_path",
+          "C_architecture",
+          "C_upper_structure"
+        ]
+      },
+      {
+        "branch": "E_gate_fixtures",
+        "trunk": false,
+        "cells": 1,
+        "reworked_cells": 3,
+        "conflicts_with": [
+          "C_gate_structure"
+        ]
+      },
+      {
+        "branch": "E_gate_lights",
+        "trunk": false,
+        "cells": 33,
+        "reworked_cells": 11,
+        "conflicts_with": [
+          "C_gate_structure"
+        ]
+      },
+      {
+        "branch": "C_tavernext_structure",
+        "trunk": false,
+        "cells": 1291,
+        "reworked_cells": 72,
+        "conflicts_with": [
+          "B_path",
+          "B_structure/kitchen",
+          "C_architecture"
+        ]
+      },
+      {
+        "branch": "E_tavernext_fixtures",
+        "trunk": false,
+        "cells": 12,
+        "reworked_cells": 7,
+        "conflicts_with": [
+          "C_tavernext_structure"
+        ]
+      },
+      {
+        "branch": "E_tavernext_lights",
+        "trunk": false,
+        "cells": 15,
+        "reworked_cells": 14,
+        "conflicts_with": [
+          "C_tavernext_structure"
+        ]
+      },
+      {
+        "branch": "C_hearths_structure",
+        "trunk": false,
+        "cells": 307,
+        "reworked_cells": 139,
+        "conflicts_with": [
+          "A_foundation/kitchen",
+          "A_foundation/smith",
+          "B_structure/kitchen",
+          "B_structure/smith",
+          "E_furnishings_fixtures"
+        ]
+      },
+      {
+        "branch": "E_hearths_fixtures",
+        "trunk": false,
+        "cells": 6,
+        "reworked_cells": 6,
+        "conflicts_with": [
+          "B_structure/kitchen",
+          "E_furnishings_fixtures"
+        ]
+      },
+      {
+        "branch": "C_watchtower_structure",
+        "trunk": false,
+        "cells": 101,
+        "reworked_cells": 10,
+        "conflicts_with": [
+          "C_tower"
+        ]
+      },
+      {
+        "branch": "E_watchtower_fixtures",
+        "trunk": false,
+        "cells": 10,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "D_watchtower_windows",
+        "trunk": false,
+        "cells": 29,
+        "reworked_cells": 29,
+        "conflicts_with": [
+          "C_tower"
+        ]
+      },
+      {
+        "branch": "E_watchtower_lights",
+        "trunk": false,
+        "cells": 21,
+        "reworked_cells": 2,
+        "conflicts_with": [
+          "C_watchtower_structure"
+        ]
+      },
+      {
+        "branch": "C_guild_structure",
+        "trunk": false,
+        "cells": 99,
+        "reworked_cells": 102,
+        "conflicts_with": [
+          "B_structure/hall",
+          "E_furnishings_fixtures",
+          "E_furnishings_lights"
+        ]
+      },
+      {
+        "branch": "E_guild_fixtures",
+        "trunk": false,
+        "cells": 115,
+        "reworked_cells": 115,
+        "conflicts_with": [
+          "A_foundation/hall",
+          "B_structure/hall",
+          "C_guild_structure"
+        ]
+      },
+      {
+        "branch": "E_guild_lights",
+        "trunk": false,
+        "cells": 16,
+        "reworked_cells": 16,
+        "conflicts_with": [
+          "B_structure/hall"
+        ]
+      },
+      {
+        "branch": "C_warehouse_structure",
+        "trunk": false,
+        "cells": 198,
+        "reworked_cells": 207,
+        "conflicts_with": [
+          "A_foundation/store",
+          "B_structure/store",
+          "E_furnishings_fixtures",
+          "E_interior_lighting"
+        ]
+      },
+      {
+        "branch": "E_warehouse_fixtures",
+        "trunk": false,
+        "cells": 27,
+        "reworked_cells": 27,
+        "conflicts_with": [
+          "B_structure/store",
+          "C_warehouse_structure"
+        ]
+      },
+      {
+        "branch": "E_warehouse_lights",
+        "trunk": false,
+        "cells": 5,
+        "reworked_cells": 5,
+        "conflicts_with": [
+          "B_structure/store",
+          "C_warehouse_structure"
+        ]
+      },
+      {
+        "branch": "C_taproom_structure",
+        "trunk": false,
+        "cells": 13,
+        "reworked_cells": 16,
+        "conflicts_with": [
+          "E_furnishings_fixtures"
+        ]
+      },
+      {
+        "branch": "E_taproom_fixtures",
+        "trunk": false,
+        "cells": 33,
+        "reworked_cells": 33,
+        "conflicts_with": [
+          "B_structure/tavern",
+          "C_taproom_structure",
+          "E_furnishings_fixtures"
+        ]
+      },
+      {
+        "branch": "E_taproom_lights",
+        "trunk": false,
+        "cells": 6,
+        "reworked_cells": 6,
+        "conflicts_with": [
+          "B_structure/tavern",
+          "E_furnishings_lights"
+        ]
+      },
+      {
+        "branch": "C_decor_structure",
+        "trunk": false,
+        "cells": 561,
+        "reworked_cells": 0,
+        "conflicts_with": []
+      },
+      {
+        "branch": "E_decor_fixtures",
+        "trunk": false,
+        "cells": 13,
+        "reworked_cells": 10,
+        "conflicts_with": [
+          "C_decor_structure"
+        ]
+      },
+      {
+        "branch": "E_decor_lights",
+        "trunk": false,
+        "cells": 1544,
+        "reworked_cells": 4,
+        "conflicts_with": [
+          "C_decor_structure"
+        ]
+      },
+      {
+        "branch": "D_facades",
+        "trunk": false,
+        "cells": 248,
+        "reworked_cells": 20,
+        "conflicts_with": [
+          "C_cargo_terrain",
+          "C_gate_structure",
+          "C_tavernext_structure",
+          "C_upper_structure"
+        ]
+      },
+      {
+        "branch": "Z_fix_barrel_facing",
+        "trunk": false,
+        "cells": 24,
+        "reworked_cells": 24,
+        "conflicts_with": [
+          "C_public_spaces",
+          "E_cargo_fixtures",
+          "E_furnishings_fixtures",
+          "E_gate_fixtures",
+          "E_skiff_fixtures",
+          "E_tavernext_fixtures"
+        ]
+      }
+    ]
+  },
   "lighting": {
     "model": "voxel estimate, night, no skylight; not in-game lighting",
     "checked_floor_cells": 953,

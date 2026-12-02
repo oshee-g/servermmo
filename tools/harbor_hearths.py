@@ -37,14 +37,23 @@ def masonry(spec):
     return result
 
 
-def build(h):
+def build_structure(h):
     for spec in HEARTHS.values():
         x,z,floor,top=spec
         for p,b in masonry(spec).items(): h.set(*p,b)
-        h.set(x,floor+1,z,fire_block())
         # Cut the roof skin too, leaving a continuous channel into open air.
         h.box(x,floor+2,z,x,188,z,'air')
+
+
+def build_fixtures(h):
+    for spec in HEARTHS.values():
+        x,z,floor,top=spec
+        h.set(x,floor+1,z,fire_block())
     for p,b in FIXTURES.items(): h.set(*p,b)
+
+
+def build(h):
+    build_structure(h); build_fixtures(h)
 
 
 def audit(h):

@@ -24,7 +24,7 @@ class HearthTests(unittest.TestCase):
 
     def test_generic_house_no_longer_builds_solid_chimneys(self):
         for name,height in (('smith',6),('hall',8),('store',5),('kitchen',4)):
-            h=Harbor(); h.house(name,'stone_bricks','spruce',height)
+            h=Harbor(); h.house_foundation(name); h.house_structure(name,'stone_bricks','spruce',height)
             self.assertFalse(any(base(b) in {'bricks','brick_slab','campfire'} for b in h.world.values()),name)
 
     def test_fires_are_at_floor_level_and_old_rooftop_fires_are_gone(self):

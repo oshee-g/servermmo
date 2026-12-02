@@ -6,7 +6,7 @@ NORTH_GRADES={x:153 if x<=18 else 152 if x<=24 else 151 if x<=30 else 150 for x 
 LIGHTS=((12,8),(22,8),(32,8),(40,8),(47,8),(47,0),(47,-8),(37,-16),(51,-17))
 
 
-def build(h):
+def build_structure(h):
     def deck(x0,x1,z0,z1):
         h.box(x0,149,z0,x1,150,z1,'stone_bricks')
     def clear_route(x0,x1,z0,z1): h.box(x0,151,z0,x1,154,z1,'air')
@@ -38,7 +38,6 @@ def build(h):
             h.set(x,y+1,-12,'stone_brick_wall')
     for x,y in ((16,153),(26,151)):
         h.column(x,-16,y+1,y+2,'chiseled_stone_bricks')
-        h.set(x,y+3,-16,'lantern')
     # Keep the old northern workshop link: the new approach forms a loop.
     for x in range(33,44):
         for z in range(-15,-12):
@@ -59,7 +58,6 @@ def build(h):
         h.box(x,156,-17,x,156,-11,'stone_brick_slab')
     # A real four-high closure, not an apparently open road into the void.
     h.box(57,151,-16,57,154,-12,'iron_bars')
-    h.pendant(54,153,-14,155)
     # A compact, independently designed timber/stone lodge on the north side.
     for x in range(43,49):
         for z in range(-23,-17):
@@ -84,12 +82,25 @@ def build(h):
             if x in (43,48) and -23<=z<=-18: h.column(x,z,155,roof-1,'white_terracotta')
             h.set(x,roof-1,z,'spruce_planks'); h.set(x,roof,z,'spruce_slab')
     h.box(43,155,-21,48,155,-21,'spruce_log[axis=x]')
-    h.pendant(46,153,-21,155)
+
+
+def build_fixtures(h):
     for x in (44,47): h.set(x,151,-22,'barrel')
     h.set(44,151,-20,'spruce_stairs[facing=east]')
+
+
+def build_lights(h):
+    h.pendant(54,153,-14,155)
+    h.pendant(46,153,-21,155)
+    for x,y in ((16,153),(26,151)):
+        h.set(x,y+3,-16,'lantern')
     for x,z in LIGHTS:
         h.set(x,150,z,'stone_bricks')
         h.column(x,z,151,152,'chiseled_stone_bricks'); h.set(x,153,z,'lantern')
+
+
+def build(h):
+    build_structure(h); build_fixtures(h); build_lights(h)
 
 
 def audit(h):

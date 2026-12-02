@@ -35,7 +35,7 @@ def routes():
     return approach|lower|upper|ladder
 
 
-def build(h):
+def build_structure(h):
     for z,y in GRADES.items():
         for x in (-14,-13):
             h.column(x,z,min(h.heights[x,z],y)-1,y,'stone_bricks')
@@ -45,19 +45,32 @@ def build(h):
             for x in (-15,-12):
                 h.column(x,z,min(h.heights[x,z],y)-1,y,'stone_bricks')
                 h.set(x,y+1,z,'stone_brick_wall')
-    for x,y,z in APPROACH_LIGHTS:
-        h.column(x,z,y-2,y-1,"chiseled_stone_bricks")
-        h.set(x,y,z,"lantern")
     # Final rise into the existing raised chamber, not a full-block jump.
     for x in (-14,-13):
         h.set(x,157,-34,'stone_brick_stairs[facing=north]')
         h.box(x,158,-34,x,160,-34,'air')
+
+
+def build_fixtures(h):
     for p,b in {**LOWER,**UPPER}.items(): h.set(*p,b)
+    for p in GUARDS: h.set(*p,'dark_oak_fence')
+
+
+def build_windows(h):
     for p in windows(): h.set(*p,'glass_pane')
+
+
+def build_lights(h):
+    for x,y,z in APPROACH_LIGHTS:
+        h.column(x,z,y-2,y-1,"chiseled_stone_bricks")
+        h.set(x,y,z,"lantern")
     for z in (-38,-35): h.box(-17,165,z,-13,165,z,'spruce_log[axis=x]')
     h.box(-15,165,-37,-15,165,-36,'spruce_log[axis=z]')
     h.pendant(-15,162,-37,165)
-    for p in GUARDS: h.set(*p,'dark_oak_fence')
+
+
+def build(h):
+    build_structure(h); build_fixtures(h); build_windows(h); build_lights(h)
 
 
 def audit(h):

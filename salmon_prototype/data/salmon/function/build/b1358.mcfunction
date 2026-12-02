@@ -1,0 +1,10 @@
+fill 2037 147 2031 2042 147 2031 minecraft:grass_block
+fill 2037 147 2032 2043 147 2032 minecraft:grass_block
+fill 2036 147 2033 2043 147 2033 minecraft:grass_block
+fill 2036 147 2034 2043 147 2034 minecraft:grass_block
+fill 2036 147 2035 2043 147 2035 minecraft:grass_block
+fill 2036 147 2036 2043 147 2036 minecraft:grass_block
+fill 2036 147 2037 2043 147 2037 minecraft:grass_block
+fill 2037 147 2038 2043 147 2038 minecraft:grass_block
+fill 2037 147 2039 2042 147 2039 minecraft:grass_block
+fill 2038 147 2040 2041 147 2040 minecraft:grass_block

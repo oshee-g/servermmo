@@ -1,0 +1,1 @@
+fill 1970 132 1942 1970 168 2058 minecraft:air

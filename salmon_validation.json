@@ -1,0 +1,561 @@
+{
+  "checks": "static only; no Minecraft runtime test",
+  "issues": [],
+  "orientation_issues": [],
+  "tree": {
+    "branches": [
+      {
+        "branch": "A_terrain",
+        "trunk": true,
+        "cells": 736125,
+        "revisions": 0
+      },
+      {
+        "branch": "B_path",
+        "trunk": false,
+        "cells": 116,
+        "revisions": 0
+      },
+      {
+        "branch": "C_riffles",
+        "trunk": false,
+        "cells": 311,
+        "revisions": 0
+      },
+      {
+        "branch": "C_pools",
+        "trunk": false,
+        "cells": 504,
+        "revisions": 0
+      },
+      {
+        "branch": "D_boulders",
+        "trunk": false,
+        "cells": 111,
+        "revisions": 52
+      },
+      {
+        "branch": "C_waterfall",
+        "trunk": false,
+        "cells": 108,
+        "revisions": 0
+      },
+      {
+        "branch": "D_vegetation",
+        "trunk": false,
+        "cells": 6331,
+        "revisions": 0
+      },
+      {
+        "branch": "C_viewpoint",
+        "trunk": false,
+        "cells": 15,
+        "revisions": 1
+      },
+      {
+        "branch": "Z_fix_half_states",
+        "trunk": false,
+        "cells": 0,
+        "revisions": 0
+      },
+      {
+        "branch": "Z_fix_log_axis",
+        "trunk": false,
+        "cells": 0,
+        "revisions": 0
+      }
+    ],
+    "branch_count": 10,
+    "revision_count": 53,
+    "conflicts": [
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -2,
+          138,
+          -40
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -2,
+          139,
+          -40
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          4,
+          138,
+          -40
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          4,
+          139,
+          -40
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -11,
+          138,
+          -26
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -11,
+          139,
+          -26
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -5,
+          138,
+          -26
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -5,
+          139,
+          -26
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -7,
+          138,
+          -12
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -7,
+          139,
+          -12
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -1,
+          138,
+          -12
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -1,
+          139,
+          -12
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          2,
+          138,
+          2
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          2,
+          139,
+          2
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          8,
+          138,
+          2
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          8,
+          139,
+          2
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          3,
+          138,
+          16
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          3,
+          139,
+          16
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          9,
+          138,
+          16
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          9,
+          139,
+          16
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          1,
+          138,
+          30
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          1,
+          139,
+          30
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          7,
+          138,
+          30
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          7,
+          139,
+          30
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -1,
+          138,
+          44
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          -1,
+          139,
+          44
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          5,
+          138,
+          44
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_riffles",
+        [
+          5,
+          139,
+          44
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -8,
+          130,
+          -32
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -8,
+          131,
+          -32
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -2,
+          130,
+          -32
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -2,
+          131,
+          -32
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -11,
+          130,
+          -18
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -11,
+          131,
+          -18
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -5,
+          130,
+          -18
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -5,
+          131,
+          -18
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -1,
+          130,
+          -4
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          -1,
+          131,
+          -4
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          5,
+          130,
+          -4
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          5,
+          131,
+          -4
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          4,
+          130,
+          10
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          4,
+          131,
+          10
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          10,
+          130,
+          10
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          10,
+          131,
+          10
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          2,
+          130,
+          24
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          2,
+          131,
+          24
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          8,
+          130,
+          24
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          8,
+          131,
+          24
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          1,
+          130,
+          38
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          1,
+          131,
+          38
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          7,
+          130,
+          38
+        ]
+      ],
+      [
+        "D_boulders",
+        "C_pools",
+        [
+          7,
+          131,
+          38
+        ]
+      ],
+      [
+        "C_viewpoint",
+        "D_boulders",
+        [
+          10,
+          145,
+          -1
+        ]
+      ]
+    ]
+  },
+  "build_version": 1,
+  "walkable_landmarks": 10,
+  "solid_blocks": 742519,
+  "batches": [
+    1359,
+    15,
+    1
+  ],
+  "min_seconds_at_20tps": 277,
+  "functions": 1441,
+  "zip_bytes": 1800532
+}

@@ -41,6 +41,8 @@ setblock 994 145 1043 minecraft:short_grass
 setblock 986 145 1044 minecraft:dandelion
 setblock 991 145 1044 minecraft:short_grass
 setblock 995 145 1044 minecraft:short_grass
+setblock 1037 145 1059 minecraft:barrel[facing=south]
+setblock 1037 145 1060 minecraft:barrel[facing=north]
 setblock 1056 146 994 minecraft:moss_carpet
 setblock 1054 146 995 minecraft:moss_carpet
 setblock 1048 146 995 minecraft:poppy
@@ -156,6 +158,9 @@ setblock 1040 148 1012 minecraft:spruce_log
 setblock 980 148 1013 minecraft:lantern
 setblock 1020 148 1013 minecraft:spruce_fence
 setblock 956 148 1015 minecraft:spruce_log
+setblock 1016 148 1016 minecraft:barrel[facing=north]
+setblock 1017 148 1016 minecraft:barrel[facing=south]
+setblock 1017 148 1017 minecraft:barrel[facing=north]
 fill 985 148 1021 987 148 1021 minecraft:spruce_log[axis=x]
 fill 989 148 1021 991 148 1021 minecraft:spruce_log[axis=x]
 fill 1010 148 1021 1012 148 1021 minecraft:spruce_log[axis=x]
@@ -211,10 +216,13 @@ setblock 982 148 1028 minecraft:spruce_trapdoor[facing=west,open=true]
 setblock 1039 148 1029 minecraft:spruce_fence
 setblock 964 148 1029 minecraft:spruce_trapdoor[facing=east,open=true]
 setblock 982 148 1029 minecraft:spruce_trapdoor[facing=west,open=true]
+setblock 1021 148 1032 minecraft:barrel[facing=north]
 setblock 964 148 1032 minecraft:spruce_trapdoor[facing=east,open=true]
 setblock 982 148 1032 minecraft:spruce_trapdoor[facing=west,open=true]
 setblock 949 149 993 minecraft:short_grass
 setblock 950 149 998 minecraft:short_grass
+setblock 957 149 1010 minecraft:barrel[facing=east]
+setblock 963 149 1010 minecraft:barrel[facing=west]
 fill 1039 149 1010 1041 149 1010 minecraft:oak_leaves[persistent=true]
 fill 1038 149 1011 1042 149 1011 minecraft:oak_leaves[persistent=true]
 fill 1038 149 1012 1039 149 1012 minecraft:oak_leaves[persistent=true]
@@ -224,6 +232,7 @@ setblock 1020 149 1013 minecraft:lantern
 fill 1038 149 1013 1042 149 1013 minecraft:oak_leaves[persistent=true]
 fill 1039 149 1014 1041 149 1014 minecraft:oak_leaves[persistent=true]
 setblock 956 149 1015 minecraft:spruce_log
+setblock 1017 149 1016 minecraft:barrel[facing=north]
 setblock 985 149 1021 minecraft:cyan_wool
 setblock 987 149 1021 minecraft:cyan_wool
 setblock 989 149 1021 minecraft:cyan_wool
@@ -245,12 +254,3 @@ setblock 991 149 1022 minecraft:cyan_wool
 setblock 1010 149 1022 minecraft:orange_wool
 setblock 1012 149 1022 minecraft:orange_wool
 setblock 1014 149 1022 minecraft:orange_wool
-setblock 1016 149 1022 minecraft:orange_wool
-setblock 986 149 1022 minecraft:white_wool
-setblock 988 149 1022 minecraft:white_wool
-setblock 990 149 1022 minecraft:white_wool
-setblock 1011 149 1022 minecraft:white_wool
-setblock 1013 149 1022 minecraft:white_wool
-setblock 1015 149 1022 minecraft:white_wool
-setblock 985 149 1023 minecraft:cyan_wool
-setblock 987 149 1023 minecraft:cyan_wool

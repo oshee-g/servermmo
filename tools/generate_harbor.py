@@ -599,8 +599,30 @@ class Harbor:
         self.stage=3; self.decor()
         from harbor_facades import finish
         finish(self)
+        self.fix_barrel_facing()
         self.snapshots[3]=dict(self.world)
         return self
+
+    def fix_barrel_facing(self):
+        """Barrels without facing default to north in-game; point each toward an
+        open neighbour so none face straight into a wall/table."""
+        openish = {'air','short_grass','dandelion','poppy','moss_carpet','ladder'}
+        dirs = (('north',0,1),('south',0,-1),('east',1,0),('west',-1,0))
+        for (x,y,z),b in list(self.world.items()):
+            if base(b) != 'barrel' or 'facing=' in b:
+                continue
+            scores = {}
+            for name,dx,dz in dirs:
+                nb = base(self.world.get((x+dx,y,z+dz),'air'))
+                if nb in openish: scores[name] = 2
+                elif nb.endswith(('_stairs','_slab','_trapdoor','_leaves','_fence','_bars','pressure_plate')): scores[name] = 1
+                else: scores[name] = 0
+            if not scores:
+                continue
+            # Prefer an open direction; break ties by fixed dir order (N,S,E,W).
+            best_score = max(scores.values())
+            best = next(n for n,_,_ in dirs if scores[n] == best_score)
+            self.world[(x,y,z)] = 'barrel[facing=%s]' % best
 
 
 def commands_for(changes):

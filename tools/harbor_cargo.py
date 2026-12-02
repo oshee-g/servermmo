@@ -83,7 +83,8 @@ def audit(h):
         expect((12,y,32),expected,'cargo broken crane mast')
     for x in range(18,22): expect((x,155,32),'spruce_log[axis=x]','cargo broken crane arm')
     for y in range(149,155): expect((21,y,32),'iron_chain[axis=y]','cargo broken hoist chain')
-    expect((21,148,32),'barrel','cargo missing suspended load')
+    # Suspended barrel faces an open direction (post-processor sets explicit facing).
+    if base(world.get((21,148,32),'air'))!='barrel': issues.append(f'cargo missing suspended load {(21,148,32)}')
     expect((11,145,30),'grindstone[face=floor,facing=east]','cargo missing crank display')
     for x in range(19,24):
         for z in range(29,33):

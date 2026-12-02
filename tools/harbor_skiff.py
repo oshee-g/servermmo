@@ -80,7 +80,8 @@ def audit(h):
         for y in range(146,153): expect((x,y,54),'iron_chain[axis=y]','skiff broken rigging')
     expect((35,146,64),'grindstone[face=floor,facing=north]','skiff missing helm display')
     expect((33,145,60),'cartography_table','skiff missing chart table')
-    for z in (59,60): expect((37,145,z),'barrel','skiff missing cargo')
+    for z in (59,60):
+        if base(world.get((37,145,z),'air'))!='barrel': issues.append(f'skiff missing cargo {(37,145,z)}')
     for p in LAMPS: expect(p,'lantern','skiff missing light')
     # Audit original terrain throughout the deeper hull and taller rigging envelope.
     if 1 not in h.snapshots: issues.append('skiff missing original terrain snapshot')

@@ -142,7 +142,8 @@ def audit(h):
             expect((x,roof-1,z),'spruce_planks','gate lodge missing roof backing')
     expect((46,153,-21),'lantern[hanging=true]','gate lodge missing pendant')
     expect((54,153,-14),'lantern[hanging=true]','gate arch missing pendant')
-    for x in (44,47): expect((x,151,-22),'barrel','gate lodge missing storage')
+    for x in (44,47):
+        if base(world.get((x,151,-22),'air'))!='barrel': issues.append(f'gate lodge missing storage {(x,151,-22)}')
     for x in (12,20,28,36,44):
         for z in (4,8): expect((x,148,z),'stone_bricks','gate gallery broken support head')
     for z in (-9,-3,3,7):

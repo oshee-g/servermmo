@@ -68,7 +68,8 @@ def audit(h):
             issues.append(f'tavern blocked route {p}')
     for x in (-41,-40,-39):
         for z in (8,9): expect((x,YARD_GRADES[z],z),'stone_brick_stairs[facing=north]','tavern wrong yard stair')
-    for x in range(-42,-36): expect((x,151,-5),'barrel','tavern missing kitchen counter')
+    for x in range(-42,-36):
+        if base(world.get((x,151,-5),'air'))!='barrel': issues.append(f'tavern missing kitchen counter {(x,151,-5)}')
     expect((-41,152,-5),'lantern','tavern missing prep light')
     for x in (-33,-19):
         for y in range(151,156): expect((x,y,4),'stripped_spruce_log','tavern broken balcony support')

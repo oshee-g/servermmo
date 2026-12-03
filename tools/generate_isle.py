@@ -953,7 +953,7 @@ def write_pack(h):
                    'scoreboard players add #phase isle_job 0',
                    'scoreboard players add #total isle_job 0',
                    f'execute if score #active isle_job matches 1 unless score #build_version isle_job matches {BUILD_VERSION} run function isle:incompatible',
-                   tell('Летающий остров 0.18 загружен. Сам не строится. /function isle:start')])
+                   tell('Летающий остров 0.18 загружен. Сам не строится. Запуск: /function isle:start | телепорт на место: /function isle:visit')])
     write('incompatible', ['scoreboard players set #running isle_job 0',
                            tell('Задание другой версии остановлено. /function isle:cancel, затем /function isle:start.')])
     write('start', ['execute unless score #active isle_job matches 1 unless score #done isle_job matches 1 run function isle:begin',
@@ -1000,8 +1000,13 @@ def write_pack(h):
     write('finish', ['scoreboard players set #running isle_job 0', 'function isle:release',
                      'scoreboard players set #active isle_job 0', 'scoreboard players set #done isle_job 1',
                      tell('Летающий остров готов. /function isle:visit')])
-    write('visit', ['execute if score #done isle_job matches 1 unless score #active isle_job matches 1 in minecraft:overworld run tp @s 5000 172 5000',
-                    'execute unless score #done isle_job matches 1 run tellraw @s {"text":"[Остров] Сначала дождись завершения стройки. /function isle:status","color":"yellow"}'])
+    write('visit', ['execute in minecraft:overworld run tp @s 5000 172 5000',
+                    'execute if score #active isle_job matches 1 if score #running isle_job matches 1 run tellraw @s '
+                    + json.dumps({'text': '[Остров] Стройка в процессе — вы телепортированы к месту. /function isle:status', 'color': 'yellow'}, ensure_ascii=False),
+                    'execute if score #done isle_job matches 1 unless score #active isle_job matches 1 run tellraw @s '
+                    + json.dumps({'text': '[Остров] Стройка завершена — вы на вершине острова.', 'color': 'green'}, ensure_ascii=False),
+                    'execute if score #done isle_job matches 0 unless score #active isle_job matches 1 run tellraw @s '
+                    + json.dumps({'text': '[Остров] Стройка ещё не запускана. Запусти: /function isle:start', 'color': 'yellow'}, ensure_ascii=False)])
     status = {'text': '[Остров] ', 'color': 'gold', 'extra': []}
     for label, score in (('активно: ', '#active'), (' | работает: ', '#running'),
                          (' | этап: ', '#phase'), (' | порция: ', '#idx'),

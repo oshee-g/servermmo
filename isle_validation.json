@@ -2,6 +2,7 @@
   "checks": "static only; no Minecraft runtime test",
   "issues": [],
   "orientation_issues": [],
+  "execute_line_issues": [],
   "tree": {
     "branches": [
       {
@@ -91646,5 +91647,5 @@
   ],
   "min_seconds_at_20tps": 640,
   "functions": 3311,
-  "zip_bytes": 3264068
+  "zip_bytes": 3264085
 }

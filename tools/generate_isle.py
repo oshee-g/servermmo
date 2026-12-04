@@ -13,6 +13,7 @@ from pathlib import Path
 import hashlib
 import json
 import math
+import re
 import zipfile
 
 from generate_harbor import (
@@ -908,6 +909,28 @@ def validate(h):
     return problems
 
 
+def scan_execute_lines():
+    """Every /execute chain must end with run or an if/unless condition.
+    A chain that ends on a modifier (as/at/positioned/store) is unparseable
+    and silently aborts the function at that line. Regression guard for the
+    store-position bug: `execute ... store position x score ...` is invalid."""
+    problems = []
+    fn = PACK / 'data/isle/function'
+    for p in fn.rglob('*.mcfunction'):
+        for i, line in enumerate(p.read_text().splitlines(), 1):
+            s = line.strip()
+            if not s.startswith('execute'):
+                continue
+            # strip trailing comment-free command; the chain must end with
+            # run, or an if/unless condition that itself is the final subcommand.
+            if re.search(r'\brun\b', s):
+                continue
+            if re.search(r'\b(if|unless)\b', s):
+                continue
+            problems.append(f'{p.relative_to(PACK)}:{i}: unparseable execute (no run/if/unless): {s}')
+    return problems
+
+
 def audit_orientations(h):
     from audit_orientations import (check_facing_into_wall, check_logs,
                                     check_stairs, check_slabs, check_trapdoors,
@@ -1016,9 +1039,9 @@ def write_pack(h):
              'scoreboard players set #idx isle_job 0', 'scoreboard players set #phase isle_job 0',
              'scoreboard players set #done isle_job 0', 'scoreboard players set #wait isle_job 0',
              'scoreboard players set #clock isle_job -40', 'scoreboard players set #tickets isle_job 1',
-             'execute as @p at @p store position x score isle_job #px',
-             'execute as @p at @p store position y score isle_job #py',
-             'execute as @p at @p store position z score isle_job #pz']
+             'execute as @p store result score #px isle_job run data get entity @s Pos[0]',
+             'execute as @p store result score #py isle_job run data get entity @s Pos[1]',
+             'execute as @p store result score #pz isle_job run data get entity @s Pos[2]']
     write('armed', ['scoreboard players set #running isle_job 1',
                     tell('Жду готовности чанков. Область будет ЗАМЕНЕНА.')])
     write('failed', ['function isle:release', 'scoreboard players set #active isle_job 0',
@@ -1127,8 +1150,12 @@ def main():
     if ori:
         raise SystemExit('\n'.join(ori))
     stats = write_pack(h)
+    exe_issues = scan_execute_lines()
+    if exe_issues:
+        raise SystemExit('\n'.join(exe_issues))
     report = {'checks': 'static only; no Minecraft runtime test',
               'issues': problems, 'orientation_issues': ori,
+              'execute_line_issues': exe_issues,
               'tree': h.tree_report(), **stats}
     (ROOT / 'isle_validation.json').write_text(json.dumps(report, indent=2) + '\n')
     (ROOT / 'isle_orientation_audit.json').write_text(json.dumps({'issue_count': len(ori), 'issues': ori}, indent=2) + '\n')

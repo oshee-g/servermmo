@@ -7,9 +7,9 @@ scoreboard players set #done isle_job 0
 scoreboard players set #wait isle_job 0
 scoreboard players set #clock isle_job -40
 scoreboard players set #tickets isle_job 1
-execute as @p at @p store position x score isle_job #px
-execute as @p at @p store position y score isle_job #py
-execute as @p at @p store position z score isle_job #pz
+execute as @p store result score #px isle_job run data get entity @s Pos[0]
+execute as @p store result score #py isle_job run data get entity @s Pos[1]
+execute as @p store result score #pz isle_job run data get entity @s Pos[2]
 scoreboard players set #total isle_job 3188
 function isle:acquire
 execute if score #tickets isle_job matches 1 run function isle:armed

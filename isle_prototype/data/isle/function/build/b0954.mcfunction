@@ -1,4 +1,4 @@
-fill ^93 ^50 ^-59 ^100 ^89 ^-56 minecraft:air
-fill ^93 ^50 ^-55 ^100 ^89 ^-52 minecraft:air
-fill ^93 ^50 ^-51 ^100 ^89 ^-48 minecraft:air
-fill ^93 ^50 ^-47 ^100 ^89 ^-44 minecraft:air
+fill ~93 ~50 ~-59 ~100 ~89 ~-56 minecraft:air
+fill ~93 ~50 ~-55 ~100 ~89 ~-52 minecraft:air
+fill ~93 ~50 ~-51 ~100 ~89 ~-48 minecraft:air
+fill ~93 ~50 ~-47 ~100 ~89 ~-44 minecraft:air

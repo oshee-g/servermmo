@@ -1,256 +1,256 @@
-setblock 1038 164 982 minecraft:dirt
-setblock 1042 164 982 minecraft:dirt
-setblock 1046 164 982 minecraft:dirt
-fill 1051 164 982 1052 164 982 minecraft:dirt
-setblock 1055 164 982 minecraft:dirt
-setblock 1057 164 982 minecraft:dirt
-fill 1059 164 982 1062 164 982 minecraft:dirt
-setblock 943 164 982 minecraft:stone
-fill 950 164 982 951 164 982 minecraft:stone
-fill 953 164 982 955 164 982 minecraft:stone
-setblock 958 164 982 minecraft:stone
-fill 961 164 982 963 164 982 minecraft:stone
-fill 968 164 982 969 164 982 minecraft:stone
-setblock 971 164 982 minecraft:stone
-fill 977 164 982 978 164 982 minecraft:stone
-fill 993 164 982 995 164 982 minecraft:stone
-setblock 999 164 982 minecraft:stone
-fill 1003 164 982 1004 164 982 minecraft:stone
-fill 1007 164 982 1009 164 982 minecraft:stone
-fill 1012 164 982 1015 164 982 minecraft:stone
-setblock 1017 164 982 minecraft:stone
-setblock 1019 164 982 minecraft:stone
-fill 1022 164 982 1023 164 982 minecraft:stone
-setblock 1025 164 982 minecraft:stone
-fill 1029 164 982 1031 164 982 minecraft:stone
-setblock 1034 164 982 minecraft:stone
-fill 1036 164 982 1037 164 982 minecraft:stone
-fill 1043 164 982 1045 164 982 minecraft:stone
-fill 1049 164 982 1050 164 982 minecraft:stone
-setblock 1054 164 982 minecraft:stone
-setblock 1056 164 982 minecraft:stone
-fill 986 164 982 992 164 982 minecraft:water
-setblock 945 164 983 minecraft:andesite
-fill 958 164 983 959 164 983 minecraft:andesite
-setblock 964 164 983 minecraft:andesite
-fill 971 164 983 972 164 983 minecraft:andesite
-setblock 994 164 983 minecraft:andesite
-setblock 997 164 983 minecraft:andesite
-setblock 1008 164 983 minecraft:andesite
-setblock 1011 164 983 minecraft:andesite
-fill 1020 164 983 1021 164 983 minecraft:andesite
-setblock 1025 164 983 minecraft:andesite
-setblock 1032 164 983 minecraft:andesite
-setblock 1037 164 983 minecraft:andesite
-setblock 1041 164 983 minecraft:andesite
-setblock 1044 164 983 minecraft:andesite
-setblock 1049 164 983 minecraft:andesite
-setblock 1052 164 983 minecraft:andesite
-fill 1058 164 983 1059 164 983 minecraft:andesite
-fill 941 164 983 942 164 983 minecraft:dirt
-fill 946 164 983 949 164 983 minecraft:dirt
-setblock 951 164 983 minecraft:dirt
-setblock 953 164 983 minecraft:dirt
-setblock 955 164 983 minecraft:dirt
-fill 960 164 983 962 164 983 minecraft:dirt
-fill 965 164 983 966 164 983 minecraft:dirt
-fill 968 164 983 970 164 983 minecraft:dirt
-fill 974 164 983 977 164 983 minecraft:dirt
-fill 980 164 983 985 164 983 minecraft:dirt
-fill 995 164 983 996 164 983 minecraft:dirt
-setblock 999 164 983 minecraft:dirt
-setblock 1003 164 983 minecraft:dirt
-fill 1006 164 983 1007 164 983 minecraft:dirt
-fill 1012 164 983 1014 164 983 minecraft:dirt
-setblock 1016 164 983 minecraft:dirt
-setblock 1018 164 983 minecraft:dirt
-fill 1022 164 983 1023 164 983 minecraft:dirt
-fill 1026 164 983 1027 164 983 minecraft:dirt
-fill 1029 164 983 1030 164 983 minecraft:dirt
-setblock 1033 164 983 minecraft:dirt
-fill 1035 164 983 1036 164 983 minecraft:dirt
-setblock 1038 164 983 minecraft:dirt
-setblock 1040 164 983 minecraft:dirt
-setblock 1042 164 983 minecraft:dirt
-setblock 1045 164 983 minecraft:dirt
-setblock 1048 164 983 minecraft:dirt
-fill 1050 164 983 1051 164 983 minecraft:dirt
-setblock 1057 164 983 minecraft:dirt
-fill 1060 164 983 1063 164 983 minecraft:dirt
-fill 943 164 983 944 164 983 minecraft:stone
-setblock 950 164 983 minecraft:stone
-setblock 952 164 983 minecraft:stone
-setblock 954 164 983 minecraft:stone
-fill 956 164 983 957 164 983 minecraft:stone
-setblock 963 164 983 minecraft:stone
-setblock 967 164 983 minecraft:stone
-setblock 973 164 983 minecraft:stone
-fill 978 164 983 979 164 983 minecraft:stone
-setblock 993 164 983 minecraft:stone
-setblock 998 164 983 minecraft:stone
-fill 1000 164 983 1002 164 983 minecraft:stone
-fill 1004 164 983 1005 164 983 minecraft:stone
-fill 1009 164 983 1010 164 983 minecraft:stone
-setblock 1015 164 983 minecraft:stone
-setblock 1017 164 983 minecraft:stone
-setblock 1019 164 983 minecraft:stone
-setblock 1024 164 983 minecraft:stone
-setblock 1028 164 983 minecraft:stone
-setblock 1031 164 983 minecraft:stone
-setblock 1034 164 983 minecraft:stone
-setblock 1039 164 983 minecraft:stone
-setblock 1043 164 983 minecraft:stone
-fill 1046 164 983 1047 164 983 minecraft:stone
-fill 1053 164 983 1056 164 983 minecraft:stone
-fill 986 164 983 992 164 983 minecraft:water
-setblock 942 164 984 minecraft:andesite
-setblock 950 164 984 minecraft:andesite
-setblock 959 164 984 minecraft:andesite
-setblock 996 164 984 minecraft:andesite
-setblock 1015 164 984 minecraft:andesite
-setblock 1017 164 984 minecraft:andesite
-setblock 1019 164 984 minecraft:andesite
-setblock 1021 164 984 minecraft:andesite
-setblock 1026 164 984 minecraft:andesite
-setblock 1030 164 984 minecraft:andesite
-setblock 1043 164 984 minecraft:andesite
-fill 943 164 984 945 164 984 minecraft:dirt
-setblock 947 164 984 minecraft:dirt
-setblock 952 164 984 minecraft:dirt
-fill 954 164 984 955 164 984 minecraft:dirt
-setblock 961 164 984 minecraft:dirt
-fill 964 164 984 967 164 984 minecraft:dirt
-setblock 973 164 984 minecraft:dirt
-fill 976 164 984 977 164 984 minecraft:dirt
-fill 980 164 984 986 164 984 minecraft:dirt
-setblock 994 164 984 minecraft:dirt
-setblock 1001 164 984 minecraft:dirt
-fill 1007 164 984 1008 164 984 minecraft:dirt
-setblock 1013 164 984 minecraft:dirt
-setblock 1016 164 984 minecraft:dirt
-setblock 1018 164 984 minecraft:dirt
-fill 1022 164 984 1023 164 984 minecraft:dirt
-fill 1028 164 984 1029 164 984 minecraft:dirt
-fill 1032 164 984 1033 164 984 minecraft:dirt
-setblock 1038 164 984 minecraft:dirt
-setblock 1049 164 984 minecraft:dirt
-fill 1054 164 984 1055 164 984 minecraft:dirt
-fill 1057 164 984 1065 164 984 minecraft:dirt
-setblock 941 164 984 minecraft:stone
-setblock 946 164 984 minecraft:stone
-fill 948 164 984 949 164 984 minecraft:stone
-setblock 951 164 984 minecraft:stone
-setblock 953 164 984 minecraft:stone
-fill 956 164 984 958 164 984 minecraft:stone
-setblock 960 164 984 minecraft:stone
-fill 962 164 984 963 164 984 minecraft:stone
-fill 968 164 984 972 164 984 minecraft:stone
-fill 974 164 984 975 164 984 minecraft:stone
-fill 978 164 984 979 164 984 minecraft:stone
-setblock 995 164 984 minecraft:stone
-fill 997 164 984 1000 164 984 minecraft:stone
-fill 1002 164 984 1006 164 984 minecraft:stone
-fill 1009 164 984 1012 164 984 minecraft:stone
-setblock 1014 164 984 minecraft:stone
-setblock 1020 164 984 minecraft:stone
-fill 1024 164 984 1025 164 984 minecraft:stone
-setblock 1027 164 984 minecraft:stone
-setblock 1031 164 984 minecraft:stone
-fill 1034 164 984 1037 164 984 minecraft:stone
-fill 1039 164 984 1042 164 984 minecraft:stone
-fill 1044 164 984 1048 164 984 minecraft:stone
-fill 1050 164 984 1053 164 984 minecraft:stone
-setblock 1056 164 984 minecraft:stone
-fill 987 164 984 993 164 984 minecraft:water
-setblock 948 164 985 minecraft:andesite
-fill 950 164 985 952 164 985 minecraft:andesite
-fill 955 164 985 956 164 985 minecraft:andesite
-setblock 962 164 985 minecraft:andesite
-fill 964 164 985 965 164 985 minecraft:andesite
-fill 972 164 985 973 164 985 minecraft:andesite
-setblock 976 164 985 minecraft:andesite
-setblock 997 164 985 minecraft:andesite
-setblock 999 164 985 minecraft:andesite
-setblock 1001 164 985 minecraft:andesite
-setblock 1004 164 985 minecraft:andesite
-setblock 1009 164 985 minecraft:andesite
-fill 1011 164 985 1012 164 985 minecraft:andesite
-setblock 1026 164 985 minecraft:andesite
-setblock 1032 164 985 minecraft:andesite
-setblock 1041 164 985 minecraft:andesite
-setblock 1047 164 985 minecraft:andesite
-setblock 1052 164 985 minecraft:andesite
-setblock 1054 164 985 minecraft:andesite
-setblock 1056 164 985 minecraft:andesite
-setblock 941 164 985 minecraft:dirt
-setblock 944 164 985 minecraft:dirt
-setblock 946 164 985 minecraft:dirt
-setblock 953 164 985 minecraft:dirt
-setblock 960 164 985 minecraft:dirt
-setblock 967 164 985 minecraft:dirt
-setblock 969 164 985 minecraft:dirt
-setblock 974 164 985 minecraft:dirt
-setblock 977 164 985 minecraft:dirt
-fill 980 164 985 987 164 985 minecraft:dirt
-setblock 995 164 985 minecraft:dirt
-setblock 1003 164 985 minecraft:dirt
-setblock 1005 164 985 minecraft:dirt
-setblock 1016 164 985 minecraft:dirt
-fill 1020 164 985 1022 164 985 minecraft:dirt
-setblock 1024 164 985 minecraft:dirt
-fill 1027 164 985 1028 164 985 minecraft:dirt
-setblock 1031 164 985 minecraft:dirt
-setblock 1039 164 985 minecraft:dirt
-fill 1042 164 985 1043 164 985 minecraft:dirt
-setblock 1046 164 985 minecraft:dirt
-setblock 1049 164 985 minecraft:dirt
-setblock 1058 164 985 minecraft:dirt
-fill 1060 164 985 1065 164 985 minecraft:dirt
-fill 942 164 985 943 164 985 minecraft:stone
-setblock 945 164 985 minecraft:stone
-setblock 947 164 985 minecraft:stone
-setblock 949 164 985 minecraft:stone
-setblock 954 164 985 minecraft:stone
-fill 957 164 985 959 164 985 minecraft:stone
-setblock 961 164 985 minecraft:stone
-setblock 963 164 985 minecraft:stone
-setblock 966 164 985 minecraft:stone
-setblock 968 164 985 minecraft:stone
-fill 970 164 985 971 164 985 minecraft:stone
-setblock 975 164 985 minecraft:stone
-fill 978 164 985 979 164 985 minecraft:stone
-setblock 996 164 985 minecraft:stone
-setblock 998 164 985 minecraft:stone
-setblock 1000 164 985 minecraft:stone
-setblock 1002 164 985 minecraft:stone
-fill 1006 164 985 1008 164 985 minecraft:stone
-setblock 1010 164 985 minecraft:stone
-fill 1013 164 985 1015 164 985 minecraft:stone
-fill 1017 164 985 1019 164 985 minecraft:stone
-setblock 1023 164 985 minecraft:stone
-setblock 1025 164 985 minecraft:stone
-fill 1029 164 985 1030 164 985 minecraft:stone
-fill 1033 164 985 1038 164 985 minecraft:stone
-setblock 1040 164 985 minecraft:stone
-fill 1044 164 985 1045 164 985 minecraft:stone
-setblock 1048 164 985 minecraft:stone
-fill 1050 164 985 1051 164 985 minecraft:stone
-setblock 1053 164 985 minecraft:stone
-setblock 1055 164 985 minecraft:stone
-setblock 1057 164 985 minecraft:stone
-setblock 1059 164 985 minecraft:stone
-fill 988 164 985 994 164 985 minecraft:water
-setblock 943 164 986 minecraft:andesite
-setblock 951 164 986 minecraft:andesite
-setblock 957 164 986 minecraft:andesite
-setblock 964 164 986 minecraft:andesite
-setblock 966 164 986 minecraft:andesite
-setblock 969 164 986 minecraft:andesite
-fill 974 164 986 975 164 986 minecraft:andesite
-setblock 996 164 986 minecraft:andesite
-setblock 999 164 986 minecraft:andesite
-setblock 1003 164 986 minecraft:andesite
-setblock 1011 164 986 minecraft:andesite
-fill 1025 164 986 1027 164 986 minecraft:andesite
-setblock 1032 164 986 minecraft:andesite
-setblock 1034 164 986 minecraft:andesite
+setblock ^38 ^86 ^-18 minecraft:dirt
+setblock ^42 ^86 ^-18 minecraft:dirt
+setblock ^46 ^86 ^-18 minecraft:dirt
+fill ^51 ^86 ^-18 ^52 ^86 ^-18 minecraft:dirt
+setblock ^55 ^86 ^-18 minecraft:dirt
+setblock ^57 ^86 ^-18 minecraft:dirt
+fill ^59 ^86 ^-18 ^62 ^86 ^-18 minecraft:dirt
+setblock ^-57 ^86 ^-18 minecraft:stone
+fill ^-50 ^86 ^-18 ^-49 ^86 ^-18 minecraft:stone
+fill ^-47 ^86 ^-18 ^-45 ^86 ^-18 minecraft:stone
+setblock ^-42 ^86 ^-18 minecraft:stone
+fill ^-39 ^86 ^-18 ^-37 ^86 ^-18 minecraft:stone
+fill ^-32 ^86 ^-18 ^-31 ^86 ^-18 minecraft:stone
+setblock ^-29 ^86 ^-18 minecraft:stone
+fill ^-23 ^86 ^-18 ^-22 ^86 ^-18 minecraft:stone
+fill ^-7 ^86 ^-18 ^-5 ^86 ^-18 minecraft:stone
+setblock ^-1 ^86 ^-18 minecraft:stone
+fill ^3 ^86 ^-18 ^4 ^86 ^-18 minecraft:stone
+fill ^7 ^86 ^-18 ^9 ^86 ^-18 minecraft:stone
+fill ^12 ^86 ^-18 ^15 ^86 ^-18 minecraft:stone
+setblock ^17 ^86 ^-18 minecraft:stone
+setblock ^19 ^86 ^-18 minecraft:stone
+fill ^22 ^86 ^-18 ^23 ^86 ^-18 minecraft:stone
+setblock ^25 ^86 ^-18 minecraft:stone
+fill ^29 ^86 ^-18 ^31 ^86 ^-18 minecraft:stone
+setblock ^34 ^86 ^-18 minecraft:stone
+fill ^36 ^86 ^-18 ^37 ^86 ^-18 minecraft:stone
+fill ^43 ^86 ^-18 ^45 ^86 ^-18 minecraft:stone
+fill ^49 ^86 ^-18 ^50 ^86 ^-18 minecraft:stone
+setblock ^54 ^86 ^-18 minecraft:stone
+setblock ^56 ^86 ^-18 minecraft:stone
+fill ^-14 ^86 ^-18 ^-8 ^86 ^-18 minecraft:water
+setblock ^-55 ^86 ^-17 minecraft:andesite
+fill ^-42 ^86 ^-17 ^-41 ^86 ^-17 minecraft:andesite
+setblock ^-36 ^86 ^-17 minecraft:andesite
+fill ^-29 ^86 ^-17 ^-28 ^86 ^-17 minecraft:andesite
+setblock ^-6 ^86 ^-17 minecraft:andesite
+setblock ^-3 ^86 ^-17 minecraft:andesite
+setblock ^8 ^86 ^-17 minecraft:andesite
+setblock ^11 ^86 ^-17 minecraft:andesite
+fill ^20 ^86 ^-17 ^21 ^86 ^-17 minecraft:andesite
+setblock ^25 ^86 ^-17 minecraft:andesite
+setblock ^32 ^86 ^-17 minecraft:andesite
+setblock ^37 ^86 ^-17 minecraft:andesite
+setblock ^41 ^86 ^-17 minecraft:andesite
+setblock ^44 ^86 ^-17 minecraft:andesite
+setblock ^49 ^86 ^-17 minecraft:andesite
+setblock ^52 ^86 ^-17 minecraft:andesite
+fill ^58 ^86 ^-17 ^59 ^86 ^-17 minecraft:andesite
+fill ^-59 ^86 ^-17 ^-58 ^86 ^-17 minecraft:dirt
+fill ^-54 ^86 ^-17 ^-51 ^86 ^-17 minecraft:dirt
+setblock ^-49 ^86 ^-17 minecraft:dirt
+setblock ^-47 ^86 ^-17 minecraft:dirt
+setblock ^-45 ^86 ^-17 minecraft:dirt
+fill ^-40 ^86 ^-17 ^-38 ^86 ^-17 minecraft:dirt
+fill ^-35 ^86 ^-17 ^-34 ^86 ^-17 minecraft:dirt
+fill ^-32 ^86 ^-17 ^-30 ^86 ^-17 minecraft:dirt
+fill ^-26 ^86 ^-17 ^-23 ^86 ^-17 minecraft:dirt
+fill ^-20 ^86 ^-17 ^-15 ^86 ^-17 minecraft:dirt
+fill ^-5 ^86 ^-17 ^-4 ^86 ^-17 minecraft:dirt
+setblock ^-1 ^86 ^-17 minecraft:dirt
+setblock ^3 ^86 ^-17 minecraft:dirt
+fill ^6 ^86 ^-17 ^7 ^86 ^-17 minecraft:dirt
+fill ^12 ^86 ^-17 ^14 ^86 ^-17 minecraft:dirt
+setblock ^16 ^86 ^-17 minecraft:dirt
+setblock ^18 ^86 ^-17 minecraft:dirt
+fill ^22 ^86 ^-17 ^23 ^86 ^-17 minecraft:dirt
+fill ^26 ^86 ^-17 ^27 ^86 ^-17 minecraft:dirt
+fill ^29 ^86 ^-17 ^30 ^86 ^-17 minecraft:dirt
+setblock ^33 ^86 ^-17 minecraft:dirt
+fill ^35 ^86 ^-17 ^36 ^86 ^-17 minecraft:dirt
+setblock ^38 ^86 ^-17 minecraft:dirt
+setblock ^40 ^86 ^-17 minecraft:dirt
+setblock ^42 ^86 ^-17 minecraft:dirt
+setblock ^45 ^86 ^-17 minecraft:dirt
+setblock ^48 ^86 ^-17 minecraft:dirt
+fill ^50 ^86 ^-17 ^51 ^86 ^-17 minecraft:dirt
+setblock ^57 ^86 ^-17 minecraft:dirt
+fill ^60 ^86 ^-17 ^63 ^86 ^-17 minecraft:dirt
+fill ^-57 ^86 ^-17 ^-56 ^86 ^-17 minecraft:stone
+setblock ^-50 ^86 ^-17 minecraft:stone
+setblock ^-48 ^86 ^-17 minecraft:stone
+setblock ^-46 ^86 ^-17 minecraft:stone
+fill ^-44 ^86 ^-17 ^-43 ^86 ^-17 minecraft:stone
+setblock ^-37 ^86 ^-17 minecraft:stone
+setblock ^-33 ^86 ^-17 minecraft:stone
+setblock ^-27 ^86 ^-17 minecraft:stone
+fill ^-22 ^86 ^-17 ^-21 ^86 ^-17 minecraft:stone
+setblock ^-7 ^86 ^-17 minecraft:stone
+setblock ^-2 ^86 ^-17 minecraft:stone
+fill ^0 ^86 ^-17 ^2 ^86 ^-17 minecraft:stone
+fill ^4 ^86 ^-17 ^5 ^86 ^-17 minecraft:stone
+fill ^9 ^86 ^-17 ^10 ^86 ^-17 minecraft:stone
+setblock ^15 ^86 ^-17 minecraft:stone
+setblock ^17 ^86 ^-17 minecraft:stone
+setblock ^19 ^86 ^-17 minecraft:stone
+setblock ^24 ^86 ^-17 minecraft:stone
+setblock ^28 ^86 ^-17 minecraft:stone
+setblock ^31 ^86 ^-17 minecraft:stone
+setblock ^34 ^86 ^-17 minecraft:stone
+setblock ^39 ^86 ^-17 minecraft:stone
+setblock ^43 ^86 ^-17 minecraft:stone
+fill ^46 ^86 ^-17 ^47 ^86 ^-17 minecraft:stone
+fill ^53 ^86 ^-17 ^56 ^86 ^-17 minecraft:stone
+fill ^-14 ^86 ^-17 ^-8 ^86 ^-17 minecraft:water
+setblock ^-58 ^86 ^-16 minecraft:andesite
+setblock ^-50 ^86 ^-16 minecraft:andesite
+setblock ^-41 ^86 ^-16 minecraft:andesite
+setblock ^-4 ^86 ^-16 minecraft:andesite
+setblock ^15 ^86 ^-16 minecraft:andesite
+setblock ^17 ^86 ^-16 minecraft:andesite
+setblock ^19 ^86 ^-16 minecraft:andesite
+setblock ^21 ^86 ^-16 minecraft:andesite
+setblock ^26 ^86 ^-16 minecraft:andesite
+setblock ^30 ^86 ^-16 minecraft:andesite
+setblock ^43 ^86 ^-16 minecraft:andesite
+fill ^-57 ^86 ^-16 ^-55 ^86 ^-16 minecraft:dirt
+setblock ^-53 ^86 ^-16 minecraft:dirt
+setblock ^-48 ^86 ^-16 minecraft:dirt
+fill ^-46 ^86 ^-16 ^-45 ^86 ^-16 minecraft:dirt
+setblock ^-39 ^86 ^-16 minecraft:dirt
+fill ^-36 ^86 ^-16 ^-33 ^86 ^-16 minecraft:dirt
+setblock ^-27 ^86 ^-16 minecraft:dirt
+fill ^-24 ^86 ^-16 ^-23 ^86 ^-16 minecraft:dirt
+fill ^-20 ^86 ^-16 ^-14 ^86 ^-16 minecraft:dirt
+setblock ^-6 ^86 ^-16 minecraft:dirt
+setblock ^1 ^86 ^-16 minecraft:dirt
+fill ^7 ^86 ^-16 ^8 ^86 ^-16 minecraft:dirt
+setblock ^13 ^86 ^-16 minecraft:dirt
+setblock ^16 ^86 ^-16 minecraft:dirt
+setblock ^18 ^86 ^-16 minecraft:dirt
+fill ^22 ^86 ^-16 ^23 ^86 ^-16 minecraft:dirt
+fill ^28 ^86 ^-16 ^29 ^86 ^-16 minecraft:dirt
+fill ^32 ^86 ^-16 ^33 ^86 ^-16 minecraft:dirt
+setblock ^38 ^86 ^-16 minecraft:dirt
+setblock ^49 ^86 ^-16 minecraft:dirt
+fill ^54 ^86 ^-16 ^55 ^86 ^-16 minecraft:dirt
+fill ^57 ^86 ^-16 ^65 ^86 ^-16 minecraft:dirt
+setblock ^-59 ^86 ^-16 minecraft:stone
+setblock ^-54 ^86 ^-16 minecraft:stone
+fill ^-52 ^86 ^-16 ^-51 ^86 ^-16 minecraft:stone
+setblock ^-49 ^86 ^-16 minecraft:stone
+setblock ^-47 ^86 ^-16 minecraft:stone
+fill ^-44 ^86 ^-16 ^-42 ^86 ^-16 minecraft:stone
+setblock ^-40 ^86 ^-16 minecraft:stone
+fill ^-38 ^86 ^-16 ^-37 ^86 ^-16 minecraft:stone
+fill ^-32 ^86 ^-16 ^-28 ^86 ^-16 minecraft:stone
+fill ^-26 ^86 ^-16 ^-25 ^86 ^-16 minecraft:stone
+fill ^-22 ^86 ^-16 ^-21 ^86 ^-16 minecraft:stone
+setblock ^-5 ^86 ^-16 minecraft:stone
+fill ^-3 ^86 ^-16 ^0 ^86 ^-16 minecraft:stone
+fill ^2 ^86 ^-16 ^6 ^86 ^-16 minecraft:stone
+fill ^9 ^86 ^-16 ^12 ^86 ^-16 minecraft:stone
+setblock ^14 ^86 ^-16 minecraft:stone
+setblock ^20 ^86 ^-16 minecraft:stone
+fill ^24 ^86 ^-16 ^25 ^86 ^-16 minecraft:stone
+setblock ^27 ^86 ^-16 minecraft:stone
+setblock ^31 ^86 ^-16 minecraft:stone
+fill ^34 ^86 ^-16 ^37 ^86 ^-16 minecraft:stone
+fill ^39 ^86 ^-16 ^42 ^86 ^-16 minecraft:stone
+fill ^44 ^86 ^-16 ^48 ^86 ^-16 minecraft:stone
+fill ^50 ^86 ^-16 ^53 ^86 ^-16 minecraft:stone
+setblock ^56 ^86 ^-16 minecraft:stone
+fill ^-13 ^86 ^-16 ^-7 ^86 ^-16 minecraft:water
+setblock ^-52 ^86 ^-15 minecraft:andesite
+fill ^-50 ^86 ^-15 ^-48 ^86 ^-15 minecraft:andesite
+fill ^-45 ^86 ^-15 ^-44 ^86 ^-15 minecraft:andesite
+setblock ^-38 ^86 ^-15 minecraft:andesite
+fill ^-36 ^86 ^-15 ^-35 ^86 ^-15 minecraft:andesite
+fill ^-28 ^86 ^-15 ^-27 ^86 ^-15 minecraft:andesite
+setblock ^-24 ^86 ^-15 minecraft:andesite
+setblock ^-3 ^86 ^-15 minecraft:andesite
+setblock ^-1 ^86 ^-15 minecraft:andesite
+setblock ^1 ^86 ^-15 minecraft:andesite
+setblock ^4 ^86 ^-15 minecraft:andesite
+setblock ^9 ^86 ^-15 minecraft:andesite
+fill ^11 ^86 ^-15 ^12 ^86 ^-15 minecraft:andesite
+setblock ^26 ^86 ^-15 minecraft:andesite
+setblock ^32 ^86 ^-15 minecraft:andesite
+setblock ^41 ^86 ^-15 minecraft:andesite
+setblock ^47 ^86 ^-15 minecraft:andesite
+setblock ^52 ^86 ^-15 minecraft:andesite
+setblock ^54 ^86 ^-15 minecraft:andesite
+setblock ^56 ^86 ^-15 minecraft:andesite
+setblock ^-59 ^86 ^-15 minecraft:dirt
+setblock ^-56 ^86 ^-15 minecraft:dirt
+setblock ^-54 ^86 ^-15 minecraft:dirt
+setblock ^-47 ^86 ^-15 minecraft:dirt
+setblock ^-40 ^86 ^-15 minecraft:dirt
+setblock ^-33 ^86 ^-15 minecraft:dirt
+setblock ^-31 ^86 ^-15 minecraft:dirt
+setblock ^-26 ^86 ^-15 minecraft:dirt
+setblock ^-23 ^86 ^-15 minecraft:dirt
+fill ^-20 ^86 ^-15 ^-13 ^86 ^-15 minecraft:dirt
+setblock ^-5 ^86 ^-15 minecraft:dirt
+setblock ^3 ^86 ^-15 minecraft:dirt
+setblock ^5 ^86 ^-15 minecraft:dirt
+setblock ^16 ^86 ^-15 minecraft:dirt
+fill ^20 ^86 ^-15 ^22 ^86 ^-15 minecraft:dirt
+setblock ^24 ^86 ^-15 minecraft:dirt
+fill ^27 ^86 ^-15 ^28 ^86 ^-15 minecraft:dirt
+setblock ^31 ^86 ^-15 minecraft:dirt
+setblock ^39 ^86 ^-15 minecraft:dirt
+fill ^42 ^86 ^-15 ^43 ^86 ^-15 minecraft:dirt
+setblock ^46 ^86 ^-15 minecraft:dirt
+setblock ^49 ^86 ^-15 minecraft:dirt
+setblock ^58 ^86 ^-15 minecraft:dirt
+fill ^60 ^86 ^-15 ^65 ^86 ^-15 minecraft:dirt
+fill ^-58 ^86 ^-15 ^-57 ^86 ^-15 minecraft:stone
+setblock ^-55 ^86 ^-15 minecraft:stone
+setblock ^-53 ^86 ^-15 minecraft:stone
+setblock ^-51 ^86 ^-15 minecraft:stone
+setblock ^-46 ^86 ^-15 minecraft:stone
+fill ^-43 ^86 ^-15 ^-41 ^86 ^-15 minecraft:stone
+setblock ^-39 ^86 ^-15 minecraft:stone
+setblock ^-37 ^86 ^-15 minecraft:stone
+setblock ^-34 ^86 ^-15 minecraft:stone
+setblock ^-32 ^86 ^-15 minecraft:stone
+fill ^-30 ^86 ^-15 ^-29 ^86 ^-15 minecraft:stone
+setblock ^-25 ^86 ^-15 minecraft:stone
+fill ^-22 ^86 ^-15 ^-21 ^86 ^-15 minecraft:stone
+setblock ^-4 ^86 ^-15 minecraft:stone
+setblock ^-2 ^86 ^-15 minecraft:stone
+setblock ^0 ^86 ^-15 minecraft:stone
+setblock ^2 ^86 ^-15 minecraft:stone
+fill ^6 ^86 ^-15 ^8 ^86 ^-15 minecraft:stone
+setblock ^10 ^86 ^-15 minecraft:stone
+fill ^13 ^86 ^-15 ^15 ^86 ^-15 minecraft:stone
+fill ^17 ^86 ^-15 ^19 ^86 ^-15 minecraft:stone
+setblock ^23 ^86 ^-15 minecraft:stone
+setblock ^25 ^86 ^-15 minecraft:stone
+fill ^29 ^86 ^-15 ^30 ^86 ^-15 minecraft:stone
+fill ^33 ^86 ^-15 ^38 ^86 ^-15 minecraft:stone
+setblock ^40 ^86 ^-15 minecraft:stone
+fill ^44 ^86 ^-15 ^45 ^86 ^-15 minecraft:stone
+setblock ^48 ^86 ^-15 minecraft:stone
+fill ^50 ^86 ^-15 ^51 ^86 ^-15 minecraft:stone
+setblock ^53 ^86 ^-15 minecraft:stone
+setblock ^55 ^86 ^-15 minecraft:stone
+setblock ^57 ^86 ^-15 minecraft:stone
+setblock ^59 ^86 ^-15 minecraft:stone
+fill ^-12 ^86 ^-15 ^-6 ^86 ^-15 minecraft:water
+setblock ^-57 ^86 ^-14 minecraft:andesite
+setblock ^-49 ^86 ^-14 minecraft:andesite
+setblock ^-43 ^86 ^-14 minecraft:andesite
+setblock ^-36 ^86 ^-14 minecraft:andesite
+setblock ^-34 ^86 ^-14 minecraft:andesite
+setblock ^-31 ^86 ^-14 minecraft:andesite
+fill ^-26 ^86 ^-14 ^-25 ^86 ^-14 minecraft:andesite
+setblock ^-4 ^86 ^-14 minecraft:andesite
+setblock ^-1 ^86 ^-14 minecraft:andesite
+setblock ^3 ^86 ^-14 minecraft:andesite
+setblock ^11 ^86 ^-14 minecraft:andesite
+fill ^25 ^86 ^-14 ^27 ^86 ^-14 minecraft:andesite
+setblock ^32 ^86 ^-14 minecraft:andesite
+setblock ^34 ^86 ^-14 minecraft:andesite

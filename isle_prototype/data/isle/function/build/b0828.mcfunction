@@ -1,5 +1,5 @@
-fill 5061 168 5113 5068 190 5115 minecraft:air
-fill 5069 88 4885 5076 127 4888 minecraft:air
-fill 5069 88 4889 5076 127 4892 minecraft:air
-fill 5069 88 4893 5076 127 4896 minecraft:air
-fill 5069 88 4897 5076 127 4900 minecraft:air
+fill ^61 ^90 ^113 ^68 ^112 ^115 minecraft:air
+fill ^69 ^10 ^-115 ^76 ^49 ^-112 minecraft:air
+fill ^69 ^10 ^-111 ^76 ^49 ^-108 minecraft:air
+fill ^69 ^10 ^-107 ^76 ^49 ^-104 minecraft:air
+fill ^69 ^10 ^-103 ^76 ^49 ^-100 minecraft:air

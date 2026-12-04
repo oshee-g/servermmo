@@ -1,8 +1,8 @@
-fill 4965 168 5049 4972 190 5052 minecraft:air
-fill 4965 168 5053 4972 190 5056 minecraft:air
-fill 4965 168 5057 4972 190 5060 minecraft:air
-fill 4965 168 5061 4972 190 5064 minecraft:air
-fill 4965 168 5065 4972 190 5068 minecraft:air
-fill 4965 168 5069 4972 190 5072 minecraft:air
-fill 4965 168 5073 4972 190 5076 minecraft:air
-fill 4965 168 5077 4972 190 5080 minecraft:air
+fill ^-35 ^90 ^49 ^-28 ^112 ^52 minecraft:air
+fill ^-35 ^90 ^53 ^-28 ^112 ^56 minecraft:air
+fill ^-35 ^90 ^57 ^-28 ^112 ^60 minecraft:air
+fill ^-35 ^90 ^61 ^-28 ^112 ^64 minecraft:air
+fill ^-35 ^90 ^65 ^-28 ^112 ^68 minecraft:air
+fill ^-35 ^90 ^69 ^-28 ^112 ^72 minecraft:air
+fill ^-35 ^90 ^73 ^-28 ^112 ^76 minecraft:air
+fill ^-35 ^90 ^77 ^-28 ^112 ^80 minecraft:air

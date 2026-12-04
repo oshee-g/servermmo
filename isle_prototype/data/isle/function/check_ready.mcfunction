@@ -1,226 +1,257 @@
-execute in minecraft:overworld run scoreboard players set #ready isle_job 1
-execute in minecraft:overworld run execute unless loaded 4880 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4880 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4896 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4912 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4928 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4944 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4960 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4976 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 4992 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5008 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5024 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5040 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5056 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5072 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5088 144 5104 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 4880 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 4896 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 4912 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 4928 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 4944 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 4960 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 4976 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 4992 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 5008 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 5024 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 5040 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 5056 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 5072 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 5088 run scoreboard players set #ready isle_job 0
-execute in minecraft:overworld run execute unless loaded 5104 144 5104 run scoreboard players set #ready isle_job 0
+scoreboard players set #ready isle_job 1
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-128 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-112 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-96 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-80 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-64 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-48 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-32 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^-16 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^0 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^16 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^32 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^48 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^64 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^80 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^96 144 ^112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^-128 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^-112 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^-96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^-80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^-64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^-48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^-32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^-16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^0 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^16 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^32 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^48 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^64 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^80 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^96 run scoreboard players set #ready isle_job 0
+execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] unless loaded ^112 144 ^112 run scoreboard players set #ready isle_job 0

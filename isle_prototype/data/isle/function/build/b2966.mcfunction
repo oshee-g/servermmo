@@ -1,256 +1,256 @@
-setblock 1024 170 966 minecraft:podzol
-setblock 1057 170 966 minecraft:podzol
-setblock 1004 170 966 minecraft:rooted_dirt
-setblock 1019 170 966 minecraft:rooted_dirt
-setblock 1025 170 966 minecraft:rooted_dirt
-setblock 1053 170 966 minecraft:rooted_dirt
-setblock 1055 170 966 minecraft:rooted_dirt
-setblock 999 170 967 minecraft:coarse_dirt
-setblock 1016 170 967 minecraft:coarse_dirt
-setblock 1024 170 967 minecraft:coarse_dirt
-setblock 1052 170 967 minecraft:coarse_dirt
-setblock 982 170 967 minecraft:dirt
-setblock 985 170 967 minecraft:dirt
-fill 1010 170 967 1013 170 967 minecraft:dirt
-setblock 1019 170 967 minecraft:dirt
-setblock 1022 170 967 minecraft:dirt
-setblock 1026 170 967 minecraft:dirt
-setblock 1054 170 967 minecraft:dirt
-fill 980 170 967 981 170 967 minecraft:grass_block
-fill 983 170 967 984 170 967 minecraft:grass_block
-setblock 986 170 967 minecraft:grass_block
-fill 995 170 967 997 170 967 minecraft:grass_block
-fill 1003 170 967 1007 170 967 minecraft:grass_block
-setblock 1009 170 967 minecraft:grass_block
-setblock 1015 170 967 minecraft:grass_block
-setblock 1018 170 967 minecraft:grass_block
-fill 1020 170 967 1021 170 967 minecraft:grass_block
-setblock 1023 170 967 minecraft:grass_block
-setblock 1025 170 967 minecraft:grass_block
-fill 1027 170 967 1028 170 967 minecraft:grass_block
-setblock 1050 170 967 minecraft:grass_block
-fill 1056 170 967 1058 170 967 minecraft:grass_block
-setblock 994 170 967 minecraft:moss_block
-setblock 1002 170 967 minecraft:moss_block
-setblock 1014 170 967 minecraft:moss_block
-setblock 1051 170 967 minecraft:moss_block
-setblock 1053 170 967 minecraft:moss_block
-setblock 1055 170 967 minecraft:moss_block
-setblock 998 170 967 minecraft:podzol
-setblock 1008 170 967 minecraft:podzol
-fill 1000 170 967 1001 170 967 minecraft:rooted_dirt
-setblock 1017 170 967 minecraft:rooted_dirt
-setblock 1006 170 968 minecraft:coarse_dirt
-setblock 1053 170 968 minecraft:coarse_dirt
-setblock 997 170 968 minecraft:dirt
-setblock 1008 170 968 minecraft:dirt
-fill 1010 170 968 1013 170 968 minecraft:dirt
-setblock 1050 170 968 minecraft:dirt
-setblock 1055 170 968 minecraft:dirt
-setblock 980 170 968 minecraft:grass_block
-fill 982 170 968 985 170 968 minecraft:grass_block
-fill 993 170 968 996 170 968 minecraft:grass_block
-setblock 998 170 968 minecraft:grass_block
-setblock 1000 170 968 minecraft:grass_block
-setblock 1003 170 968 minecraft:grass_block
-setblock 1009 170 968 minecraft:grass_block
-fill 1014 170 968 1016 170 968 minecraft:grass_block
-fill 1018 170 968 1020 170 968 minecraft:grass_block
-fill 1023 170 968 1027 170 968 minecraft:grass_block
-fill 1051 170 968 1052 170 968 minecraft:grass_block
-setblock 1054 170 968 minecraft:grass_block
-setblock 1056 170 968 minecraft:grass_block
-setblock 1058 170 968 minecraft:grass_block
-setblock 1005 170 968 minecraft:moss_block
-setblock 1007 170 968 minecraft:moss_block
-fill 1021 170 968 1022 170 968 minecraft:moss_block
-setblock 1028 170 968 minecraft:moss_block
-setblock 1057 170 968 minecraft:moss_block
-setblock 1004 170 968 minecraft:podzol
-setblock 981 170 968 minecraft:rooted_dirt
-setblock 999 170 968 minecraft:rooted_dirt
-fill 1001 170 968 1002 170 968 minecraft:rooted_dirt
-setblock 1017 170 968 minecraft:rooted_dirt
-fill 994 170 969 995 170 969 minecraft:coarse_dirt
-setblock 997 170 969 minecraft:coarse_dirt
-setblock 1022 170 969 minecraft:coarse_dirt
-setblock 1038 170 969 minecraft:coarse_dirt
-setblock 1057 170 969 minecraft:coarse_dirt
-setblock 982 170 969 minecraft:dirt
-setblock 1010 170 969 minecraft:dirt
-setblock 1016 170 969 minecraft:dirt
-setblock 1021 170 969 minecraft:dirt
-setblock 1034 170 969 minecraft:dirt
-setblock 1036 170 969 minecraft:dirt
-fill 1050 170 969 1051 170 969 minecraft:dirt
-fill 980 170 969 981 170 969 minecraft:grass_block
-setblock 984 170 969 minecraft:grass_block
-fill 992 170 969 993 170 969 minecraft:grass_block
-setblock 998 170 969 minecraft:grass_block
-setblock 1004 170 969 minecraft:grass_block
-setblock 1006 170 969 minecraft:grass_block
-fill 1008 170 969 1009 170 969 minecraft:grass_block
-fill 1011 170 969 1015 170 969 minecraft:grass_block
-setblock 1018 170 969 minecraft:grass_block
-setblock 1020 170 969 minecraft:grass_block
-setblock 1023 170 969 minecraft:grass_block
-fill 1026 170 969 1028 170 969 minecraft:grass_block
-setblock 1032 170 969 minecraft:grass_block
-setblock 1037 170 969 minecraft:grass_block
-setblock 1039 170 969 minecraft:grass_block
-fill 1052 170 969 1053 170 969 minecraft:grass_block
-fill 1055 170 969 1056 170 969 minecraft:grass_block
-setblock 983 170 969 minecraft:moss_block
-setblock 996 170 969 minecraft:moss_block
-setblock 1001 170 969 minecraft:moss_block
-setblock 1003 170 969 minecraft:moss_block
-setblock 1005 170 969 minecraft:moss_block
-setblock 1007 170 969 minecraft:moss_block
-setblock 1017 170 969 minecraft:moss_block
-setblock 1019 170 969 minecraft:moss_block
-setblock 1035 170 969 minecraft:moss_block
-setblock 1054 170 969 minecraft:moss_block
-setblock 1002 170 969 minecraft:podzol
-fill 1024 170 969 1025 170 969 minecraft:podzol
-setblock 1033 170 969 minecraft:podzol
-setblock 1040 170 969 minecraft:podzol
-fill 999 170 969 1000 170 969 minecraft:rooted_dirt
-setblock 983 170 970 minecraft:coarse_dirt
-setblock 1001 170 970 minecraft:coarse_dirt
-setblock 1008 170 970 minecraft:coarse_dirt
-fill 1016 170 970 1017 170 970 minecraft:coarse_dirt
-setblock 1024 170 970 minecraft:coarse_dirt
-setblock 1054 170 970 minecraft:coarse_dirt
-fill 1056 170 970 1057 170 970 minecraft:coarse_dirt
-setblock 996 170 970 minecraft:dirt
-setblock 1019 170 970 minecraft:dirt
-setblock 980 170 970 minecraft:grass_block
-setblock 982 170 970 minecraft:grass_block
-setblock 984 170 970 minecraft:grass_block
-fill 992 170 970 993 170 970 minecraft:grass_block
-setblock 995 170 970 minecraft:grass_block
-setblock 997 170 970 minecraft:grass_block
-setblock 1000 170 970 minecraft:grass_block
-setblock 1002 170 970 minecraft:grass_block
-fill 1006 170 970 1007 170 970 minecraft:grass_block
-fill 1010 170 970 1011 170 970 minecraft:grass_block
-fill 1014 170 970 1015 170 970 minecraft:grass_block
-fill 1020 170 970 1021 170 970 minecraft:grass_block
-setblock 1023 170 970 minecraft:grass_block
-fill 1026 170 970 1028 170 970 minecraft:grass_block
-fill 1032 170 970 1033 170 970 minecraft:grass_block
-fill 1035 170 970 1037 170 970 minecraft:grass_block
-fill 1050 170 970 1053 170 970 minecraft:grass_block
-setblock 994 170 970 minecraft:moss_block
-setblock 999 170 970 minecraft:moss_block
-setblock 1009 170 970 minecraft:moss_block
-setblock 1012 170 970 minecraft:moss_block
-setblock 1025 170 970 minecraft:moss_block
-setblock 1039 170 970 minecraft:moss_block
-setblock 998 170 970 minecraft:podzol
-fill 1003 170 970 1005 170 970 minecraft:podzol
-setblock 1013 170 970 minecraft:podzol
-setblock 1018 170 970 minecraft:podzol
-setblock 981 170 970 minecraft:rooted_dirt
-setblock 1022 170 970 minecraft:rooted_dirt
-setblock 1034 170 970 minecraft:rooted_dirt
-setblock 1038 170 970 minecraft:rooted_dirt
-setblock 1040 170 970 minecraft:rooted_dirt
-setblock 1055 170 970 minecraft:rooted_dirt
-setblock 981 170 971 minecraft:coarse_dirt
-setblock 998 170 971 minecraft:coarse_dirt
-setblock 1002 170 971 minecraft:coarse_dirt
-setblock 1011 170 971 minecraft:coarse_dirt
-setblock 1038 170 971 minecraft:coarse_dirt
-setblock 1040 170 971 minecraft:coarse_dirt
-setblock 980 170 971 minecraft:dirt
-setblock 1003 170 971 minecraft:dirt
-setblock 1008 170 971 minecraft:dirt
-setblock 1018 170 971 minecraft:dirt
-setblock 982 170 971 minecraft:grass_block
-fill 992 170 971 995 170 971 minecraft:grass_block
-setblock 999 170 971 minecraft:grass_block
-setblock 1001 170 971 minecraft:grass_block
-fill 1004 170 971 1007 170 971 minecraft:grass_block
-fill 1012 170 971 1015 170 971 minecraft:grass_block
-fill 1019 170 971 1021 170 971 minecraft:grass_block
-setblock 1023 170 971 minecraft:grass_block
-fill 1026 170 971 1027 170 971 minecraft:grass_block
-fill 1032 170 971 1033 170 971 minecraft:grass_block
-setblock 1037 170 971 minecraft:grass_block
-setblock 1039 170 971 minecraft:grass_block
-fill 1050 170 971 1051 170 971 minecraft:grass_block
-fill 1053 170 971 1056 170 971 minecraft:grass_block
-setblock 983 170 971 minecraft:moss_block
-setblock 991 170 971 minecraft:moss_block
-setblock 996 170 971 minecraft:moss_block
-setblock 1016 170 971 minecraft:moss_block
-fill 1024 170 971 1025 170 971 minecraft:moss_block
-setblock 1034 170 971 minecraft:moss_block
-setblock 1059 170 971 minecraft:moss_block
-setblock 997 170 971 minecraft:podzol
-setblock 1000 170 971 minecraft:podzol
-setblock 1010 170 971 minecraft:podzol
-setblock 1017 170 971 minecraft:podzol
-setblock 1022 170 971 minecraft:podzol
-fill 1035 170 971 1036 170 971 minecraft:podzol
-setblock 1058 170 971 minecraft:podzol
-setblock 1009 170 971 minecraft:rooted_dirt
-setblock 1028 170 971 minecraft:rooted_dirt
-setblock 1052 170 971 minecraft:rooted_dirt
-setblock 1057 170 971 minecraft:rooted_dirt
-fill 991 170 972 1047 170 972 minecraft:dirt
-fill 1051 170 972 1054 170 972 minecraft:grass_block
-setblock 1056 170 972 minecraft:grass_block
-setblock 1058 170 972 minecraft:grass_block
-setblock 1059 170 972 minecraft:moss_block
-setblock 1055 170 972 minecraft:podzol
-setblock 1050 170 972 minecraft:rooted_dirt
-setblock 1057 170 972 minecraft:rooted_dirt
-setblock 1055 170 973 minecraft:coarse_dirt
-fill 991 170 973 1047 170 973 minecraft:dirt
-setblock 1059 170 973 minecraft:dirt
-setblock 990 170 973 minecraft:grass_block
-setblock 1051 170 973 minecraft:grass_block
-setblock 1053 170 973 minecraft:grass_block
-setblock 1056 170 973 minecraft:grass_block
-setblock 1052 170 973 minecraft:podzol
-setblock 1054 170 973 minecraft:podzol
-fill 1057 170 973 1058 170 973 minecraft:podzol
-setblock 1050 170 973 minecraft:rooted_dirt
-fill 991 170 974 1047 170 974 minecraft:dirt
-setblock 1055 170 974 minecraft:dirt
-setblock 990 170 974 minecraft:grass_block
-setblock 1051 170 974 minecraft:grass_block
-fill 1053 170 974 1054 170 974 minecraft:grass_block
-setblock 1058 170 974 minecraft:grass_block
-setblock 1050 170 974 minecraft:moss_block
-setblock 1052 170 974 minecraft:moss_block
-setblock 1056 170 974 minecraft:moss_block
-setblock 1057 170 974 minecraft:podzol
-setblock 1059 170 974 minecraft:rooted_dirt
-setblock 1053 170 975 minecraft:coarse_dirt
-fill 991 170 975 1047 170 975 minecraft:dirt
-setblock 1059 170 975 minecraft:dirt
-setblock 990 170 975 minecraft:grass_block
-fill 1050 170 975 1052 170 975 minecraft:grass_block
-setblock 1054 170 975 minecraft:grass_block
-fill 1055 170 975 1056 170 975 minecraft:moss_block
-setblock 1058 170 975 minecraft:moss_block
-setblock 1057 170 975 minecraft:podzol
-fill 990 170 976 1047 170 976 minecraft:dirt
-setblock 1057 170 976 minecraft:dirt
-setblock 1059 170 976 minecraft:dirt
-fill 1050 170 976 1053 170 976 minecraft:grass_block
-fill 1055 170 976 1056 170 976 minecraft:grass_block
-setblock 1058 170 976 minecraft:grass_block
-setblock 1054 170 976 minecraft:moss_block
-fill 991 170 977 1047 170 977 minecraft:dirt
-setblock 1053 170 977 minecraft:dirt
-setblock 1057 170 977 minecraft:dirt
-fill 1050 170 977 1051 170 977 minecraft:grass_block
-fill 1054 170 977 1056 170 977 minecraft:grass_block
-setblock 1052 170 977 minecraft:moss_block
-setblock 1058 170 977 minecraft:moss_block
-setblock 990 170 977 minecraft:podzol
-setblock 1059 170 977 minecraft:podzol
+setblock ^24 ^92 ^-34 minecraft:podzol
+setblock ^57 ^92 ^-34 minecraft:podzol
+setblock ^4 ^92 ^-34 minecraft:rooted_dirt
+setblock ^19 ^92 ^-34 minecraft:rooted_dirt
+setblock ^25 ^92 ^-34 minecraft:rooted_dirt
+setblock ^53 ^92 ^-34 minecraft:rooted_dirt
+setblock ^55 ^92 ^-34 minecraft:rooted_dirt
+setblock ^-1 ^92 ^-33 minecraft:coarse_dirt
+setblock ^16 ^92 ^-33 minecraft:coarse_dirt
+setblock ^24 ^92 ^-33 minecraft:coarse_dirt
+setblock ^52 ^92 ^-33 minecraft:coarse_dirt
+setblock ^-18 ^92 ^-33 minecraft:dirt
+setblock ^-15 ^92 ^-33 minecraft:dirt
+fill ^10 ^92 ^-33 ^13 ^92 ^-33 minecraft:dirt
+setblock ^19 ^92 ^-33 minecraft:dirt
+setblock ^22 ^92 ^-33 minecraft:dirt
+setblock ^26 ^92 ^-33 minecraft:dirt
+setblock ^54 ^92 ^-33 minecraft:dirt
+fill ^-20 ^92 ^-33 ^-19 ^92 ^-33 minecraft:grass_block
+fill ^-17 ^92 ^-33 ^-16 ^92 ^-33 minecraft:grass_block
+setblock ^-14 ^92 ^-33 minecraft:grass_block
+fill ^-5 ^92 ^-33 ^-3 ^92 ^-33 minecraft:grass_block
+fill ^3 ^92 ^-33 ^7 ^92 ^-33 minecraft:grass_block
+setblock ^9 ^92 ^-33 minecraft:grass_block
+setblock ^15 ^92 ^-33 minecraft:grass_block
+setblock ^18 ^92 ^-33 minecraft:grass_block
+fill ^20 ^92 ^-33 ^21 ^92 ^-33 minecraft:grass_block
+setblock ^23 ^92 ^-33 minecraft:grass_block
+setblock ^25 ^92 ^-33 minecraft:grass_block
+fill ^27 ^92 ^-33 ^28 ^92 ^-33 minecraft:grass_block
+setblock ^50 ^92 ^-33 minecraft:grass_block
+fill ^56 ^92 ^-33 ^58 ^92 ^-33 minecraft:grass_block
+setblock ^-6 ^92 ^-33 minecraft:moss_block
+setblock ^2 ^92 ^-33 minecraft:moss_block
+setblock ^14 ^92 ^-33 minecraft:moss_block
+setblock ^51 ^92 ^-33 minecraft:moss_block
+setblock ^53 ^92 ^-33 minecraft:moss_block
+setblock ^55 ^92 ^-33 minecraft:moss_block
+setblock ^-2 ^92 ^-33 minecraft:podzol
+setblock ^8 ^92 ^-33 minecraft:podzol
+fill ^0 ^92 ^-33 ^1 ^92 ^-33 minecraft:rooted_dirt
+setblock ^17 ^92 ^-33 minecraft:rooted_dirt
+setblock ^6 ^92 ^-32 minecraft:coarse_dirt
+setblock ^53 ^92 ^-32 minecraft:coarse_dirt
+setblock ^-3 ^92 ^-32 minecraft:dirt
+setblock ^8 ^92 ^-32 minecraft:dirt
+fill ^10 ^92 ^-32 ^13 ^92 ^-32 minecraft:dirt
+setblock ^50 ^92 ^-32 minecraft:dirt
+setblock ^55 ^92 ^-32 minecraft:dirt
+setblock ^-20 ^92 ^-32 minecraft:grass_block
+fill ^-18 ^92 ^-32 ^-15 ^92 ^-32 minecraft:grass_block
+fill ^-7 ^92 ^-32 ^-4 ^92 ^-32 minecraft:grass_block
+setblock ^-2 ^92 ^-32 minecraft:grass_block
+setblock ^0 ^92 ^-32 minecraft:grass_block
+setblock ^3 ^92 ^-32 minecraft:grass_block
+setblock ^9 ^92 ^-32 minecraft:grass_block
+fill ^14 ^92 ^-32 ^16 ^92 ^-32 minecraft:grass_block
+fill ^18 ^92 ^-32 ^20 ^92 ^-32 minecraft:grass_block
+fill ^23 ^92 ^-32 ^27 ^92 ^-32 minecraft:grass_block
+fill ^51 ^92 ^-32 ^52 ^92 ^-32 minecraft:grass_block
+setblock ^54 ^92 ^-32 minecraft:grass_block
+setblock ^56 ^92 ^-32 minecraft:grass_block
+setblock ^58 ^92 ^-32 minecraft:grass_block
+setblock ^5 ^92 ^-32 minecraft:moss_block
+setblock ^7 ^92 ^-32 minecraft:moss_block
+fill ^21 ^92 ^-32 ^22 ^92 ^-32 minecraft:moss_block
+setblock ^28 ^92 ^-32 minecraft:moss_block
+setblock ^57 ^92 ^-32 minecraft:moss_block
+setblock ^4 ^92 ^-32 minecraft:podzol
+setblock ^-19 ^92 ^-32 minecraft:rooted_dirt
+setblock ^-1 ^92 ^-32 minecraft:rooted_dirt
+fill ^1 ^92 ^-32 ^2 ^92 ^-32 minecraft:rooted_dirt
+setblock ^17 ^92 ^-32 minecraft:rooted_dirt
+fill ^-6 ^92 ^-31 ^-5 ^92 ^-31 minecraft:coarse_dirt
+setblock ^-3 ^92 ^-31 minecraft:coarse_dirt
+setblock ^22 ^92 ^-31 minecraft:coarse_dirt
+setblock ^38 ^92 ^-31 minecraft:coarse_dirt
+setblock ^57 ^92 ^-31 minecraft:coarse_dirt
+setblock ^-18 ^92 ^-31 minecraft:dirt
+setblock ^10 ^92 ^-31 minecraft:dirt
+setblock ^16 ^92 ^-31 minecraft:dirt
+setblock ^21 ^92 ^-31 minecraft:dirt
+setblock ^34 ^92 ^-31 minecraft:dirt
+setblock ^36 ^92 ^-31 minecraft:dirt
+fill ^50 ^92 ^-31 ^51 ^92 ^-31 minecraft:dirt
+fill ^-20 ^92 ^-31 ^-19 ^92 ^-31 minecraft:grass_block
+setblock ^-16 ^92 ^-31 minecraft:grass_block
+fill ^-8 ^92 ^-31 ^-7 ^92 ^-31 minecraft:grass_block
+setblock ^-2 ^92 ^-31 minecraft:grass_block
+setblock ^4 ^92 ^-31 minecraft:grass_block
+setblock ^6 ^92 ^-31 minecraft:grass_block
+fill ^8 ^92 ^-31 ^9 ^92 ^-31 minecraft:grass_block
+fill ^11 ^92 ^-31 ^15 ^92 ^-31 minecraft:grass_block
+setblock ^18 ^92 ^-31 minecraft:grass_block
+setblock ^20 ^92 ^-31 minecraft:grass_block
+setblock ^23 ^92 ^-31 minecraft:grass_block
+fill ^26 ^92 ^-31 ^28 ^92 ^-31 minecraft:grass_block
+setblock ^32 ^92 ^-31 minecraft:grass_block
+setblock ^37 ^92 ^-31 minecraft:grass_block
+setblock ^39 ^92 ^-31 minecraft:grass_block
+fill ^52 ^92 ^-31 ^53 ^92 ^-31 minecraft:grass_block
+fill ^55 ^92 ^-31 ^56 ^92 ^-31 minecraft:grass_block
+setblock ^-17 ^92 ^-31 minecraft:moss_block
+setblock ^-4 ^92 ^-31 minecraft:moss_block
+setblock ^1 ^92 ^-31 minecraft:moss_block
+setblock ^3 ^92 ^-31 minecraft:moss_block
+setblock ^5 ^92 ^-31 minecraft:moss_block
+setblock ^7 ^92 ^-31 minecraft:moss_block
+setblock ^17 ^92 ^-31 minecraft:moss_block
+setblock ^19 ^92 ^-31 minecraft:moss_block
+setblock ^35 ^92 ^-31 minecraft:moss_block
+setblock ^54 ^92 ^-31 minecraft:moss_block
+setblock ^2 ^92 ^-31 minecraft:podzol
+fill ^24 ^92 ^-31 ^25 ^92 ^-31 minecraft:podzol
+setblock ^33 ^92 ^-31 minecraft:podzol
+setblock ^40 ^92 ^-31 minecraft:podzol
+fill ^-1 ^92 ^-31 ^0 ^92 ^-31 minecraft:rooted_dirt
+setblock ^-17 ^92 ^-30 minecraft:coarse_dirt
+setblock ^1 ^92 ^-30 minecraft:coarse_dirt
+setblock ^8 ^92 ^-30 minecraft:coarse_dirt
+fill ^16 ^92 ^-30 ^17 ^92 ^-30 minecraft:coarse_dirt
+setblock ^24 ^92 ^-30 minecraft:coarse_dirt
+setblock ^54 ^92 ^-30 minecraft:coarse_dirt
+fill ^56 ^92 ^-30 ^57 ^92 ^-30 minecraft:coarse_dirt
+setblock ^-4 ^92 ^-30 minecraft:dirt
+setblock ^19 ^92 ^-30 minecraft:dirt
+setblock ^-20 ^92 ^-30 minecraft:grass_block
+setblock ^-18 ^92 ^-30 minecraft:grass_block
+setblock ^-16 ^92 ^-30 minecraft:grass_block
+fill ^-8 ^92 ^-30 ^-7 ^92 ^-30 minecraft:grass_block
+setblock ^-5 ^92 ^-30 minecraft:grass_block
+setblock ^-3 ^92 ^-30 minecraft:grass_block
+setblock ^0 ^92 ^-30 minecraft:grass_block
+setblock ^2 ^92 ^-30 minecraft:grass_block
+fill ^6 ^92 ^-30 ^7 ^92 ^-30 minecraft:grass_block
+fill ^10 ^92 ^-30 ^11 ^92 ^-30 minecraft:grass_block
+fill ^14 ^92 ^-30 ^15 ^92 ^-30 minecraft:grass_block
+fill ^20 ^92 ^-30 ^21 ^92 ^-30 minecraft:grass_block
+setblock ^23 ^92 ^-30 minecraft:grass_block
+fill ^26 ^92 ^-30 ^28 ^92 ^-30 minecraft:grass_block
+fill ^32 ^92 ^-30 ^33 ^92 ^-30 minecraft:grass_block
+fill ^35 ^92 ^-30 ^37 ^92 ^-30 minecraft:grass_block
+fill ^50 ^92 ^-30 ^53 ^92 ^-30 minecraft:grass_block
+setblock ^-6 ^92 ^-30 minecraft:moss_block
+setblock ^-1 ^92 ^-30 minecraft:moss_block
+setblock ^9 ^92 ^-30 minecraft:moss_block
+setblock ^12 ^92 ^-30 minecraft:moss_block
+setblock ^25 ^92 ^-30 minecraft:moss_block
+setblock ^39 ^92 ^-30 minecraft:moss_block
+setblock ^-2 ^92 ^-30 minecraft:podzol
+fill ^3 ^92 ^-30 ^5 ^92 ^-30 minecraft:podzol
+setblock ^13 ^92 ^-30 minecraft:podzol
+setblock ^18 ^92 ^-30 minecraft:podzol
+setblock ^-19 ^92 ^-30 minecraft:rooted_dirt
+setblock ^22 ^92 ^-30 minecraft:rooted_dirt
+setblock ^34 ^92 ^-30 minecraft:rooted_dirt
+setblock ^38 ^92 ^-30 minecraft:rooted_dirt
+setblock ^40 ^92 ^-30 minecraft:rooted_dirt
+setblock ^55 ^92 ^-30 minecraft:rooted_dirt
+setblock ^-19 ^92 ^-29 minecraft:coarse_dirt
+setblock ^-2 ^92 ^-29 minecraft:coarse_dirt
+setblock ^2 ^92 ^-29 minecraft:coarse_dirt
+setblock ^11 ^92 ^-29 minecraft:coarse_dirt
+setblock ^38 ^92 ^-29 minecraft:coarse_dirt
+setblock ^40 ^92 ^-29 minecraft:coarse_dirt
+setblock ^-20 ^92 ^-29 minecraft:dirt
+setblock ^3 ^92 ^-29 minecraft:dirt
+setblock ^8 ^92 ^-29 minecraft:dirt
+setblock ^18 ^92 ^-29 minecraft:dirt
+setblock ^-18 ^92 ^-29 minecraft:grass_block
+fill ^-8 ^92 ^-29 ^-5 ^92 ^-29 minecraft:grass_block
+setblock ^-1 ^92 ^-29 minecraft:grass_block
+setblock ^1 ^92 ^-29 minecraft:grass_block
+fill ^4 ^92 ^-29 ^7 ^92 ^-29 minecraft:grass_block
+fill ^12 ^92 ^-29 ^15 ^92 ^-29 minecraft:grass_block
+fill ^19 ^92 ^-29 ^21 ^92 ^-29 minecraft:grass_block
+setblock ^23 ^92 ^-29 minecraft:grass_block
+fill ^26 ^92 ^-29 ^27 ^92 ^-29 minecraft:grass_block
+fill ^32 ^92 ^-29 ^33 ^92 ^-29 minecraft:grass_block
+setblock ^37 ^92 ^-29 minecraft:grass_block
+setblock ^39 ^92 ^-29 minecraft:grass_block
+fill ^50 ^92 ^-29 ^51 ^92 ^-29 minecraft:grass_block
+fill ^53 ^92 ^-29 ^56 ^92 ^-29 minecraft:grass_block
+setblock ^-17 ^92 ^-29 minecraft:moss_block
+setblock ^-9 ^92 ^-29 minecraft:moss_block
+setblock ^-4 ^92 ^-29 minecraft:moss_block
+setblock ^16 ^92 ^-29 minecraft:moss_block
+fill ^24 ^92 ^-29 ^25 ^92 ^-29 minecraft:moss_block
+setblock ^34 ^92 ^-29 minecraft:moss_block
+setblock ^59 ^92 ^-29 minecraft:moss_block
+setblock ^-3 ^92 ^-29 minecraft:podzol
+setblock ^0 ^92 ^-29 minecraft:podzol
+setblock ^10 ^92 ^-29 minecraft:podzol
+setblock ^17 ^92 ^-29 minecraft:podzol
+setblock ^22 ^92 ^-29 minecraft:podzol
+fill ^35 ^92 ^-29 ^36 ^92 ^-29 minecraft:podzol
+setblock ^58 ^92 ^-29 minecraft:podzol
+setblock ^9 ^92 ^-29 minecraft:rooted_dirt
+setblock ^28 ^92 ^-29 minecraft:rooted_dirt
+setblock ^52 ^92 ^-29 minecraft:rooted_dirt
+setblock ^57 ^92 ^-29 minecraft:rooted_dirt
+fill ^-9 ^92 ^-28 ^47 ^92 ^-28 minecraft:dirt
+fill ^51 ^92 ^-28 ^54 ^92 ^-28 minecraft:grass_block
+setblock ^56 ^92 ^-28 minecraft:grass_block
+setblock ^58 ^92 ^-28 minecraft:grass_block
+setblock ^59 ^92 ^-28 minecraft:moss_block
+setblock ^55 ^92 ^-28 minecraft:podzol
+setblock ^50 ^92 ^-28 minecraft:rooted_dirt
+setblock ^57 ^92 ^-28 minecraft:rooted_dirt
+setblock ^55 ^92 ^-27 minecraft:coarse_dirt
+fill ^-9 ^92 ^-27 ^47 ^92 ^-27 minecraft:dirt
+setblock ^59 ^92 ^-27 minecraft:dirt
+setblock ^-10 ^92 ^-27 minecraft:grass_block
+setblock ^51 ^92 ^-27 minecraft:grass_block
+setblock ^53 ^92 ^-27 minecraft:grass_block
+setblock ^56 ^92 ^-27 minecraft:grass_block
+setblock ^52 ^92 ^-27 minecraft:podzol
+setblock ^54 ^92 ^-27 minecraft:podzol
+fill ^57 ^92 ^-27 ^58 ^92 ^-27 minecraft:podzol
+setblock ^50 ^92 ^-27 minecraft:rooted_dirt
+fill ^-9 ^92 ^-26 ^47 ^92 ^-26 minecraft:dirt
+setblock ^55 ^92 ^-26 minecraft:dirt
+setblock ^-10 ^92 ^-26 minecraft:grass_block
+setblock ^51 ^92 ^-26 minecraft:grass_block
+fill ^53 ^92 ^-26 ^54 ^92 ^-26 minecraft:grass_block
+setblock ^58 ^92 ^-26 minecraft:grass_block
+setblock ^50 ^92 ^-26 minecraft:moss_block
+setblock ^52 ^92 ^-26 minecraft:moss_block
+setblock ^56 ^92 ^-26 minecraft:moss_block
+setblock ^57 ^92 ^-26 minecraft:podzol
+setblock ^59 ^92 ^-26 minecraft:rooted_dirt
+setblock ^53 ^92 ^-25 minecraft:coarse_dirt
+fill ^-9 ^92 ^-25 ^47 ^92 ^-25 minecraft:dirt
+setblock ^59 ^92 ^-25 minecraft:dirt
+setblock ^-10 ^92 ^-25 minecraft:grass_block
+fill ^50 ^92 ^-25 ^52 ^92 ^-25 minecraft:grass_block
+setblock ^54 ^92 ^-25 minecraft:grass_block
+fill ^55 ^92 ^-25 ^56 ^92 ^-25 minecraft:moss_block
+setblock ^58 ^92 ^-25 minecraft:moss_block
+setblock ^57 ^92 ^-25 minecraft:podzol
+fill ^-10 ^92 ^-24 ^47 ^92 ^-24 minecraft:dirt
+setblock ^57 ^92 ^-24 minecraft:dirt
+setblock ^59 ^92 ^-24 minecraft:dirt
+fill ^50 ^92 ^-24 ^53 ^92 ^-24 minecraft:grass_block
+fill ^55 ^92 ^-24 ^56 ^92 ^-24 minecraft:grass_block
+setblock ^58 ^92 ^-24 minecraft:grass_block
+setblock ^54 ^92 ^-24 minecraft:moss_block
+fill ^-9 ^92 ^-23 ^47 ^92 ^-23 minecraft:dirt
+setblock ^53 ^92 ^-23 minecraft:dirt
+setblock ^57 ^92 ^-23 minecraft:dirt
+fill ^50 ^92 ^-23 ^51 ^92 ^-23 minecraft:grass_block
+fill ^54 ^92 ^-23 ^56 ^92 ^-23 minecraft:grass_block
+setblock ^52 ^92 ^-23 minecraft:moss_block
+setblock ^58 ^92 ^-23 minecraft:moss_block
+setblock ^-10 ^92 ^-23 minecraft:podzol
+setblock ^59 ^92 ^-23 minecraft:podzol

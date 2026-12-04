@@ -1,4 +1,4 @@
-fill 4917 128 4909 4924 167 4912 minecraft:air
-fill 4917 128 4913 4924 167 4916 minecraft:air
-fill 4917 128 4917 4924 167 4920 minecraft:air
-fill 4917 128 4921 4924 167 4924 minecraft:air
+fill ^-83 ^50 ^-91 ^-76 ^89 ^-88 minecraft:air
+fill ^-83 ^50 ^-87 ^-76 ^89 ^-84 minecraft:air
+fill ^-83 ^50 ^-83 ^-76 ^89 ^-80 minecraft:air
+fill ^-83 ^50 ^-79 ^-76 ^89 ^-76 minecraft:air

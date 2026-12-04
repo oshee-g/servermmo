@@ -1,256 +1,256 @@
-setblock 1064 162 1106 minecraft:grass_block
-fill 937 162 1106 939 162 1106 minecraft:moss_block
-fill 943 162 1106 944 162 1106 minecraft:moss_block
-fill 947 162 1106 949 162 1106 minecraft:moss_block
-setblock 953 162 1106 minecraft:moss_block
-fill 992 162 1106 994 162 1106 minecraft:moss_block
-fill 996 162 1106 999 162 1106 minecraft:moss_block
-fill 1004 162 1106 1005 162 1106 minecraft:moss_block
-setblock 1007 162 1106 minecraft:moss_block
-setblock 1009 162 1106 minecraft:moss_block
-setblock 1052 162 1106 minecraft:moss_block
-fill 1056 162 1106 1057 162 1106 minecraft:moss_block
-fill 1059 162 1106 1063 162 1106 minecraft:moss_block
-fill 1065 162 1106 1067 162 1106 minecraft:moss_block
-setblock 935 162 1107 minecraft:grass_block
-fill 939 162 1107 940 162 1107 minecraft:grass_block
-setblock 943 162 1107 minecraft:grass_block
-setblock 946 162 1107 minecraft:grass_block
-fill 948 162 1107 950 162 1107 minecraft:grass_block
-setblock 990 162 1107 minecraft:grass_block
-setblock 992 162 1107 minecraft:grass_block
-setblock 998 162 1107 minecraft:grass_block
-fill 1008 162 1107 1009 162 1107 minecraft:grass_block
-fill 1050 162 1107 1051 162 1107 minecraft:grass_block
-setblock 1054 162 1107 minecraft:grass_block
-fill 1056 162 1107 1060 162 1107 minecraft:grass_block
-fill 1064 162 1107 1066 162 1107 minecraft:grass_block
-setblock 934 162 1107 minecraft:moss_block
-fill 936 162 1107 938 162 1107 minecraft:moss_block
-fill 941 162 1107 942 162 1107 minecraft:moss_block
-fill 944 162 1107 945 162 1107 minecraft:moss_block
-setblock 947 162 1107 minecraft:moss_block
-fill 951 162 1107 952 162 1107 minecraft:moss_block
-setblock 991 162 1107 minecraft:moss_block
-fill 993 162 1107 997 162 1107 minecraft:moss_block
-fill 999 162 1107 1007 162 1107 minecraft:moss_block
-setblock 1010 162 1107 minecraft:moss_block
-fill 1052 162 1107 1053 162 1107 minecraft:moss_block
-setblock 1055 162 1107 minecraft:moss_block
-fill 1061 162 1107 1063 162 1107 minecraft:moss_block
-fill 937 162 1108 940 162 1108 minecraft:grass_block
-fill 942 162 1108 944 162 1108 minecraft:grass_block
-setblock 946 162 1108 minecraft:grass_block
-setblock 948 162 1108 minecraft:grass_block
-setblock 990 162 1108 minecraft:grass_block
-setblock 993 162 1108 minecraft:grass_block
-fill 998 162 1108 1000 162 1108 minecraft:grass_block
-fill 1002 162 1108 1003 162 1108 minecraft:grass_block
-setblock 1007 162 1108 minecraft:grass_block
-setblock 1010 162 1108 minecraft:grass_block
-fill 1055 162 1108 1056 162 1108 minecraft:grass_block
-fill 1058 162 1108 1060 162 1108 minecraft:grass_block
-setblock 1062 162 1108 minecraft:grass_block
-setblock 1065 162 1108 minecraft:grass_block
-fill 935 162 1108 936 162 1108 minecraft:moss_block
-setblock 941 162 1108 minecraft:moss_block
-setblock 945 162 1108 minecraft:moss_block
-setblock 947 162 1108 minecraft:moss_block
-fill 949 162 1108 951 162 1108 minecraft:moss_block
-fill 991 162 1108 992 162 1108 minecraft:moss_block
-fill 994 162 1108 997 162 1108 minecraft:moss_block
-setblock 1001 162 1108 minecraft:moss_block
-fill 1004 162 1108 1006 162 1108 minecraft:moss_block
-fill 1008 162 1108 1009 162 1108 minecraft:moss_block
-fill 1051 162 1108 1054 162 1108 minecraft:moss_block
-setblock 1057 162 1108 minecraft:moss_block
-setblock 1061 162 1108 minecraft:moss_block
-fill 1063 162 1108 1064 162 1108 minecraft:moss_block
-setblock 1011 162 1109 minecraft:falling_water
-fill 936 162 1109 937 162 1109 minecraft:grass_block
-setblock 939 162 1109 minecraft:grass_block
-fill 943 162 1109 944 162 1109 minecraft:grass_block
-setblock 946 162 1109 minecraft:grass_block
-setblock 948 162 1109 minecraft:grass_block
-fill 989 162 1109 993 162 1109 minecraft:grass_block
-fill 998 162 1109 999 162 1109 minecraft:grass_block
-fill 1001 162 1109 1004 162 1109 minecraft:grass_block
-fill 1007 162 1109 1009 162 1109 minecraft:grass_block
-setblock 1053 162 1109 minecraft:grass_block
-fill 1056 162 1109 1059 162 1109 minecraft:grass_block
-setblock 938 162 1109 minecraft:moss_block
-fill 940 162 1109 942 162 1109 minecraft:moss_block
-setblock 945 162 1109 minecraft:moss_block
-setblock 947 162 1109 minecraft:moss_block
-fill 949 162 1109 950 162 1109 minecraft:moss_block
-fill 994 162 1109 997 162 1109 minecraft:moss_block
-setblock 1000 162 1109 minecraft:moss_block
-fill 1005 162 1109 1006 162 1109 minecraft:moss_block
-setblock 1010 162 1109 minecraft:moss_block
-setblock 1052 162 1109 minecraft:moss_block
-fill 1054 162 1109 1055 162 1109 minecraft:moss_block
-fill 1060 162 1109 1064 162 1109 minecraft:moss_block
-fill 937 162 1110 940 162 1110 minecraft:grass_block
-setblock 945 162 1110 minecraft:grass_block
-fill 947 162 1110 948 162 1110 minecraft:grass_block
-setblock 991 162 1110 minecraft:grass_block
-fill 994 162 1110 997 162 1110 minecraft:grass_block
-fill 1005 162 1110 1009 162 1110 minecraft:grass_block
-fill 1054 162 1110 1057 162 1110 minecraft:grass_block
-fill 1060 162 1110 1062 162 1110 minecraft:grass_block
-fill 941 162 1110 944 162 1110 minecraft:moss_block
-setblock 946 162 1110 minecraft:moss_block
-setblock 949 162 1110 minecraft:moss_block
-setblock 990 162 1110 minecraft:moss_block
-fill 992 162 1110 993 162 1110 minecraft:moss_block
-fill 998 162 1110 1004 162 1110 minecraft:moss_block
-setblock 1010 162 1110 minecraft:moss_block
-fill 1058 162 1110 1059 162 1110 minecraft:moss_block
-fill 939 162 1111 941 162 1111 minecraft:grass_block
-fill 944 162 1111 945 162 1111 minecraft:grass_block
-fill 990 162 1111 993 162 1111 minecraft:grass_block
-fill 995 162 1111 998 162 1111 minecraft:grass_block
-setblock 1002 162 1111 minecraft:grass_block
-fill 1004 162 1111 1009 162 1111 minecraft:grass_block
-fill 942 162 1111 943 162 1111 minecraft:moss_block
-fill 946 162 1111 947 162 1111 minecraft:moss_block
-setblock 994 162 1111 minecraft:moss_block
-fill 999 162 1111 1001 162 1111 minecraft:moss_block
-setblock 1003 162 1111 minecraft:moss_block
-setblock 1010 162 1111 minecraft:moss_block
-setblock 1058 162 1111 minecraft:moss_block
-setblock 943 162 1112 minecraft:grass_block
-fill 992 162 1112 996 162 1112 minecraft:grass_block
-setblock 998 162 1112 minecraft:grass_block
-fill 1001 162 1112 1003 162 1112 minecraft:grass_block
-setblock 1006 162 1112 minecraft:grass_block
-setblock 1010 162 1112 minecraft:grass_block
-fill 990 162 1112 991 162 1112 minecraft:moss_block
-setblock 997 162 1112 minecraft:moss_block
-fill 999 162 1112 1000 162 1112 minecraft:moss_block
-fill 1004 162 1112 1005 162 1112 minecraft:moss_block
-fill 1007 162 1112 1009 162 1112 minecraft:moss_block
-setblock 990 162 1113 minecraft:grass_block
-fill 994 162 1113 998 162 1113 minecraft:grass_block
-fill 1001 162 1113 1004 162 1113 minecraft:grass_block
-setblock 1007 162 1113 minecraft:grass_block
-setblock 1009 162 1113 minecraft:grass_block
-fill 991 162 1113 993 162 1113 minecraft:moss_block
-fill 999 162 1113 1000 162 1113 minecraft:moss_block
-fill 1005 162 1113 1006 162 1113 minecraft:moss_block
-setblock 1008 162 1113 minecraft:moss_block
-setblock 1010 162 1113 minecraft:moss_block
-fill 992 162 1114 994 162 1114 minecraft:grass_block
-fill 997 162 1114 999 162 1114 minecraft:grass_block
-setblock 1001 162 1114 minecraft:grass_block
-setblock 1005 162 1114 minecraft:grass_block
-setblock 1009 162 1114 minecraft:grass_block
-setblock 991 162 1114 minecraft:moss_block
-fill 995 162 1114 996 162 1114 minecraft:moss_block
-setblock 1000 162 1114 minecraft:moss_block
-fill 1002 162 1114 1004 162 1114 minecraft:moss_block
-fill 1006 162 1114 1008 162 1114 minecraft:moss_block
-fill 994 162 1115 995 162 1115 minecraft:grass_block
-setblock 997 162 1115 minecraft:grass_block
-fill 1000 162 1115 1001 162 1115 minecraft:grass_block
-setblock 1003 162 1115 minecraft:grass_block
-fill 1007 162 1115 1009 162 1115 minecraft:grass_block
-fill 991 162 1115 993 162 1115 minecraft:moss_block
-setblock 996 162 1115 minecraft:moss_block
-fill 998 162 1115 999 162 1115 minecraft:moss_block
-setblock 1002 162 1115 minecraft:moss_block
-fill 1004 162 1115 1006 162 1115 minecraft:moss_block
-setblock 1061 163 895 minecraft:birch_log[axis=y]
-setblock 983 163 929 minecraft:andesite
-setblock 971 163 929 minecraft:mossy_cobblestone
-setblock 965 163 932 minecraft:stone
-setblock 963 163 935 minecraft:mossy_cobblestone
-setblock 949 163 941 minecraft:stone
-setblock 941 163 945 minecraft:andesite
-fill 1009 163 945 1010 163 945 minecraft:cobblestone
-setblock 1014 163 945 minecraft:cobblestone
-setblock 1013 163 945 minecraft:stone
-setblock 958 163 946 minecraft:andesite
-setblock 966 163 946 minecraft:andesite
-setblock 961 163 946 minecraft:stone
-setblock 955 163 947 minecraft:andesite
-setblock 959 163 947 minecraft:stone
-setblock 965 163 951 minecraft:stone
-setblock 1004 163 952 minecraft:cobblestone
-setblock 1006 163 952 minecraft:stone
-setblock 959 163 954 minecraft:mossy_cobblestone
-setblock 979 163 954 minecraft:stone
-setblock 961 163 955 minecraft:mossy_cobblestone
-setblock 951 163 955 minecraft:stone
-setblock 979 163 955 minecraft:stone
-setblock 949 163 956 minecraft:andesite
-setblock 955 163 956 minecraft:andesite
-setblock 949 163 957 minecraft:andesite
-fill 945 163 957 946 163 957 minecraft:mossy_cobblestone
-setblock 957 163 957 minecraft:mossy_cobblestone
-setblock 959 163 959 minecraft:andesite
-fill 999 163 959 1000 163 959 minecraft:cobblestone
-setblock 949 163 959 minecraft:stone
-setblock 967 163 959 minecraft:stone
-setblock 977 163 959 minecraft:stone
-setblock 958 163 960 minecraft:mossy_cobblestone
-setblock 957 163 960 minecraft:stone
-setblock 977 163 960 minecraft:stone
-setblock 963 163 961 minecraft:andesite
-setblock 965 163 961 minecraft:stone
-setblock 941 163 963 minecraft:stone
-setblock 951 163 963 minecraft:stone
-setblock 957 163 965 minecraft:andesite
-setblock 973 163 965 minecraft:stone
-setblock 989 163 966 minecraft:cobblestone
-setblock 957 163 967 minecraft:andesite
-setblock 953 163 967 minecraft:mossy_cobblestone
-setblock 945 163 969 minecraft:andesite
-setblock 967 163 969 minecraft:andesite
-setblock 969 163 969 minecraft:andesite
-setblock 963 163 969 minecraft:stone
-setblock 970 163 970 minecraft:stone
-setblock 943 163 971 minecraft:andesite
-setblock 971 163 971 minecraft:andesite
-setblock 949 163 971 minecraft:mossy_cobblestone
-setblock 963 163 971 minecraft:stone
-setblock 984 163 973 minecraft:cobblestone
-setblock 959 163 973 minecraft:stone
-setblock 977 163 973 minecraft:stone
-setblock 975 163 974 minecraft:mossy_cobblestone
-setblock 967 163 977 minecraft:andesite
-setblock 941 163 977 minecraft:stone
-setblock 968 163 978 minecraft:stone
-fill 959 163 979 960 163 979 minecraft:andesite
-setblock 983 163 981 minecraft:andesite
-setblock 1065 163 985 minecraft:stone
-fill 995 163 987 996 163 987 minecraft:cobblestone
-setblock 992 163 987 minecraft:stone
-setblock 1069 163 989 minecraft:andesite
-setblock 1065 163 989 minecraft:stone
-setblock 1064 163 990 minecraft:mossy_cobblestone
-setblock 1061 163 995 minecraft:stone
-setblock 1063 163 995 minecraft:stone
-setblock 1071 163 995 minecraft:stone
-setblock 1079 163 996 minecraft:stone
-setblock 1065 163 997 minecraft:stone
-setblock 1075 163 999 minecraft:andesite
-setblock 1067 163 999 minecraft:stone
-setblock 1112 163 1000 minecraft:birch_log[axis=y]
-setblock 1063 163 1001 minecraft:andesite
-setblock 1080 163 1001 minecraft:andesite
-setblock 1013 163 1001 minecraft:cobblestone
-setblock 1015 163 1001 minecraft:cobblestone
-setblock 1081 163 1001 minecraft:stone
-setblock 1064 163 1003 minecraft:stone
-setblock 1083 163 1003 minecraft:stone
-setblock 1082 163 1004 minecraft:stone
-setblock 1067 163 1005 minecraft:andesite
-setblock 1063 163 1005 minecraft:mossy_cobblestone
-setblock 1085 163 1005 minecraft:mossy_cobblestone
-setblock 995 163 1005 minecraft:stone
-setblock 1065 163 1007 minecraft:andesite
-setblock 999 163 1007 minecraft:mossy_cobblestone
-setblock 1079 163 1007 minecraft:stone
-setblock 1010 163 1008 minecraft:cobblestone
-setblock 1013 163 1008 minecraft:cobblestone
+setblock ^64 ^84 ^106 minecraft:grass_block
+fill ^-63 ^84 ^106 ^-61 ^84 ^106 minecraft:moss_block
+fill ^-57 ^84 ^106 ^-56 ^84 ^106 minecraft:moss_block
+fill ^-53 ^84 ^106 ^-51 ^84 ^106 minecraft:moss_block
+setblock ^-47 ^84 ^106 minecraft:moss_block
+fill ^-8 ^84 ^106 ^-6 ^84 ^106 minecraft:moss_block
+fill ^-4 ^84 ^106 ^-1 ^84 ^106 minecraft:moss_block
+fill ^4 ^84 ^106 ^5 ^84 ^106 minecraft:moss_block
+setblock ^7 ^84 ^106 minecraft:moss_block
+setblock ^9 ^84 ^106 minecraft:moss_block
+setblock ^52 ^84 ^106 minecraft:moss_block
+fill ^56 ^84 ^106 ^57 ^84 ^106 minecraft:moss_block
+fill ^59 ^84 ^106 ^63 ^84 ^106 minecraft:moss_block
+fill ^65 ^84 ^106 ^67 ^84 ^106 minecraft:moss_block
+setblock ^-65 ^84 ^107 minecraft:grass_block
+fill ^-61 ^84 ^107 ^-60 ^84 ^107 minecraft:grass_block
+setblock ^-57 ^84 ^107 minecraft:grass_block
+setblock ^-54 ^84 ^107 minecraft:grass_block
+fill ^-52 ^84 ^107 ^-50 ^84 ^107 minecraft:grass_block
+setblock ^-10 ^84 ^107 minecraft:grass_block
+setblock ^-8 ^84 ^107 minecraft:grass_block
+setblock ^-2 ^84 ^107 minecraft:grass_block
+fill ^8 ^84 ^107 ^9 ^84 ^107 minecraft:grass_block
+fill ^50 ^84 ^107 ^51 ^84 ^107 minecraft:grass_block
+setblock ^54 ^84 ^107 minecraft:grass_block
+fill ^56 ^84 ^107 ^60 ^84 ^107 minecraft:grass_block
+fill ^64 ^84 ^107 ^66 ^84 ^107 minecraft:grass_block
+setblock ^-66 ^84 ^107 minecraft:moss_block
+fill ^-64 ^84 ^107 ^-62 ^84 ^107 minecraft:moss_block
+fill ^-59 ^84 ^107 ^-58 ^84 ^107 minecraft:moss_block
+fill ^-56 ^84 ^107 ^-55 ^84 ^107 minecraft:moss_block
+setblock ^-53 ^84 ^107 minecraft:moss_block
+fill ^-49 ^84 ^107 ^-48 ^84 ^107 minecraft:moss_block
+setblock ^-9 ^84 ^107 minecraft:moss_block
+fill ^-7 ^84 ^107 ^-3 ^84 ^107 minecraft:moss_block
+fill ^-1 ^84 ^107 ^7 ^84 ^107 minecraft:moss_block
+setblock ^10 ^84 ^107 minecraft:moss_block
+fill ^52 ^84 ^107 ^53 ^84 ^107 minecraft:moss_block
+setblock ^55 ^84 ^107 minecraft:moss_block
+fill ^61 ^84 ^107 ^63 ^84 ^107 minecraft:moss_block
+fill ^-63 ^84 ^108 ^-60 ^84 ^108 minecraft:grass_block
+fill ^-58 ^84 ^108 ^-56 ^84 ^108 minecraft:grass_block
+setblock ^-54 ^84 ^108 minecraft:grass_block
+setblock ^-52 ^84 ^108 minecraft:grass_block
+setblock ^-10 ^84 ^108 minecraft:grass_block
+setblock ^-7 ^84 ^108 minecraft:grass_block
+fill ^-2 ^84 ^108 ^0 ^84 ^108 minecraft:grass_block
+fill ^2 ^84 ^108 ^3 ^84 ^108 minecraft:grass_block
+setblock ^7 ^84 ^108 minecraft:grass_block
+setblock ^10 ^84 ^108 minecraft:grass_block
+fill ^55 ^84 ^108 ^56 ^84 ^108 minecraft:grass_block
+fill ^58 ^84 ^108 ^60 ^84 ^108 minecraft:grass_block
+setblock ^62 ^84 ^108 minecraft:grass_block
+setblock ^65 ^84 ^108 minecraft:grass_block
+fill ^-65 ^84 ^108 ^-64 ^84 ^108 minecraft:moss_block
+setblock ^-59 ^84 ^108 minecraft:moss_block
+setblock ^-55 ^84 ^108 minecraft:moss_block
+setblock ^-53 ^84 ^108 minecraft:moss_block
+fill ^-51 ^84 ^108 ^-49 ^84 ^108 minecraft:moss_block
+fill ^-9 ^84 ^108 ^-8 ^84 ^108 minecraft:moss_block
+fill ^-6 ^84 ^108 ^-3 ^84 ^108 minecraft:moss_block
+setblock ^1 ^84 ^108 minecraft:moss_block
+fill ^4 ^84 ^108 ^6 ^84 ^108 minecraft:moss_block
+fill ^8 ^84 ^108 ^9 ^84 ^108 minecraft:moss_block
+fill ^51 ^84 ^108 ^54 ^84 ^108 minecraft:moss_block
+setblock ^57 ^84 ^108 minecraft:moss_block
+setblock ^61 ^84 ^108 minecraft:moss_block
+fill ^63 ^84 ^108 ^64 ^84 ^108 minecraft:moss_block
+setblock ^11 ^84 ^109 minecraft:falling_water
+fill ^-64 ^84 ^109 ^-63 ^84 ^109 minecraft:grass_block
+setblock ^-61 ^84 ^109 minecraft:grass_block
+fill ^-57 ^84 ^109 ^-56 ^84 ^109 minecraft:grass_block
+setblock ^-54 ^84 ^109 minecraft:grass_block
+setblock ^-52 ^84 ^109 minecraft:grass_block
+fill ^-11 ^84 ^109 ^-7 ^84 ^109 minecraft:grass_block
+fill ^-2 ^84 ^109 ^-1 ^84 ^109 minecraft:grass_block
+fill ^1 ^84 ^109 ^4 ^84 ^109 minecraft:grass_block
+fill ^7 ^84 ^109 ^9 ^84 ^109 minecraft:grass_block
+setblock ^53 ^84 ^109 minecraft:grass_block
+fill ^56 ^84 ^109 ^59 ^84 ^109 minecraft:grass_block
+setblock ^-62 ^84 ^109 minecraft:moss_block
+fill ^-60 ^84 ^109 ^-58 ^84 ^109 minecraft:moss_block
+setblock ^-55 ^84 ^109 minecraft:moss_block
+setblock ^-53 ^84 ^109 minecraft:moss_block
+fill ^-51 ^84 ^109 ^-50 ^84 ^109 minecraft:moss_block
+fill ^-6 ^84 ^109 ^-3 ^84 ^109 minecraft:moss_block
+setblock ^0 ^84 ^109 minecraft:moss_block
+fill ^5 ^84 ^109 ^6 ^84 ^109 minecraft:moss_block
+setblock ^10 ^84 ^109 minecraft:moss_block
+setblock ^52 ^84 ^109 minecraft:moss_block
+fill ^54 ^84 ^109 ^55 ^84 ^109 minecraft:moss_block
+fill ^60 ^84 ^109 ^64 ^84 ^109 minecraft:moss_block
+fill ^-63 ^84 ^110 ^-60 ^84 ^110 minecraft:grass_block
+setblock ^-55 ^84 ^110 minecraft:grass_block
+fill ^-53 ^84 ^110 ^-52 ^84 ^110 minecraft:grass_block
+setblock ^-9 ^84 ^110 minecraft:grass_block
+fill ^-6 ^84 ^110 ^-3 ^84 ^110 minecraft:grass_block
+fill ^5 ^84 ^110 ^9 ^84 ^110 minecraft:grass_block
+fill ^54 ^84 ^110 ^57 ^84 ^110 minecraft:grass_block
+fill ^60 ^84 ^110 ^62 ^84 ^110 minecraft:grass_block
+fill ^-59 ^84 ^110 ^-56 ^84 ^110 minecraft:moss_block
+setblock ^-54 ^84 ^110 minecraft:moss_block
+setblock ^-51 ^84 ^110 minecraft:moss_block
+setblock ^-10 ^84 ^110 minecraft:moss_block
+fill ^-8 ^84 ^110 ^-7 ^84 ^110 minecraft:moss_block
+fill ^-2 ^84 ^110 ^4 ^84 ^110 minecraft:moss_block
+setblock ^10 ^84 ^110 minecraft:moss_block
+fill ^58 ^84 ^110 ^59 ^84 ^110 minecraft:moss_block
+fill ^-61 ^84 ^111 ^-59 ^84 ^111 minecraft:grass_block
+fill ^-56 ^84 ^111 ^-55 ^84 ^111 minecraft:grass_block
+fill ^-10 ^84 ^111 ^-7 ^84 ^111 minecraft:grass_block
+fill ^-5 ^84 ^111 ^-2 ^84 ^111 minecraft:grass_block
+setblock ^2 ^84 ^111 minecraft:grass_block
+fill ^4 ^84 ^111 ^9 ^84 ^111 minecraft:grass_block
+fill ^-58 ^84 ^111 ^-57 ^84 ^111 minecraft:moss_block
+fill ^-54 ^84 ^111 ^-53 ^84 ^111 minecraft:moss_block
+setblock ^-6 ^84 ^111 minecraft:moss_block
+fill ^-1 ^84 ^111 ^1 ^84 ^111 minecraft:moss_block
+setblock ^3 ^84 ^111 minecraft:moss_block
+setblock ^10 ^84 ^111 minecraft:moss_block
+setblock ^58 ^84 ^111 minecraft:moss_block
+setblock ^-57 ^84 ^112 minecraft:grass_block
+fill ^-8 ^84 ^112 ^-4 ^84 ^112 minecraft:grass_block
+setblock ^-2 ^84 ^112 minecraft:grass_block
+fill ^1 ^84 ^112 ^3 ^84 ^112 minecraft:grass_block
+setblock ^6 ^84 ^112 minecraft:grass_block
+setblock ^10 ^84 ^112 minecraft:grass_block
+fill ^-10 ^84 ^112 ^-9 ^84 ^112 minecraft:moss_block
+setblock ^-3 ^84 ^112 minecraft:moss_block
+fill ^-1 ^84 ^112 ^0 ^84 ^112 minecraft:moss_block
+fill ^4 ^84 ^112 ^5 ^84 ^112 minecraft:moss_block
+fill ^7 ^84 ^112 ^9 ^84 ^112 minecraft:moss_block
+setblock ^-10 ^84 ^113 minecraft:grass_block
+fill ^-6 ^84 ^113 ^-2 ^84 ^113 minecraft:grass_block
+fill ^1 ^84 ^113 ^4 ^84 ^113 minecraft:grass_block
+setblock ^7 ^84 ^113 minecraft:grass_block
+setblock ^9 ^84 ^113 minecraft:grass_block
+fill ^-9 ^84 ^113 ^-7 ^84 ^113 minecraft:moss_block
+fill ^-1 ^84 ^113 ^0 ^84 ^113 minecraft:moss_block
+fill ^5 ^84 ^113 ^6 ^84 ^113 minecraft:moss_block
+setblock ^8 ^84 ^113 minecraft:moss_block
+setblock ^10 ^84 ^113 minecraft:moss_block
+fill ^-8 ^84 ^114 ^-6 ^84 ^114 minecraft:grass_block
+fill ^-3 ^84 ^114 ^-1 ^84 ^114 minecraft:grass_block
+setblock ^1 ^84 ^114 minecraft:grass_block
+setblock ^5 ^84 ^114 minecraft:grass_block
+setblock ^9 ^84 ^114 minecraft:grass_block
+setblock ^-9 ^84 ^114 minecraft:moss_block
+fill ^-5 ^84 ^114 ^-4 ^84 ^114 minecraft:moss_block
+setblock ^0 ^84 ^114 minecraft:moss_block
+fill ^2 ^84 ^114 ^4 ^84 ^114 minecraft:moss_block
+fill ^6 ^84 ^114 ^8 ^84 ^114 minecraft:moss_block
+fill ^-6 ^84 ^115 ^-5 ^84 ^115 minecraft:grass_block
+setblock ^-3 ^84 ^115 minecraft:grass_block
+fill ^0 ^84 ^115 ^1 ^84 ^115 minecraft:grass_block
+setblock ^3 ^84 ^115 minecraft:grass_block
+fill ^7 ^84 ^115 ^9 ^84 ^115 minecraft:grass_block
+fill ^-9 ^84 ^115 ^-7 ^84 ^115 minecraft:moss_block
+setblock ^-4 ^84 ^115 minecraft:moss_block
+fill ^-2 ^84 ^115 ^-1 ^84 ^115 minecraft:moss_block
+setblock ^2 ^84 ^115 minecraft:moss_block
+fill ^4 ^84 ^115 ^6 ^84 ^115 minecraft:moss_block
+setblock ^61 ^85 ^-105 minecraft:birch_log[axis=y]
+setblock ^-17 ^85 ^-71 minecraft:andesite
+setblock ^-29 ^85 ^-71 minecraft:mossy_cobblestone
+setblock ^-35 ^85 ^-68 minecraft:stone
+setblock ^-37 ^85 ^-65 minecraft:mossy_cobblestone
+setblock ^-51 ^85 ^-59 minecraft:stone
+setblock ^-59 ^85 ^-55 minecraft:andesite
+fill ^9 ^85 ^-55 ^10 ^85 ^-55 minecraft:cobblestone
+setblock ^14 ^85 ^-55 minecraft:cobblestone
+setblock ^13 ^85 ^-55 minecraft:stone
+setblock ^-42 ^85 ^-54 minecraft:andesite
+setblock ^-34 ^85 ^-54 minecraft:andesite
+setblock ^-39 ^85 ^-54 minecraft:stone
+setblock ^-45 ^85 ^-53 minecraft:andesite
+setblock ^-41 ^85 ^-53 minecraft:stone
+setblock ^-35 ^85 ^-49 minecraft:stone
+setblock ^4 ^85 ^-48 minecraft:cobblestone
+setblock ^6 ^85 ^-48 minecraft:stone
+setblock ^-41 ^85 ^-46 minecraft:mossy_cobblestone
+setblock ^-21 ^85 ^-46 minecraft:stone
+setblock ^-39 ^85 ^-45 minecraft:mossy_cobblestone
+setblock ^-49 ^85 ^-45 minecraft:stone
+setblock ^-21 ^85 ^-45 minecraft:stone
+setblock ^-51 ^85 ^-44 minecraft:andesite
+setblock ^-45 ^85 ^-44 minecraft:andesite
+setblock ^-51 ^85 ^-43 minecraft:andesite
+fill ^-55 ^85 ^-43 ^-54 ^85 ^-43 minecraft:mossy_cobblestone
+setblock ^-43 ^85 ^-43 minecraft:mossy_cobblestone
+setblock ^-41 ^85 ^-41 minecraft:andesite
+fill ^-1 ^85 ^-41 ^0 ^85 ^-41 minecraft:cobblestone
+setblock ^-51 ^85 ^-41 minecraft:stone
+setblock ^-33 ^85 ^-41 minecraft:stone
+setblock ^-23 ^85 ^-41 minecraft:stone
+setblock ^-42 ^85 ^-40 minecraft:mossy_cobblestone
+setblock ^-43 ^85 ^-40 minecraft:stone
+setblock ^-23 ^85 ^-40 minecraft:stone
+setblock ^-37 ^85 ^-39 minecraft:andesite
+setblock ^-35 ^85 ^-39 minecraft:stone
+setblock ^-59 ^85 ^-37 minecraft:stone
+setblock ^-49 ^85 ^-37 minecraft:stone
+setblock ^-43 ^85 ^-35 minecraft:andesite
+setblock ^-27 ^85 ^-35 minecraft:stone
+setblock ^-11 ^85 ^-34 minecraft:cobblestone
+setblock ^-43 ^85 ^-33 minecraft:andesite
+setblock ^-47 ^85 ^-33 minecraft:mossy_cobblestone
+setblock ^-55 ^85 ^-31 minecraft:andesite
+setblock ^-33 ^85 ^-31 minecraft:andesite
+setblock ^-31 ^85 ^-31 minecraft:andesite
+setblock ^-37 ^85 ^-31 minecraft:stone
+setblock ^-30 ^85 ^-30 minecraft:stone
+setblock ^-57 ^85 ^-29 minecraft:andesite
+setblock ^-29 ^85 ^-29 minecraft:andesite
+setblock ^-51 ^85 ^-29 minecraft:mossy_cobblestone
+setblock ^-37 ^85 ^-29 minecraft:stone
+setblock ^-16 ^85 ^-27 minecraft:cobblestone
+setblock ^-41 ^85 ^-27 minecraft:stone
+setblock ^-23 ^85 ^-27 minecraft:stone
+setblock ^-25 ^85 ^-26 minecraft:mossy_cobblestone
+setblock ^-33 ^85 ^-23 minecraft:andesite
+setblock ^-59 ^85 ^-23 minecraft:stone
+setblock ^-32 ^85 ^-22 minecraft:stone
+fill ^-41 ^85 ^-21 ^-40 ^85 ^-21 minecraft:andesite
+setblock ^-17 ^85 ^-19 minecraft:andesite
+setblock ^65 ^85 ^-15 minecraft:stone
+fill ^-5 ^85 ^-13 ^-4 ^85 ^-13 minecraft:cobblestone
+setblock ^-8 ^85 ^-13 minecraft:stone
+setblock ^69 ^85 ^-11 minecraft:andesite
+setblock ^65 ^85 ^-11 minecraft:stone
+setblock ^64 ^85 ^-10 minecraft:mossy_cobblestone
+setblock ^61 ^85 ^-5 minecraft:stone
+setblock ^63 ^85 ^-5 minecraft:stone
+setblock ^71 ^85 ^-5 minecraft:stone
+setblock ^79 ^85 ^-4 minecraft:stone
+setblock ^65 ^85 ^-3 minecraft:stone
+setblock ^75 ^85 ^-1 minecraft:andesite
+setblock ^67 ^85 ^-1 minecraft:stone
+setblock ^112 ^85 ^0 minecraft:birch_log[axis=y]
+setblock ^63 ^85 ^1 minecraft:andesite
+setblock ^80 ^85 ^1 minecraft:andesite
+setblock ^13 ^85 ^1 minecraft:cobblestone
+setblock ^15 ^85 ^1 minecraft:cobblestone
+setblock ^81 ^85 ^1 minecraft:stone
+setblock ^64 ^85 ^3 minecraft:stone
+setblock ^83 ^85 ^3 minecraft:stone
+setblock ^82 ^85 ^4 minecraft:stone
+setblock ^67 ^85 ^5 minecraft:andesite
+setblock ^63 ^85 ^5 minecraft:mossy_cobblestone
+setblock ^85 ^85 ^5 minecraft:mossy_cobblestone
+setblock ^-5 ^85 ^5 minecraft:stone
+setblock ^65 ^85 ^7 minecraft:andesite
+setblock ^-1 ^85 ^7 minecraft:mossy_cobblestone
+setblock ^79 ^85 ^7 minecraft:stone
+setblock ^10 ^85 ^8 minecraft:cobblestone
+setblock ^13 ^85 ^8 minecraft:cobblestone

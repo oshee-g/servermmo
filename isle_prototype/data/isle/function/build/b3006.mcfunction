@@ -1,256 +1,256 @@
-setblock 937 148 1053 minecraft:weeping_vines
-setblock 941 148 1057 minecraft:mangrove_roots
-setblock 953 148 1061 minecraft:mangrove_roots
-setblock 892 148 1061 minecraft:weeping_vines
-setblock 894 148 1061 minecraft:weeping_vines
-setblock 957 148 1069 minecraft:mangrove_roots
-setblock 953 148 1069 minecraft:weeping_vines
-setblock 961 148 1073 minecraft:weeping_vines
-fill 993 148 1078 999 148 1078 minecraft:falling_water
-setblock 1058 148 1100 minecraft:weeping_vines
-setblock 936 149 890 minecraft:birch_log[axis=y]
-fill 1061 149 895 1062 149 895 minecraft:weeping_vines
-setblock 1001 149 917 minecraft:weeping_vines
-setblock 1021 149 921 minecraft:cave_vines
-setblock 973 149 921 minecraft:mangrove_roots
-setblock 953 149 933 minecraft:mangrove_roots
-setblock 889 149 936 minecraft:birch_log[axis=y]
-fill 1105 149 939 1106 149 939 minecraft:weeping_vines
-setblock 937 149 949 minecraft:mangrove_roots
-fill 889 149 1000 890 149 1000 minecraft:weeping_vines
-setblock 1113 149 1000 minecraft:weeping_vines
-setblock 1089 149 1005 minecraft:weeping_vines
-setblock 1085 149 1009 minecraft:mangrove_roots
-setblock 1089 149 1009 minecraft:mangrove_roots
-setblock 1093 149 1009 minecraft:mangrove_roots
-setblock 1081 149 1009 minecraft:weeping_vines
-setblock 1089 149 1013 minecraft:cave_vines
-setblock 1089 149 1017 minecraft:cave_vines
-setblock 1085 149 1021 minecraft:cave_vines[berries=true]
-setblock 1097 149 1021 minecraft:mangrove_roots
-setblock 1081 149 1025 minecraft:cave_vines
-setblock 1089 149 1025 minecraft:mangrove_roots
-setblock 921 149 1025 minecraft:weeping_vines
-setblock 1077 149 1029 minecraft:cave_vines
-setblock 1081 149 1029 minecraft:weeping_vines
-setblock 1085 149 1029 minecraft:weeping_vines
-setblock 1081 149 1033 minecraft:weeping_vines
-setblock 1069 149 1037 minecraft:weeping_vines
-setblock 1077 149 1037 minecraft:weeping_vines
-setblock 1073 149 1041 minecraft:cave_vines
-setblock 929 149 1041 minecraft:mangrove_roots
-setblock 925 149 1045 minecraft:cave_vines
-setblock 1065 149 1045 minecraft:mangrove_roots
-setblock 937 149 1053 minecraft:weeping_vines
-setblock 941 149 1057 minecraft:mangrove_roots
-setblock 892 149 1061 minecraft:weeping_vines
-setblock 894 149 1061 minecraft:weeping_vines
-setblock 957 149 1069 minecraft:mangrove_roots
-setblock 953 149 1069 minecraft:weeping_vines
-setblock 961 149 1073 minecraft:weeping_vines
-fill 993 149 1078 999 149 1078 minecraft:falling_water
-fill 942 149 1100 943 149 1100 minecraft:weeping_vines
-setblock 1058 149 1100 minecraft:weeping_vines
-setblock 936 150 890 minecraft:birch_log[axis=y]
-fill 1061 150 895 1062 150 895 minecraft:weeping_vines
-setblock 1001 150 917 minecraft:weeping_vines
-setblock 1021 150 921 minecraft:cave_vines
-setblock 973 150 921 minecraft:mangrove_roots
-setblock 953 150 933 minecraft:mangrove_roots
-setblock 889 150 936 minecraft:birch_log[axis=y]
-fill 1105 150 939 1106 150 939 minecraft:weeping_vines
-setblock 937 150 949 minecraft:mangrove_roots
-fill 889 150 1000 890 150 1000 minecraft:weeping_vines
-fill 1111 150 1000 1113 150 1000 minecraft:weeping_vines
-setblock 1089 150 1005 minecraft:weeping_vines
-setblock 1085 150 1009 minecraft:mangrove_roots
-setblock 1089 150 1009 minecraft:mangrove_roots
-setblock 1093 150 1009 minecraft:mangrove_roots
-setblock 1081 150 1009 minecraft:weeping_vines
-setblock 1089 150 1013 minecraft:cave_vines
-setblock 1089 150 1017 minecraft:cave_vines
-setblock 1085 150 1021 minecraft:cave_vines
-setblock 1097 150 1021 minecraft:mangrove_roots
-setblock 1081 150 1025 minecraft:cave_vines
-setblock 1089 150 1025 minecraft:mangrove_roots
-setblock 921 150 1025 minecraft:weeping_vines
-setblock 1077 150 1029 minecraft:cave_vines
-setblock 1081 150 1029 minecraft:weeping_vines
-setblock 1085 150 1029 minecraft:weeping_vines
-setblock 1081 150 1033 minecraft:weeping_vines
-setblock 1069 150 1037 minecraft:weeping_vines
-setblock 1077 150 1037 minecraft:weeping_vines
-setblock 1073 150 1041 minecraft:cave_vines
-setblock 929 150 1041 minecraft:mangrove_roots
-setblock 925 150 1045 minecraft:cave_vines
-setblock 1065 150 1045 minecraft:mangrove_roots
-setblock 941 150 1057 minecraft:mangrove_roots
-setblock 892 150 1061 minecraft:weeping_vines
-setblock 894 150 1061 minecraft:weeping_vines
-setblock 957 150 1069 minecraft:mangrove_roots
-setblock 953 150 1069 minecraft:weeping_vines
-setblock 961 150 1073 minecraft:weeping_vines
-fill 993 150 1078 999 150 1078 minecraft:falling_water
-fill 942 150 1100 944 150 1100 minecraft:weeping_vines
-fill 1058 150 1100 1059 150 1100 minecraft:weeping_vines
-setblock 999 150 1109 minecraft:weeping_vines
-setblock 936 151 890 minecraft:birch_log[axis=y]
-fill 1061 151 895 1062 151 895 minecraft:weeping_vines
-setblock 1001 151 917 minecraft:weeping_vines
-setblock 1021 151 921 minecraft:cave_vines
-setblock 973 151 921 minecraft:mangrove_roots
-setblock 953 151 933 minecraft:mangrove_roots
-setblock 889 151 936 minecraft:birch_log[axis=y]
-fill 1104 151 939 1106 151 939 minecraft:weeping_vines
-setblock 937 151 949 minecraft:mangrove_roots
-fill 889 151 1000 891 151 1000 minecraft:weeping_vines
-fill 1111 151 1000 1113 151 1000 minecraft:weeping_vines
-setblock 1089 151 1005 minecraft:weeping_vines
-setblock 1085 151 1009 minecraft:mangrove_roots
-setblock 1089 151 1009 minecraft:mangrove_roots
-setblock 1089 151 1013 minecraft:cave_vines
-setblock 1089 151 1017 minecraft:cave_vines
-setblock 1085 151 1021 minecraft:cave_vines
-setblock 1097 151 1021 minecraft:mangrove_roots
-setblock 1081 151 1025 minecraft:cave_vines
-setblock 1089 151 1025 minecraft:mangrove_roots
-setblock 921 151 1025 minecraft:weeping_vines
-setblock 1077 151 1029 minecraft:cave_vines
-setblock 1081 151 1029 minecraft:weeping_vines
-setblock 1085 151 1029 minecraft:weeping_vines
-setblock 1081 151 1033 minecraft:weeping_vines
-setblock 1077 151 1037 minecraft:weeping_vines
-setblock 1073 151 1041 minecraft:cave_vines
-setblock 929 151 1041 minecraft:mangrove_roots
-setblock 925 151 1045 minecraft:cave_vines
-setblock 1065 151 1045 minecraft:mangrove_roots
-fill 892 151 1061 894 151 1061 minecraft:weeping_vines
-setblock 957 151 1069 minecraft:mangrove_roots
-setblock 953 151 1069 minecraft:weeping_vines
-setblock 961 151 1073 minecraft:weeping_vines
-fill 993 151 1078 999 151 1078 minecraft:falling_water
-fill 942 151 1100 944 151 1100 minecraft:weeping_vines
-fill 1057 151 1100 1059 151 1100 minecraft:weeping_vines
-fill 999 151 1109 1001 151 1109 minecraft:weeping_vines
-setblock 936 152 890 minecraft:birch_log[axis=y]
-fill 1060 152 895 1062 152 895 minecraft:weeping_vines
-setblock 1001 152 917 minecraft:weeping_vines
-setblock 1021 152 921 minecraft:cave_vines
-setblock 973 152 921 minecraft:mangrove_roots
-setblock 889 152 936 minecraft:birch_log[axis=y]
-fill 1104 152 939 1106 152 939 minecraft:weeping_vines
-setblock 937 152 949 minecraft:mangrove_roots
-fill 889 152 1000 891 152 1000 minecraft:weeping_vines
-fill 1111 152 1000 1113 152 1000 minecraft:weeping_vines
-setblock 1089 152 1005 minecraft:weeping_vines
-setblock 1085 152 1009 minecraft:mangrove_roots
-setblock 1089 152 1009 minecraft:mangrove_roots
-setblock 1089 152 1013 minecraft:cave_vines
-setblock 1089 152 1017 minecraft:cave_vines
-setblock 1085 152 1021 minecraft:cave_vines
-setblock 1097 152 1021 minecraft:mangrove_roots
-setblock 1081 152 1025 minecraft:cave_vines
-setblock 1089 152 1025 minecraft:mangrove_roots
-setblock 921 152 1025 minecraft:weeping_vines
-setblock 1077 152 1029 minecraft:cave_vines
-setblock 1081 152 1029 minecraft:weeping_vines
-setblock 1085 152 1029 minecraft:weeping_vines
-setblock 1081 152 1033 minecraft:weeping_vines
-setblock 1077 152 1037 minecraft:weeping_vines
-setblock 1073 152 1041 minecraft:cave_vines
-setblock 929 152 1041 minecraft:mangrove_roots
-setblock 925 152 1045 minecraft:cave_vines
-fill 892 152 1061 894 152 1061 minecraft:weeping_vines
-setblock 957 152 1069 minecraft:mangrove_roots
-setblock 953 152 1069 minecraft:weeping_vines
-setblock 961 152 1073 minecraft:weeping_vines
-fill 993 152 1078 999 152 1078 minecraft:falling_water
-fill 942 152 1100 944 152 1100 minecraft:weeping_vines
-fill 1057 152 1100 1059 152 1100 minecraft:weeping_vines
-fill 999 152 1109 1001 152 1109 minecraft:weeping_vines
-setblock 937 153 889 minecraft:birch_leaves
-setblock 935 153 890 minecraft:birch_leaves
-fill 935 153 891 937 153 891 minecraft:birch_leaves
-fill 1060 153 895 1062 153 895 minecraft:weeping_vines
-setblock 1021 153 921 minecraft:cave_vines
-fill 888 153 935 890 153 935 minecraft:birch_leaves
-setblock 888 153 936 minecraft:birch_leaves
-setblock 890 153 936 minecraft:birch_leaves
-fill 888 153 937 890 153 937 minecraft:birch_leaves
-fill 1104 153 939 1106 153 939 minecraft:weeping_vines
-fill 889 153 1000 891 153 1000 minecraft:weeping_vines
-fill 1111 153 1000 1113 153 1000 minecraft:weeping_vines
-setblock 1085 153 1009 minecraft:mangrove_roots
-setblock 1089 153 1009 minecraft:mangrove_roots
-setblock 1089 153 1013 minecraft:cave_vines
-setblock 1089 153 1017 minecraft:cave_vines
-setblock 1085 153 1021 minecraft:cave_vines
-setblock 1097 153 1021 minecraft:mangrove_roots
-setblock 1081 153 1025 minecraft:cave_vines
-setblock 1089 153 1025 minecraft:mangrove_roots
-setblock 921 153 1025 minecraft:weeping_vines
-setblock 1077 153 1029 minecraft:cave_vines
-setblock 1081 153 1029 minecraft:weeping_vines
-setblock 1085 153 1029 minecraft:weeping_vines
-setblock 1081 153 1033 minecraft:weeping_vines
-setblock 1077 153 1037 minecraft:weeping_vines
-setblock 1073 153 1041 minecraft:cave_vines
-setblock 929 153 1041 minecraft:mangrove_roots
-setblock 925 153 1045 minecraft:cave_vines
-fill 892 153 1061 894 153 1061 minecraft:weeping_vines
-setblock 957 153 1069 minecraft:mangrove_roots
-setblock 953 153 1069 minecraft:weeping_vines
-fill 993 153 1078 999 153 1078 minecraft:falling_water
-fill 942 153 1100 944 153 1100 minecraft:weeping_vines
-fill 1057 153 1100 1059 153 1100 minecraft:weeping_vines
-fill 999 153 1109 1001 153 1109 minecraft:weeping_vines
-fill 935 154 889 936 154 889 minecraft:birch_leaves
-fill 935 154 890 936 154 890 minecraft:birch_leaves
-fill 935 154 891 936 154 891 minecraft:birch_leaves
-setblock 1071 154 895 minecraft:falling_water
-fill 1060 154 895 1062 154 895 minecraft:weeping_vines
-setblock 1021 154 921 minecraft:cave_vines
-fill 888 154 935 890 154 935 minecraft:birch_leaves
-setblock 888 154 936 minecraft:birch_leaves
-setblock 890 154 936 minecraft:birch_leaves
-fill 888 154 937 889 154 937 minecraft:birch_leaves
-setblock 1113 154 939 minecraft:falling_water
-fill 1104 154 939 1106 154 939 minecraft:weeping_vines
-fill 889 154 1000 891 154 1000 minecraft:weeping_vines
-fill 1111 154 1000 1113 154 1000 minecraft:weeping_vines
-setblock 1085 154 1021 minecraft:cave_vines
-setblock 1081 154 1025 minecraft:cave_vines
-setblock 1089 154 1025 minecraft:mangrove_roots
-setblock 1077 154 1029 minecraft:cave_vines
-setblock 1081 154 1029 minecraft:weeping_vines
-setblock 1085 154 1029 minecraft:weeping_vines
-setblock 1081 154 1033 minecraft:weeping_vines
-setblock 1077 154 1037 minecraft:weeping_vines
-setblock 1073 154 1041 minecraft:cave_vines
-setblock 929 154 1041 minecraft:mangrove_roots
-fill 892 154 1061 894 154 1061 minecraft:weeping_vines
-setblock 957 154 1069 minecraft:mangrove_roots
-setblock 953 154 1069 minecraft:weeping_vines
-fill 993 154 1078 999 154 1078 minecraft:falling_water
-setblock 955 154 1100 minecraft:falling_water
-fill 942 154 1100 944 154 1100 minecraft:weeping_vines
-fill 1057 154 1100 1059 154 1100 minecraft:weeping_vines
-setblock 1011 154 1109 minecraft:falling_water
-fill 999 154 1109 1001 154 1109 minecraft:weeping_vines
-setblock 1071 155 895 minecraft:falling_water
-fill 1060 155 895 1062 155 895 minecraft:weeping_vines
-setblock 1021 155 921 minecraft:cave_vines
-setblock 1113 155 939 minecraft:falling_water
-fill 1104 155 939 1106 155 939 minecraft:weeping_vines
-fill 889 155 1000 891 155 1000 minecraft:weeping_vines
-fill 1111 155 1000 1113 155 1000 minecraft:weeping_vines
-setblock 1085 155 1021 minecraft:cave_vines
-setblock 1081 155 1025 minecraft:cave_vines
-setblock 1089 155 1025 minecraft:mangrove_roots
-setblock 1077 155 1029 minecraft:cave_vines
-setblock 1081 155 1029 minecraft:weeping_vines
-setblock 1085 155 1029 minecraft:weeping_vines
-setblock 1081 155 1033 minecraft:weeping_vines
-setblock 1077 155 1037 minecraft:weeping_vines
-setblock 1073 155 1041 minecraft:cave_vines
-fill 892 155 1061 894 155 1061 minecraft:weeping_vines
+setblock ^-63 ^70 ^53 minecraft:weeping_vines
+setblock ^-59 ^70 ^57 minecraft:mangrove_roots
+setblock ^-47 ^70 ^61 minecraft:mangrove_roots
+setblock ^-108 ^70 ^61 minecraft:weeping_vines
+setblock ^-106 ^70 ^61 minecraft:weeping_vines
+setblock ^-43 ^70 ^69 minecraft:mangrove_roots
+setblock ^-47 ^70 ^69 minecraft:weeping_vines
+setblock ^-39 ^70 ^73 minecraft:weeping_vines
+fill ^-7 ^70 ^78 ^-1 ^70 ^78 minecraft:falling_water
+setblock ^58 ^70 ^100 minecraft:weeping_vines
+setblock ^-64 ^71 ^-110 minecraft:birch_log[axis=y]
+fill ^61 ^71 ^-105 ^62 ^71 ^-105 minecraft:weeping_vines
+setblock ^1 ^71 ^-83 minecraft:weeping_vines
+setblock ^21 ^71 ^-79 minecraft:cave_vines
+setblock ^-27 ^71 ^-79 minecraft:mangrove_roots
+setblock ^-47 ^71 ^-67 minecraft:mangrove_roots
+setblock ^-111 ^71 ^-64 minecraft:birch_log[axis=y]
+fill ^105 ^71 ^-61 ^106 ^71 ^-61 minecraft:weeping_vines
+setblock ^-63 ^71 ^-51 minecraft:mangrove_roots
+fill ^-111 ^71 ^0 ^-110 ^71 ^0 minecraft:weeping_vines
+setblock ^113 ^71 ^0 minecraft:weeping_vines
+setblock ^89 ^71 ^5 minecraft:weeping_vines
+setblock ^85 ^71 ^9 minecraft:mangrove_roots
+setblock ^89 ^71 ^9 minecraft:mangrove_roots
+setblock ^93 ^71 ^9 minecraft:mangrove_roots
+setblock ^81 ^71 ^9 minecraft:weeping_vines
+setblock ^89 ^71 ^13 minecraft:cave_vines
+setblock ^89 ^71 ^17 minecraft:cave_vines
+setblock ^85 ^71 ^21 minecraft:cave_vines[berries=true]
+setblock ^97 ^71 ^21 minecraft:mangrove_roots
+setblock ^81 ^71 ^25 minecraft:cave_vines
+setblock ^89 ^71 ^25 minecraft:mangrove_roots
+setblock ^-79 ^71 ^25 minecraft:weeping_vines
+setblock ^77 ^71 ^29 minecraft:cave_vines
+setblock ^81 ^71 ^29 minecraft:weeping_vines
+setblock ^85 ^71 ^29 minecraft:weeping_vines
+setblock ^81 ^71 ^33 minecraft:weeping_vines
+setblock ^69 ^71 ^37 minecraft:weeping_vines
+setblock ^77 ^71 ^37 minecraft:weeping_vines
+setblock ^73 ^71 ^41 minecraft:cave_vines
+setblock ^-71 ^71 ^41 minecraft:mangrove_roots
+setblock ^-75 ^71 ^45 minecraft:cave_vines
+setblock ^65 ^71 ^45 minecraft:mangrove_roots
+setblock ^-63 ^71 ^53 minecraft:weeping_vines
+setblock ^-59 ^71 ^57 minecraft:mangrove_roots
+setblock ^-108 ^71 ^61 minecraft:weeping_vines
+setblock ^-106 ^71 ^61 minecraft:weeping_vines
+setblock ^-43 ^71 ^69 minecraft:mangrove_roots
+setblock ^-47 ^71 ^69 minecraft:weeping_vines
+setblock ^-39 ^71 ^73 minecraft:weeping_vines
+fill ^-7 ^71 ^78 ^-1 ^71 ^78 minecraft:falling_water
+fill ^-58 ^71 ^100 ^-57 ^71 ^100 minecraft:weeping_vines
+setblock ^58 ^71 ^100 minecraft:weeping_vines
+setblock ^-64 ^72 ^-110 minecraft:birch_log[axis=y]
+fill ^61 ^72 ^-105 ^62 ^72 ^-105 minecraft:weeping_vines
+setblock ^1 ^72 ^-83 minecraft:weeping_vines
+setblock ^21 ^72 ^-79 minecraft:cave_vines
+setblock ^-27 ^72 ^-79 minecraft:mangrove_roots
+setblock ^-47 ^72 ^-67 minecraft:mangrove_roots
+setblock ^-111 ^72 ^-64 minecraft:birch_log[axis=y]
+fill ^105 ^72 ^-61 ^106 ^72 ^-61 minecraft:weeping_vines
+setblock ^-63 ^72 ^-51 minecraft:mangrove_roots
+fill ^-111 ^72 ^0 ^-110 ^72 ^0 minecraft:weeping_vines
+fill ^111 ^72 ^0 ^113 ^72 ^0 minecraft:weeping_vines
+setblock ^89 ^72 ^5 minecraft:weeping_vines
+setblock ^85 ^72 ^9 minecraft:mangrove_roots
+setblock ^89 ^72 ^9 minecraft:mangrove_roots
+setblock ^93 ^72 ^9 minecraft:mangrove_roots
+setblock ^81 ^72 ^9 minecraft:weeping_vines
+setblock ^89 ^72 ^13 minecraft:cave_vines
+setblock ^89 ^72 ^17 minecraft:cave_vines
+setblock ^85 ^72 ^21 minecraft:cave_vines
+setblock ^97 ^72 ^21 minecraft:mangrove_roots
+setblock ^81 ^72 ^25 minecraft:cave_vines
+setblock ^89 ^72 ^25 minecraft:mangrove_roots
+setblock ^-79 ^72 ^25 minecraft:weeping_vines
+setblock ^77 ^72 ^29 minecraft:cave_vines
+setblock ^81 ^72 ^29 minecraft:weeping_vines
+setblock ^85 ^72 ^29 minecraft:weeping_vines
+setblock ^81 ^72 ^33 minecraft:weeping_vines
+setblock ^69 ^72 ^37 minecraft:weeping_vines
+setblock ^77 ^72 ^37 minecraft:weeping_vines
+setblock ^73 ^72 ^41 minecraft:cave_vines
+setblock ^-71 ^72 ^41 minecraft:mangrove_roots
+setblock ^-75 ^72 ^45 minecraft:cave_vines
+setblock ^65 ^72 ^45 minecraft:mangrove_roots
+setblock ^-59 ^72 ^57 minecraft:mangrove_roots
+setblock ^-108 ^72 ^61 minecraft:weeping_vines
+setblock ^-106 ^72 ^61 minecraft:weeping_vines
+setblock ^-43 ^72 ^69 minecraft:mangrove_roots
+setblock ^-47 ^72 ^69 minecraft:weeping_vines
+setblock ^-39 ^72 ^73 minecraft:weeping_vines
+fill ^-7 ^72 ^78 ^-1 ^72 ^78 minecraft:falling_water
+fill ^-58 ^72 ^100 ^-56 ^72 ^100 minecraft:weeping_vines
+fill ^58 ^72 ^100 ^59 ^72 ^100 minecraft:weeping_vines
+setblock ^-1 ^72 ^109 minecraft:weeping_vines
+setblock ^-64 ^73 ^-110 minecraft:birch_log[axis=y]
+fill ^61 ^73 ^-105 ^62 ^73 ^-105 minecraft:weeping_vines
+setblock ^1 ^73 ^-83 minecraft:weeping_vines
+setblock ^21 ^73 ^-79 minecraft:cave_vines
+setblock ^-27 ^73 ^-79 minecraft:mangrove_roots
+setblock ^-47 ^73 ^-67 minecraft:mangrove_roots
+setblock ^-111 ^73 ^-64 minecraft:birch_log[axis=y]
+fill ^104 ^73 ^-61 ^106 ^73 ^-61 minecraft:weeping_vines
+setblock ^-63 ^73 ^-51 minecraft:mangrove_roots
+fill ^-111 ^73 ^0 ^-109 ^73 ^0 minecraft:weeping_vines
+fill ^111 ^73 ^0 ^113 ^73 ^0 minecraft:weeping_vines
+setblock ^89 ^73 ^5 minecraft:weeping_vines
+setblock ^85 ^73 ^9 minecraft:mangrove_roots
+setblock ^89 ^73 ^9 minecraft:mangrove_roots
+setblock ^89 ^73 ^13 minecraft:cave_vines
+setblock ^89 ^73 ^17 minecraft:cave_vines
+setblock ^85 ^73 ^21 minecraft:cave_vines
+setblock ^97 ^73 ^21 minecraft:mangrove_roots
+setblock ^81 ^73 ^25 minecraft:cave_vines
+setblock ^89 ^73 ^25 minecraft:mangrove_roots
+setblock ^-79 ^73 ^25 minecraft:weeping_vines
+setblock ^77 ^73 ^29 minecraft:cave_vines
+setblock ^81 ^73 ^29 minecraft:weeping_vines
+setblock ^85 ^73 ^29 minecraft:weeping_vines
+setblock ^81 ^73 ^33 minecraft:weeping_vines
+setblock ^77 ^73 ^37 minecraft:weeping_vines
+setblock ^73 ^73 ^41 minecraft:cave_vines
+setblock ^-71 ^73 ^41 minecraft:mangrove_roots
+setblock ^-75 ^73 ^45 minecraft:cave_vines
+setblock ^65 ^73 ^45 minecraft:mangrove_roots
+fill ^-108 ^73 ^61 ^-106 ^73 ^61 minecraft:weeping_vines
+setblock ^-43 ^73 ^69 minecraft:mangrove_roots
+setblock ^-47 ^73 ^69 minecraft:weeping_vines
+setblock ^-39 ^73 ^73 minecraft:weeping_vines
+fill ^-7 ^73 ^78 ^-1 ^73 ^78 minecraft:falling_water
+fill ^-58 ^73 ^100 ^-56 ^73 ^100 minecraft:weeping_vines
+fill ^57 ^73 ^100 ^59 ^73 ^100 minecraft:weeping_vines
+fill ^-1 ^73 ^109 ^1 ^73 ^109 minecraft:weeping_vines
+setblock ^-64 ^74 ^-110 minecraft:birch_log[axis=y]
+fill ^60 ^74 ^-105 ^62 ^74 ^-105 minecraft:weeping_vines
+setblock ^1 ^74 ^-83 minecraft:weeping_vines
+setblock ^21 ^74 ^-79 minecraft:cave_vines
+setblock ^-27 ^74 ^-79 minecraft:mangrove_roots
+setblock ^-111 ^74 ^-64 minecraft:birch_log[axis=y]
+fill ^104 ^74 ^-61 ^106 ^74 ^-61 minecraft:weeping_vines
+setblock ^-63 ^74 ^-51 minecraft:mangrove_roots
+fill ^-111 ^74 ^0 ^-109 ^74 ^0 minecraft:weeping_vines
+fill ^111 ^74 ^0 ^113 ^74 ^0 minecraft:weeping_vines
+setblock ^89 ^74 ^5 minecraft:weeping_vines
+setblock ^85 ^74 ^9 minecraft:mangrove_roots
+setblock ^89 ^74 ^9 minecraft:mangrove_roots
+setblock ^89 ^74 ^13 minecraft:cave_vines
+setblock ^89 ^74 ^17 minecraft:cave_vines
+setblock ^85 ^74 ^21 minecraft:cave_vines
+setblock ^97 ^74 ^21 minecraft:mangrove_roots
+setblock ^81 ^74 ^25 minecraft:cave_vines
+setblock ^89 ^74 ^25 minecraft:mangrove_roots
+setblock ^-79 ^74 ^25 minecraft:weeping_vines
+setblock ^77 ^74 ^29 minecraft:cave_vines
+setblock ^81 ^74 ^29 minecraft:weeping_vines
+setblock ^85 ^74 ^29 minecraft:weeping_vines
+setblock ^81 ^74 ^33 minecraft:weeping_vines
+setblock ^77 ^74 ^37 minecraft:weeping_vines
+setblock ^73 ^74 ^41 minecraft:cave_vines
+setblock ^-71 ^74 ^41 minecraft:mangrove_roots
+setblock ^-75 ^74 ^45 minecraft:cave_vines
+fill ^-108 ^74 ^61 ^-106 ^74 ^61 minecraft:weeping_vines
+setblock ^-43 ^74 ^69 minecraft:mangrove_roots
+setblock ^-47 ^74 ^69 minecraft:weeping_vines
+setblock ^-39 ^74 ^73 minecraft:weeping_vines
+fill ^-7 ^74 ^78 ^-1 ^74 ^78 minecraft:falling_water
+fill ^-58 ^74 ^100 ^-56 ^74 ^100 minecraft:weeping_vines
+fill ^57 ^74 ^100 ^59 ^74 ^100 minecraft:weeping_vines
+fill ^-1 ^74 ^109 ^1 ^74 ^109 minecraft:weeping_vines
+setblock ^-63 ^75 ^-111 minecraft:birch_leaves
+setblock ^-65 ^75 ^-110 minecraft:birch_leaves
+fill ^-65 ^75 ^-109 ^-63 ^75 ^-109 minecraft:birch_leaves
+fill ^60 ^75 ^-105 ^62 ^75 ^-105 minecraft:weeping_vines
+setblock ^21 ^75 ^-79 minecraft:cave_vines
+fill ^-112 ^75 ^-65 ^-110 ^75 ^-65 minecraft:birch_leaves
+setblock ^-112 ^75 ^-64 minecraft:birch_leaves
+setblock ^-110 ^75 ^-64 minecraft:birch_leaves
+fill ^-112 ^75 ^-63 ^-110 ^75 ^-63 minecraft:birch_leaves
+fill ^104 ^75 ^-61 ^106 ^75 ^-61 minecraft:weeping_vines
+fill ^-111 ^75 ^0 ^-109 ^75 ^0 minecraft:weeping_vines
+fill ^111 ^75 ^0 ^113 ^75 ^0 minecraft:weeping_vines
+setblock ^85 ^75 ^9 minecraft:mangrove_roots
+setblock ^89 ^75 ^9 minecraft:mangrove_roots
+setblock ^89 ^75 ^13 minecraft:cave_vines
+setblock ^89 ^75 ^17 minecraft:cave_vines
+setblock ^85 ^75 ^21 minecraft:cave_vines
+setblock ^97 ^75 ^21 minecraft:mangrove_roots
+setblock ^81 ^75 ^25 minecraft:cave_vines
+setblock ^89 ^75 ^25 minecraft:mangrove_roots
+setblock ^-79 ^75 ^25 minecraft:weeping_vines
+setblock ^77 ^75 ^29 minecraft:cave_vines
+setblock ^81 ^75 ^29 minecraft:weeping_vines
+setblock ^85 ^75 ^29 minecraft:weeping_vines
+setblock ^81 ^75 ^33 minecraft:weeping_vines
+setblock ^77 ^75 ^37 minecraft:weeping_vines
+setblock ^73 ^75 ^41 minecraft:cave_vines
+setblock ^-71 ^75 ^41 minecraft:mangrove_roots
+setblock ^-75 ^75 ^45 minecraft:cave_vines
+fill ^-108 ^75 ^61 ^-106 ^75 ^61 minecraft:weeping_vines
+setblock ^-43 ^75 ^69 minecraft:mangrove_roots
+setblock ^-47 ^75 ^69 minecraft:weeping_vines
+fill ^-7 ^75 ^78 ^-1 ^75 ^78 minecraft:falling_water
+fill ^-58 ^75 ^100 ^-56 ^75 ^100 minecraft:weeping_vines
+fill ^57 ^75 ^100 ^59 ^75 ^100 minecraft:weeping_vines
+fill ^-1 ^75 ^109 ^1 ^75 ^109 minecraft:weeping_vines
+fill ^-65 ^76 ^-111 ^-64 ^76 ^-111 minecraft:birch_leaves
+fill ^-65 ^76 ^-110 ^-64 ^76 ^-110 minecraft:birch_leaves
+fill ^-65 ^76 ^-109 ^-64 ^76 ^-109 minecraft:birch_leaves
+setblock ^71 ^76 ^-105 minecraft:falling_water
+fill ^60 ^76 ^-105 ^62 ^76 ^-105 minecraft:weeping_vines
+setblock ^21 ^76 ^-79 minecraft:cave_vines
+fill ^-112 ^76 ^-65 ^-110 ^76 ^-65 minecraft:birch_leaves
+setblock ^-112 ^76 ^-64 minecraft:birch_leaves
+setblock ^-110 ^76 ^-64 minecraft:birch_leaves
+fill ^-112 ^76 ^-63 ^-111 ^76 ^-63 minecraft:birch_leaves
+setblock ^113 ^76 ^-61 minecraft:falling_water
+fill ^104 ^76 ^-61 ^106 ^76 ^-61 minecraft:weeping_vines
+fill ^-111 ^76 ^0 ^-109 ^76 ^0 minecraft:weeping_vines
+fill ^111 ^76 ^0 ^113 ^76 ^0 minecraft:weeping_vines
+setblock ^85 ^76 ^21 minecraft:cave_vines
+setblock ^81 ^76 ^25 minecraft:cave_vines
+setblock ^89 ^76 ^25 minecraft:mangrove_roots
+setblock ^77 ^76 ^29 minecraft:cave_vines
+setblock ^81 ^76 ^29 minecraft:weeping_vines
+setblock ^85 ^76 ^29 minecraft:weeping_vines
+setblock ^81 ^76 ^33 minecraft:weeping_vines
+setblock ^77 ^76 ^37 minecraft:weeping_vines
+setblock ^73 ^76 ^41 minecraft:cave_vines
+setblock ^-71 ^76 ^41 minecraft:mangrove_roots
+fill ^-108 ^76 ^61 ^-106 ^76 ^61 minecraft:weeping_vines
+setblock ^-43 ^76 ^69 minecraft:mangrove_roots
+setblock ^-47 ^76 ^69 minecraft:weeping_vines
+fill ^-7 ^76 ^78 ^-1 ^76 ^78 minecraft:falling_water
+setblock ^-45 ^76 ^100 minecraft:falling_water
+fill ^-58 ^76 ^100 ^-56 ^76 ^100 minecraft:weeping_vines
+fill ^57 ^76 ^100 ^59 ^76 ^100 minecraft:weeping_vines
+setblock ^11 ^76 ^109 minecraft:falling_water
+fill ^-1 ^76 ^109 ^1 ^76 ^109 minecraft:weeping_vines
+setblock ^71 ^77 ^-105 minecraft:falling_water
+fill ^60 ^77 ^-105 ^62 ^77 ^-105 minecraft:weeping_vines
+setblock ^21 ^77 ^-79 minecraft:cave_vines
+setblock ^113 ^77 ^-61 minecraft:falling_water
+fill ^104 ^77 ^-61 ^106 ^77 ^-61 minecraft:weeping_vines
+fill ^-111 ^77 ^0 ^-109 ^77 ^0 minecraft:weeping_vines
+fill ^111 ^77 ^0 ^113 ^77 ^0 minecraft:weeping_vines
+setblock ^85 ^77 ^21 minecraft:cave_vines
+setblock ^81 ^77 ^25 minecraft:cave_vines
+setblock ^89 ^77 ^25 minecraft:mangrove_roots
+setblock ^77 ^77 ^29 minecraft:cave_vines
+setblock ^81 ^77 ^29 minecraft:weeping_vines
+setblock ^85 ^77 ^29 minecraft:weeping_vines
+setblock ^81 ^77 ^33 minecraft:weeping_vines
+setblock ^77 ^77 ^37 minecraft:weeping_vines
+setblock ^73 ^77 ^41 minecraft:cave_vines
+fill ^-108 ^77 ^61 ^-106 ^77 ^61 minecraft:weeping_vines

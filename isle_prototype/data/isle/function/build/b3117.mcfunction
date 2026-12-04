@@ -1,256 +1,256 @@
-fill 958 175 934 962 175 934 minecraft:birch_leaves
-fill 966 175 934 972 175 934 minecraft:birch_leaves
-fill 974 175 934 976 175 934 minecraft:birch_leaves
-fill 1028 175 934 1030 175 934 minecraft:birch_leaves
-fill 947 175 935 949 175 935 minecraft:birch_leaves
-fill 952 175 935 961 175 935 minecraft:birch_leaves
-setblock 963 175 935 minecraft:birch_leaves
-fill 965 175 935 971 175 935 minecraft:birch_leaves
-fill 973 175 935 979 175 935 minecraft:birch_leaves
-fill 1027 175 935 1031 175 935 minecraft:birch_leaves
-fill 947 175 936 949 175 936 minecraft:birch_leaves
-fill 952 175 936 958 175 936 minecraft:birch_leaves
-fill 962 175 936 970 175 936 minecraft:birch_leaves
-fill 973 175 936 979 175 936 minecraft:birch_leaves
-fill 1027 175 936 1031 175 936 minecraft:birch_leaves
-fill 1046 175 936 1048 175 936 minecraft:birch_leaves
-setblock 951 175 936 minecraft:birch_log[axis=y]
-setblock 972 175 936 minecraft:birch_log[axis=y]
-setblock 981 175 936 minecraft:birch_log[axis=y]
-setblock 984 175 936 minecraft:birch_log[axis=y]
-setblock 987 175 936 minecraft:birch_log[axis=y]
-setblock 1008 175 936 minecraft:birch_log[axis=y]
-setblock 1011 175 936 minecraft:birch_log[axis=y]
-setblock 1014 175 936 minecraft:birch_log[axis=y]
-setblock 1023 175 936 minecraft:birch_log[axis=y]
-setblock 1026 175 936 minecraft:birch_log[axis=y]
-setblock 1032 175 936 minecraft:birch_log[axis=y]
-setblock 1035 175 936 minecraft:birch_log[axis=y]
-setblock 1038 175 936 minecraft:birch_log[axis=y]
-setblock 990 175 936 minecraft:oak_log[axis=y]
-setblock 1020 175 936 minecraft:oak_log[axis=y]
-setblock 1041 175 936 minecraft:oak_log[axis=y]
-setblock 1044 175 936 minecraft:oak_log[axis=y]
-fill 947 175 937 958 175 937 minecraft:birch_leaves
-fill 962 175 937 971 175 937 minecraft:birch_leaves
-fill 973 175 937 979 175 937 minecraft:birch_leaves
-fill 1027 175 937 1031 175 937 minecraft:birch_leaves
-fill 1045 175 937 1049 175 937 minecraft:birch_leaves
-fill 949 175 938 955 175 938 minecraft:birch_leaves
-fill 961 175 938 972 175 938 minecraft:birch_leaves
-fill 974 175 938 976 175 938 minecraft:birch_leaves
-fill 1028 175 938 1030 175 938 minecraft:birch_leaves
-fill 1044 175 938 1050 175 938 minecraft:birch_leaves
-fill 949 175 939 953 175 939 minecraft:birch_leaves
-fill 961 175 939 971 175 939 minecraft:birch_leaves
-fill 1044 175 939 1049 175 939 minecraft:birch_leaves
-setblock 948 175 939 minecraft:birch_log[axis=y]
-setblock 960 175 939 minecraft:birch_log[axis=y]
-setblock 972 175 939 minecraft:birch_log[axis=y]
-setblock 975 175 939 minecraft:birch_log[axis=y]
-setblock 978 175 939 minecraft:birch_log[axis=y]
-setblock 981 175 939 minecraft:birch_log[axis=y]
-setblock 984 175 939 minecraft:birch_log[axis=y]
-setblock 987 175 939 minecraft:birch_log[axis=y]
-setblock 990 175 939 minecraft:birch_log[axis=y]
-setblock 1008 175 939 minecraft:birch_log[axis=y]
-setblock 1011 175 939 minecraft:birch_log[axis=y]
-setblock 1014 175 939 minecraft:birch_log[axis=y]
-setblock 1017 175 939 minecraft:birch_log[axis=y]
-setblock 1020 175 939 minecraft:birch_log[axis=y]
-setblock 1023 175 939 minecraft:birch_log[axis=y]
-setblock 1029 175 939 minecraft:birch_log[axis=y]
-setblock 1041 175 939 minecraft:birch_log[axis=y]
-setblock 1050 175 939 minecraft:birch_log[axis=y]
-setblock 957 175 939 minecraft:oak_log[axis=y]
-setblock 1026 175 939 minecraft:oak_log[axis=y]
-setblock 1035 175 939 minecraft:oak_log[axis=y]
-setblock 1038 175 939 minecraft:oak_log[axis=y]
-fill 944 175 940 946 175 940 minecraft:birch_leaves
-fill 949 175 940 953 175 940 minecraft:birch_leaves
-fill 961 175 940 973 175 940 minecraft:birch_leaves
-fill 1044 175 940 1050 175 940 minecraft:birch_leaves
-fill 941 175 941 952 175 941 minecraft:birch_leaves
-fill 962 175 941 964 175 941 minecraft:birch_leaves
-fill 966 175 941 976 175 941 minecraft:birch_leaves
-fill 1045 175 941 1049 175 941 minecraft:birch_leaves
-fill 941 175 942 949 175 942 minecraft:birch_leaves
-fill 956 175 942 961 175 942 minecraft:birch_leaves
-fill 965 175 942 976 175 942 minecraft:birch_leaves
-fill 1046 175 942 1048 175 942 minecraft:birch_leaves
-setblock 951 175 942 minecraft:birch_log[axis=y]
-setblock 963 175 942 minecraft:birch_log[axis=y]
-setblock 984 175 942 minecraft:birch_log[axis=y]
-setblock 987 175 942 minecraft:birch_log[axis=y]
-setblock 1008 175 942 minecraft:birch_log[axis=y]
-setblock 1011 175 942 minecraft:birch_log[axis=y]
-setblock 1014 175 942 minecraft:birch_log[axis=y]
-setblock 1017 175 942 minecraft:birch_log[axis=y]
-setblock 1020 175 942 minecraft:birch_log[axis=y]
-setblock 1026 175 942 minecraft:birch_log[axis=y]
-setblock 1029 175 942 minecraft:birch_log[axis=y]
-setblock 1032 175 942 minecraft:birch_log[axis=y]
-setblock 1035 175 942 minecraft:birch_log[axis=y]
-setblock 1044 175 942 minecraft:birch_log[axis=y]
-setblock 1050 175 942 minecraft:birch_log[axis=y]
-setblock 1053 175 942 minecraft:birch_log[axis=y]
-fill 953 175 942 955 175 942 minecraft:oak_leaves
-setblock 990 175 942 minecraft:oak_log[axis=y]
-setblock 1023 175 942 minecraft:oak_log[axis=y]
-setblock 1038 175 942 minecraft:oak_log[axis=y]
-setblock 1041 175 942 minecraft:oak_log[axis=y]
-fill 941 175 943 949 175 943 minecraft:birch_leaves
-fill 955 175 943 962 175 943 minecraft:birch_leaves
-fill 966 175 943 967 175 943 minecraft:birch_leaves
-fill 971 175 943 973 175 943 minecraft:birch_leaves
-fill 952 175 943 954 175 943 minecraft:oak_leaves
-fill 968 175 943 970 175 943 minecraft:oak_leaves
-fill 974 175 943 976 175 943 minecraft:oak_leaves
-fill 942 175 944 950 175 944 minecraft:birch_leaves
-fill 954 175 944 963 175 944 minecraft:birch_leaves
-setblock 972 175 944 minecraft:birch_leaves
-fill 977 175 944 979 175 944 minecraft:birch_leaves
-setblock 941 175 944 minecraft:oak_leaves
-fill 951 175 944 953 175 944 minecraft:oak_leaves
-fill 967 175 944 971 175 944 minecraft:oak_leaves
-fill 973 175 944 976 175 944 minecraft:oak_leaves
-fill 942 175 945 950 175 945 minecraft:birch_leaves
-fill 954 175 945 964 175 945 minecraft:birch_leaves
-fill 971 175 945 973 175 945 minecraft:birch_leaves
-setblock 966 175 945 minecraft:birch_log[axis=y]
-setblock 981 175 945 minecraft:birch_log[axis=y]
-setblock 984 175 945 minecraft:birch_log[axis=y]
-setblock 990 175 945 minecraft:birch_log[axis=y]
-setblock 993 175 945 minecraft:birch_log[axis=y]
-setblock 999 175 945 minecraft:birch_log[axis=y]
-setblock 1002 175 945 minecraft:birch_log[axis=y]
-setblock 1005 175 945 minecraft:birch_log[axis=y]
-setblock 1017 175 945 minecraft:birch_log[axis=y]
-setblock 1026 175 945 minecraft:birch_log[axis=y]
-setblock 1029 175 945 minecraft:birch_log[axis=y]
-setblock 1032 175 945 minecraft:birch_log[axis=y]
-setblock 1035 175 945 minecraft:birch_log[axis=y]
-setblock 1038 175 945 minecraft:birch_log[axis=y]
-setblock 1044 175 945 minecraft:birch_log[axis=y]
-setblock 1047 175 945 minecraft:birch_log[axis=y]
-setblock 1050 175 945 minecraft:birch_log[axis=y]
-setblock 1053 175 945 minecraft:birch_log[axis=y]
-setblock 1056 175 945 minecraft:birch_log[axis=y]
-setblock 941 175 945 minecraft:oak_leaves
-fill 951 175 945 953 175 945 minecraft:oak_leaves
-fill 967 175 945 970 175 945 minecraft:oak_leaves
-fill 974 175 945 979 175 945 minecraft:oak_leaves
-setblock 987 175 945 minecraft:oak_log[axis=y]
-setblock 996 175 945 minecraft:oak_log[axis=y]
-setblock 1023 175 945 minecraft:oak_log[axis=y]
-setblock 1041 175 945 minecraft:oak_log[axis=y]
-fill 942 175 946 949 175 946 minecraft:birch_leaves
-fill 954 175 946 963 175 946 minecraft:birch_leaves
-fill 965 175 946 967 175 946 minecraft:birch_leaves
-fill 970 175 946 973 175 946 minecraft:birch_leaves
-setblock 941 175 946 minecraft:oak_leaves
-fill 950 175 946 953 175 946 minecraft:oak_leaves
-fill 968 175 946 969 175 946 minecraft:oak_leaves
-fill 974 175 946 980 175 946 minecraft:oak_leaves
-fill 943 175 947 946 175 947 minecraft:birch_leaves
-fill 955 175 947 972 175 947 minecraft:birch_leaves
-setblock 942 175 947 minecraft:oak_leaves
-fill 947 175 947 954 175 947 minecraft:oak_leaves
-fill 973 175 947 981 175 947 minecraft:oak_leaves
-fill 944 175 948 946 175 948 minecraft:birch_leaves
-fill 956 175 948 972 175 948 minecraft:birch_leaves
-setblock 939 175 948 minecraft:birch_log[axis=y]
-setblock 981 175 948 minecraft:birch_log[axis=y]
-setblock 984 175 948 minecraft:birch_log[axis=y]
-setblock 987 175 948 minecraft:birch_log[axis=y]
-setblock 990 175 948 minecraft:birch_log[axis=y]
-setblock 993 175 948 minecraft:birch_log[axis=y]
-setblock 1014 175 948 minecraft:birch_log[axis=y]
-setblock 1017 175 948 minecraft:birch_log[axis=y]
-setblock 1023 175 948 minecraft:birch_log[axis=y]
-setblock 1029 175 948 minecraft:birch_log[axis=y]
-setblock 1032 175 948 minecraft:birch_log[axis=y]
-setblock 1035 175 948 minecraft:birch_log[axis=y]
-setblock 1038 175 948 minecraft:birch_log[axis=y]
-setblock 1041 175 948 minecraft:birch_log[axis=y]
-setblock 1044 175 948 minecraft:birch_log[axis=y]
-setblock 1047 175 948 minecraft:birch_log[axis=y]
-setblock 1053 175 948 minecraft:birch_log[axis=y]
-fill 941 175 948 943 175 948 minecraft:oak_leaves
-fill 947 175 948 953 175 948 minecraft:oak_leaves
-setblock 955 175 948 minecraft:oak_leaves
-fill 973 175 948 980 175 948 minecraft:oak_leaves
-setblock 954 175 948 minecraft:oak_log[axis=y]
-setblock 996 175 948 minecraft:oak_log[axis=y]
-setblock 1002 175 948 minecraft:oak_log[axis=y]
-setblock 1005 175 948 minecraft:oak_log[axis=y]
-setblock 1020 175 948 minecraft:oak_log[axis=y]
-setblock 1026 175 948 minecraft:oak_log[axis=y]
-fill 957 175 949 967 175 949 minecraft:birch_leaves
-fill 971 175 949 972 175 949 minecraft:birch_leaves
-setblock 942 175 949 minecraft:oak_leaves
-fill 947 175 949 953 175 949 minecraft:oak_leaves
-fill 968 175 949 970 175 949 minecraft:oak_leaves
-fill 973 175 949 981 175 949 minecraft:oak_leaves
-setblock 942 175 950 minecraft:birch_leaves
-setblock 945 175 950 minecraft:birch_leaves
-setblock 954 175 950 minecraft:birch_leaves
-fill 956 175 950 962 175 950 minecraft:birch_leaves
-fill 965 175 950 966 175 950 minecraft:birch_leaves
-fill 970 175 950 971 175 950 minecraft:birch_leaves
-fill 950 175 950 952 175 950 minecraft:oak_leaves
-fill 967 175 950 969 175 950 minecraft:oak_leaves
-fill 972 175 950 980 175 950 minecraft:oak_leaves
-fill 941 175 951 946 175 951 minecraft:birch_leaves
-fill 953 175 951 958 175 951 minecraft:birch_leaves
-fill 965 175 951 966 175 951 minecraft:birch_leaves
-fill 970 175 951 971 175 951 minecraft:birch_leaves
-setblock 963 175 951 minecraft:birch_log[axis=y]
-setblock 981 175 951 minecraft:birch_log[axis=y]
-setblock 987 175 951 minecraft:birch_log[axis=y]
-setblock 990 175 951 minecraft:birch_log[axis=y]
-setblock 993 175 951 minecraft:birch_log[axis=y]
-setblock 996 175 951 minecraft:birch_log[axis=y]
-setblock 999 175 951 minecraft:birch_log[axis=y]
-setblock 1002 175 951 minecraft:birch_log[axis=y]
-setblock 1011 175 951 minecraft:birch_log[axis=y]
-setblock 1014 175 951 minecraft:birch_log[axis=y]
-setblock 1020 175 951 minecraft:birch_log[axis=y]
-setblock 1023 175 951 minecraft:birch_log[axis=y]
-setblock 1026 175 951 minecraft:birch_log[axis=y]
-setblock 1029 175 951 minecraft:birch_log[axis=y]
-setblock 1032 175 951 minecraft:birch_log[axis=y]
-setblock 1035 175 951 minecraft:birch_log[axis=y]
-setblock 1041 175 951 minecraft:birch_log[axis=y]
-setblock 1044 175 951 minecraft:birch_log[axis=y]
-setblock 1047 175 951 minecraft:birch_log[axis=y]
-setblock 1053 175 951 minecraft:birch_log[axis=y]
-setblock 1056 175 951 minecraft:birch_log[axis=y]
-fill 950 175 951 952 175 951 minecraft:oak_leaves
-fill 959 175 951 961 175 951 minecraft:oak_leaves
-fill 967 175 951 969 175 951 minecraft:oak_leaves
-fill 972 175 951 979 175 951 minecraft:oak_leaves
-setblock 936 175 951 minecraft:oak_log[axis=y]
-setblock 939 175 951 minecraft:oak_log[axis=y]
-setblock 1017 175 951 minecraft:oak_log[axis=y]
-setblock 1059 175 951 minecraft:oak_log[axis=y]
-fill 942 175 952 947 175 952 minecraft:birch_leaves
-setblock 954 175 952 minecraft:birch_leaves
-fill 956 175 952 957 175 952 minecraft:birch_leaves
-fill 965 175 952 966 175 952 minecraft:birch_leaves
-fill 970 175 952 971 175 952 minecraft:birch_leaves
-fill 949 175 952 953 175 952 minecraft:oak_leaves
-fill 958 175 952 962 175 952 minecraft:oak_leaves
-fill 967 175 952 969 175 952 minecraft:oak_leaves
-fill 972 175 952 978 175 952 minecraft:oak_leaves
-fill 941 175 953 947 175 953 minecraft:birch_leaves
-setblock 963 175 953 minecraft:birch_leaves
-setblock 971 175 953 minecraft:birch_leaves
-fill 948 175 953 954 175 953 minecraft:oak_leaves
-fill 956 175 953 962 175 953 minecraft:oak_leaves
-fill 968 175 953 970 175 953 minecraft:oak_leaves
-fill 972 175 953 977 175 953 minecraft:oak_leaves
-fill 941 175 954 947 175 954 minecraft:birch_leaves
-fill 962 175 954 964 175 954 minecraft:birch_leaves
-setblock 936 175 954 minecraft:birch_log[axis=y]
-setblock 981 175 954 minecraft:birch_log[axis=y]
+fill ^-42 ^97 ^-66 ^-38 ^97 ^-66 minecraft:birch_leaves
+fill ^-34 ^97 ^-66 ^-28 ^97 ^-66 minecraft:birch_leaves
+fill ^-26 ^97 ^-66 ^-24 ^97 ^-66 minecraft:birch_leaves
+fill ^28 ^97 ^-66 ^30 ^97 ^-66 minecraft:birch_leaves
+fill ^-53 ^97 ^-65 ^-51 ^97 ^-65 minecraft:birch_leaves
+fill ^-48 ^97 ^-65 ^-39 ^97 ^-65 minecraft:birch_leaves
+setblock ^-37 ^97 ^-65 minecraft:birch_leaves
+fill ^-35 ^97 ^-65 ^-29 ^97 ^-65 minecraft:birch_leaves
+fill ^-27 ^97 ^-65 ^-21 ^97 ^-65 minecraft:birch_leaves
+fill ^27 ^97 ^-65 ^31 ^97 ^-65 minecraft:birch_leaves
+fill ^-53 ^97 ^-64 ^-51 ^97 ^-64 minecraft:birch_leaves
+fill ^-48 ^97 ^-64 ^-42 ^97 ^-64 minecraft:birch_leaves
+fill ^-38 ^97 ^-64 ^-30 ^97 ^-64 minecraft:birch_leaves
+fill ^-27 ^97 ^-64 ^-21 ^97 ^-64 minecraft:birch_leaves
+fill ^27 ^97 ^-64 ^31 ^97 ^-64 minecraft:birch_leaves
+fill ^46 ^97 ^-64 ^48 ^97 ^-64 minecraft:birch_leaves
+setblock ^-49 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^-28 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^-19 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^-16 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^-13 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^8 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^11 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^14 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^23 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^26 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^32 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^35 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^38 ^97 ^-64 minecraft:birch_log[axis=y]
+setblock ^-10 ^97 ^-64 minecraft:oak_log[axis=y]
+setblock ^20 ^97 ^-64 minecraft:oak_log[axis=y]
+setblock ^41 ^97 ^-64 minecraft:oak_log[axis=y]
+setblock ^44 ^97 ^-64 minecraft:oak_log[axis=y]
+fill ^-53 ^97 ^-63 ^-42 ^97 ^-63 minecraft:birch_leaves
+fill ^-38 ^97 ^-63 ^-29 ^97 ^-63 minecraft:birch_leaves
+fill ^-27 ^97 ^-63 ^-21 ^97 ^-63 minecraft:birch_leaves
+fill ^27 ^97 ^-63 ^31 ^97 ^-63 minecraft:birch_leaves
+fill ^45 ^97 ^-63 ^49 ^97 ^-63 minecraft:birch_leaves
+fill ^-51 ^97 ^-62 ^-45 ^97 ^-62 minecraft:birch_leaves
+fill ^-39 ^97 ^-62 ^-28 ^97 ^-62 minecraft:birch_leaves
+fill ^-26 ^97 ^-62 ^-24 ^97 ^-62 minecraft:birch_leaves
+fill ^28 ^97 ^-62 ^30 ^97 ^-62 minecraft:birch_leaves
+fill ^44 ^97 ^-62 ^50 ^97 ^-62 minecraft:birch_leaves
+fill ^-51 ^97 ^-61 ^-47 ^97 ^-61 minecraft:birch_leaves
+fill ^-39 ^97 ^-61 ^-29 ^97 ^-61 minecraft:birch_leaves
+fill ^44 ^97 ^-61 ^49 ^97 ^-61 minecraft:birch_leaves
+setblock ^-52 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-40 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-28 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-25 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-22 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-19 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-16 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-13 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-10 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^8 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^11 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^14 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^17 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^20 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^23 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^29 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^41 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^50 ^97 ^-61 minecraft:birch_log[axis=y]
+setblock ^-43 ^97 ^-61 minecraft:oak_log[axis=y]
+setblock ^26 ^97 ^-61 minecraft:oak_log[axis=y]
+setblock ^35 ^97 ^-61 minecraft:oak_log[axis=y]
+setblock ^38 ^97 ^-61 minecraft:oak_log[axis=y]
+fill ^-56 ^97 ^-60 ^-54 ^97 ^-60 minecraft:birch_leaves
+fill ^-51 ^97 ^-60 ^-47 ^97 ^-60 minecraft:birch_leaves
+fill ^-39 ^97 ^-60 ^-27 ^97 ^-60 minecraft:birch_leaves
+fill ^44 ^97 ^-60 ^50 ^97 ^-60 minecraft:birch_leaves
+fill ^-59 ^97 ^-59 ^-48 ^97 ^-59 minecraft:birch_leaves
+fill ^-38 ^97 ^-59 ^-36 ^97 ^-59 minecraft:birch_leaves
+fill ^-34 ^97 ^-59 ^-24 ^97 ^-59 minecraft:birch_leaves
+fill ^45 ^97 ^-59 ^49 ^97 ^-59 minecraft:birch_leaves
+fill ^-59 ^97 ^-58 ^-51 ^97 ^-58 minecraft:birch_leaves
+fill ^-44 ^97 ^-58 ^-39 ^97 ^-58 minecraft:birch_leaves
+fill ^-35 ^97 ^-58 ^-24 ^97 ^-58 minecraft:birch_leaves
+fill ^46 ^97 ^-58 ^48 ^97 ^-58 minecraft:birch_leaves
+setblock ^-49 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^-37 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^-16 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^-13 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^8 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^11 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^14 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^17 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^20 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^26 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^29 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^32 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^35 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^44 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^50 ^97 ^-58 minecraft:birch_log[axis=y]
+setblock ^53 ^97 ^-58 minecraft:birch_log[axis=y]
+fill ^-47 ^97 ^-58 ^-45 ^97 ^-58 minecraft:oak_leaves
+setblock ^-10 ^97 ^-58 minecraft:oak_log[axis=y]
+setblock ^23 ^97 ^-58 minecraft:oak_log[axis=y]
+setblock ^38 ^97 ^-58 minecraft:oak_log[axis=y]
+setblock ^41 ^97 ^-58 minecraft:oak_log[axis=y]
+fill ^-59 ^97 ^-57 ^-51 ^97 ^-57 minecraft:birch_leaves
+fill ^-45 ^97 ^-57 ^-38 ^97 ^-57 minecraft:birch_leaves
+fill ^-34 ^97 ^-57 ^-33 ^97 ^-57 minecraft:birch_leaves
+fill ^-29 ^97 ^-57 ^-27 ^97 ^-57 minecraft:birch_leaves
+fill ^-48 ^97 ^-57 ^-46 ^97 ^-57 minecraft:oak_leaves
+fill ^-32 ^97 ^-57 ^-30 ^97 ^-57 minecraft:oak_leaves
+fill ^-26 ^97 ^-57 ^-24 ^97 ^-57 minecraft:oak_leaves
+fill ^-58 ^97 ^-56 ^-50 ^97 ^-56 minecraft:birch_leaves
+fill ^-46 ^97 ^-56 ^-37 ^97 ^-56 minecraft:birch_leaves
+setblock ^-28 ^97 ^-56 minecraft:birch_leaves
+fill ^-23 ^97 ^-56 ^-21 ^97 ^-56 minecraft:birch_leaves
+setblock ^-59 ^97 ^-56 minecraft:oak_leaves
+fill ^-49 ^97 ^-56 ^-47 ^97 ^-56 minecraft:oak_leaves
+fill ^-33 ^97 ^-56 ^-29 ^97 ^-56 minecraft:oak_leaves
+fill ^-27 ^97 ^-56 ^-24 ^97 ^-56 minecraft:oak_leaves
+fill ^-58 ^97 ^-55 ^-50 ^97 ^-55 minecraft:birch_leaves
+fill ^-46 ^97 ^-55 ^-36 ^97 ^-55 minecraft:birch_leaves
+fill ^-29 ^97 ^-55 ^-27 ^97 ^-55 minecraft:birch_leaves
+setblock ^-34 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^-19 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^-16 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^-10 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^-7 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^-1 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^2 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^5 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^17 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^26 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^29 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^32 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^35 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^38 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^44 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^47 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^50 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^53 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^56 ^97 ^-55 minecraft:birch_log[axis=y]
+setblock ^-59 ^97 ^-55 minecraft:oak_leaves
+fill ^-49 ^97 ^-55 ^-47 ^97 ^-55 minecraft:oak_leaves
+fill ^-33 ^97 ^-55 ^-30 ^97 ^-55 minecraft:oak_leaves
+fill ^-26 ^97 ^-55 ^-21 ^97 ^-55 minecraft:oak_leaves
+setblock ^-13 ^97 ^-55 minecraft:oak_log[axis=y]
+setblock ^-4 ^97 ^-55 minecraft:oak_log[axis=y]
+setblock ^23 ^97 ^-55 minecraft:oak_log[axis=y]
+setblock ^41 ^97 ^-55 minecraft:oak_log[axis=y]
+fill ^-58 ^97 ^-54 ^-51 ^97 ^-54 minecraft:birch_leaves
+fill ^-46 ^97 ^-54 ^-37 ^97 ^-54 minecraft:birch_leaves
+fill ^-35 ^97 ^-54 ^-33 ^97 ^-54 minecraft:birch_leaves
+fill ^-30 ^97 ^-54 ^-27 ^97 ^-54 minecraft:birch_leaves
+setblock ^-59 ^97 ^-54 minecraft:oak_leaves
+fill ^-50 ^97 ^-54 ^-47 ^97 ^-54 minecraft:oak_leaves
+fill ^-32 ^97 ^-54 ^-31 ^97 ^-54 minecraft:oak_leaves
+fill ^-26 ^97 ^-54 ^-20 ^97 ^-54 minecraft:oak_leaves
+fill ^-57 ^97 ^-53 ^-54 ^97 ^-53 minecraft:birch_leaves
+fill ^-45 ^97 ^-53 ^-28 ^97 ^-53 minecraft:birch_leaves
+setblock ^-58 ^97 ^-53 minecraft:oak_leaves
+fill ^-53 ^97 ^-53 ^-46 ^97 ^-53 minecraft:oak_leaves
+fill ^-27 ^97 ^-53 ^-19 ^97 ^-53 minecraft:oak_leaves
+fill ^-56 ^97 ^-52 ^-54 ^97 ^-52 minecraft:birch_leaves
+fill ^-44 ^97 ^-52 ^-28 ^97 ^-52 minecraft:birch_leaves
+setblock ^-61 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^-19 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^-16 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^-13 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^-10 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^-7 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^14 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^17 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^23 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^29 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^32 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^35 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^38 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^41 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^44 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^47 ^97 ^-52 minecraft:birch_log[axis=y]
+setblock ^53 ^97 ^-52 minecraft:birch_log[axis=y]
+fill ^-59 ^97 ^-52 ^-57 ^97 ^-52 minecraft:oak_leaves
+fill ^-53 ^97 ^-52 ^-47 ^97 ^-52 minecraft:oak_leaves
+setblock ^-45 ^97 ^-52 minecraft:oak_leaves
+fill ^-27 ^97 ^-52 ^-20 ^97 ^-52 minecraft:oak_leaves
+setblock ^-46 ^97 ^-52 minecraft:oak_log[axis=y]
+setblock ^-4 ^97 ^-52 minecraft:oak_log[axis=y]
+setblock ^2 ^97 ^-52 minecraft:oak_log[axis=y]
+setblock ^5 ^97 ^-52 minecraft:oak_log[axis=y]
+setblock ^20 ^97 ^-52 minecraft:oak_log[axis=y]
+setblock ^26 ^97 ^-52 minecraft:oak_log[axis=y]
+fill ^-43 ^97 ^-51 ^-33 ^97 ^-51 minecraft:birch_leaves
+fill ^-29 ^97 ^-51 ^-28 ^97 ^-51 minecraft:birch_leaves
+setblock ^-58 ^97 ^-51 minecraft:oak_leaves
+fill ^-53 ^97 ^-51 ^-47 ^97 ^-51 minecraft:oak_leaves
+fill ^-32 ^97 ^-51 ^-30 ^97 ^-51 minecraft:oak_leaves
+fill ^-27 ^97 ^-51 ^-19 ^97 ^-51 minecraft:oak_leaves
+setblock ^-58 ^97 ^-50 minecraft:birch_leaves
+setblock ^-55 ^97 ^-50 minecraft:birch_leaves
+setblock ^-46 ^97 ^-50 minecraft:birch_leaves
+fill ^-44 ^97 ^-50 ^-38 ^97 ^-50 minecraft:birch_leaves
+fill ^-35 ^97 ^-50 ^-34 ^97 ^-50 minecraft:birch_leaves
+fill ^-30 ^97 ^-50 ^-29 ^97 ^-50 minecraft:birch_leaves
+fill ^-50 ^97 ^-50 ^-48 ^97 ^-50 minecraft:oak_leaves
+fill ^-33 ^97 ^-50 ^-31 ^97 ^-50 minecraft:oak_leaves
+fill ^-28 ^97 ^-50 ^-20 ^97 ^-50 minecraft:oak_leaves
+fill ^-59 ^97 ^-49 ^-54 ^97 ^-49 minecraft:birch_leaves
+fill ^-47 ^97 ^-49 ^-42 ^97 ^-49 minecraft:birch_leaves
+fill ^-35 ^97 ^-49 ^-34 ^97 ^-49 minecraft:birch_leaves
+fill ^-30 ^97 ^-49 ^-29 ^97 ^-49 minecraft:birch_leaves
+setblock ^-37 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^-19 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^-13 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^-10 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^-7 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^-4 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^-1 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^2 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^11 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^14 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^20 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^23 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^26 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^29 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^32 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^35 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^41 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^44 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^47 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^53 ^97 ^-49 minecraft:birch_log[axis=y]
+setblock ^56 ^97 ^-49 minecraft:birch_log[axis=y]
+fill ^-50 ^97 ^-49 ^-48 ^97 ^-49 minecraft:oak_leaves
+fill ^-41 ^97 ^-49 ^-39 ^97 ^-49 minecraft:oak_leaves
+fill ^-33 ^97 ^-49 ^-31 ^97 ^-49 minecraft:oak_leaves
+fill ^-28 ^97 ^-49 ^-21 ^97 ^-49 minecraft:oak_leaves
+setblock ^-64 ^97 ^-49 minecraft:oak_log[axis=y]
+setblock ^-61 ^97 ^-49 minecraft:oak_log[axis=y]
+setblock ^17 ^97 ^-49 minecraft:oak_log[axis=y]
+setblock ^59 ^97 ^-49 minecraft:oak_log[axis=y]
+fill ^-58 ^97 ^-48 ^-53 ^97 ^-48 minecraft:birch_leaves
+setblock ^-46 ^97 ^-48 minecraft:birch_leaves
+fill ^-44 ^97 ^-48 ^-43 ^97 ^-48 minecraft:birch_leaves
+fill ^-35 ^97 ^-48 ^-34 ^97 ^-48 minecraft:birch_leaves
+fill ^-30 ^97 ^-48 ^-29 ^97 ^-48 minecraft:birch_leaves
+fill ^-51 ^97 ^-48 ^-47 ^97 ^-48 minecraft:oak_leaves
+fill ^-42 ^97 ^-48 ^-38 ^97 ^-48 minecraft:oak_leaves
+fill ^-33 ^97 ^-48 ^-31 ^97 ^-48 minecraft:oak_leaves
+fill ^-28 ^97 ^-48 ^-22 ^97 ^-48 minecraft:oak_leaves
+fill ^-59 ^97 ^-47 ^-53 ^97 ^-47 minecraft:birch_leaves
+setblock ^-37 ^97 ^-47 minecraft:birch_leaves
+setblock ^-29 ^97 ^-47 minecraft:birch_leaves
+fill ^-52 ^97 ^-47 ^-46 ^97 ^-47 minecraft:oak_leaves
+fill ^-44 ^97 ^-47 ^-38 ^97 ^-47 minecraft:oak_leaves
+fill ^-32 ^97 ^-47 ^-30 ^97 ^-47 minecraft:oak_leaves
+fill ^-28 ^97 ^-47 ^-23 ^97 ^-47 minecraft:oak_leaves
+fill ^-59 ^97 ^-46 ^-53 ^97 ^-46 minecraft:birch_leaves
+fill ^-38 ^97 ^-46 ^-36 ^97 ^-46 minecraft:birch_leaves
+setblock ^-64 ^97 ^-46 minecraft:birch_log[axis=y]
+setblock ^-19 ^97 ^-46 minecraft:birch_log[axis=y]

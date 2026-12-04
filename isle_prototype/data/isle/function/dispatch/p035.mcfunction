@@ -1,32 +1,32 @@
-execute if score #idx isle_job matches 1120 in minecraft:overworld run function isle:build/b1120
-execute if score #idx isle_job matches 1121 in minecraft:overworld run function isle:build/b1121
-execute if score #idx isle_job matches 1122 in minecraft:overworld run function isle:build/b1122
-execute if score #idx isle_job matches 1123 in minecraft:overworld run function isle:build/b1123
-execute if score #idx isle_job matches 1124 in minecraft:overworld run function isle:build/b1124
-execute if score #idx isle_job matches 1125 in minecraft:overworld run function isle:build/b1125
-execute if score #idx isle_job matches 1126 in minecraft:overworld run function isle:build/b1126
-execute if score #idx isle_job matches 1127 in minecraft:overworld run function isle:build/b1127
-execute if score #idx isle_job matches 1128 in minecraft:overworld run function isle:build/b1128
-execute if score #idx isle_job matches 1129 in minecraft:overworld run function isle:build/b1129
-execute if score #idx isle_job matches 1130 in minecraft:overworld run function isle:build/b1130
-execute if score #idx isle_job matches 1131 in minecraft:overworld run function isle:build/b1131
-execute if score #idx isle_job matches 1132 in minecraft:overworld run function isle:build/b1132
-execute if score #idx isle_job matches 1133 in minecraft:overworld run function isle:build/b1133
-execute if score #idx isle_job matches 1134 in minecraft:overworld run function isle:build/b1134
-execute if score #idx isle_job matches 1135 in minecraft:overworld run function isle:build/b1135
-execute if score #idx isle_job matches 1136 in minecraft:overworld run function isle:build/b1136
-execute if score #idx isle_job matches 1137 in minecraft:overworld run function isle:build/b1137
-execute if score #idx isle_job matches 1138 in minecraft:overworld run function isle:build/b1138
-execute if score #idx isle_job matches 1139 in minecraft:overworld run function isle:build/b1139
-execute if score #idx isle_job matches 1140 in minecraft:overworld run function isle:build/b1140
-execute if score #idx isle_job matches 1141 in minecraft:overworld run function isle:build/b1141
-execute if score #idx isle_job matches 1142 in minecraft:overworld run function isle:build/b1142
-execute if score #idx isle_job matches 1143 in minecraft:overworld run function isle:build/b1143
-execute if score #idx isle_job matches 1144 in minecraft:overworld run function isle:build/b1144
-execute if score #idx isle_job matches 1145 in minecraft:overworld run function isle:build/b1145
-execute if score #idx isle_job matches 1146 in minecraft:overworld run function isle:build/b1146
-execute if score #idx isle_job matches 1147 in minecraft:overworld run function isle:build/b1147
-execute if score #idx isle_job matches 1148 in minecraft:overworld run function isle:build/b1148
-execute if score #idx isle_job matches 1149 in minecraft:overworld run function isle:build/b1149
-execute if score #idx isle_job matches 1150 in minecraft:overworld run function isle:build/b1150
-execute if score #idx isle_job matches 1151 in minecraft:overworld run function isle:build/b1151
+execute if score #idx isle_job matches 1120 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1120
+execute if score #idx isle_job matches 1121 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1121
+execute if score #idx isle_job matches 1122 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1122
+execute if score #idx isle_job matches 1123 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1123
+execute if score #idx isle_job matches 1124 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1124
+execute if score #idx isle_job matches 1125 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1125
+execute if score #idx isle_job matches 1126 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1126
+execute if score #idx isle_job matches 1127 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1127
+execute if score #idx isle_job matches 1128 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1128
+execute if score #idx isle_job matches 1129 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1129
+execute if score #idx isle_job matches 1130 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1130
+execute if score #idx isle_job matches 1131 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1131
+execute if score #idx isle_job matches 1132 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1132
+execute if score #idx isle_job matches 1133 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1133
+execute if score #idx isle_job matches 1134 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1134
+execute if score #idx isle_job matches 1135 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1135
+execute if score #idx isle_job matches 1136 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1136
+execute if score #idx isle_job matches 1137 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1137
+execute if score #idx isle_job matches 1138 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1138
+execute if score #idx isle_job matches 1139 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1139
+execute if score #idx isle_job matches 1140 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1140
+execute if score #idx isle_job matches 1141 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1141
+execute if score #idx isle_job matches 1142 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1142
+execute if score #idx isle_job matches 1143 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1143
+execute if score #idx isle_job matches 1144 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1144
+execute if score #idx isle_job matches 1145 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1145
+execute if score #idx isle_job matches 1146 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1146
+execute if score #idx isle_job matches 1147 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1147
+execute if score #idx isle_job matches 1148 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1148
+execute if score #idx isle_job matches 1149 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1149
+execute if score #idx isle_job matches 1150 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1150
+execute if score #idx isle_job matches 1151 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1151

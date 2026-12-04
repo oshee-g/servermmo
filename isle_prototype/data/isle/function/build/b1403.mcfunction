@@ -1,256 +1,256 @@
-setblock 991 132 1016 minecraft:tuff
-setblock 995 132 1016 minecraft:tuff
-fill 998 132 1016 999 132 1016 minecraft:tuff
-fill 1013 132 1016 1014 132 1016 minecraft:tuff
-fill 1016 132 1016 1017 132 1016 minecraft:tuff
-fill 1020 132 1016 1023 132 1016 minecraft:tuff
-setblock 1027 132 1016 minecraft:tuff
-fill 1030 132 1016 1031 132 1016 minecraft:tuff
-fill 1033 132 1016 1034 132 1016 minecraft:tuff
-fill 1037 132 1016 1038 132 1016 minecraft:tuff
-setblock 1041 132 1016 minecraft:tuff
-fill 1044 132 1016 1045 132 1016 minecraft:tuff
-setblock 1048 132 1016 minecraft:tuff
-fill 1055 132 1016 1056 132 1016 minecraft:tuff
-setblock 1006 132 1017 minecraft:coal_ore
-setblock 1010 132 1017 minecraft:coal_ore
-setblock 1004 132 1017 minecraft:cobblestone
-fill 1007 132 1017 1008 132 1017 minecraft:cobblestone
-fill 946 132 1017 949 132 1017 minecraft:deepslate
-fill 952 132 1017 953 132 1017 minecraft:deepslate
-setblock 955 132 1017 minecraft:deepslate
-fill 958 132 1017 959 132 1017 minecraft:deepslate
-fill 962 132 1017 965 132 1017 minecraft:deepslate
-fill 968 132 1017 973 132 1017 minecraft:deepslate
-setblock 976 132 1017 minecraft:deepslate
-setblock 978 132 1017 minecraft:deepslate
-fill 980 132 1017 985 132 1017 minecraft:deepslate
-fill 987 132 1017 988 132 1017 minecraft:deepslate
-fill 992 132 1017 993 132 1017 minecraft:deepslate
-setblock 995 132 1017 minecraft:deepslate
-setblock 997 132 1017 minecraft:deepslate
-fill 1000 132 1017 1001 132 1017 minecraft:deepslate
-fill 1012 132 1017 1013 132 1017 minecraft:deepslate
-fill 1015 132 1017 1016 132 1017 minecraft:deepslate
-fill 1018 132 1017 1021 132 1017 minecraft:deepslate
-fill 1023 132 1017 1024 132 1017 minecraft:deepslate
-setblock 1027 132 1017 minecraft:deepslate
-fill 1029 132 1017 1030 132 1017 minecraft:deepslate
-fill 1032 132 1017 1033 132 1017 minecraft:deepslate
-setblock 1035 132 1017 minecraft:deepslate
-setblock 1039 132 1017 minecraft:deepslate
-setblock 1041 132 1017 minecraft:deepslate
-setblock 1043 132 1017 minecraft:deepslate
-setblock 1045 132 1017 minecraft:deepslate
-fill 1047 132 1017 1048 132 1017 minecraft:deepslate
-fill 1051 132 1017 1052 132 1017 minecraft:deepslate
-fill 1055 132 1017 1056 132 1017 minecraft:deepslate
-setblock 1060 132 1017 minecraft:deepslate
-setblock 1005 132 1017 minecraft:diorite
-setblock 1009 132 1017 minecraft:diorite
-fill 1002 132 1017 1003 132 1017 minecraft:stone
-fill 950 132 1017 951 132 1017 minecraft:tuff
-setblock 954 132 1017 minecraft:tuff
-fill 956 132 1017 957 132 1017 minecraft:tuff
-fill 960 132 1017 961 132 1017 minecraft:tuff
-fill 966 132 1017 967 132 1017 minecraft:tuff
-fill 974 132 1017 975 132 1017 minecraft:tuff
-setblock 977 132 1017 minecraft:tuff
-setblock 979 132 1017 minecraft:tuff
-setblock 986 132 1017 minecraft:tuff
-fill 989 132 1017 991 132 1017 minecraft:tuff
-setblock 994 132 1017 minecraft:tuff
-setblock 996 132 1017 minecraft:tuff
-fill 998 132 1017 999 132 1017 minecraft:tuff
-setblock 1011 132 1017 minecraft:tuff
-setblock 1014 132 1017 minecraft:tuff
-setblock 1017 132 1017 minecraft:tuff
-setblock 1022 132 1017 minecraft:tuff
-fill 1025 132 1017 1026 132 1017 minecraft:tuff
-setblock 1028 132 1017 minecraft:tuff
-setblock 1031 132 1017 minecraft:tuff
-setblock 1034 132 1017 minecraft:tuff
-fill 1036 132 1017 1038 132 1017 minecraft:tuff
-setblock 1040 132 1017 minecraft:tuff
-setblock 1042 132 1017 minecraft:tuff
-setblock 1044 132 1017 minecraft:tuff
-setblock 1046 132 1017 minecraft:tuff
-fill 1049 132 1017 1050 132 1017 minecraft:tuff
-fill 1053 132 1017 1054 132 1017 minecraft:tuff
-setblock 1057 132 1017 minecraft:tuff
-setblock 1003 132 1018 minecraft:coal_ore
-setblock 1006 132 1018 minecraft:coal_ore
-fill 1001 132 1018 1002 132 1018 minecraft:cobblestone
-setblock 1007 132 1018 minecraft:cobblestone
-setblock 946 132 1018 minecraft:deepslate
-fill 948 132 1018 949 132 1018 minecraft:deepslate
-setblock 952 132 1018 minecraft:deepslate
-setblock 954 132 1018 minecraft:deepslate
-fill 956 132 1018 958 132 1018 minecraft:deepslate
-setblock 960 132 1018 minecraft:deepslate
-setblock 962 132 1018 minecraft:deepslate
-fill 964 132 1018 967 132 1018 minecraft:deepslate
-setblock 969 132 1018 minecraft:deepslate
-setblock 971 132 1018 minecraft:deepslate
-fill 973 132 1018 979 132 1018 minecraft:deepslate
-fill 983 132 1018 984 132 1018 minecraft:deepslate
-fill 986 132 1018 987 132 1018 minecraft:deepslate
-fill 990 132 1018 994 132 1018 minecraft:deepslate
-setblock 996 132 1018 minecraft:deepslate
-setblock 999 132 1018 minecraft:deepslate
-fill 1012 132 1018 1015 132 1018 minecraft:deepslate
-fill 1017 132 1018 1019 132 1018 minecraft:deepslate
-fill 1021 132 1018 1022 132 1018 minecraft:deepslate
-setblock 1024 132 1018 minecraft:deepslate
-fill 1027 132 1018 1028 132 1018 minecraft:deepslate
-setblock 1030 132 1018 minecraft:deepslate
-setblock 1033 132 1018 minecraft:deepslate
-fill 1035 132 1018 1037 132 1018 minecraft:deepslate
-fill 1039 132 1018 1042 132 1018 minecraft:deepslate
-fill 1044 132 1018 1045 132 1018 minecraft:deepslate
-setblock 1047 132 1018 minecraft:deepslate
-setblock 1050 132 1018 minecraft:deepslate
-setblock 1052 132 1018 minecraft:deepslate
-fill 1054 132 1018 1055 132 1018 minecraft:deepslate
-setblock 1057 132 1018 minecraft:deepslate
-setblock 1060 132 1018 minecraft:deepslate
-setblock 1004 132 1018 minecraft:iron_ore
-setblock 1005 132 1018 minecraft:stone
-fill 1008 132 1018 1009 132 1018 minecraft:stone
-setblock 947 132 1018 minecraft:tuff
-fill 950 132 1018 951 132 1018 minecraft:tuff
-setblock 953 132 1018 minecraft:tuff
-setblock 955 132 1018 minecraft:tuff
-setblock 959 132 1018 minecraft:tuff
-setblock 961 132 1018 minecraft:tuff
-setblock 963 132 1018 minecraft:tuff
-setblock 968 132 1018 minecraft:tuff
-setblock 970 132 1018 minecraft:tuff
-setblock 972 132 1018 minecraft:tuff
-fill 980 132 1018 982 132 1018 minecraft:tuff
-setblock 985 132 1018 minecraft:tuff
-fill 988 132 1018 989 132 1018 minecraft:tuff
-setblock 995 132 1018 minecraft:tuff
-fill 997 132 1018 998 132 1018 minecraft:tuff
-setblock 1000 132 1018 minecraft:tuff
-fill 1010 132 1018 1011 132 1018 minecraft:tuff
-setblock 1016 132 1018 minecraft:tuff
-setblock 1020 132 1018 minecraft:tuff
-setblock 1023 132 1018 minecraft:tuff
-fill 1025 132 1018 1026 132 1018 minecraft:tuff
-setblock 1029 132 1018 minecraft:tuff
-fill 1031 132 1018 1032 132 1018 minecraft:tuff
-setblock 1034 132 1018 minecraft:tuff
-setblock 1038 132 1018 minecraft:tuff
-setblock 1043 132 1018 minecraft:tuff
-setblock 1046 132 1018 minecraft:tuff
-fill 1048 132 1018 1049 132 1018 minecraft:tuff
-setblock 1051 132 1018 minecraft:tuff
-setblock 1053 132 1018 minecraft:tuff
-setblock 1056 132 1018 minecraft:tuff
-setblock 1002 132 1019 minecraft:cobblestone
-setblock 1005 132 1019 minecraft:cobblestone
-setblock 946 132 1019 minecraft:deepslate
-setblock 948 132 1019 minecraft:deepslate
-fill 954 132 1019 956 132 1019 minecraft:deepslate
-fill 958 132 1019 960 132 1019 minecraft:deepslate
-fill 962 132 1019 963 132 1019 minecraft:deepslate
-setblock 968 132 1019 minecraft:deepslate
-setblock 971 132 1019 minecraft:deepslate
-setblock 973 132 1019 minecraft:deepslate
-fill 975 132 1019 976 132 1019 minecraft:deepslate
-fill 979 132 1019 980 132 1019 minecraft:deepslate
-fill 984 132 1019 987 132 1019 minecraft:deepslate
-fill 989 132 1019 998 132 1019 minecraft:deepslate
-setblock 1009 132 1019 minecraft:deepslate
-fill 1015 132 1019 1017 132 1019 minecraft:deepslate
-setblock 1021 132 1019 minecraft:deepslate
-setblock 1024 132 1019 minecraft:deepslate
-fill 1027 132 1019 1029 132 1019 minecraft:deepslate
-setblock 1033 132 1019 minecraft:deepslate
-setblock 1038 132 1019 minecraft:deepslate
-fill 1040 132 1019 1041 132 1019 minecraft:deepslate
-fill 1048 132 1019 1049 132 1019 minecraft:deepslate
-setblock 1051 132 1019 minecraft:deepslate
-setblock 1054 132 1019 minecraft:deepslate
-setblock 1056 132 1019 minecraft:deepslate
-setblock 1060 132 1019 minecraft:deepslate
-setblock 1003 132 1019 minecraft:diorite
-fill 1007 132 1019 1008 132 1019 minecraft:diorite
-fill 1000 132 1019 1001 132 1019 minecraft:stone
-setblock 1004 132 1019 minecraft:stone
-setblock 1006 132 1019 minecraft:stone
-setblock 947 132 1019 minecraft:tuff
-fill 949 132 1019 953 132 1019 minecraft:tuff
-setblock 957 132 1019 minecraft:tuff
-setblock 961 132 1019 minecraft:tuff
-fill 964 132 1019 967 132 1019 minecraft:tuff
-fill 969 132 1019 970 132 1019 minecraft:tuff
-setblock 972 132 1019 minecraft:tuff
-setblock 974 132 1019 minecraft:tuff
-fill 977 132 1019 978 132 1019 minecraft:tuff
-fill 981 132 1019 983 132 1019 minecraft:tuff
-setblock 988 132 1019 minecraft:tuff
-setblock 999 132 1019 minecraft:tuff
-fill 1010 132 1019 1014 132 1019 minecraft:tuff
-fill 1018 132 1019 1020 132 1019 minecraft:tuff
-fill 1022 132 1019 1023 132 1019 minecraft:tuff
-fill 1025 132 1019 1026 132 1019 minecraft:tuff
-fill 1030 132 1019 1032 132 1019 minecraft:tuff
-fill 1034 132 1019 1037 132 1019 minecraft:tuff
-setblock 1039 132 1019 minecraft:tuff
-fill 1042 132 1019 1047 132 1019 minecraft:tuff
-setblock 1050 132 1019 minecraft:tuff
-fill 1052 132 1019 1053 132 1019 minecraft:tuff
-setblock 1055 132 1019 minecraft:tuff
-setblock 1007 132 1020 minecraft:cobblestone
-fill 950 132 1020 952 132 1020 minecraft:deepslate
-setblock 956 132 1020 minecraft:deepslate
-fill 958 132 1020 963 132 1020 minecraft:deepslate
-setblock 965 132 1020 minecraft:deepslate
-fill 968 132 1020 973 132 1020 minecraft:deepslate
-fill 976 132 1020 978 132 1020 minecraft:deepslate
-fill 980 132 1020 981 132 1020 minecraft:deepslate
-setblock 983 132 1020 minecraft:deepslate
-fill 986 132 1020 989 132 1020 minecraft:deepslate
-setblock 991 132 1020 minecraft:deepslate
-fill 993 132 1020 994 132 1020 minecraft:deepslate
-fill 997 132 1020 998 132 1020 minecraft:deepslate
-fill 1008 132 1020 1012 132 1020 minecraft:deepslate
-setblock 1015 132 1020 minecraft:deepslate
-setblock 1017 132 1020 minecraft:deepslate
-fill 1019 132 1020 1020 132 1020 minecraft:deepslate
-setblock 1022 132 1020 minecraft:deepslate
-fill 1025 132 1020 1028 132 1020 minecraft:deepslate
-fill 1037 132 1020 1045 132 1020 minecraft:deepslate
-setblock 1047 132 1020 minecraft:deepslate
-fill 1049 132 1020 1050 132 1020 minecraft:deepslate
-setblock 1052 132 1020 minecraft:deepslate
-fill 1054 132 1020 1055 132 1020 minecraft:deepslate
-setblock 1005 132 1020 minecraft:diorite
-fill 999 132 1020 1004 132 1020 minecraft:stone
-setblock 1006 132 1020 minecraft:stone
-fill 947 132 1020 949 132 1020 minecraft:tuff
-fill 953 132 1020 955 132 1020 minecraft:tuff
-setblock 957 132 1020 minecraft:tuff
-setblock 964 132 1020 minecraft:tuff
-fill 966 132 1020 967 132 1020 minecraft:tuff
-fill 974 132 1020 975 132 1020 minecraft:tuff
-setblock 979 132 1020 minecraft:tuff
-setblock 982 132 1020 minecraft:tuff
-fill 984 132 1020 985 132 1020 minecraft:tuff
-setblock 990 132 1020 minecraft:tuff
-setblock 992 132 1020 minecraft:tuff
-fill 995 132 1020 996 132 1020 minecraft:tuff
-fill 1013 132 1020 1014 132 1020 minecraft:tuff
-setblock 1016 132 1020 minecraft:tuff
-setblock 1018 132 1020 minecraft:tuff
-setblock 1021 132 1020 minecraft:tuff
-fill 1023 132 1020 1024 132 1020 minecraft:tuff
-fill 1029 132 1020 1036 132 1020 minecraft:tuff
-setblock 1046 132 1020 minecraft:tuff
-setblock 1048 132 1020 minecraft:tuff
-setblock 1051 132 1020 minecraft:tuff
-setblock 1053 132 1020 minecraft:tuff
-setblock 1056 132 1020 minecraft:tuff
-setblock 1005 132 1021 minecraft:coal_ore
+setblock ^-9 ^54 ^16 minecraft:tuff
+setblock ^-5 ^54 ^16 minecraft:tuff
+fill ^-2 ^54 ^16 ^-1 ^54 ^16 minecraft:tuff
+fill ^13 ^54 ^16 ^14 ^54 ^16 minecraft:tuff
+fill ^16 ^54 ^16 ^17 ^54 ^16 minecraft:tuff
+fill ^20 ^54 ^16 ^23 ^54 ^16 minecraft:tuff
+setblock ^27 ^54 ^16 minecraft:tuff
+fill ^30 ^54 ^16 ^31 ^54 ^16 minecraft:tuff
+fill ^33 ^54 ^16 ^34 ^54 ^16 minecraft:tuff
+fill ^37 ^54 ^16 ^38 ^54 ^16 minecraft:tuff
+setblock ^41 ^54 ^16 minecraft:tuff
+fill ^44 ^54 ^16 ^45 ^54 ^16 minecraft:tuff
+setblock ^48 ^54 ^16 minecraft:tuff
+fill ^55 ^54 ^16 ^56 ^54 ^16 minecraft:tuff
+setblock ^6 ^54 ^17 minecraft:coal_ore
+setblock ^10 ^54 ^17 minecraft:coal_ore
+setblock ^4 ^54 ^17 minecraft:cobblestone
+fill ^7 ^54 ^17 ^8 ^54 ^17 minecraft:cobblestone
+fill ^-54 ^54 ^17 ^-51 ^54 ^17 minecraft:deepslate
+fill ^-48 ^54 ^17 ^-47 ^54 ^17 minecraft:deepslate
+setblock ^-45 ^54 ^17 minecraft:deepslate
+fill ^-42 ^54 ^17 ^-41 ^54 ^17 minecraft:deepslate
+fill ^-38 ^54 ^17 ^-35 ^54 ^17 minecraft:deepslate
+fill ^-32 ^54 ^17 ^-27 ^54 ^17 minecraft:deepslate
+setblock ^-24 ^54 ^17 minecraft:deepslate
+setblock ^-22 ^54 ^17 minecraft:deepslate
+fill ^-20 ^54 ^17 ^-15 ^54 ^17 minecraft:deepslate
+fill ^-13 ^54 ^17 ^-12 ^54 ^17 minecraft:deepslate
+fill ^-8 ^54 ^17 ^-7 ^54 ^17 minecraft:deepslate
+setblock ^-5 ^54 ^17 minecraft:deepslate
+setblock ^-3 ^54 ^17 minecraft:deepslate
+fill ^0 ^54 ^17 ^1 ^54 ^17 minecraft:deepslate
+fill ^12 ^54 ^17 ^13 ^54 ^17 minecraft:deepslate
+fill ^15 ^54 ^17 ^16 ^54 ^17 minecraft:deepslate
+fill ^18 ^54 ^17 ^21 ^54 ^17 minecraft:deepslate
+fill ^23 ^54 ^17 ^24 ^54 ^17 minecraft:deepslate
+setblock ^27 ^54 ^17 minecraft:deepslate
+fill ^29 ^54 ^17 ^30 ^54 ^17 minecraft:deepslate
+fill ^32 ^54 ^17 ^33 ^54 ^17 minecraft:deepslate
+setblock ^35 ^54 ^17 minecraft:deepslate
+setblock ^39 ^54 ^17 minecraft:deepslate
+setblock ^41 ^54 ^17 minecraft:deepslate
+setblock ^43 ^54 ^17 minecraft:deepslate
+setblock ^45 ^54 ^17 minecraft:deepslate
+fill ^47 ^54 ^17 ^48 ^54 ^17 minecraft:deepslate
+fill ^51 ^54 ^17 ^52 ^54 ^17 minecraft:deepslate
+fill ^55 ^54 ^17 ^56 ^54 ^17 minecraft:deepslate
+setblock ^60 ^54 ^17 minecraft:deepslate
+setblock ^5 ^54 ^17 minecraft:diorite
+setblock ^9 ^54 ^17 minecraft:diorite
+fill ^2 ^54 ^17 ^3 ^54 ^17 minecraft:stone
+fill ^-50 ^54 ^17 ^-49 ^54 ^17 minecraft:tuff
+setblock ^-46 ^54 ^17 minecraft:tuff
+fill ^-44 ^54 ^17 ^-43 ^54 ^17 minecraft:tuff
+fill ^-40 ^54 ^17 ^-39 ^54 ^17 minecraft:tuff
+fill ^-34 ^54 ^17 ^-33 ^54 ^17 minecraft:tuff
+fill ^-26 ^54 ^17 ^-25 ^54 ^17 minecraft:tuff
+setblock ^-23 ^54 ^17 minecraft:tuff
+setblock ^-21 ^54 ^17 minecraft:tuff
+setblock ^-14 ^54 ^17 minecraft:tuff
+fill ^-11 ^54 ^17 ^-9 ^54 ^17 minecraft:tuff
+setblock ^-6 ^54 ^17 minecraft:tuff
+setblock ^-4 ^54 ^17 minecraft:tuff
+fill ^-2 ^54 ^17 ^-1 ^54 ^17 minecraft:tuff
+setblock ^11 ^54 ^17 minecraft:tuff
+setblock ^14 ^54 ^17 minecraft:tuff
+setblock ^17 ^54 ^17 minecraft:tuff
+setblock ^22 ^54 ^17 minecraft:tuff
+fill ^25 ^54 ^17 ^26 ^54 ^17 minecraft:tuff
+setblock ^28 ^54 ^17 minecraft:tuff
+setblock ^31 ^54 ^17 minecraft:tuff
+setblock ^34 ^54 ^17 minecraft:tuff
+fill ^36 ^54 ^17 ^38 ^54 ^17 minecraft:tuff
+setblock ^40 ^54 ^17 minecraft:tuff
+setblock ^42 ^54 ^17 minecraft:tuff
+setblock ^44 ^54 ^17 minecraft:tuff
+setblock ^46 ^54 ^17 minecraft:tuff
+fill ^49 ^54 ^17 ^50 ^54 ^17 minecraft:tuff
+fill ^53 ^54 ^17 ^54 ^54 ^17 minecraft:tuff
+setblock ^57 ^54 ^17 minecraft:tuff
+setblock ^3 ^54 ^18 minecraft:coal_ore
+setblock ^6 ^54 ^18 minecraft:coal_ore
+fill ^1 ^54 ^18 ^2 ^54 ^18 minecraft:cobblestone
+setblock ^7 ^54 ^18 minecraft:cobblestone
+setblock ^-54 ^54 ^18 minecraft:deepslate
+fill ^-52 ^54 ^18 ^-51 ^54 ^18 minecraft:deepslate
+setblock ^-48 ^54 ^18 minecraft:deepslate
+setblock ^-46 ^54 ^18 minecraft:deepslate
+fill ^-44 ^54 ^18 ^-42 ^54 ^18 minecraft:deepslate
+setblock ^-40 ^54 ^18 minecraft:deepslate
+setblock ^-38 ^54 ^18 minecraft:deepslate
+fill ^-36 ^54 ^18 ^-33 ^54 ^18 minecraft:deepslate
+setblock ^-31 ^54 ^18 minecraft:deepslate
+setblock ^-29 ^54 ^18 minecraft:deepslate
+fill ^-27 ^54 ^18 ^-21 ^54 ^18 minecraft:deepslate
+fill ^-17 ^54 ^18 ^-16 ^54 ^18 minecraft:deepslate
+fill ^-14 ^54 ^18 ^-13 ^54 ^18 minecraft:deepslate
+fill ^-10 ^54 ^18 ^-6 ^54 ^18 minecraft:deepslate
+setblock ^-4 ^54 ^18 minecraft:deepslate
+setblock ^-1 ^54 ^18 minecraft:deepslate
+fill ^12 ^54 ^18 ^15 ^54 ^18 minecraft:deepslate
+fill ^17 ^54 ^18 ^19 ^54 ^18 minecraft:deepslate
+fill ^21 ^54 ^18 ^22 ^54 ^18 minecraft:deepslate
+setblock ^24 ^54 ^18 minecraft:deepslate
+fill ^27 ^54 ^18 ^28 ^54 ^18 minecraft:deepslate
+setblock ^30 ^54 ^18 minecraft:deepslate
+setblock ^33 ^54 ^18 minecraft:deepslate
+fill ^35 ^54 ^18 ^37 ^54 ^18 minecraft:deepslate
+fill ^39 ^54 ^18 ^42 ^54 ^18 minecraft:deepslate
+fill ^44 ^54 ^18 ^45 ^54 ^18 minecraft:deepslate
+setblock ^47 ^54 ^18 minecraft:deepslate
+setblock ^50 ^54 ^18 minecraft:deepslate
+setblock ^52 ^54 ^18 minecraft:deepslate
+fill ^54 ^54 ^18 ^55 ^54 ^18 minecraft:deepslate
+setblock ^57 ^54 ^18 minecraft:deepslate
+setblock ^60 ^54 ^18 minecraft:deepslate
+setblock ^4 ^54 ^18 minecraft:iron_ore
+setblock ^5 ^54 ^18 minecraft:stone
+fill ^8 ^54 ^18 ^9 ^54 ^18 minecraft:stone
+setblock ^-53 ^54 ^18 minecraft:tuff
+fill ^-50 ^54 ^18 ^-49 ^54 ^18 minecraft:tuff
+setblock ^-47 ^54 ^18 minecraft:tuff
+setblock ^-45 ^54 ^18 minecraft:tuff
+setblock ^-41 ^54 ^18 minecraft:tuff
+setblock ^-39 ^54 ^18 minecraft:tuff
+setblock ^-37 ^54 ^18 minecraft:tuff
+setblock ^-32 ^54 ^18 minecraft:tuff
+setblock ^-30 ^54 ^18 minecraft:tuff
+setblock ^-28 ^54 ^18 minecraft:tuff
+fill ^-20 ^54 ^18 ^-18 ^54 ^18 minecraft:tuff
+setblock ^-15 ^54 ^18 minecraft:tuff
+fill ^-12 ^54 ^18 ^-11 ^54 ^18 minecraft:tuff
+setblock ^-5 ^54 ^18 minecraft:tuff
+fill ^-3 ^54 ^18 ^-2 ^54 ^18 minecraft:tuff
+setblock ^0 ^54 ^18 minecraft:tuff
+fill ^10 ^54 ^18 ^11 ^54 ^18 minecraft:tuff
+setblock ^16 ^54 ^18 minecraft:tuff
+setblock ^20 ^54 ^18 minecraft:tuff
+setblock ^23 ^54 ^18 minecraft:tuff
+fill ^25 ^54 ^18 ^26 ^54 ^18 minecraft:tuff
+setblock ^29 ^54 ^18 minecraft:tuff
+fill ^31 ^54 ^18 ^32 ^54 ^18 minecraft:tuff
+setblock ^34 ^54 ^18 minecraft:tuff
+setblock ^38 ^54 ^18 minecraft:tuff
+setblock ^43 ^54 ^18 minecraft:tuff
+setblock ^46 ^54 ^18 minecraft:tuff
+fill ^48 ^54 ^18 ^49 ^54 ^18 minecraft:tuff
+setblock ^51 ^54 ^18 minecraft:tuff
+setblock ^53 ^54 ^18 minecraft:tuff
+setblock ^56 ^54 ^18 minecraft:tuff
+setblock ^2 ^54 ^19 minecraft:cobblestone
+setblock ^5 ^54 ^19 minecraft:cobblestone
+setblock ^-54 ^54 ^19 minecraft:deepslate
+setblock ^-52 ^54 ^19 minecraft:deepslate
+fill ^-46 ^54 ^19 ^-44 ^54 ^19 minecraft:deepslate
+fill ^-42 ^54 ^19 ^-40 ^54 ^19 minecraft:deepslate
+fill ^-38 ^54 ^19 ^-37 ^54 ^19 minecraft:deepslate
+setblock ^-32 ^54 ^19 minecraft:deepslate
+setblock ^-29 ^54 ^19 minecraft:deepslate
+setblock ^-27 ^54 ^19 minecraft:deepslate
+fill ^-25 ^54 ^19 ^-24 ^54 ^19 minecraft:deepslate
+fill ^-21 ^54 ^19 ^-20 ^54 ^19 minecraft:deepslate
+fill ^-16 ^54 ^19 ^-13 ^54 ^19 minecraft:deepslate
+fill ^-11 ^54 ^19 ^-2 ^54 ^19 minecraft:deepslate
+setblock ^9 ^54 ^19 minecraft:deepslate
+fill ^15 ^54 ^19 ^17 ^54 ^19 minecraft:deepslate
+setblock ^21 ^54 ^19 minecraft:deepslate
+setblock ^24 ^54 ^19 minecraft:deepslate
+fill ^27 ^54 ^19 ^29 ^54 ^19 minecraft:deepslate
+setblock ^33 ^54 ^19 minecraft:deepslate
+setblock ^38 ^54 ^19 minecraft:deepslate
+fill ^40 ^54 ^19 ^41 ^54 ^19 minecraft:deepslate
+fill ^48 ^54 ^19 ^49 ^54 ^19 minecraft:deepslate
+setblock ^51 ^54 ^19 minecraft:deepslate
+setblock ^54 ^54 ^19 minecraft:deepslate
+setblock ^56 ^54 ^19 minecraft:deepslate
+setblock ^60 ^54 ^19 minecraft:deepslate
+setblock ^3 ^54 ^19 minecraft:diorite
+fill ^7 ^54 ^19 ^8 ^54 ^19 minecraft:diorite
+fill ^0 ^54 ^19 ^1 ^54 ^19 minecraft:stone
+setblock ^4 ^54 ^19 minecraft:stone
+setblock ^6 ^54 ^19 minecraft:stone
+setblock ^-53 ^54 ^19 minecraft:tuff
+fill ^-51 ^54 ^19 ^-47 ^54 ^19 minecraft:tuff
+setblock ^-43 ^54 ^19 minecraft:tuff
+setblock ^-39 ^54 ^19 minecraft:tuff
+fill ^-36 ^54 ^19 ^-33 ^54 ^19 minecraft:tuff
+fill ^-31 ^54 ^19 ^-30 ^54 ^19 minecraft:tuff
+setblock ^-28 ^54 ^19 minecraft:tuff
+setblock ^-26 ^54 ^19 minecraft:tuff
+fill ^-23 ^54 ^19 ^-22 ^54 ^19 minecraft:tuff
+fill ^-19 ^54 ^19 ^-17 ^54 ^19 minecraft:tuff
+setblock ^-12 ^54 ^19 minecraft:tuff
+setblock ^-1 ^54 ^19 minecraft:tuff
+fill ^10 ^54 ^19 ^14 ^54 ^19 minecraft:tuff
+fill ^18 ^54 ^19 ^20 ^54 ^19 minecraft:tuff
+fill ^22 ^54 ^19 ^23 ^54 ^19 minecraft:tuff
+fill ^25 ^54 ^19 ^26 ^54 ^19 minecraft:tuff
+fill ^30 ^54 ^19 ^32 ^54 ^19 minecraft:tuff
+fill ^34 ^54 ^19 ^37 ^54 ^19 minecraft:tuff
+setblock ^39 ^54 ^19 minecraft:tuff
+fill ^42 ^54 ^19 ^47 ^54 ^19 minecraft:tuff
+setblock ^50 ^54 ^19 minecraft:tuff
+fill ^52 ^54 ^19 ^53 ^54 ^19 minecraft:tuff
+setblock ^55 ^54 ^19 minecraft:tuff
+setblock ^7 ^54 ^20 minecraft:cobblestone
+fill ^-50 ^54 ^20 ^-48 ^54 ^20 minecraft:deepslate
+setblock ^-44 ^54 ^20 minecraft:deepslate
+fill ^-42 ^54 ^20 ^-37 ^54 ^20 minecraft:deepslate
+setblock ^-35 ^54 ^20 minecraft:deepslate
+fill ^-32 ^54 ^20 ^-27 ^54 ^20 minecraft:deepslate
+fill ^-24 ^54 ^20 ^-22 ^54 ^20 minecraft:deepslate
+fill ^-20 ^54 ^20 ^-19 ^54 ^20 minecraft:deepslate
+setblock ^-17 ^54 ^20 minecraft:deepslate
+fill ^-14 ^54 ^20 ^-11 ^54 ^20 minecraft:deepslate
+setblock ^-9 ^54 ^20 minecraft:deepslate
+fill ^-7 ^54 ^20 ^-6 ^54 ^20 minecraft:deepslate
+fill ^-3 ^54 ^20 ^-2 ^54 ^20 minecraft:deepslate
+fill ^8 ^54 ^20 ^12 ^54 ^20 minecraft:deepslate
+setblock ^15 ^54 ^20 minecraft:deepslate
+setblock ^17 ^54 ^20 minecraft:deepslate
+fill ^19 ^54 ^20 ^20 ^54 ^20 minecraft:deepslate
+setblock ^22 ^54 ^20 minecraft:deepslate
+fill ^25 ^54 ^20 ^28 ^54 ^20 minecraft:deepslate
+fill ^37 ^54 ^20 ^45 ^54 ^20 minecraft:deepslate
+setblock ^47 ^54 ^20 minecraft:deepslate
+fill ^49 ^54 ^20 ^50 ^54 ^20 minecraft:deepslate
+setblock ^52 ^54 ^20 minecraft:deepslate
+fill ^54 ^54 ^20 ^55 ^54 ^20 minecraft:deepslate
+setblock ^5 ^54 ^20 minecraft:diorite
+fill ^-1 ^54 ^20 ^4 ^54 ^20 minecraft:stone
+setblock ^6 ^54 ^20 minecraft:stone
+fill ^-53 ^54 ^20 ^-51 ^54 ^20 minecraft:tuff
+fill ^-47 ^54 ^20 ^-45 ^54 ^20 minecraft:tuff
+setblock ^-43 ^54 ^20 minecraft:tuff
+setblock ^-36 ^54 ^20 minecraft:tuff
+fill ^-34 ^54 ^20 ^-33 ^54 ^20 minecraft:tuff
+fill ^-26 ^54 ^20 ^-25 ^54 ^20 minecraft:tuff
+setblock ^-21 ^54 ^20 minecraft:tuff
+setblock ^-18 ^54 ^20 minecraft:tuff
+fill ^-16 ^54 ^20 ^-15 ^54 ^20 minecraft:tuff
+setblock ^-10 ^54 ^20 minecraft:tuff
+setblock ^-8 ^54 ^20 minecraft:tuff
+fill ^-5 ^54 ^20 ^-4 ^54 ^20 minecraft:tuff
+fill ^13 ^54 ^20 ^14 ^54 ^20 minecraft:tuff
+setblock ^16 ^54 ^20 minecraft:tuff
+setblock ^18 ^54 ^20 minecraft:tuff
+setblock ^21 ^54 ^20 minecraft:tuff
+fill ^23 ^54 ^20 ^24 ^54 ^20 minecraft:tuff
+fill ^29 ^54 ^20 ^36 ^54 ^20 minecraft:tuff
+setblock ^46 ^54 ^20 minecraft:tuff
+setblock ^48 ^54 ^20 minecraft:tuff
+setblock ^51 ^54 ^20 minecraft:tuff
+setblock ^53 ^54 ^20 minecraft:tuff
+setblock ^56 ^54 ^20 minecraft:tuff
+setblock ^5 ^54 ^21 minecraft:coal_ore

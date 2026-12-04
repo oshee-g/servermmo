@@ -1,4 +1,4 @@
-fill 5101 88 4949 5108 127 4952 minecraft:air
-fill 5101 88 4953 5108 127 4956 minecraft:air
-fill 5101 88 4957 5108 127 4960 minecraft:air
-fill 5101 88 4961 5108 127 4964 minecraft:air
+fill ^101 ^10 ^-51 ^108 ^49 ^-48 minecraft:air
+fill ^101 ^10 ^-47 ^108 ^49 ^-44 minecraft:air
+fill ^101 ^10 ^-43 ^108 ^49 ^-40 minecraft:air
+fill ^101 ^10 ^-39 ^108 ^49 ^-36 minecraft:air

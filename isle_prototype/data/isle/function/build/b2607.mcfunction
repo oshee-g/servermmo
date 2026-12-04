@@ -1,256 +1,256 @@
-setblock 1001 159 940 minecraft:andesite
-setblock 1021 159 940 minecraft:andesite
-setblock 1026 159 940 minecraft:andesite
-setblock 1032 159 940 minecraft:andesite
-setblock 1034 159 940 minecraft:andesite
-setblock 1041 159 940 minecraft:andesite
-setblock 945 159 940 minecraft:dirt
-setblock 949 159 940 minecraft:dirt
-setblock 952 159 940 minecraft:dirt
-fill 954 159 940 958 159 940 minecraft:dirt
-setblock 962 159 940 minecraft:dirt
-fill 966 159 940 967 159 940 minecraft:dirt
-setblock 973 159 940 minecraft:dirt
-fill 977 159 940 978 159 940 minecraft:dirt
-setblock 981 159 940 minecraft:dirt
-setblock 983 159 940 minecraft:dirt
-setblock 986 159 940 minecraft:dirt
-setblock 990 159 940 minecraft:dirt
-fill 994 159 940 995 159 940 minecraft:dirt
-setblock 998 159 940 minecraft:dirt
-fill 1002 159 940 1005 159 940 minecraft:dirt
-fill 1008 159 940 1010 159 940 minecraft:dirt
-fill 1013 159 940 1014 159 940 minecraft:dirt
-fill 1016 159 940 1018 159 940 minecraft:dirt
-setblock 1020 159 940 minecraft:dirt
-fill 1022 159 940 1023 159 940 minecraft:dirt
-fill 1027 159 940 1028 159 940 minecraft:dirt
-setblock 1031 159 940 minecraft:dirt
-setblock 1033 159 940 minecraft:dirt
-fill 1035 159 940 1038 159 940 minecraft:dirt
-fill 1043 159 940 1044 159 940 minecraft:dirt
-setblock 1046 159 940 minecraft:dirt
-setblock 1048 159 940 minecraft:dirt
-setblock 1050 159 940 minecraft:dirt
-fill 947 159 940 948 159 940 minecraft:stone
-fill 950 159 940 951 159 940 minecraft:stone
-setblock 953 159 940 minecraft:stone
-fill 959 159 940 960 159 940 minecraft:stone
-setblock 963 159 940 minecraft:stone
-setblock 965 159 940 minecraft:stone
-fill 971 159 940 972 159 940 minecraft:stone
-fill 975 159 940 976 159 940 minecraft:stone
-fill 979 159 940 980 159 940 minecraft:stone
-setblock 984 159 940 minecraft:stone
-fill 988 159 940 989 159 940 minecraft:stone
-setblock 991 159 940 minecraft:stone
-setblock 993 159 940 minecraft:stone
-fill 996 159 940 997 159 940 minecraft:stone
-fill 999 159 940 1000 159 940 minecraft:stone
-fill 1006 159 940 1007 159 940 minecraft:stone
-fill 1011 159 940 1012 159 940 minecraft:stone
-setblock 1015 159 940 minecraft:stone
-setblock 1019 159 940 minecraft:stone
-fill 1024 159 940 1025 159 940 minecraft:stone
-fill 1029 159 940 1030 159 940 minecraft:stone
-fill 1039 159 940 1040 159 940 minecraft:stone
-setblock 1042 159 940 minecraft:stone
-setblock 1045 159 940 minecraft:stone
-setblock 1047 159 940 minecraft:stone
-setblock 1049 159 940 minecraft:stone
-fill 1051 159 940 1052 159 940 minecraft:stone
-setblock 946 159 941 minecraft:andesite
-setblock 951 159 941 minecraft:andesite
-fill 956 159 941 957 159 941 minecraft:andesite
-setblock 968 159 941 minecraft:andesite
-setblock 970 159 941 minecraft:andesite
-setblock 996 159 941 minecraft:andesite
-setblock 998 159 941 minecraft:andesite
-setblock 1002 159 941 minecraft:andesite
-setblock 1007 159 941 minecraft:andesite
-setblock 1020 159 941 minecraft:andesite
-fill 1054 159 941 1055 159 941 minecraft:andesite
-setblock 1008 159 941 minecraft:coal_ore
-setblock 1015 159 941 minecraft:coal_ore
-setblock 985 159 941 minecraft:cobblestone
-setblock 1011 159 941 minecraft:cobblestone
-setblock 1013 159 941 minecraft:cobblestone
-fill 1016 159 941 1017 159 941 minecraft:cobblestone
-setblock 1029 159 941 minecraft:cobblestone
-setblock 1035 159 941 minecraft:cobblestone
-setblock 1038 159 941 minecraft:cobblestone
-fill 1040 159 941 1041 159 941 minecraft:cobblestone
-setblock 981 159 941 minecraft:diorite
-fill 988 159 941 989 159 941 minecraft:diorite
-setblock 992 159 941 minecraft:diorite
-setblock 1010 159 941 minecraft:diorite
-setblock 1021 159 941 minecraft:diorite
-setblock 1039 159 941 minecraft:diorite
-setblock 1042 159 941 minecraft:diorite
-setblock 1044 159 941 minecraft:diorite
-setblock 1046 159 941 minecraft:diorite
-fill 943 159 941 944 159 941 minecraft:dirt
-setblock 947 159 941 minecraft:dirt
-fill 949 159 941 950 159 941 minecraft:dirt
-setblock 955 159 941 minecraft:dirt
-fill 958 159 941 959 159 941 minecraft:dirt
-setblock 964 159 941 minecraft:dirt
-setblock 966 159 941 minecraft:dirt
-setblock 973 159 941 minecraft:dirt
-setblock 976 159 941 minecraft:dirt
-fill 978 159 941 979 159 941 minecraft:dirt
-fill 993 159 941 994 159 941 minecraft:dirt
-setblock 999 159 941 minecraft:dirt
-fill 1003 159 941 1004 159 941 minecraft:dirt
-setblock 1023 159 941 minecraft:dirt
-fill 1048 159 941 1049 159 941 minecraft:dirt
-setblock 980 159 941 minecraft:iron_ore
-setblock 984 159 941 minecraft:iron_ore
-setblock 991 159 941 minecraft:iron_ore
-fill 1032 159 941 1033 159 941 minecraft:iron_ore
-setblock 1047 159 941 minecraft:iron_ore
-setblock 945 159 941 minecraft:stone
-setblock 948 159 941 minecraft:stone
-fill 952 159 941 954 159 941 minecraft:stone
-fill 960 159 941 963 159 941 minecraft:stone
-setblock 965 159 941 minecraft:stone
-setblock 967 159 941 minecraft:stone
-setblock 969 159 941 minecraft:stone
-fill 971 159 941 972 159 941 minecraft:stone
-fill 974 159 941 975 159 941 minecraft:stone
-setblock 977 159 941 minecraft:stone
-fill 982 159 941 983 159 941 minecraft:stone
-fill 986 159 941 987 159 941 minecraft:stone
-setblock 990 159 941 minecraft:stone
-setblock 995 159 941 minecraft:stone
-setblock 997 159 941 minecraft:stone
-fill 1000 159 941 1001 159 941 minecraft:stone
-fill 1005 159 941 1006 159 941 minecraft:stone
-setblock 1009 159 941 minecraft:stone
-setblock 1012 159 941 minecraft:stone
-setblock 1014 159 941 minecraft:stone
-fill 1018 159 941 1019 159 941 minecraft:stone
-setblock 1022 159 941 minecraft:stone
-fill 1024 159 941 1028 159 941 minecraft:stone
-fill 1030 159 941 1031 159 941 minecraft:stone
-setblock 1034 159 941 minecraft:stone
-fill 1036 159 941 1037 159 941 minecraft:stone
-setblock 1043 159 941 minecraft:stone
-setblock 1045 159 941 minecraft:stone
-fill 1050 159 941 1052 159 941 minecraft:stone
-fill 947 159 942 948 159 942 minecraft:andesite
-fill 957 159 942 958 159 942 minecraft:andesite
-setblock 960 159 942 minecraft:andesite
-setblock 966 159 942 minecraft:andesite
-setblock 975 159 942 minecraft:andesite
-setblock 977 159 942 minecraft:andesite
-setblock 993 159 942 minecraft:andesite
-fill 999 159 942 1000 159 942 minecraft:andesite
-setblock 1005 159 942 minecraft:andesite
-setblock 1015 159 942 minecraft:andesite
-fill 1018 159 942 1019 159 942 minecraft:andesite
-setblock 1021 159 942 minecraft:andesite
-setblock 1052 159 942 minecraft:andesite
-setblock 1055 159 942 minecraft:andesite
-setblock 985 159 942 minecraft:coal_ore
-setblock 991 159 942 minecraft:coal_ore
-setblock 1010 159 942 minecraft:coal_ore
-setblock 1025 159 942 minecraft:coal_ore
-setblock 1047 159 942 minecraft:coal_ore
-setblock 980 159 942 minecraft:cobblestone
-setblock 982 159 942 minecraft:cobblestone
-fill 989 159 942 990 159 942 minecraft:cobblestone
-setblock 992 159 942 minecraft:cobblestone
-setblock 1009 159 942 minecraft:cobblestone
-setblock 1011 159 942 minecraft:cobblestone
-fill 1023 159 942 1024 159 942 minecraft:cobblestone
-setblock 1031 159 942 minecraft:cobblestone
-fill 1033 159 942 1034 159 942 minecraft:cobblestone
-setblock 1039 159 942 minecraft:cobblestone
-setblock 983 159 942 minecraft:diorite
-setblock 1008 159 942 minecraft:diorite
-setblock 1013 159 942 minecraft:diorite
-setblock 1030 159 942 minecraft:diorite
-setblock 1035 159 942 minecraft:diorite
-setblock 944 159 942 minecraft:dirt
-setblock 946 159 942 minecraft:dirt
-fill 952 159 942 953 159 942 minecraft:dirt
-fill 955 159 942 956 159 942 minecraft:dirt
-fill 962 159 942 965 159 942 minecraft:dirt
-fill 967 159 942 968 159 942 minecraft:dirt
-setblock 971 159 942 minecraft:dirt
-setblock 973 159 942 minecraft:dirt
-fill 978 159 942 979 159 942 minecraft:dirt
-setblock 1003 159 942 minecraft:dirt
-setblock 1006 159 942 minecraft:dirt
-fill 1016 159 942 1017 159 942 minecraft:dirt
-fill 1048 159 942 1049 159 942 minecraft:dirt
-setblock 1051 159 942 minecraft:dirt
-setblock 1053 159 942 minecraft:dirt
-setblock 1046 159 942 minecraft:iron_ore
-fill 942 159 942 943 159 942 minecraft:stone
-setblock 945 159 942 minecraft:stone
-fill 949 159 942 951 159 942 minecraft:stone
-setblock 954 159 942 minecraft:stone
-setblock 959 159 942 minecraft:stone
-setblock 961 159 942 minecraft:stone
-fill 969 159 942 970 159 942 minecraft:stone
-setblock 972 159 942 minecraft:stone
-setblock 974 159 942 minecraft:stone
-setblock 976 159 942 minecraft:stone
-setblock 981 159 942 minecraft:stone
-setblock 984 159 942 minecraft:stone
-fill 986 159 942 988 159 942 minecraft:stone
-fill 994 159 942 998 159 942 minecraft:stone
-fill 1001 159 942 1002 159 942 minecraft:stone
-setblock 1004 159 942 minecraft:stone
-setblock 1007 159 942 minecraft:stone
-setblock 1012 159 942 minecraft:stone
-setblock 1014 159 942 minecraft:stone
-setblock 1020 159 942 minecraft:stone
-setblock 1022 159 942 minecraft:stone
-fill 1026 159 942 1029 159 942 minecraft:stone
-setblock 1032 159 942 minecraft:stone
-fill 1036 159 942 1038 159 942 minecraft:stone
-fill 1040 159 942 1045 159 942 minecraft:stone
-setblock 1050 159 942 minecraft:stone
-setblock 1054 159 942 minecraft:stone
-setblock 956 159 943 minecraft:andesite
-fill 969 159 943 970 159 943 minecraft:andesite
-setblock 972 159 943 minecraft:andesite
-setblock 975 159 943 minecraft:andesite
-fill 998 159 943 999 159 943 minecraft:andesite
-setblock 1001 159 943 minecraft:andesite
-fill 1005 159 943 1007 159 943 minecraft:andesite
-fill 1018 159 943 1020 159 943 minecraft:andesite
-fill 1050 159 943 1051 159 943 minecraft:andesite
-fill 1054 159 943 1055 159 943 minecraft:andesite
-setblock 1025 159 943 minecraft:coal_ore
-setblock 1030 159 943 minecraft:coal_ore
-setblock 1034 159 943 minecraft:coal_ore
-fill 1036 159 943 1037 159 943 minecraft:coal_ore
-fill 1040 159 943 1042 159 943 minecraft:coal_ore
-setblock 1045 159 943 minecraft:coal_ore
-fill 982 159 943 983 159 943 minecraft:cobblestone
-setblock 986 159 943 minecraft:cobblestone
-fill 990 159 943 991 159 943 minecraft:cobblestone
-setblock 1029 159 943 minecraft:cobblestone
-setblock 1038 159 943 minecraft:cobblestone
-fill 1046 159 943 1047 159 943 minecraft:cobblestone
-setblock 980 159 943 minecraft:diorite
-setblock 985 159 943 minecraft:diorite
-setblock 1026 159 943 minecraft:diorite
-setblock 1033 159 943 minecraft:diorite
-setblock 941 159 943 minecraft:dirt
-setblock 944 159 943 minecraft:dirt
-fill 949 159 943 950 159 943 minecraft:dirt
-fill 954 159 943 955 159 943 minecraft:dirt
-setblock 957 159 943 minecraft:dirt
-fill 959 159 943 960 159 943 minecraft:dirt
-setblock 971 159 943 minecraft:dirt
-setblock 976 159 943 minecraft:dirt
-setblock 993 159 943 minecraft:dirt
-setblock 1000 159 943 minecraft:dirt
-setblock 1003 159 943 minecraft:dirt
-setblock 1008 159 943 minecraft:dirt
-setblock 1012 159 943 minecraft:dirt
+setblock ^1 ^81 ^-60 minecraft:andesite
+setblock ^21 ^81 ^-60 minecraft:andesite
+setblock ^26 ^81 ^-60 minecraft:andesite
+setblock ^32 ^81 ^-60 minecraft:andesite
+setblock ^34 ^81 ^-60 minecraft:andesite
+setblock ^41 ^81 ^-60 minecraft:andesite
+setblock ^-55 ^81 ^-60 minecraft:dirt
+setblock ^-51 ^81 ^-60 minecraft:dirt
+setblock ^-48 ^81 ^-60 minecraft:dirt
+fill ^-46 ^81 ^-60 ^-42 ^81 ^-60 minecraft:dirt
+setblock ^-38 ^81 ^-60 minecraft:dirt
+fill ^-34 ^81 ^-60 ^-33 ^81 ^-60 minecraft:dirt
+setblock ^-27 ^81 ^-60 minecraft:dirt
+fill ^-23 ^81 ^-60 ^-22 ^81 ^-60 minecraft:dirt
+setblock ^-19 ^81 ^-60 minecraft:dirt
+setblock ^-17 ^81 ^-60 minecraft:dirt
+setblock ^-14 ^81 ^-60 minecraft:dirt
+setblock ^-10 ^81 ^-60 minecraft:dirt
+fill ^-6 ^81 ^-60 ^-5 ^81 ^-60 minecraft:dirt
+setblock ^-2 ^81 ^-60 minecraft:dirt
+fill ^2 ^81 ^-60 ^5 ^81 ^-60 minecraft:dirt
+fill ^8 ^81 ^-60 ^10 ^81 ^-60 minecraft:dirt
+fill ^13 ^81 ^-60 ^14 ^81 ^-60 minecraft:dirt
+fill ^16 ^81 ^-60 ^18 ^81 ^-60 minecraft:dirt
+setblock ^20 ^81 ^-60 minecraft:dirt
+fill ^22 ^81 ^-60 ^23 ^81 ^-60 minecraft:dirt
+fill ^27 ^81 ^-60 ^28 ^81 ^-60 minecraft:dirt
+setblock ^31 ^81 ^-60 minecraft:dirt
+setblock ^33 ^81 ^-60 minecraft:dirt
+fill ^35 ^81 ^-60 ^38 ^81 ^-60 minecraft:dirt
+fill ^43 ^81 ^-60 ^44 ^81 ^-60 minecraft:dirt
+setblock ^46 ^81 ^-60 minecraft:dirt
+setblock ^48 ^81 ^-60 minecraft:dirt
+setblock ^50 ^81 ^-60 minecraft:dirt
+fill ^-53 ^81 ^-60 ^-52 ^81 ^-60 minecraft:stone
+fill ^-50 ^81 ^-60 ^-49 ^81 ^-60 minecraft:stone
+setblock ^-47 ^81 ^-60 minecraft:stone
+fill ^-41 ^81 ^-60 ^-40 ^81 ^-60 minecraft:stone
+setblock ^-37 ^81 ^-60 minecraft:stone
+setblock ^-35 ^81 ^-60 minecraft:stone
+fill ^-29 ^81 ^-60 ^-28 ^81 ^-60 minecraft:stone
+fill ^-25 ^81 ^-60 ^-24 ^81 ^-60 minecraft:stone
+fill ^-21 ^81 ^-60 ^-20 ^81 ^-60 minecraft:stone
+setblock ^-16 ^81 ^-60 minecraft:stone
+fill ^-12 ^81 ^-60 ^-11 ^81 ^-60 minecraft:stone
+setblock ^-9 ^81 ^-60 minecraft:stone
+setblock ^-7 ^81 ^-60 minecraft:stone
+fill ^-4 ^81 ^-60 ^-3 ^81 ^-60 minecraft:stone
+fill ^-1 ^81 ^-60 ^0 ^81 ^-60 minecraft:stone
+fill ^6 ^81 ^-60 ^7 ^81 ^-60 minecraft:stone
+fill ^11 ^81 ^-60 ^12 ^81 ^-60 minecraft:stone
+setblock ^15 ^81 ^-60 minecraft:stone
+setblock ^19 ^81 ^-60 minecraft:stone
+fill ^24 ^81 ^-60 ^25 ^81 ^-60 minecraft:stone
+fill ^29 ^81 ^-60 ^30 ^81 ^-60 minecraft:stone
+fill ^39 ^81 ^-60 ^40 ^81 ^-60 minecraft:stone
+setblock ^42 ^81 ^-60 minecraft:stone
+setblock ^45 ^81 ^-60 minecraft:stone
+setblock ^47 ^81 ^-60 minecraft:stone
+setblock ^49 ^81 ^-60 minecraft:stone
+fill ^51 ^81 ^-60 ^52 ^81 ^-60 minecraft:stone
+setblock ^-54 ^81 ^-59 minecraft:andesite
+setblock ^-49 ^81 ^-59 minecraft:andesite
+fill ^-44 ^81 ^-59 ^-43 ^81 ^-59 minecraft:andesite
+setblock ^-32 ^81 ^-59 minecraft:andesite
+setblock ^-30 ^81 ^-59 minecraft:andesite
+setblock ^-4 ^81 ^-59 minecraft:andesite
+setblock ^-2 ^81 ^-59 minecraft:andesite
+setblock ^2 ^81 ^-59 minecraft:andesite
+setblock ^7 ^81 ^-59 minecraft:andesite
+setblock ^20 ^81 ^-59 minecraft:andesite
+fill ^54 ^81 ^-59 ^55 ^81 ^-59 minecraft:andesite
+setblock ^8 ^81 ^-59 minecraft:coal_ore
+setblock ^15 ^81 ^-59 minecraft:coal_ore
+setblock ^-15 ^81 ^-59 minecraft:cobblestone
+setblock ^11 ^81 ^-59 minecraft:cobblestone
+setblock ^13 ^81 ^-59 minecraft:cobblestone
+fill ^16 ^81 ^-59 ^17 ^81 ^-59 minecraft:cobblestone
+setblock ^29 ^81 ^-59 minecraft:cobblestone
+setblock ^35 ^81 ^-59 minecraft:cobblestone
+setblock ^38 ^81 ^-59 minecraft:cobblestone
+fill ^40 ^81 ^-59 ^41 ^81 ^-59 minecraft:cobblestone
+setblock ^-19 ^81 ^-59 minecraft:diorite
+fill ^-12 ^81 ^-59 ^-11 ^81 ^-59 minecraft:diorite
+setblock ^-8 ^81 ^-59 minecraft:diorite
+setblock ^10 ^81 ^-59 minecraft:diorite
+setblock ^21 ^81 ^-59 minecraft:diorite
+setblock ^39 ^81 ^-59 minecraft:diorite
+setblock ^42 ^81 ^-59 minecraft:diorite
+setblock ^44 ^81 ^-59 minecraft:diorite
+setblock ^46 ^81 ^-59 minecraft:diorite
+fill ^-57 ^81 ^-59 ^-56 ^81 ^-59 minecraft:dirt
+setblock ^-53 ^81 ^-59 minecraft:dirt
+fill ^-51 ^81 ^-59 ^-50 ^81 ^-59 minecraft:dirt
+setblock ^-45 ^81 ^-59 minecraft:dirt
+fill ^-42 ^81 ^-59 ^-41 ^81 ^-59 minecraft:dirt
+setblock ^-36 ^81 ^-59 minecraft:dirt
+setblock ^-34 ^81 ^-59 minecraft:dirt
+setblock ^-27 ^81 ^-59 minecraft:dirt
+setblock ^-24 ^81 ^-59 minecraft:dirt
+fill ^-22 ^81 ^-59 ^-21 ^81 ^-59 minecraft:dirt
+fill ^-7 ^81 ^-59 ^-6 ^81 ^-59 minecraft:dirt
+setblock ^-1 ^81 ^-59 minecraft:dirt
+fill ^3 ^81 ^-59 ^4 ^81 ^-59 minecraft:dirt
+setblock ^23 ^81 ^-59 minecraft:dirt
+fill ^48 ^81 ^-59 ^49 ^81 ^-59 minecraft:dirt
+setblock ^-20 ^81 ^-59 minecraft:iron_ore
+setblock ^-16 ^81 ^-59 minecraft:iron_ore
+setblock ^-9 ^81 ^-59 minecraft:iron_ore
+fill ^32 ^81 ^-59 ^33 ^81 ^-59 minecraft:iron_ore
+setblock ^47 ^81 ^-59 minecraft:iron_ore
+setblock ^-55 ^81 ^-59 minecraft:stone
+setblock ^-52 ^81 ^-59 minecraft:stone
+fill ^-48 ^81 ^-59 ^-46 ^81 ^-59 minecraft:stone
+fill ^-40 ^81 ^-59 ^-37 ^81 ^-59 minecraft:stone
+setblock ^-35 ^81 ^-59 minecraft:stone
+setblock ^-33 ^81 ^-59 minecraft:stone
+setblock ^-31 ^81 ^-59 minecraft:stone
+fill ^-29 ^81 ^-59 ^-28 ^81 ^-59 minecraft:stone
+fill ^-26 ^81 ^-59 ^-25 ^81 ^-59 minecraft:stone
+setblock ^-23 ^81 ^-59 minecraft:stone
+fill ^-18 ^81 ^-59 ^-17 ^81 ^-59 minecraft:stone
+fill ^-14 ^81 ^-59 ^-13 ^81 ^-59 minecraft:stone
+setblock ^-10 ^81 ^-59 minecraft:stone
+setblock ^-5 ^81 ^-59 minecraft:stone
+setblock ^-3 ^81 ^-59 minecraft:stone
+fill ^0 ^81 ^-59 ^1 ^81 ^-59 minecraft:stone
+fill ^5 ^81 ^-59 ^6 ^81 ^-59 minecraft:stone
+setblock ^9 ^81 ^-59 minecraft:stone
+setblock ^12 ^81 ^-59 minecraft:stone
+setblock ^14 ^81 ^-59 minecraft:stone
+fill ^18 ^81 ^-59 ^19 ^81 ^-59 minecraft:stone
+setblock ^22 ^81 ^-59 minecraft:stone
+fill ^24 ^81 ^-59 ^28 ^81 ^-59 minecraft:stone
+fill ^30 ^81 ^-59 ^31 ^81 ^-59 minecraft:stone
+setblock ^34 ^81 ^-59 minecraft:stone
+fill ^36 ^81 ^-59 ^37 ^81 ^-59 minecraft:stone
+setblock ^43 ^81 ^-59 minecraft:stone
+setblock ^45 ^81 ^-59 minecraft:stone
+fill ^50 ^81 ^-59 ^52 ^81 ^-59 minecraft:stone
+fill ^-53 ^81 ^-58 ^-52 ^81 ^-58 minecraft:andesite
+fill ^-43 ^81 ^-58 ^-42 ^81 ^-58 minecraft:andesite
+setblock ^-40 ^81 ^-58 minecraft:andesite
+setblock ^-34 ^81 ^-58 minecraft:andesite
+setblock ^-25 ^81 ^-58 minecraft:andesite
+setblock ^-23 ^81 ^-58 minecraft:andesite
+setblock ^-7 ^81 ^-58 minecraft:andesite
+fill ^-1 ^81 ^-58 ^0 ^81 ^-58 minecraft:andesite
+setblock ^5 ^81 ^-58 minecraft:andesite
+setblock ^15 ^81 ^-58 minecraft:andesite
+fill ^18 ^81 ^-58 ^19 ^81 ^-58 minecraft:andesite
+setblock ^21 ^81 ^-58 minecraft:andesite
+setblock ^52 ^81 ^-58 minecraft:andesite
+setblock ^55 ^81 ^-58 minecraft:andesite
+setblock ^-15 ^81 ^-58 minecraft:coal_ore
+setblock ^-9 ^81 ^-58 minecraft:coal_ore
+setblock ^10 ^81 ^-58 minecraft:coal_ore
+setblock ^25 ^81 ^-58 minecraft:coal_ore
+setblock ^47 ^81 ^-58 minecraft:coal_ore
+setblock ^-20 ^81 ^-58 minecraft:cobblestone
+setblock ^-18 ^81 ^-58 minecraft:cobblestone
+fill ^-11 ^81 ^-58 ^-10 ^81 ^-58 minecraft:cobblestone
+setblock ^-8 ^81 ^-58 minecraft:cobblestone
+setblock ^9 ^81 ^-58 minecraft:cobblestone
+setblock ^11 ^81 ^-58 minecraft:cobblestone
+fill ^23 ^81 ^-58 ^24 ^81 ^-58 minecraft:cobblestone
+setblock ^31 ^81 ^-58 minecraft:cobblestone
+fill ^33 ^81 ^-58 ^34 ^81 ^-58 minecraft:cobblestone
+setblock ^39 ^81 ^-58 minecraft:cobblestone
+setblock ^-17 ^81 ^-58 minecraft:diorite
+setblock ^8 ^81 ^-58 minecraft:diorite
+setblock ^13 ^81 ^-58 minecraft:diorite
+setblock ^30 ^81 ^-58 minecraft:diorite
+setblock ^35 ^81 ^-58 minecraft:diorite
+setblock ^-56 ^81 ^-58 minecraft:dirt
+setblock ^-54 ^81 ^-58 minecraft:dirt
+fill ^-48 ^81 ^-58 ^-47 ^81 ^-58 minecraft:dirt
+fill ^-45 ^81 ^-58 ^-44 ^81 ^-58 minecraft:dirt
+fill ^-38 ^81 ^-58 ^-35 ^81 ^-58 minecraft:dirt
+fill ^-33 ^81 ^-58 ^-32 ^81 ^-58 minecraft:dirt
+setblock ^-29 ^81 ^-58 minecraft:dirt
+setblock ^-27 ^81 ^-58 minecraft:dirt
+fill ^-22 ^81 ^-58 ^-21 ^81 ^-58 minecraft:dirt
+setblock ^3 ^81 ^-58 minecraft:dirt
+setblock ^6 ^81 ^-58 minecraft:dirt
+fill ^16 ^81 ^-58 ^17 ^81 ^-58 minecraft:dirt
+fill ^48 ^81 ^-58 ^49 ^81 ^-58 minecraft:dirt
+setblock ^51 ^81 ^-58 minecraft:dirt
+setblock ^53 ^81 ^-58 minecraft:dirt
+setblock ^46 ^81 ^-58 minecraft:iron_ore
+fill ^-58 ^81 ^-58 ^-57 ^81 ^-58 minecraft:stone
+setblock ^-55 ^81 ^-58 minecraft:stone
+fill ^-51 ^81 ^-58 ^-49 ^81 ^-58 minecraft:stone
+setblock ^-46 ^81 ^-58 minecraft:stone
+setblock ^-41 ^81 ^-58 minecraft:stone
+setblock ^-39 ^81 ^-58 minecraft:stone
+fill ^-31 ^81 ^-58 ^-30 ^81 ^-58 minecraft:stone
+setblock ^-28 ^81 ^-58 minecraft:stone
+setblock ^-26 ^81 ^-58 minecraft:stone
+setblock ^-24 ^81 ^-58 minecraft:stone
+setblock ^-19 ^81 ^-58 minecraft:stone
+setblock ^-16 ^81 ^-58 minecraft:stone
+fill ^-14 ^81 ^-58 ^-12 ^81 ^-58 minecraft:stone
+fill ^-6 ^81 ^-58 ^-2 ^81 ^-58 minecraft:stone
+fill ^1 ^81 ^-58 ^2 ^81 ^-58 minecraft:stone
+setblock ^4 ^81 ^-58 minecraft:stone
+setblock ^7 ^81 ^-58 minecraft:stone
+setblock ^12 ^81 ^-58 minecraft:stone
+setblock ^14 ^81 ^-58 minecraft:stone
+setblock ^20 ^81 ^-58 minecraft:stone
+setblock ^22 ^81 ^-58 minecraft:stone
+fill ^26 ^81 ^-58 ^29 ^81 ^-58 minecraft:stone
+setblock ^32 ^81 ^-58 minecraft:stone
+fill ^36 ^81 ^-58 ^38 ^81 ^-58 minecraft:stone
+fill ^40 ^81 ^-58 ^45 ^81 ^-58 minecraft:stone
+setblock ^50 ^81 ^-58 minecraft:stone
+setblock ^54 ^81 ^-58 minecraft:stone
+setblock ^-44 ^81 ^-57 minecraft:andesite
+fill ^-31 ^81 ^-57 ^-30 ^81 ^-57 minecraft:andesite
+setblock ^-28 ^81 ^-57 minecraft:andesite
+setblock ^-25 ^81 ^-57 minecraft:andesite
+fill ^-2 ^81 ^-57 ^-1 ^81 ^-57 minecraft:andesite
+setblock ^1 ^81 ^-57 minecraft:andesite
+fill ^5 ^81 ^-57 ^7 ^81 ^-57 minecraft:andesite
+fill ^18 ^81 ^-57 ^20 ^81 ^-57 minecraft:andesite
+fill ^50 ^81 ^-57 ^51 ^81 ^-57 minecraft:andesite
+fill ^54 ^81 ^-57 ^55 ^81 ^-57 minecraft:andesite
+setblock ^25 ^81 ^-57 minecraft:coal_ore
+setblock ^30 ^81 ^-57 minecraft:coal_ore
+setblock ^34 ^81 ^-57 minecraft:coal_ore
+fill ^36 ^81 ^-57 ^37 ^81 ^-57 minecraft:coal_ore
+fill ^40 ^81 ^-57 ^42 ^81 ^-57 minecraft:coal_ore
+setblock ^45 ^81 ^-57 minecraft:coal_ore
+fill ^-18 ^81 ^-57 ^-17 ^81 ^-57 minecraft:cobblestone
+setblock ^-14 ^81 ^-57 minecraft:cobblestone
+fill ^-10 ^81 ^-57 ^-9 ^81 ^-57 minecraft:cobblestone
+setblock ^29 ^81 ^-57 minecraft:cobblestone
+setblock ^38 ^81 ^-57 minecraft:cobblestone
+fill ^46 ^81 ^-57 ^47 ^81 ^-57 minecraft:cobblestone
+setblock ^-20 ^81 ^-57 minecraft:diorite
+setblock ^-15 ^81 ^-57 minecraft:diorite
+setblock ^26 ^81 ^-57 minecraft:diorite
+setblock ^33 ^81 ^-57 minecraft:diorite
+setblock ^-59 ^81 ^-57 minecraft:dirt
+setblock ^-56 ^81 ^-57 minecraft:dirt
+fill ^-51 ^81 ^-57 ^-50 ^81 ^-57 minecraft:dirt
+fill ^-46 ^81 ^-57 ^-45 ^81 ^-57 minecraft:dirt
+setblock ^-43 ^81 ^-57 minecraft:dirt
+fill ^-41 ^81 ^-57 ^-40 ^81 ^-57 minecraft:dirt
+setblock ^-29 ^81 ^-57 minecraft:dirt
+setblock ^-24 ^81 ^-57 minecraft:dirt
+setblock ^-7 ^81 ^-57 minecraft:dirt
+setblock ^0 ^81 ^-57 minecraft:dirt
+setblock ^3 ^81 ^-57 minecraft:dirt
+setblock ^8 ^81 ^-57 minecraft:dirt
+setblock ^12 ^81 ^-57 minecraft:dirt

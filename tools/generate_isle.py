@@ -22,8 +22,9 @@ from generate_harbor import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / 'isle_prototype'
-ORIGIN = (5000, 5000)
+ORIGIN = (5000, 5000)          # уже не используется в пайке — island строится относительно игрока
 BOUNDS = (-115, 115, 88, 190, -115, 115)
+Y_OFFSET = 10 - BOUNDS[2]      # local Y = y + Y_OFFSET → остров дно на +10 выше игрока
 BATCH_COMMANDS = 256
 BATCH_BLOCKS = 6000
 BUILD_VERSION = 1
@@ -923,6 +924,35 @@ def audit_orientations(h):
     return issues
 
 
+def commands_for_local(changes):
+    """Local-coordinate version of commands_for: ^ ^ ^ relative to the player,
+    with Y shifted so the island base sits Y_OFFSET above the player's feet.
+    Intended to run inside `execute in minecraft:overworld at @p run function ...`
+    so the execution context carries the player's position into the batch.
+    """
+    yoff = Y_OFFSET
+    rows = {}
+    for (x, y, z), b in changes.items():
+        rows.setdefault((y, z, b), []).append(x)
+    result = []
+    for (y, z, b), xs in sorted(rows.items(), key=lambda item: (
+            2 if item[0][2] == 'lantern[hanging=true]'
+            else 1 if item[0][2].startswith('ladder[') else 0, item[0])):
+        xs.sort()
+        first = last = xs[0]
+        def emit(a, c):
+            if a == c:
+                return (f'setblock ^{a} ^{y + yoff} ^{z} minecraft:{b}', 1)
+            return (f'fill ^{a} ^{y + yoff} ^{z} ^{c} ^{y + yoff} ^{z} minecraft:{b}', c - a + 1)
+        for x in xs[1:]:
+            if x == last + 1:
+                last = x
+            else:
+                result.append(emit(first, last)); first = last = x
+        result.append(emit(first, last))
+    return result
+
+
 def write_pack(h):
     fn = PACK / 'data/isle/function'
     fn.mkdir(parents=True, exist_ok=True)
@@ -952,8 +982,11 @@ def write_pack(h):
                    'scoreboard players add #idx isle_job 0',
                    'scoreboard players add #phase isle_job 0',
                    'scoreboard players add #total isle_job 0',
+                   'scoreboard players add #px isle_job 0',
+                   'scoreboard players add #py isle_job 0',
+                   'scoreboard players add #pz isle_job 0',
                    f'execute if score #active isle_job matches 1 unless score #build_version isle_job matches {BUILD_VERSION} run function isle:incompatible',
-                   tell('Летающий остров 0.18 загружен. Сам не строится. Запуск: /function isle:start | телепорт на место: /function isle:visit')])
+                   tell('Летающий остров 0.18 загружен. Стройка — относительно игрока, дно на +10 выше. Запуск: /function isle:start | телепорт: /function isle:visit')])
     write('incompatible', ['scoreboard players set #running isle_job 0',
                            tell('Задание другой версии остановлено. /function isle:cancel, затем /function isle:start.')])
     write('start', ['execute unless score #active isle_job matches 1 unless score #done isle_job matches 1 run function isle:begin',
@@ -962,26 +995,30 @@ def write_pack(h):
     write('rebuild', ['execute if score #active isle_job matches 1 run ' + tell('Сначала /function isle:cancel. Перестройка сотрёт рабочую область.'),
                       'execute unless score #active isle_job matches 1 run function isle:begin'])
     xmin, xmax, ymin, ymax, zmin, zmax = BOUNDS
-    ox, oz = ORIGIN
-    chunks = [(x * 16, z * 16) for x in range((xmin + ox) // 16, (xmax + ox) // 16 + 1)
-              for z in range((zmin + oz) // 16, (zmax + oz) // 16 + 1)]
+    # Chunk offsets relative to the player's chunk (captured at begin).
+    chunks = [(cx * 16, cz * 16) for cx in range(xmin // 16, xmax // 16 + 1)
+              for cz in range(zmin // 16, zmax // 16 + 1)]
+    POS = 'execute in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz]'
     acquire = []; release = []; ready = ['scoreboard players set #ready isle_job 1']
     for i, (x, z) in enumerate(chunks):
         acquire.extend([f'scoreboard players set #owned{i} isle_job 0',
-                        f'execute store success score #chunk{i} isle_job run forceload query {x} {z}',
-                        f'execute if score #chunk{i} isle_job matches 0 store success score #owned{i} isle_job run forceload add {x} {z}',
+                        f'{POS} store success score #chunk{i} isle_job run forceload query ^{x} ^{z}',
+                        f'{POS} if score #chunk{i} isle_job matches 0 store success score #owned{i} isle_job run forceload add ^{x} ^{z}',
                         f'execute if score #chunk{i} isle_job matches 0 unless score #owned{i} isle_job matches 1 run scoreboard players set #tickets isle_job 0'])
-        release.extend([f'execute if score #build_version isle_job matches 2.. if score #owned{i} isle_job matches 1 run forceload remove {x} {z}',
-                        f'execute unless score #build_version isle_job matches 2.. if score #chunk{i} isle_job matches 0 run forceload remove {x} {z}'])
-        ready.append(f'execute unless loaded {x} 144 {z} run scoreboard players set #ready isle_job 0')
-    write('acquire', ['execute in minecraft:overworld run ' + line for line in acquire])
-    write('release', ['execute in minecraft:overworld run ' + line for line in release])
-    write('check_ready', ['execute in minecraft:overworld run ' + line for line in ready])
+        release.extend([f'{POS} if score #build_version isle_job matches 2.. if score #owned{i} isle_job matches 1 run forceload remove ^{x} ^{z}',
+                        f'{POS} unless score #build_version isle_job matches 2.. if score #chunk{i} isle_job matches 0 run forceload remove ^{x} ^{z}'])
+        ready.append(f'{POS} unless loaded ^{x} 144 ^{z} run scoreboard players set #ready isle_job 0')
+    write('acquire', acquire)
+    write('release', release)
+    write('check_ready', ready)
     begin = ['scoreboard players set #active isle_job 1', 'scoreboard players set #running isle_job 0',
              f'scoreboard players set #build_version isle_job {BUILD_VERSION}',
              'scoreboard players set #idx isle_job 0', 'scoreboard players set #phase isle_job 0',
              'scoreboard players set #done isle_job 0', 'scoreboard players set #wait isle_job 0',
-             'scoreboard players set #clock isle_job -40', 'scoreboard players set #tickets isle_job 1']
+             'scoreboard players set #clock isle_job -40', 'scoreboard players set #tickets isle_job 1',
+             'execute as @p at @p store position x score isle_job #px',
+             'execute as @p at @p store position y score isle_job #py',
+             'execute as @p at @p store position z score isle_job #pz']
     write('armed', ['scoreboard players set #running isle_job 1',
                     tell('Жду готовности чанков. Область будет ЗАМЕНЕНА.')])
     write('failed', ['function isle:release', 'scoreboard players set #active isle_job 0',
@@ -1000,9 +1037,10 @@ def write_pack(h):
     write('finish', ['scoreboard players set #running isle_job 0', 'function isle:release',
                      'scoreboard players set #active isle_job 0', 'scoreboard players set #done isle_job 1',
                      tell('Летающий остров готов. /function isle:visit')])
-    write('visit', ['execute in minecraft:overworld run tp @s 5000 172 5000',
+    write('visit', ['execute if score #active isle_job matches 1 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run tp @s ^0 ^100 ^0',
+                    'execute if score #done isle_job matches 1 unless score #active isle_job matches 1 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run tp @s ^0 ^100 ^0',
                     'execute if score #active isle_job matches 1 if score #running isle_job matches 1 run tellraw @s '
-                    + json.dumps({'text': '[Остров] Стройка в процессе — вы телепортированы к месту. /function isle:status', 'color': 'yellow'}, ensure_ascii=False),
+                    + json.dumps({'text': '[Остров] Стройка в процессе — вы телепортированы к месту (остров строится +10 выше вашей стартовой позиции). /function isle:status', 'color': 'yellow'}, ensure_ascii=False),
                     'execute if score #done isle_job matches 1 unless score #active isle_job matches 1 run tellraw @s '
                     + json.dumps({'text': '[Остров] Стройка завершена — вы на вершине острова.', 'color': 'green'}, ensure_ascii=False),
                     'execute if score #done isle_job matches 0 unless score #active isle_job matches 1 run tellraw @s '
@@ -1014,6 +1052,7 @@ def write_pack(h):
         status['extra'].extend([{'text': label}, {'score': {'name': score, 'objective': 'isle_job'}}])
     write('status', ['tellraw @s ' + json.dumps(status, ensure_ascii=False)])
 
+    yoff = Y_OFFSET
     clear = []
     for x in range(xmin, xmax + 1, 8):
         xe = min(xmax, x + 7)
@@ -1025,14 +1064,14 @@ def write_pack(h):
                 for z in range(zmin, zmax + 1, 4):
                     ze = min(zmax, z + 3)
                     n = (xe - x + 1) * (end - y + 1) * (ze - z + 1)
-                    clear.append((f'fill {x + ox} {y} {z + oz} {xe + ox} {end} {ze + oz} minecraft:air', n))
+                    clear.append((f'fill ^{x} ^{y + yoff} ^{z} ^{xe} ^{end + yoff} ^{ze} minecraft:air', n))
             else:
-                clear.append((f'fill {x + ox} {y} {zmin + oz} {xe + ox} {end} {zmax + oz} minecraft:air', block_count))
-    phases = [('1/3: очистка области и летающий остров', clear + commands_for(h.snapshots[1]))]
+                clear.append((f'fill ^{x} ^{y + yoff} ^{zmin} ^{xe} ^{end + yoff} ^{zmax} minecraft:air', block_count))
+    phases = [('1/3: очистка области и летающий остров', clear + commands_for_local(h.snapshots[1]))]
     for stage, label in ((2, '2/3: русло, камни, лес и фичи'), (3, '3/3: коррекция half-состояний и оси брёвен')):
         prev = h.snapshots[stage - 1]
         changes = {p: b for p, b in h.snapshots[stage].items() if prev.get(p) != b}
-        phases.append((label, commands_for(changes)))
+        phases.append((label, commands_for_local(changes)))
     leaves = []; index = 0; counts = []
     for stage, (label, commands) in enumerate(phases, 1):
         phase_batches = list(batches(commands)); counts.append(len(phase_batches))
@@ -1040,7 +1079,7 @@ def write_pack(h):
             if j == 0:
                 lines = [f'scoreboard players set #phase isle_job {stage}', tell(label)] + lines
             write(f'build/b{index:04}', lines)
-            leaves.append(f'execute if score #idx isle_job matches {index} in minecraft:overworld run function isle:build/b{index:04}')
+            leaves.append(f'execute if score #idx isle_job matches {index} in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b{index:04}')
             index += 1
     dispatch = []
     for stale in (fn / 'dispatch').glob('p*.mcfunction'):

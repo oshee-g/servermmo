@@ -1,32 +1,32 @@
-execute if score #idx isle_job matches 1952 in minecraft:overworld run function isle:build/b1952
-execute if score #idx isle_job matches 1953 in minecraft:overworld run function isle:build/b1953
-execute if score #idx isle_job matches 1954 in minecraft:overworld run function isle:build/b1954
-execute if score #idx isle_job matches 1955 in minecraft:overworld run function isle:build/b1955
-execute if score #idx isle_job matches 1956 in minecraft:overworld run function isle:build/b1956
-execute if score #idx isle_job matches 1957 in minecraft:overworld run function isle:build/b1957
-execute if score #idx isle_job matches 1958 in minecraft:overworld run function isle:build/b1958
-execute if score #idx isle_job matches 1959 in minecraft:overworld run function isle:build/b1959
-execute if score #idx isle_job matches 1960 in minecraft:overworld run function isle:build/b1960
-execute if score #idx isle_job matches 1961 in minecraft:overworld run function isle:build/b1961
-execute if score #idx isle_job matches 1962 in minecraft:overworld run function isle:build/b1962
-execute if score #idx isle_job matches 1963 in minecraft:overworld run function isle:build/b1963
-execute if score #idx isle_job matches 1964 in minecraft:overworld run function isle:build/b1964
-execute if score #idx isle_job matches 1965 in minecraft:overworld run function isle:build/b1965
-execute if score #idx isle_job matches 1966 in minecraft:overworld run function isle:build/b1966
-execute if score #idx isle_job matches 1967 in minecraft:overworld run function isle:build/b1967
-execute if score #idx isle_job matches 1968 in minecraft:overworld run function isle:build/b1968
-execute if score #idx isle_job matches 1969 in minecraft:overworld run function isle:build/b1969
-execute if score #idx isle_job matches 1970 in minecraft:overworld run function isle:build/b1970
-execute if score #idx isle_job matches 1971 in minecraft:overworld run function isle:build/b1971
-execute if score #idx isle_job matches 1972 in minecraft:overworld run function isle:build/b1972
-execute if score #idx isle_job matches 1973 in minecraft:overworld run function isle:build/b1973
-execute if score #idx isle_job matches 1974 in minecraft:overworld run function isle:build/b1974
-execute if score #idx isle_job matches 1975 in minecraft:overworld run function isle:build/b1975
-execute if score #idx isle_job matches 1976 in minecraft:overworld run function isle:build/b1976
-execute if score #idx isle_job matches 1977 in minecraft:overworld run function isle:build/b1977
-execute if score #idx isle_job matches 1978 in minecraft:overworld run function isle:build/b1978
-execute if score #idx isle_job matches 1979 in minecraft:overworld run function isle:build/b1979
-execute if score #idx isle_job matches 1980 in minecraft:overworld run function isle:build/b1980
-execute if score #idx isle_job matches 1981 in minecraft:overworld run function isle:build/b1981
-execute if score #idx isle_job matches 1982 in minecraft:overworld run function isle:build/b1982
-execute if score #idx isle_job matches 1983 in minecraft:overworld run function isle:build/b1983
+execute if score #idx isle_job matches 1952 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1952
+execute if score #idx isle_job matches 1953 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1953
+execute if score #idx isle_job matches 1954 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1954
+execute if score #idx isle_job matches 1955 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1955
+execute if score #idx isle_job matches 1956 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1956
+execute if score #idx isle_job matches 1957 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1957
+execute if score #idx isle_job matches 1958 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1958
+execute if score #idx isle_job matches 1959 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1959
+execute if score #idx isle_job matches 1960 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1960
+execute if score #idx isle_job matches 1961 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1961
+execute if score #idx isle_job matches 1962 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1962
+execute if score #idx isle_job matches 1963 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1963
+execute if score #idx isle_job matches 1964 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1964
+execute if score #idx isle_job matches 1965 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1965
+execute if score #idx isle_job matches 1966 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1966
+execute if score #idx isle_job matches 1967 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1967
+execute if score #idx isle_job matches 1968 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1968
+execute if score #idx isle_job matches 1969 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1969
+execute if score #idx isle_job matches 1970 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1970
+execute if score #idx isle_job matches 1971 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1971
+execute if score #idx isle_job matches 1972 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1972
+execute if score #idx isle_job matches 1973 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1973
+execute if score #idx isle_job matches 1974 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1974
+execute if score #idx isle_job matches 1975 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1975
+execute if score #idx isle_job matches 1976 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1976
+execute if score #idx isle_job matches 1977 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1977
+execute if score #idx isle_job matches 1978 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1978
+execute if score #idx isle_job matches 1979 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1979
+execute if score #idx isle_job matches 1980 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1980
+execute if score #idx isle_job matches 1981 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1981
+execute if score #idx isle_job matches 1982 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1982
+execute if score #idx isle_job matches 1983 in minecraft:overworld positioned ^scores.isle_job[#px] ^scores.isle_job[#py] ^scores.isle_job[#pz] run function isle:build/b1983

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "flyingisle",
+  "name": "Flying Isle",
+  "version": "${version}",
+  "description": "Generates the titanic flying island directly in the world, at the player's location (island base 10 blocks above). Replaces the command-driven datapack with direct block placement.",
+  "authors": [
+    "oshee-g",
+    "arena-agent"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.oshee.isle.IsleMod"
+    ]
+  },
+  "depends": {
+    "fabricapi": "*"
+  }
+}

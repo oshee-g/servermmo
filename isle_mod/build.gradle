@@ -1,0 +1,38 @@
+plugins {
+    id 'fabric-loom' version '0.17-SNAPSHOT'
+}
+
+version = project.property('mod_version')
+group = project.property('maven_group')
+archivesBaseName = project.property('mod_name')
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    // Fabric Loom fills these in from gradle.properties
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-api:${fabric_api_version}"
+}
+
+processResources {
+    // Replace the mod version in fabric.mod.json at build time
+    inputs.property('version', project.version)
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+jar {
+    from('LICENSE') { rename 'LICENSE', 'LICENSE-flyingisle' }
+}

@@ -29,8 +29,10 @@ from gen_resourcepack import (
     HOTBAR_CENTER_TOTAL, HOTBAR_LEFT_TOTAL, HOTBAR_RIGHT_TOTAL,
     INLINE_TOTAL, PANEL_TOTAL,
     TEXT_VARIANT_TOTAL, pua_codepoint,
-    STATUS_OFFSET_START_INDEX, STATUS_OFFSET_VARIANT_COUNT,
-    STATUS_OFFSET_GLYPH_COUNT,
+    STATUS_OFFSET_START_INDEX, STATUS_GLYPH_COUNT,
+    STATUS_BAR_ATLAS_COLS, STATUS_BAR_ATLAS_ROWS,
+    STATUS_BAR_WIDTH, STATUS_BAR_HEIGHT, STATUS_BAR_FILL_PIXELS,
+    STATUS_TEXT_CHARS,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +48,7 @@ REQUIRED = [
     "assets/servermmo/textures/font/hud_status_energy_icon.png",
     "assets/servermmo/textures/font/hud_status_health_bar.png",
     "assets/servermmo/textures/font/hud_status_energy_bar.png",
+    "assets/servermmo/textures/font/hud_status_digits_white.png",
     "assets/servermmo/textures/font/hud_icons.png",
     "assets/servermmo/textures/font/hud_letters.png",
     "assets/minecraft/textures/gui/icons.png",
@@ -177,10 +180,9 @@ def check_texty_glyphs(font: dict, problems: list[str]) -> None:
 
 def check_status_bar_assets(font: dict, names: set[str], zf: zipfile.ZipFile,
                            problems: list[str]) -> None:
-    """Health/energy glyph ranges and their bitmap cells must ship together."""
-    start = STATUS_OFFSET_START_INDEX
-    count = STATUS_OFFSET_VARIANT_COUNT * STATUS_OFFSET_GLYPH_COUNT
-    expected = {pua_codepoint(start + index) for index in range(count)}
+    """Continuous health/energy glyph ranges and overlay digits ship together."""
+    expected = {pua_codepoint(STATUS_OFFSET_START_INDEX + index)
+                for index in range(STATUS_GLYPH_COUNT)}
     found = {
         ord(char)
         for provider in font.get("providers", [])
@@ -188,14 +190,21 @@ def check_status_bar_assets(font: dict, names: set[str], zf: zipfile.ZipFile,
         for row in provider.get("chars", [])
         for char in row
     }
-    if expected - found:
-        problems.append(f"полосы здоровья/энергии: не хватает {len(expected - found)} глифов")
+    missing = expected - found
+    if missing:
+        problems.append(f"полосы здоровья/энергии: не хватает {len(missing)} глифов")
 
     sizes = {
-        "assets/servermmo/textures/font/hud_status_health_icon.png": (20, 128),
-        "assets/servermmo/textures/font/hud_status_energy_icon.png": (20, 128),
-        "assets/servermmo/textures/font/hud_status_health_bar.png": (30, 128),
-        "assets/servermmo/textures/font/hud_status_energy_bar.png": (30, 128),
+        "assets/servermmo/textures/font/hud_status_health_icon.png": (20, 20),
+        "assets/servermmo/textures/font/hud_status_energy_icon.png": (20, 20),
+        "assets/servermmo/textures/font/hud_status_health_bar.png":
+            (STATUS_BAR_ATLAS_COLS * STATUS_BAR_WIDTH,
+             STATUS_BAR_ATLAS_ROWS * STATUS_BAR_HEIGHT),
+        "assets/servermmo/textures/font/hud_status_energy_bar.png":
+            (STATUS_BAR_ATLAS_COLS * STATUS_BAR_WIDTH,
+             STATUS_BAR_ATLAS_ROWS * STATUS_BAR_HEIGHT),
+        "assets/servermmo/textures/font/hud_status_digits_white.png":
+            (len(STATUS_TEXT_CHARS) * GLYPH_HEIGHT, GLYPH_HEIGHT),
     }
     for path, expected_size in sizes.items():
         if path not in names:
@@ -207,6 +216,42 @@ def check_status_bar_assets(font: dict, names: set[str], zf: zipfile.ZipFile,
             continue
         if actual != expected_size:
             problems.append(f"{path}: {actual}, ожидалось {expected_size}")
+
+    for path, filled_color, background in (
+            ("assets/servermmo/textures/font/hud_status_health_bar.png",
+             (37, 196, 35, 255), (19, 33, 23, 255)),
+            ("assets/servermmo/textures/font/hud_status_energy_bar.png",
+             (255, 186, 0, 255), (58, 47, 18, 255))):
+        if path not in names:
+            continue
+        try:
+            width, height, pixels = png_rgba(zf.read(path))
+        except ValueError:
+            continue
+        cell_w, cell_h = STATUS_BAR_WIDTH, STATUS_BAR_HEIGHT
+        for state in range(STATUS_BAR_FILL_PIXELS + 1):
+            col, row = state % STATUS_BAR_ATLAS_COLS, state // STATUS_BAR_ATLAS_COLS
+            y = row * cell_h + cell_h // 2
+            actual_fill = []
+            for x in range(1, cell_w - 1):
+                offset = (y * width + col * cell_w + x) * 4
+                color = tuple(pixels[offset:offset + 4])
+                actual_fill.append(color == filled_color)
+            expected_fill = [index < state for index in range(STATUS_BAR_FILL_PIXELS)]
+            if actual_fill != expected_fill:
+                problems.append(f"{path}: состояние {state} не заполняется непрерывно "
+                                "по одному пикселю")
+                break
+
+    white_path = "assets/servermmo/textures/font/hud_status_digits_white.png"
+    if white_path in names:
+        try:
+            _width, _height, pixels = png_rgba(zf.read(white_path))
+            if any(pixels[i:i + 3] != b"\xff\xff\xff"
+                   for i in range(0, len(pixels), 4) if pixels[i + 3]):
+                problems.append(f"{white_path}: статусные цифры должны быть белыми")
+        except ValueError:
+            problems.append(f"{white_path}: повреждён PNG")
 
 
 def check_space_glyphs(font: dict, problems: list[str]) -> None:

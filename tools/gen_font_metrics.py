@@ -21,9 +21,13 @@ from gen_resourcepack import (
     INLINE_AUX_BASE, INLINE_AUX_VARIANT_GLYPH_COUNT, INLINE_AUX_CLAN_EMPTY_INDEX,
     DIGIT_SUFFIX_CHARS,
     ICON_CHARS, ICON_HEIGHT,
-    STATUS_FONT_CELL_HEIGHT, STATUS_OFFSET_START_INDEX,
-    STATUS_OFFSET_VARIANT_COUNT, STATUS_OFFSET_GLYPH_COUNT,
+    STATUS_BAR_ATLAS_COLS, STATUS_BAR_STATE_COUNT,
+    STATUS_ENERGY_BAR_START_INDEX, STATUS_ENERGY_ICON_INDEX,
+    STATUS_ENERGY_TEXT_START_INDEX, STATUS_HEALTH_BAR_START_INDEX,
+    STATUS_HEALTH_ICON_INDEX, STATUS_HEALTH_TEXT_START_INDEX,
+    STATUS_TEXT_CHARS, STATUS_BAR_HEIGHT,
     status_icon_atlas_data, status_bar_atlas_data,
+    status_digits_white_atlas_data,
     ICON_OFFSET_RANGE, INLINE_GLYPH_COUNT, INLINE_GLYPHS, INLINE_START_INDEX,
     LEVEL_CHARS, LEVEL_COLS, LETTER_CHARS, MONEY_CHARS, PANEL_CLASS_COUNT,
     CLAN_EMPTY_CHAR, ENEMY_LEVEL_CHAR, PLAYER_LEVEL_CHARS,
@@ -109,22 +113,26 @@ def collect() -> dict[int, int]:
     for name, glyphs, cols, draw_h in atlases:
         add_atlas(name, glyphs, cols, draw_h)
 
-    # Stacked bars reuse four small source atlases for each supported vertical
-    # offset. Their PUA range is kept after the primary HUD glyphs.
-    health_icon = status_icon_atlas_data(True)
-    energy_icon = status_icon_atlas_data(False)
-    health_bar = status_bar_atlas_data(False)
-    energy_bar = status_bar_atlas_data(True)
-    for variant in range(STATUS_OFFSET_VARIANT_COUNT):
-        start = STATUS_OFFSET_START_INDEX + variant * STATUS_OFFSET_GLYPH_COUNT
-        add_atlas("hud_status_health_icon.png", pua_chars(start, 1), 1,
-                  STATUS_FONT_CELL_HEIGHT, source_data=health_icon)
-        add_atlas("hud_status_energy_icon.png", pua_chars(start + 1, 1), 1,
-                  STATUS_FONT_CELL_HEIGHT, source_data=energy_icon)
-        add_atlas("hud_status_health_bar.png", pua_chars(start + 2, 6), 6,
-                  STATUS_FONT_CELL_HEIGHT, source_data=health_bar)
-        add_atlas("hud_status_energy_bar.png", pua_chars(start + 8, 6), 6,
-                  STATUS_FONT_CELL_HEIGHT, source_data=energy_bar)
+    # Status bars use one icon and 119 continuous fill states per lane.
+    add_atlas("hud_status_health_icon.png", pua_chars(STATUS_HEALTH_ICON_INDEX, 1),
+              1, HOTBAR_HEIGHT, source_data=status_icon_atlas_data(True))
+    add_atlas("hud_status_energy_icon.png", pua_chars(STATUS_ENERGY_ICON_INDEX, 1),
+              1, HOTBAR_HEIGHT, source_data=status_icon_atlas_data(False))
+    add_atlas("hud_status_health_bar.png",
+              pua_chars(STATUS_HEALTH_BAR_START_INDEX, STATUS_BAR_STATE_COUNT),
+              STATUS_BAR_ATLAS_COLS, STATUS_BAR_HEIGHT,
+              source_data=status_bar_atlas_data(False))
+    add_atlas("hud_status_energy_bar.png",
+              pua_chars(STATUS_ENERGY_BAR_START_INDEX, STATUS_BAR_STATE_COUNT),
+              STATUS_BAR_ATLAS_COLS, STATUS_BAR_HEIGHT,
+              source_data=status_bar_atlas_data(True))
+    white_digits = status_digits_white_atlas_data()
+    add_atlas("hud_status_digits_white.png",
+              pua_chars(STATUS_HEALTH_TEXT_START_INDEX, len(STATUS_TEXT_CHARS)),
+              len(STATUS_TEXT_CHARS), 8, source_data=white_digits)
+    add_atlas("hud_status_digits_white.png",
+              pua_chars(STATUS_ENERGY_TEXT_START_INDEX, len(STATUS_TEXT_CHARS)),
+              len(STATUS_TEXT_CHARS), 8, source_data=white_digits)
 
     # Inline digits, currencies and level/clan emblems follow /hud texty.
     group_offset = 0

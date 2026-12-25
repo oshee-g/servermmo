@@ -99,21 +99,23 @@ final class HudText {
     private static final char GEAR_SHIELD = '\uE309';
     /** BMP PUA-база с вариантами высоты для сгенерированного значка энергии. */
     private static final int HOTBAR_ENERGY_BASE = 0xE800;
-    /** Пиксельные глифы вертикальных полос и варианты их смещения по Y. */
-    private static final int STATUS_OFFSET_STEP = 4;
-    private static final int STATUS_OFFSET_VARIANT_COUNT = 51;
-    private static final int STATUS_OFFSET_GLYPH_COUNT = 14;
-    private static final int STATUS_HEALTH_ICON_ASCENT = -27;
-    private static final int STATUS_HEALTH_BAR_ASCENT = -32;
-    private static final int STATUS_ENERGY_ICON_ASCENT = -49;
-    private static final int STATUS_ENERGY_BAR_ASCENT = -54;
-    private static final int STATUS_BAR_SEGMENTS = 24;
-    private static final int STATUS_BAR_SEGMENT_WIDTH = 5;
-    /** Bitmap advance includes one pixel of side bearing per segment glyph. */
-    private static final int STATUS_BAR_WIDTH = STATUS_BAR_SEGMENTS
-            * (STATUS_BAR_SEGMENT_WIDTH + 1);
+    /** Full-width status glyphs: 1-pixel fill resolution, no stitched tiles. */
+    private static final int STATUS_BAR_WIDTH = 120;
+    private static final int STATUS_BAR_FILL_PIXELS = STATUS_BAR_WIDTH - 2;
+    private static final int STATUS_BAR_STATE_COUNT = STATUS_BAR_FILL_PIXELS + 1;
+    private static final int STATUS_ICON_COLUMN_WIDTH = 21;
     private static final int STATUS_ICON_GAP = 4;
     private static final int STATUS_GROUP_GAP = 4;
+    private static final String STATUS_TEXT_CHARS = "0123456789/ кмBT,-";
+    private static final int STATUS_HEALTH_ICON_INDEX = 0;
+    private static final int STATUS_ENERGY_ICON_INDEX = 1;
+    private static final int STATUS_HEALTH_BAR_START_INDEX = 2;
+    private static final int STATUS_ENERGY_BAR_START_INDEX =
+            STATUS_HEALTH_BAR_START_INDEX + STATUS_BAR_STATE_COUNT;
+    private static final int STATUS_HEALTH_TEXT_START_INDEX =
+            STATUS_ENERGY_BAR_START_INDEX + STATUS_BAR_STATE_COUNT;
+    private static final int STATUS_ENERGY_TEXT_START_INDEX =
+            STATUS_HEALTH_TEXT_START_INDEX + STATUS_TEXT_CHARS.length();
     /** Валюты и значки панели: монеты, коины, нанагемы, клан, свиток, боевые очки. */
     private static final char MONEY_COINS = '\uE310';
     private static final char MONEY_STAR = '\uE311';
@@ -722,8 +724,8 @@ final class HudText {
                      int rightOffsetX, int rightOffsetY,
                      int centerOffsetX, int centerOffsetY) {
         int leftVariant = variantIndex(leftOffsetY);
-        String healthRow = statusLane(health, maxHealth, true, leftOffsetY);
-        String energyRow = statusLane(energy, maxEnergy, false, leftOffsetY);
+        String healthRow = statusLane(health, maxHealth, true);
+        String energyRow = statusLane(energy, maxEnergy, false);
         int statusWidth = width(healthRow);
 
         // Повреждение и броня остаются в строке экшн-бара у левого края
@@ -813,73 +815,55 @@ final class HudText {
                 + HOTBAR_LEFT_GEAR_OFFSET + index);
     }
 
-    private String statusLane(long value, long maximum, boolean health, int verticalOffset) {
-        int variant = statusOffsetVariant(verticalOffset);
-        int glyphStart = STATUS_OFFSET_START_INDEX + variant * STATUS_OFFSET_GLYPH_COUNT;
-        int icon = puaCodePoint(glyphStart + (health ? 0 : 1));
-        int texty = verticalOffset + (health ? 36 : 58);
+    private String statusLane(long value, long maximum, boolean health) {
+        int iconIndex = health ? STATUS_HEALTH_ICON_INDEX : STATUS_ENERGY_ICON_INDEX;
+        int icon = puaCodePoint(STATUS_OFFSET_START_INDEX + iconIndex);
+        int desiredBarStart = STATUS_ICON_COLUMN_WIDTH + STATUS_ICON_GAP;
+        int iconGap = Math.max(0, desiredBarStart - width(icon));
+        String bar = statusBar(value, maximum, health);
         StringBuilder row = new StringBuilder();
-        row.appendCodePoint(icon).append(pad(STATUS_ICON_GAP))
-                .append(statusBar(value, maximum, health, verticalOffset));
+        row.appendCodePoint(icon).append(pad(iconGap)).append(bar);
         int rowWidth = width(row.toString());
-        String fraction = statusFraction(value, maximum, texty);
-        int textStart = width(icon) + STATUS_ICON_GAP
-                + (STATUS_BAR_WIDTH - width(fraction)) / 2;
+        String fraction = statusFraction(value, maximum, health);
+        int textStart = desiredBarStart + (STATUS_BAR_WIDTH - width(fraction)) / 2;
         int fractionWidth = width(fraction);
         row.append(shift(textStart - rowWidth)).append(fraction)
                 .append(shift(rowWidth - textStart - fractionWidth));
         return row.toString();
     }
 
-    private String statusBar(long value, long maximum, boolean health, int verticalOffset) {
-        int variant = statusOffsetVariant(verticalOffset);
-        int base = STATUS_OFFSET_START_INDEX + variant * STATUS_OFFSET_GLYPH_COUNT
-                + (health ? 2 : 8);
+    private String statusBar(long value, long maximum, boolean health) {
+        int base = STATUS_OFFSET_START_INDEX + (health
+                ? STATUS_HEALTH_BAR_START_INDEX : STATUS_ENERGY_BAR_START_INDEX);
         int filled = maximum <= 0L ? 0 : (int) Math.round(
                 Math.max(0.0, Math.min(1.0, value / (double) maximum))
-                        * STATUS_BAR_SEGMENTS);
-        StringBuilder bar = new StringBuilder(STATUS_BAR_SEGMENTS);
-        for (int i = 0; i < STATUS_BAR_SEGMENTS; i++) {
-            boolean isFilled = i < filled;
-            int state = i == 0 ? (isFilled ? 0 : 1)
-                    : i == STATUS_BAR_SEGMENTS - 1 ? (isFilled ? 4 : 5)
-                    : (isFilled ? 2 : 3);
-            bar.appendCodePoint(puaCodePoint(base + state));
-        }
-        return bar.toString();
+                        * STATUS_BAR_FILL_PIXELS);
+        return glyphString(puaCodePoint(base + filled));
     }
 
-    private int statusOffsetVariant(int offset) {
-        int clamped = Math.max(-ICON_OFFSET_RANGE, Math.min(ICON_OFFSET_RANGE, offset));
-        return Math.max(0, Math.min(STATUS_OFFSET_VARIANT_COUNT - 1,
-                Math.round(clamped / (float) STATUS_OFFSET_STEP)
-                        + (STATUS_OFFSET_VARIANT_COUNT - 1) / 2));
-    }
-
-    private String statusFraction(long value, long maximum, int texty) {
+    private String statusFraction(long value, long maximum, boolean health) {
         StringBuilder fraction = new StringBuilder();
-        appendStatusNumber(fraction, value, texty);
-        fraction.appendCodePoint(statusInlineGlyph('/', texty));
-        appendStatusNumber(fraction, maximum, texty);
+        appendStatusNumber(fraction, value, health);
+        fraction.appendCodePoint(statusTextGlyph('/', health));
+        appendStatusNumber(fraction, maximum, health);
         return fraction.toString();
     }
 
-    private void appendStatusNumber(StringBuilder target, long value, int texty) {
+    private void appendStatusNumber(StringBuilder target, long value, boolean health) {
         String compact = compactNumber(Math.max(0L, value));
-        int vertical = Math.max(-ICON_OFFSET_RANGE, Math.min(ICON_OFFSET_RANGE, texty));
         for (int i = 0; i < compact.length(); i++) {
-            target.appendCodePoint(statusInlineGlyph(compact.charAt(i), vertical));
+            target.appendCodePoint(statusTextGlyph(compact.charAt(i), health));
         }
     }
 
-    private static int statusInlineGlyph(int codePoint, int texty) {
-        int digitIndex = INLINE_DIGIT_CHARS.indexOf(codePoint);
-        if (digitIndex >= 0) {
-            int variant = variantIndex(texty);
-            return puaCodePoint(INLINE_START_INDEX + variant * INLINE_GLYPH_COUNT
-                    + digitIndex);
+    private static int statusTextGlyph(int codePoint, boolean health) {
+        int index = STATUS_TEXT_CHARS.indexOf(codePoint);
+        if (index < 0) {
+            return inlineGlyph(codePoint, 0);
         }
-        return inlineGlyph(codePoint, texty);
+        int start = STATUS_OFFSET_START_INDEX + (health
+                ? STATUS_HEALTH_TEXT_START_INDEX : STATUS_ENERGY_TEXT_START_INDEX);
+        return puaCodePoint(start + index);
     }
 
     /** Число хотбара с компактными суффиксами и общим вертикальным сдвигом. */

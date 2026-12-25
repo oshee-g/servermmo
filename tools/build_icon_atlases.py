@@ -61,12 +61,11 @@ GEAR = ["heart", "sword", "axe", "staff", "hammer", "scythe", "trident",
 MONEY = ["coin_pile", "coin_star", "nanogem", "clan", "scroll", "battle_points"]
 ABILITIES = ["ability_slash", "ability_flame", "ability_bolt", "ability_shield",
              "ability_skull", "ability_leaf", "ability_wave", "ability_arrow"]
-CLASSES = ["warrior", "archer", "mage", "paladin", "vampire", "necromancer",
-           "viking", "farmer", "blacksmith", "druid"]
+CLASSES = ["warrior", "archer", "mage", "paladin", "vampire", "necromancer"]
 
 LEVEL_COLS = 10    # 10x10 = 100 уровней
 PLAYER_LEVEL_GLYPHS = "0123456789lvl"
-PANEL_COLS = 2     # сетка 2x5 = 10 панелей
+PANEL_COLS = 2     # сетка 2x3 = 6 панелей
 
 PIXEL_DIGITS = {
     "0": ("1111", "1001", "1001", "1001", "1111"),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the ten class HUD panels from hud_panels_all_10.png.
+"""Extract the six class HUD panels from hud_panels_all_6.png.
 
 The source image is a 2-column by 5-row sheet on a black background. This
 script flood-removes the connected near-black background, then writes the ten
@@ -14,14 +14,12 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SHEET = ROOT / "hud_panels_all_10.png"
+SHEET = ROOT / "hud_panels_all_6.png"
 OUT = ROOT / "tools" / "pack_assets" / "icons64"
 NAMES = [
-    ["archer", "blacksmith"],
-    ["druid", "farmer"],
-    ["mage", "necromancer"],
-    ["paladin", "vampire"],
-    ["viking", "warrior"],
+    ["warrior", "archer"],
+    ["mage", "paladin"],
+    ["vampire", "necromancer"],
 ]
 CELL_W, CELL_H = 504, 208
 TARGET = (256, 96)
@@ -81,7 +79,7 @@ def main() -> None:
     if not SHEET.is_file():
         raise SystemExit(f"Missing panel sheet: {SHEET}")
     sheet = Image.open(SHEET).convert("RGB")
-    expected = (CELL_W * 2, CELL_H * 5)
+    expected = (CELL_W * 2, CELL_H * 3)
     if sheet.size != expected:
         raise SystemExit(f"Expected sheet size {expected}, got {sheet.size}")
 

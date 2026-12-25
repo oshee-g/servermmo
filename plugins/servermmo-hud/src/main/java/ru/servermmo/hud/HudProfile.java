@@ -10,7 +10,7 @@ final class HudProfile {
 
     /** Русские названия классов — ими же команда {@code /class}. */
     static final String[] CLASSES = {
-            "воин", "лучник", "маг", "паладин", "вампир", "некромант", "викинг", "фермер", "кузнец", "друид",
+            "воин", "лучник", "маг", "паладин", "вампир", "некромант",
     };
 
     private int classIndex;
@@ -83,13 +83,14 @@ final class HudProfile {
         this.screenHeight = Math.max(0, screenHeight);
     }
 
-    /** Индекс класса 0..9 — он же номер панели в ресурспаке. */
+    /** Индекс класса 0..5 — он же номер панели в ресурспаке. */
     int classIndex() {
-        return Math.max(0, Math.min(CLASSES.length - 1, classIndex));
+        return classIndex >= 0 && classIndex < CLASSES.length ? classIndex : 0;
     }
 
     void classIndex(int classIndex) {
-        this.classIndex = Math.max(0, Math.min(CLASSES.length - 1, classIndex));
+        // Старые сохранения могли содержать индексы удалённых классов.
+        this.classIndex = classIndex >= 0 && classIndex < CLASSES.length ? classIndex : 0;
     }
 
     /** Название класса для строки панели, с большой буквы. */

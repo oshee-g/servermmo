@@ -117,7 +117,7 @@ PLAYER_LEVEL_BASE = 0xE500
 PLAYER_LEVEL_CHARS = chars(PLAYER_LEVEL_BASE, 13)  # digits, l, v, l
 PANEL_OFFSET_RANGE = 100           # /hud offsety: панель -100..+100 px
 ICON_OFFSET_RANGE = 100             # /hud texty: текст -100..+100 px
-PANEL_CLASS_COUNT = 10
+PANEL_CLASS_COUNT = 6
 TEXT_COLS = 19
 TEXT_HEIGHT = 16
 TEXT_ASCENT = 6
@@ -887,7 +887,9 @@ def main() -> int:
                            TEXT_COLS, text_rows, TEXT_VARIANT_HEIGHT, TEXT_HEIGHT)
     write_offset_atlas(textures / "hud_panel.png",
                        textures / "hud_panel_offset.png",
-                       PANEL_COLS, 5, PANEL_VARIANT_HEIGHT, PANEL_HEIGHT)
+                       PANEL_COLS,
+                       (PANEL_CLASS_COUNT + PANEL_COLS - 1) // PANEL_COLS,
+                       PANEL_VARIANT_HEIGHT, PANEL_HEIGHT)
     (textures / "hud_hotbar_center_offset.png").write_bytes(
         hotbar_center_offset_atlas_data())
     (textures / "hud_hotbar_center_digits_offset.png").write_bytes(

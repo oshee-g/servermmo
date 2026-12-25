@@ -51,8 +51,6 @@ GROUPS: list[tuple[str, list[tuple[str, str]] | None]] = [
         ("воин", "panel_warrior"), ("лучник", "panel_archer"),
         ("маг", "panel_mage"), ("паладин", "panel_paladin"),
         ("вампир", "panel_vampire"), ("некромант", "panel_necromancer"),
-        ("викинг", "panel_viking"), ("фермер", "panel_farmer"),
-        ("кузнец", "panel_blacksmith"), ("друид", "panel_druid"),
     ]),
 ]
 

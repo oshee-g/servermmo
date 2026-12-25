@@ -81,7 +81,7 @@ def slice_sheet() -> None:
 def process_panels() -> None:
     """Панели классов: зелёный фон -> 320x80."""
     classes = ["warrior", "mage", "archer", "paladin",
-               "farmer", "viking", "necromancer", "spearman"]
+               "necromancer", "spearman"]
     for name in classes:
         path = SRC / f"panel_{name}.png"
         if not path.is_file():

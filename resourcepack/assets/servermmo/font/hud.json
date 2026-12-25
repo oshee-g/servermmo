@@ -65,6 +65,1842 @@
     },
     {
       "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 138,
+      "height": 256,
+      "chars": [
+        "􏳊"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 134,
+      "height": 256,
+      "chars": [
+        "􏳘"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 130,
+      "height": 256,
+      "chars": [
+        "􏳦"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 126,
+      "height": 256,
+      "chars": [
+        "􏳴"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 122,
+      "height": 256,
+      "chars": [
+        "􏴂"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 118,
+      "height": 256,
+      "chars": [
+        "􏴐"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 114,
+      "height": 256,
+      "chars": [
+        "􏴞"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 110,
+      "height": 256,
+      "chars": [
+        "􏴬"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 106,
+      "height": 256,
+      "chars": [
+        "􏴺"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 102,
+      "height": 256,
+      "chars": [
+        "􏵈"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 98,
+      "height": 256,
+      "chars": [
+        "􏵖"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 94,
+      "height": 256,
+      "chars": [
+        "􏵤"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 90,
+      "height": 256,
+      "chars": [
+        "􏵲"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 86,
+      "height": 256,
+      "chars": [
+        "􏶀"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 82,
+      "height": 256,
+      "chars": [
+        "􏶎"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 78,
+      "height": 256,
+      "chars": [
+        "􏶜"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 74,
+      "height": 256,
+      "chars": [
+        "􏶪"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 70,
+      "height": 256,
+      "chars": [
+        "􏶸"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 66,
+      "height": 256,
+      "chars": [
+        "􏷆"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 62,
+      "height": 256,
+      "chars": [
+        "􏷔"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 58,
+      "height": 256,
+      "chars": [
+        "􏷢"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 54,
+      "height": 256,
+      "chars": [
+        "􏷰"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 50,
+      "height": 256,
+      "chars": [
+        "􏷾"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 46,
+      "height": 256,
+      "chars": [
+        "􏸌"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 42,
+      "height": 256,
+      "chars": [
+        "􏸚"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 38,
+      "height": 256,
+      "chars": [
+        "􏸨"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 34,
+      "height": 256,
+      "chars": [
+        "􏸶"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 30,
+      "height": 256,
+      "chars": [
+        "􏹄"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 26,
+      "height": 256,
+      "chars": [
+        "􏹒"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 22,
+      "height": 256,
+      "chars": [
+        "􏹠"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 18,
+      "height": 256,
+      "chars": [
+        "􏹮"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 14,
+      "height": 256,
+      "chars": [
+        "􏹼"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 10,
+      "height": 256,
+      "chars": [
+        "􏺊"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 6,
+      "height": 256,
+      "chars": [
+        "􏺘"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": 2,
+      "height": 256,
+      "chars": [
+        "􏺦"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -2,
+      "height": 256,
+      "chars": [
+        "􏺴"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -6,
+      "height": 256,
+      "chars": [
+        "􏻂"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -10,
+      "height": 256,
+      "chars": [
+        "􏻐"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -14,
+      "height": 256,
+      "chars": [
+        "􏻞"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -18,
+      "height": 256,
+      "chars": [
+        "􏻬"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -22,
+      "height": 256,
+      "chars": [
+        "􏻺"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -26,
+      "height": 256,
+      "chars": [
+        "􏼈"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -30,
+      "height": 256,
+      "chars": [
+        "􏼖"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -34,
+      "height": 256,
+      "chars": [
+        "􏼤"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -38,
+      "height": 256,
+      "chars": [
+        "􏼲"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -42,
+      "height": 256,
+      "chars": [
+        "􏽀"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -46,
+      "height": 256,
+      "chars": [
+        "􏽎"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -50,
+      "height": 256,
+      "chars": [
+        "􏽜"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -54,
+      "height": 256,
+      "chars": [
+        "􏽪"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -58,
+      "height": 256,
+      "chars": [
+        "􏽸"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_icon.png",
+      "ascent": -62,
+      "height": 256,
+      "chars": [
+        "􏾆"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 116,
+      "height": 256,
+      "chars": [
+        "􏳋"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 112,
+      "height": 256,
+      "chars": [
+        "􏳙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 108,
+      "height": 256,
+      "chars": [
+        "􏳧"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 104,
+      "height": 256,
+      "chars": [
+        "􏳵"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 100,
+      "height": 256,
+      "chars": [
+        "􏴃"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 96,
+      "height": 256,
+      "chars": [
+        "􏴑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 92,
+      "height": 256,
+      "chars": [
+        "􏴟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 88,
+      "height": 256,
+      "chars": [
+        "􏴭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 84,
+      "height": 256,
+      "chars": [
+        "􏴻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 80,
+      "height": 256,
+      "chars": [
+        "􏵉"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 76,
+      "height": 256,
+      "chars": [
+        "􏵗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 72,
+      "height": 256,
+      "chars": [
+        "􏵥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 68,
+      "height": 256,
+      "chars": [
+        "􏵳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 64,
+      "height": 256,
+      "chars": [
+        "􏶁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 60,
+      "height": 256,
+      "chars": [
+        "􏶏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 56,
+      "height": 256,
+      "chars": [
+        "􏶝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 52,
+      "height": 256,
+      "chars": [
+        "􏶫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 48,
+      "height": 256,
+      "chars": [
+        "􏶹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 44,
+      "height": 256,
+      "chars": [
+        "􏷇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 40,
+      "height": 256,
+      "chars": [
+        "􏷕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 36,
+      "height": 256,
+      "chars": [
+        "􏷣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 32,
+      "height": 256,
+      "chars": [
+        "􏷱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 28,
+      "height": 256,
+      "chars": [
+        "􏷿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 24,
+      "height": 256,
+      "chars": [
+        "􏸍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 20,
+      "height": 256,
+      "chars": [
+        "􏸛"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 16,
+      "height": 256,
+      "chars": [
+        "􏸩"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 12,
+      "height": 256,
+      "chars": [
+        "􏸷"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 8,
+      "height": 256,
+      "chars": [
+        "􏹅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 4,
+      "height": 256,
+      "chars": [
+        "􏹓"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": 0,
+      "height": 256,
+      "chars": [
+        "􏹡"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -4,
+      "height": 256,
+      "chars": [
+        "􏹯"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -8,
+      "height": 256,
+      "chars": [
+        "􏹽"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -12,
+      "height": 256,
+      "chars": [
+        "􏺋"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -16,
+      "height": 256,
+      "chars": [
+        "􏺙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -20,
+      "height": 256,
+      "chars": [
+        "􏺧"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -24,
+      "height": 256,
+      "chars": [
+        "􏺵"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -28,
+      "height": 256,
+      "chars": [
+        "􏻃"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -32,
+      "height": 256,
+      "chars": [
+        "􏻑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -36,
+      "height": 256,
+      "chars": [
+        "􏻟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -40,
+      "height": 256,
+      "chars": [
+        "􏻭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -44,
+      "height": 256,
+      "chars": [
+        "􏻻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -48,
+      "height": 256,
+      "chars": [
+        "􏼉"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -52,
+      "height": 256,
+      "chars": [
+        "􏼗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -56,
+      "height": 256,
+      "chars": [
+        "􏼥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -60,
+      "height": 256,
+      "chars": [
+        "􏼳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -64,
+      "height": 256,
+      "chars": [
+        "􏽁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -68,
+      "height": 256,
+      "chars": [
+        "􏽏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -72,
+      "height": 256,
+      "chars": [
+        "􏽝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -76,
+      "height": 256,
+      "chars": [
+        "􏽫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -80,
+      "height": 256,
+      "chars": [
+        "􏽹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_icon.png",
+      "ascent": -84,
+      "height": 256,
+      "chars": [
+        "􏾇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 133,
+      "height": 256,
+      "chars": [
+        "􏳌􏳍􏳎􏳏􏳐􏳑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 129,
+      "height": 256,
+      "chars": [
+        "􏳚􏳛􏳜􏳝􏳞􏳟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 125,
+      "height": 256,
+      "chars": [
+        "􏳨􏳩􏳪􏳫􏳬􏳭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 121,
+      "height": 256,
+      "chars": [
+        "􏳶􏳷􏳸􏳹􏳺􏳻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 117,
+      "height": 256,
+      "chars": [
+        "􏴄􏴅􏴆􏴇􏴈􏴉"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 113,
+      "height": 256,
+      "chars": [
+        "􏴒􏴓􏴔􏴕􏴖􏴗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 109,
+      "height": 256,
+      "chars": [
+        "􏴠􏴡􏴢􏴣􏴤􏴥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 105,
+      "height": 256,
+      "chars": [
+        "􏴮􏴯􏴰􏴱􏴲􏴳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 101,
+      "height": 256,
+      "chars": [
+        "􏴼􏴽􏴾􏴿􏵀􏵁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 97,
+      "height": 256,
+      "chars": [
+        "􏵊􏵋􏵌􏵍􏵎􏵏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 93,
+      "height": 256,
+      "chars": [
+        "􏵘􏵙􏵚􏵛􏵜􏵝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 89,
+      "height": 256,
+      "chars": [
+        "􏵦􏵧􏵨􏵩􏵪􏵫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 85,
+      "height": 256,
+      "chars": [
+        "􏵴􏵵􏵶􏵷􏵸􏵹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 81,
+      "height": 256,
+      "chars": [
+        "􏶂􏶃􏶄􏶅􏶆􏶇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 77,
+      "height": 256,
+      "chars": [
+        "􏶐􏶑􏶒􏶓􏶔􏶕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 73,
+      "height": 256,
+      "chars": [
+        "􏶞􏶟􏶠􏶡􏶢􏶣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 69,
+      "height": 256,
+      "chars": [
+        "􏶬􏶭􏶮􏶯􏶰􏶱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 65,
+      "height": 256,
+      "chars": [
+        "􏶺􏶻􏶼􏶽􏶾􏶿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 61,
+      "height": 256,
+      "chars": [
+        "􏷈􏷉􏷊􏷋􏷌􏷍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 57,
+      "height": 256,
+      "chars": [
+        "􏷖􏷗􏷘􏷙􏷚􏷛"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 53,
+      "height": 256,
+      "chars": [
+        "􏷤􏷥􏷦􏷧􏷨􏷩"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 49,
+      "height": 256,
+      "chars": [
+        "􏷲􏷳􏷴􏷵􏷶􏷷"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 45,
+      "height": 256,
+      "chars": [
+        "􏸀􏸁􏸂􏸃􏸄􏸅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 41,
+      "height": 256,
+      "chars": [
+        "􏸎􏸏􏸐􏸑􏸒􏸓"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 37,
+      "height": 256,
+      "chars": [
+        "􏸜􏸝􏸞􏸟􏸠􏸡"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 33,
+      "height": 256,
+      "chars": [
+        "􏸪􏸫􏸬􏸭􏸮􏸯"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 29,
+      "height": 256,
+      "chars": [
+        "􏸸􏸹􏸺􏸻􏸼􏸽"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 25,
+      "height": 256,
+      "chars": [
+        "􏹆􏹇􏹈􏹉􏹊􏹋"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 21,
+      "height": 256,
+      "chars": [
+        "􏹔􏹕􏹖􏹗􏹘􏹙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 17,
+      "height": 256,
+      "chars": [
+        "􏹢􏹣􏹤􏹥􏹦􏹧"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "􏹰􏹱􏹲􏹳􏹴􏹵"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 9,
+      "height": 256,
+      "chars": [
+        "􏹾􏹿􏺀􏺁􏺂􏺃"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 5,
+      "height": 256,
+      "chars": [
+        "􏺌􏺍􏺎􏺏􏺐􏺑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": 1,
+      "height": 256,
+      "chars": [
+        "􏺚􏺛􏺜􏺝􏺞􏺟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -3,
+      "height": 256,
+      "chars": [
+        "􏺨􏺩􏺪􏺫􏺬􏺭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -7,
+      "height": 256,
+      "chars": [
+        "􏺶􏺷􏺸􏺹􏺺􏺻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -11,
+      "height": 256,
+      "chars": [
+        "􏻄􏻅􏻆􏻇􏻈􏻉"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -15,
+      "height": 256,
+      "chars": [
+        "􏻒􏻓􏻔􏻕􏻖􏻗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -19,
+      "height": 256,
+      "chars": [
+        "􏻠􏻡􏻢􏻣􏻤􏻥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -23,
+      "height": 256,
+      "chars": [
+        "􏻮􏻯􏻰􏻱􏻲􏻳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -27,
+      "height": 256,
+      "chars": [
+        "􏻼􏻽􏻾􏻿􏼀􏼁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -31,
+      "height": 256,
+      "chars": [
+        "􏼊􏼋􏼌􏼍􏼎􏼏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -35,
+      "height": 256,
+      "chars": [
+        "􏼘􏼙􏼚􏼛􏼜􏼝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -39,
+      "height": 256,
+      "chars": [
+        "􏼦􏼧􏼨􏼩􏼪􏼫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -43,
+      "height": 256,
+      "chars": [
+        "􏼴􏼵􏼶􏼷􏼸􏼹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -47,
+      "height": 256,
+      "chars": [
+        "􏽂􏽃􏽄􏽅􏽆􏽇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -51,
+      "height": 256,
+      "chars": [
+        "􏽐􏽑􏽒􏽓􏽔􏽕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -55,
+      "height": 256,
+      "chars": [
+        "􏽞􏽟􏽠􏽡􏽢􏽣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -59,
+      "height": 256,
+      "chars": [
+        "􏽬􏽭􏽮􏽯􏽰􏽱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -63,
+      "height": 256,
+      "chars": [
+        "􏽺􏽻􏽼􏽽􏽾􏽿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_health_bar.png",
+      "ascent": -67,
+      "height": 256,
+      "chars": [
+        "􏾈􏾉􏾊􏾋􏾌􏾍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 111,
+      "height": 256,
+      "chars": [
+        "􏳒􏳓􏳔􏳕􏳖􏳗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 107,
+      "height": 256,
+      "chars": [
+        "􏳠􏳡􏳢􏳣􏳤􏳥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 103,
+      "height": 256,
+      "chars": [
+        "􏳮􏳯􏳰􏳱􏳲􏳳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 99,
+      "height": 256,
+      "chars": [
+        "􏳼􏳽􏳾􏳿􏴀􏴁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 95,
+      "height": 256,
+      "chars": [
+        "􏴊􏴋􏴌􏴍􏴎􏴏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 91,
+      "height": 256,
+      "chars": [
+        "􏴘􏴙􏴚􏴛􏴜􏴝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 87,
+      "height": 256,
+      "chars": [
+        "􏴦􏴧􏴨􏴩􏴪􏴫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 83,
+      "height": 256,
+      "chars": [
+        "􏴴􏴵􏴶􏴷􏴸􏴹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 79,
+      "height": 256,
+      "chars": [
+        "􏵂􏵃􏵄􏵅􏵆􏵇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 75,
+      "height": 256,
+      "chars": [
+        "􏵐􏵑􏵒􏵓􏵔􏵕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 71,
+      "height": 256,
+      "chars": [
+        "􏵞􏵟􏵠􏵡􏵢􏵣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 67,
+      "height": 256,
+      "chars": [
+        "􏵬􏵭􏵮􏵯􏵰􏵱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 63,
+      "height": 256,
+      "chars": [
+        "􏵺􏵻􏵼􏵽􏵾􏵿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 59,
+      "height": 256,
+      "chars": [
+        "􏶈􏶉􏶊􏶋􏶌􏶍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 55,
+      "height": 256,
+      "chars": [
+        "􏶖􏶗􏶘􏶙􏶚􏶛"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 51,
+      "height": 256,
+      "chars": [
+        "􏶤􏶥􏶦􏶧􏶨􏶩"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 47,
+      "height": 256,
+      "chars": [
+        "􏶲􏶳􏶴􏶵􏶶􏶷"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 43,
+      "height": 256,
+      "chars": [
+        "􏷀􏷁􏷂􏷃􏷄􏷅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 39,
+      "height": 256,
+      "chars": [
+        "􏷎􏷏􏷐􏷑􏷒􏷓"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 35,
+      "height": 256,
+      "chars": [
+        "􏷜􏷝􏷞􏷟􏷠􏷡"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 31,
+      "height": 256,
+      "chars": [
+        "􏷪􏷫􏷬􏷭􏷮􏷯"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 27,
+      "height": 256,
+      "chars": [
+        "􏷸􏷹􏷺􏷻􏷼􏷽"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 23,
+      "height": 256,
+      "chars": [
+        "􏸆􏸇􏸈􏸉􏸊􏸋"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 19,
+      "height": 256,
+      "chars": [
+        "􏸔􏸕􏸖􏸗􏸘􏸙"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 15,
+      "height": 256,
+      "chars": [
+        "􏸢􏸣􏸤􏸥􏸦􏸧"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 11,
+      "height": 256,
+      "chars": [
+        "􏸰􏸱􏸲􏸳􏸴􏸵"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 7,
+      "height": 256,
+      "chars": [
+        "􏸾􏸿􏹀􏹁􏹂􏹃"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": 3,
+      "height": 256,
+      "chars": [
+        "􏹌􏹍􏹎􏹏􏹐􏹑"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -1,
+      "height": 256,
+      "chars": [
+        "􏹚􏹛􏹜􏹝􏹞􏹟"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -5,
+      "height": 256,
+      "chars": [
+        "􏹨􏹩􏹪􏹫􏹬􏹭"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -9,
+      "height": 256,
+      "chars": [
+        "􏹶􏹷􏹸􏹹􏹺􏹻"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -13,
+      "height": 256,
+      "chars": [
+        "􏺄􏺅􏺆􏺇􏺈􏺉"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -17,
+      "height": 256,
+      "chars": [
+        "􏺒􏺓􏺔􏺕􏺖􏺗"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -21,
+      "height": 256,
+      "chars": [
+        "􏺠􏺡􏺢􏺣􏺤􏺥"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -25,
+      "height": 256,
+      "chars": [
+        "􏺮􏺯􏺰􏺱􏺲􏺳"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -29,
+      "height": 256,
+      "chars": [
+        "􏺼􏺽􏺾􏺿􏻀􏻁"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -33,
+      "height": 256,
+      "chars": [
+        "􏻊􏻋􏻌􏻍􏻎􏻏"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -37,
+      "height": 256,
+      "chars": [
+        "􏻘􏻙􏻚􏻛􏻜􏻝"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -41,
+      "height": 256,
+      "chars": [
+        "􏻦􏻧􏻨􏻩􏻪􏻫"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -45,
+      "height": 256,
+      "chars": [
+        "􏻴􏻵􏻶􏻷􏻸􏻹"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -49,
+      "height": 256,
+      "chars": [
+        "􏼂􏼃􏼄􏼅􏼆􏼇"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -53,
+      "height": 256,
+      "chars": [
+        "􏼐􏼑􏼒􏼓􏼔􏼕"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -57,
+      "height": 256,
+      "chars": [
+        "􏼞􏼟􏼠􏼡􏼢􏼣"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -61,
+      "height": 256,
+      "chars": [
+        "􏼬􏼭􏼮􏼯􏼰􏼱"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -65,
+      "height": 256,
+      "chars": [
+        "􏼺􏼻􏼼􏼽􏼾􏼿"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -69,
+      "height": 256,
+      "chars": [
+        "􏽈􏽉􏽊􏽋􏽌􏽍"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -73,
+      "height": 256,
+      "chars": [
+        "􏽖􏽗􏽘􏽙􏽚􏽛"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -77,
+      "height": 256,
+      "chars": [
+        "􏽤􏽥􏽦􏽧􏽨􏽩"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -81,
+      "height": 256,
+      "chars": [
+        "􏽲􏽳􏽴􏽵􏽶􏽷"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -85,
+      "height": 256,
+      "chars": [
+        "􏾀􏾁􏾂􏾃􏾄􏾅"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "servermmo:font/hud_status_energy_bar.png",
+      "ascent": -89,
+      "height": 256,
+      "chars": [
+        "􏾎􏾏􏾐􏾑􏾒􏾓"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "servermmo:font/hud_hotbar_center_offset.png",
       "ascent": 100,
       "height": 128,

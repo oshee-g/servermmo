@@ -179,7 +179,27 @@ HOTBAR_CENTER_TOTAL = VARIANT_COUNT
 HOTBAR_CENTER_DIGIT_COUNT = 10
 HOTBAR_CENTER_DIGIT_BASE = 0xEA00
 HOTBAR_CENTER_DIGIT_BASELINE = 42
-PUA_TOTAL_USED = HOTBAR_CENTER_START_INDEX + HOTBAR_CENTER_TOTAL
+
+# Две полосы состояния слева от хотбара. 24 плитки по 5 px дают 120 px
+# ширины; ячейка шрифта 256 px позволяет смещать их по Y без обрезки.
+STATUS_FONT_CELL_HEIGHT = 256
+STATUS_BAR_SEGMENTS = 24
+STATUS_BAR_SEGMENT_WIDTH = 5
+STATUS_BAR_HEIGHT = 10
+STATUS_ICON_GAP = 4
+STATUS_GROUP_GAP = 4
+STATUS_HEALTH_ICON_ASCENT = 38
+STATUS_HEALTH_BAR_ASCENT = 33
+STATUS_ENERGY_ICON_ASCENT = 16
+STATUS_ENERGY_BAR_ASCENT = 11
+STATUS_OFFSET_STEP = 4
+STATUS_OFFSET_VALUES = tuple(range(-ICON_OFFSET_RANGE, ICON_OFFSET_RANGE + 1,
+                                   STATUS_OFFSET_STEP))
+STATUS_OFFSET_VARIANT_COUNT = len(STATUS_OFFSET_VALUES)
+STATUS_OFFSET_GLYPH_COUNT = 14
+STATUS_OFFSET_START_INDEX = HOTBAR_CENTER_START_INDEX + HOTBAR_CENTER_TOTAL
+PUA_TOTAL_USED = STATUS_OFFSET_START_INDEX + (STATUS_OFFSET_VARIANT_COUNT
+                                               * STATUS_OFFSET_GLYPH_COUNT)
 if PUA_TOTAL_USED > 2 * PUA_A_COUNT:
     raise ValueError(f"HUD-глифы требуют {PUA_TOTAL_USED} PUA-кодов, доступно "
                      f"{2 * PUA_A_COUNT}")
@@ -355,6 +375,102 @@ def hotbar_icon_atlas_data() -> bytes:
         pixels[start:start + ability_w * 4] = \
             abilities[y * ability_w * 4:(y + 1) * ability_w * 4]
     return encode_rgba_png(width, gear_h, bytes(pixels))
+
+
+def _pad_status_icon(data: bytes) -> bytes:
+    """Place a 20x20 status pictogram at the top of a 256px glyph cell."""
+    width, height, pixels = png_rgba(data)
+    if (width, height) != (HOTBAR_HEIGHT, HOTBAR_HEIGHT):
+        raise ValueError(f"status icon must be 20x20, got {width}x{height}")
+    output = bytearray(width * STATUS_FONT_CELL_HEIGHT * 4)
+    output[:len(pixels)] = pixels
+    return encode_rgba_png(width, STATUS_FONT_CELL_HEIGHT, bytes(output))
+
+
+def status_icon_atlas_data(health: bool) -> bytes:
+    if health:
+        data = (ASSETS / "hud_gear.png").read_bytes()
+        _width, _height, pixels = select_atlas_cells(
+            data, len(GEAR_CHARS), (0,))
+        data = encode_rgba_png(HOTBAR_HEIGHT, HOTBAR_HEIGHT, pixels)
+    else:
+        data = (ASSETS / "hud_energy.png").read_bytes()
+    return _pad_status_icon(data)
+
+
+def _status_segment(energy: bool, filled: bool, cap: str) -> bytes:
+    """Pixel-art tile with shared top/bottom frame and rounded end caps."""
+    width, height = STATUS_BAR_SEGMENT_WIDTH, STATUS_BAR_HEIGHT
+    colors = (
+        ((7, 10, 9, 255), (46, 72, 44, 255), (37, 196, 35, 255),
+         (128, 238, 76, 255), (26, 112, 25, 255))
+        if not energy else
+        ((8, 9, 8, 255), (110, 86, 24, 255), (255, 186, 0, 255),
+         (255, 231, 73, 255), (181, 105, 0, 255))
+    )
+    outline, dark_highlight, main, highlight, shade = colors
+    dark = (19, 33, 23, 255) if not energy else (58, 47, 18, 255)
+    pixels = bytearray(width * height * 4)
+
+    def set_pixel(x: int, y: int, color: tuple[int, int, int, int]) -> None:
+        start = (y * width + x) * 4
+        pixels[start:start + 4] = bytes(color)
+
+    interior = main if filled else dark
+    for y in range(height):
+        for x in range(width):
+            color = None
+            if cap == "left":
+                if y in (0, height - 1):
+                    color = outline if x >= 2 else None
+                elif x == 0:
+                    color = outline
+                elif y == 1 or y == height - 2:
+                    color = dark_highlight if x >= 1 else None
+            elif cap == "right":
+                if y in (0, height - 1):
+                    color = outline if x <= width - 3 else None
+                elif x == width - 1:
+                    color = outline
+                elif y == 1 or y == height - 2:
+                    color = dark_highlight if x <= width - 2 else None
+            else:
+                if y in (0, height - 1):
+                    color = outline
+                elif y == 1 or y == height - 2:
+                    color = dark_highlight
+            if color is None:
+                if y in (0, height - 1):
+                    # Rounded-end corner remains transparent outside the frame.
+                    continue
+                if y == 2:
+                    color = highlight if filled else dark_highlight
+                elif y == height - 3:
+                    color = shade if filled else dark
+                else:
+                    color = interior
+            set_pixel(x, y, color)
+
+    padded = bytearray(width * STATUS_FONT_CELL_HEIGHT * 4)
+    padded[:len(pixels)] = pixels
+    return bytes(padded)
+
+
+def status_bar_atlas_data(energy: bool) -> bytes:
+    """Six 5x256 cells: filled/empty for left, middle, and right positions."""
+    width = STATUS_BAR_SEGMENT_WIDTH * 6
+    height = STATUS_FONT_CELL_HEIGHT
+    pixels = bytearray(width * height * 4)
+    cells = (("left", True), ("left", False), ("middle", True),
+             ("middle", False), ("right", True), ("right", False))
+    for index, (cap, filled) in enumerate(cells):
+        tile = _status_segment(energy, filled, cap)
+        for y in range(height):
+            src = y * STATUS_BAR_SEGMENT_WIDTH * 4
+            dst = (y * width + index * STATUS_BAR_SEGMENT_WIDTH) * 4
+            pixels[dst:dst + STATUS_BAR_SEGMENT_WIDTH * 4] = \
+                tile[src:src + STATUS_BAR_SEGMENT_WIDTH * 4]
+    return encode_rgba_png(width, height, bytes(pixels))
 
 
 def hotbar_digits_fade_atlas_data() -> bytes:
@@ -604,6 +720,50 @@ def build_font_json() -> dict:
             *[
                 {
                     "type": "bitmap",
+                    "file": "servermmo:font/hud_status_health_icon.png",
+                    "ascent": STATUS_HEALTH_ICON_ASCENT - offset,
+                    "height": STATUS_FONT_CELL_HEIGHT,
+                    "chars": [pua_chars(STATUS_OFFSET_START_INDEX
+                                         + variant * STATUS_OFFSET_GLYPH_COUNT, 1)],
+                }
+                for variant, offset in enumerate(STATUS_OFFSET_VALUES)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_energy_icon.png",
+                    "ascent": STATUS_ENERGY_ICON_ASCENT - offset,
+                    "height": STATUS_FONT_CELL_HEIGHT,
+                    "chars": [pua_chars(STATUS_OFFSET_START_INDEX
+                                         + variant * STATUS_OFFSET_GLYPH_COUNT + 1, 1)],
+                }
+                for variant, offset in enumerate(STATUS_OFFSET_VALUES)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_health_bar.png",
+                    "ascent": STATUS_HEALTH_BAR_ASCENT - offset,
+                    "height": STATUS_FONT_CELL_HEIGHT,
+                    "chars": [pua_chars(STATUS_OFFSET_START_INDEX
+                                         + variant * STATUS_OFFSET_GLYPH_COUNT + 2, 6)],
+                }
+                for variant, offset in enumerate(STATUS_OFFSET_VALUES)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_energy_bar.png",
+                    "ascent": STATUS_ENERGY_BAR_ASCENT - offset,
+                    "height": STATUS_FONT_CELL_HEIGHT,
+                    "chars": [pua_chars(STATUS_OFFSET_START_INDEX
+                                         + variant * STATUS_OFFSET_GLYPH_COUNT + 8, 6)],
+                }
+                for variant, offset in enumerate(STATUS_OFFSET_VALUES)
+            ],
+            *[
+                {
+                    "type": "bitmap",
                     "file": "servermmo:font/hud_hotbar_center_offset.png",
                     "ascent": -offset,
                     "height": HOTBAR_VARIANT_HEIGHT,
@@ -841,6 +1001,12 @@ def main() -> int:
                  "hud_player_level.png", "hud_panel.png",
                  "hud_text.png", "hud_text_small.png"):
         copy_asset(name, textures / name)
+    for name, data in (
+            ("hud_status_health_icon.png", status_icon_atlas_data(True)),
+            ("hud_status_energy_icon.png", status_icon_atlas_data(False)),
+            ("hud_status_health_bar.png", status_bar_atlas_data(False)),
+            ("hud_status_energy_bar.png", status_bar_atlas_data(True))):
+        (textures / name).write_bytes(data)
     copy_asset("pack_icon.png", PACK / "pack.png")
     basic_width, basic_height, basic_pixels = select_atlas_cells(
         (ASSETS / "hud_digits.png").read_bytes(), len(DIGIT_CHARS),

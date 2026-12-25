@@ -29,6 +29,8 @@ from gen_resourcepack import (
     HOTBAR_CENTER_TOTAL, HOTBAR_LEFT_TOTAL, HOTBAR_RIGHT_TOTAL,
     INLINE_TOTAL, PANEL_TOTAL,
     TEXT_VARIANT_TOTAL, pua_codepoint,
+    STATUS_OFFSET_START_INDEX, STATUS_OFFSET_VARIANT_COUNT,
+    STATUS_OFFSET_GLYPH_COUNT,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,6 +42,10 @@ REQUIRED = [
     "assets/servermmo/textures/font/hud_text_small.png",
     "assets/servermmo/textures/font/hud_digits.png",
     "assets/servermmo/textures/font/hud_digits_inline.png",
+    "assets/servermmo/textures/font/hud_status_health_icon.png",
+    "assets/servermmo/textures/font/hud_status_energy_icon.png",
+    "assets/servermmo/textures/font/hud_status_health_bar.png",
+    "assets/servermmo/textures/font/hud_status_energy_bar.png",
     "assets/servermmo/textures/font/hud_icons.png",
     "assets/servermmo/textures/font/hud_letters.png",
     "assets/minecraft/textures/gui/icons.png",
@@ -167,6 +173,40 @@ def check_texty_glyphs(font: dict, problems: list[str]) -> None:
                   if provider.get("type") == "space"), {})
     if space.get(chr(0xE101)) != 4:
         problems.append("явный пробел текста E101 должен иметь ширину 4 px")
+
+
+def check_status_bar_assets(font: dict, names: set[str], zf: zipfile.ZipFile,
+                           problems: list[str]) -> None:
+    """Health/energy glyph ranges and their bitmap cells must ship together."""
+    start = STATUS_OFFSET_START_INDEX
+    count = STATUS_OFFSET_VARIANT_COUNT * STATUS_OFFSET_GLYPH_COUNT
+    expected = {pua_codepoint(start + index) for index in range(count)}
+    found = {
+        ord(char)
+        for provider in font.get("providers", [])
+        if provider.get("type") == "bitmap"
+        for row in provider.get("chars", [])
+        for char in row
+    }
+    if expected - found:
+        problems.append(f"полосы здоровья/энергии: не хватает {len(expected - found)} глифов")
+
+    sizes = {
+        "assets/servermmo/textures/font/hud_status_health_icon.png": (20, 256),
+        "assets/servermmo/textures/font/hud_status_energy_icon.png": (20, 256),
+        "assets/servermmo/textures/font/hud_status_health_bar.png": (30, 256),
+        "assets/servermmo/textures/font/hud_status_energy_bar.png": (30, 256),
+    }
+    for path, expected_size in sizes.items():
+        if path not in names:
+            continue
+        try:
+            actual = png_size(zf.read(path))
+        except ValueError:
+            problems.append(f"{path}: повреждён PNG")
+            continue
+        if actual != expected_size:
+            problems.append(f"{path}: {actual}, ожидалось {expected_size}")
 
 
 def check_space_glyphs(font: dict, problems: list[str]) -> None:
@@ -397,6 +437,7 @@ def main() -> int:
                 problems.append("в шрифте нет букв LVL/XP для строк HUD")
             check_space_glyphs(font, problems)
             check_texty_glyphs(font, problems)
+            check_status_bar_assets(font, names, zf, problems)
             check_codepoint_grid(font, problems)
             check_shift_range(font, problems)
             check_glyph_fits_atlas(font, names, zf, problems)

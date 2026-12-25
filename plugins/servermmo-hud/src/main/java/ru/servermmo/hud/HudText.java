@@ -99,6 +99,19 @@ final class HudText {
     private static final char GEAR_SHIELD = '\uE309';
     /** BMP PUA-база с вариантами высоты для сгенерированного значка энергии. */
     private static final int HOTBAR_ENERGY_BASE = 0xE800;
+    /** Пиксельные глифы вертикальных полос и варианты их смещения по Y. */
+    private static final int STATUS_OFFSET_STEP = 4;
+    private static final int STATUS_OFFSET_VARIANT_COUNT = 51;
+    private static final int STATUS_OFFSET_GLYPH_COUNT = 14;
+    private static final int STATUS_HEALTH_ICON_ASCENT = 38;
+    private static final int STATUS_HEALTH_BAR_ASCENT = 33;
+    private static final int STATUS_ENERGY_ICON_ASCENT = 16;
+    private static final int STATUS_ENERGY_BAR_ASCENT = 11;
+    private static final int STATUS_BAR_SEGMENTS = 24;
+    private static final int STATUS_BAR_SEGMENT_WIDTH = 5;
+    private static final int STATUS_BAR_WIDTH = STATUS_BAR_SEGMENTS * STATUS_BAR_SEGMENT_WIDTH;
+    private static final int STATUS_ICON_GAP = 4;
+    private static final int STATUS_GROUP_GAP = 4;
     /** Валюты и значки панели: монеты, коины, нанагемы, клан, свиток, боевые очки. */
     private static final char MONEY_COINS = '\uE310';
     private static final char MONEY_STAR = '\uE311';
@@ -173,6 +186,7 @@ final class HudText {
     private static final int HOTBAR_RIGHT_VARIANT_GLYPH_COUNT = 8;
     private static final int HOTBAR_CENTER_START_INDEX = HOTBAR_RIGHT_START_INDEX
             + VARIANT_COUNT * HOTBAR_RIGHT_VARIANT_GLYPH_COUNT;
+    private static final int STATUS_OFFSET_START_INDEX = HOTBAR_CENTER_START_INDEX + VARIANT_COUNT;
     /** BMP PUA-база затемнённых вариантов центральной иконки (201 offsets). */
     private static final int HOTBAR_CENTER_DARK_BASE = 0xE900;
     private static final int HOTBAR_CENTER_DIGIT_COUNT = 10;
@@ -686,8 +700,8 @@ final class HudText {
     }
 
     /**
-     * Строка хотбара (экшн-бар): здоровье, урон и защита у левого края
-     * хотбара, а справа от самого хотбара - квадраты способностей.
+     * Строка хотбара (экшн-бар): полосы здоровья и энергии слева от хотбара,
+     * компактные урон и защита у его левого края, квадраты способностей справа.
      *
      * @param anchorX левый край строки относительно центра экрана, px
      *                (-91 - левый край хотбара)
@@ -705,32 +719,36 @@ final class HudText {
                      int rightOffsetX, int rightOffsetY,
                      int centerOffsetX, int centerOffsetY) {
         int leftVariant = variantIndex(leftOffsetY);
-        StringBuilder bodyBuilder = new StringBuilder();
-        bodyBuilder.appendCodePoint(hotbarLeftGlyph(GEAR_HEART, leftVariant))
-                .append(pad(ICON_GAP)).append(hotbarFraction(health, maxHealth, leftVariant))
-                .append(pad(COLUMN_GAP))
-                .append((char) (HOTBAR_ENERGY_BASE + leftVariant))
-                .append(pad(ICON_GAP)).append(hotbarFraction(energy, maxEnergy, leftVariant))
-                .append(pad(COLUMN_GAP))
-                .appendCodePoint(hotbarLeftGlyph(GEAR_SWORD, leftVariant))
+        String healthRow = statusLane(health, maxHealth, true, leftOffsetY);
+        String energyRow = statusLane(energy, maxEnergy, false, leftOffsetY);
+        int statusWidth = width(healthRow);
+
+        // Повреждение и броня остаются в строке экшн-бара у левого края
+        // хотбара; здоровье и энергия переносятся в две крупные полосы слева.
+        StringBuilder detailsBuilder = new StringBuilder();
+        detailsBuilder.appendCodePoint(hotbarLeftGlyph(GEAR_SWORD, leftVariant))
                 .append(pad(ICON_GAP)).append(hotbarNumber(damage, leftVariant))
                 .append(pad(COLUMN_GAP))
                 .appendCodePoint(hotbarLeftGlyph(GEAR_SHIELD, leftVariant))
                 .append(pad(ICON_GAP)).append(hotbarNumber(armor, leftVariant));
         if (fadeStep >= 0) {
-            bodyBuilder.append(pad(COLUMN_GAP))
+            detailsBuilder.append(pad(COLUMN_GAP))
                     .append(indicator(lastDamage, fadeStep, leftVariant));
         }
-        String body = bodyBuilder.toString();
-        // Компенсирующие сдвиги сохраняют центр всей строки: leftX двигает
-        // только статистику, а rightX — только значки способностей.
-        StringBuilder line = new StringBuilder(
-                shift(HudLayout.anchoredShift(anchorX, width(body), layout.interfaceWidth())));
+        String details = detailsBuilder.toString();
+        String body = healthRow + shift(-statusWidth) + energyRow
+                + pad(STATUS_GROUP_GAP) + details;
+        int bodyStartX = anchorX - statusWidth - STATUS_GROUP_GAP;
+
+        // Полосы стоят слева от хотбара; hotbar-left-x всё ещё сдвигает их
+        // вместе с остальными левыми показателями, не меняя ширину строки.
+        StringBuilder line = new StringBuilder(shift(HudLayout.anchoredShift(
+                bodyStartX, width(body), layout.interfaceWidth())));
         line.append(shift(leftOffsetX)).append(body).append(shift(-leftOffsetX));
         // Правый край хотбара - это +91 от центра; способности встают за ним.
         int slots = Math.max(0, Math.min(8, abilitySlots));
         if (slots > 0) {
-            int bodyEnd = anchorX + width(body);
+            int bodyEnd = anchorX + width(details);
             line.append(pad(Math.max(0, 91 + 6 - bodyEnd)));
             line.append(shift(rightOffsetX));
             int rightVariant = variantIndex(rightOffsetY);
@@ -792,12 +810,64 @@ final class HudText {
                 + HOTBAR_LEFT_GEAR_OFFSET + index);
     }
 
-    private String hotbarFraction(long value, long maximum, int variant) {
-        String current = hotbarNumber(value, variant);
-        String total = hotbarNumber(maximum, variant);
-        // Текущее значение начинается сразу после значка; его фактическая ширина
-        // двигает следующий значок, сохраняя только заданный межколоночный зазор.
-        return current + glyphString(hotbarDigit('/', variant)) + total;
+    private String statusLane(long value, long maximum, boolean health, int verticalOffset) {
+        int variant = statusOffsetVariant(verticalOffset);
+        int glyphStart = STATUS_OFFSET_START_INDEX + variant * STATUS_OFFSET_GLYPH_COUNT;
+        int icon = puaCodePoint(glyphStart + (health ? 0 : 1));
+        int barBase = glyphStart + (health ? 2 : 8);
+        int texty = verticalOffset + (health ? -25 : -3);
+        StringBuilder row = new StringBuilder();
+        row.appendCodePoint(icon).append(pad(STATUS_ICON_GAP))
+                .append(statusBar(value, maximum, health, verticalOffset));
+        int rowWidth = width(row.toString());
+        String fraction = statusFraction(value, maximum, texty);
+        int textStart = width(icon) + STATUS_ICON_GAP
+                + (STATUS_BAR_WIDTH - width(fraction)) / 2;
+        int fractionWidth = width(fraction);
+        row.append(shift(textStart - rowWidth)).append(fraction)
+                .append(shift(rowWidth - textStart - fractionWidth));
+        return row.toString();
+    }
+
+    private String statusBar(long value, long maximum, boolean health, int verticalOffset) {
+        int variant = statusOffsetVariant(verticalOffset);
+        int base = STATUS_OFFSET_START_INDEX + variant * STATUS_OFFSET_GLYPH_COUNT
+                + (health ? 2 : 8);
+        int filled = maximum <= 0L ? 0 : (int) Math.round(
+                Math.max(0.0, Math.min(1.0, value / (double) maximum))
+                        * STATUS_BAR_SEGMENTS);
+        StringBuilder bar = new StringBuilder(STATUS_BAR_SEGMENTS);
+        for (int i = 0; i < STATUS_BAR_SEGMENTS; i++) {
+            boolean isFilled = i < filled;
+            int state = i == 0 ? (isFilled ? 0 : 1)
+                    : i == STATUS_BAR_SEGMENTS - 1 ? (isFilled ? 4 : 5)
+                    : (isFilled ? 2 : 3);
+            bar.appendCodePoint(puaCodePoint(base + state));
+        }
+        return bar.toString();
+    }
+
+    private int statusOffsetVariant(int offset) {
+        int clamped = Math.max(-ICON_OFFSET_RANGE, Math.min(ICON_OFFSET_RANGE, offset));
+        return Math.max(0, Math.min(STATUS_OFFSET_VARIANT_COUNT - 1,
+                Math.round(clamped / (float) STATUS_OFFSET_STEP)
+                        + (STATUS_OFFSET_VARIANT_COUNT - 1) / 2));
+    }
+
+    private String statusFraction(long value, long maximum, int texty) {
+        StringBuilder fraction = new StringBuilder();
+        appendStatusNumber(fraction, value, texty);
+        fraction.appendCodePoint(inlineGlyph('/', texty));
+        appendStatusNumber(fraction, maximum, texty);
+        return fraction.toString();
+    }
+
+    private void appendStatusNumber(StringBuilder target, long value, int texty) {
+        String compact = compactNumber(Math.max(0L, value));
+        int vertical = Math.max(-ICON_OFFSET_RANGE, Math.min(ICON_OFFSET_RANGE, texty));
+        for (int i = 0; i < compact.length(); i++) {
+            target.appendCodePoint(inlineGlyph(compact.charAt(i), vertical));
+        }
     }
 
     /** Число хотбара с компактными суффиксами и общим вертикальным сдвигом. */

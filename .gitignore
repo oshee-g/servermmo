@@ -50,8 +50,6 @@ tools/pack_assets/icons64/panel_*_new.png
 *.py[cod]
 /build/
 
-# Keep the generated datapack itself as a downloadable deliverable
-!servermmo-islands-datapack.zip
 
 # Java VM crash logs
 hs_err_pid*

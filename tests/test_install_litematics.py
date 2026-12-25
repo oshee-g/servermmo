@@ -26,8 +26,8 @@ class LitematicaImporterTests(unittest.TestCase):
     def test_readme_explains_one_click_download_and_import_boundary(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("install-litematics.bat", readme)
-        self.assertIn("100 островных схем", readme)
-        self.assertIn("не вставляет постройки автоматически", readme)
+        self.assertIn("Скачать схемы Litematica в один клик", readme)
+        self.assertIn("не размещает блоки автоматически", readme)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 package ru.servermmo.players;
 
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
@@ -28,13 +29,13 @@ final class EnergyListener implements Listener {
     private static final long REGEN_INTERVAL_MILLIS = 100L;
     /** Считаем спринт активным, если горизонтальное перемещение было недавно. */
     private static final long ACTIVE_MOVEMENT_WINDOW_MILLIS = 250L;
-    /** Adds real vanilla air drag while exhausted; vanilla's modifier is 1.0. */
-    private static final double EXHAUSTED_AIR_DRAG_INCREASE = 1.0D;
+    private static final double EXHAUSTED_AIR_DRAG_VALUE = 3.0D;
     private final JavaPlugin plugin;
     private final Map<UUID, Double> sprintDistance = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastHorizontalMovementAt = new ConcurrentHashMap<>();
     private final Map<UUID, Float> originalWalkSpeed = new ConcurrentHashMap<>();
     private final Map<UUID, Double> originalAirDragModifier = new ConcurrentHashMap<>();
+    private final Set<UUID> sprintRequested = ConcurrentHashMap.newKeySet();
     private final Map<UUID, Long> stoppedAt = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastRegenAt = new ConcurrentHashMap<>();
     private final BukkitTask regenTask;
@@ -54,16 +55,25 @@ final class EnergyListener implements Listener {
         lastHorizontalMovementAt.clear();
         originalWalkSpeed.clear();
         originalAirDragModifier.clear();
+        sprintRequested.clear();
         stoppedAt.clear();
         lastRegenAt.clear();
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void preventSprintWithoutEnergy(PlayerToggleSprintEvent event) {
-        if (event.isSprinting() && profile(event.getPlayer()).energy() <= 0L) {
+        Player player = event.getPlayer();
+        UUID uuid = player.getUniqueId();
+        if (!event.isSprinting()) {
+            sprintRequested.remove(uuid);
+            return;
+        }
+
+        sprintRequested.add(uuid);
+        if (profile(player).energy() <= 0L) {
             event.setCancelled(true);
-            event.getPlayer().setSprinting(false);
-            applyExhaustedAirDrag(event.getPlayer());
+            player.setSprinting(false);
+            applyExhaustedAirDrag(player);
         }
     }
 
@@ -87,13 +97,9 @@ final class EnergyListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
-        if (!player.isSprinting()) {
-            return;
-        }
         UUID uuid = player.getUniqueId();
-        PlayerProfile profile = profile(player);
-        if (profile.energy() <= 0L) {
-            stopSprintForExhaustion(player);
+        boolean wantsSprint = player.isSprinting() || sprintRequested.contains(uuid);
+        if (!wantsSprint) {
             return;
         }
 
@@ -109,16 +115,32 @@ final class EnergyListener implements Listener {
         if (distance <= 1.0E-6) {
             return;
         }
+
         long now = System.currentTimeMillis();
         lastHorizontalMovementAt.put(uuid, now);
+        PlayerProfile profile = profile(player);
+        if (profile.energy() <= 0L) {
+            if (player.isSprinting()) {
+                stopSprintForExhaustion(player);
+            } else {
+                applyExhaustedAirDrag(player);
+            }
+            stoppedAt.remove(uuid);
+            lastRegenAt.remove(uuid);
+            return;
+        }
+
+        if (!player.isSprinting()) {
+            originalWalkSpeed.putIfAbsent(uuid, player.getWalkSpeed());
+            applyEnergySpeed(player, profile);
+            player.setSprinting(true);
+        }
         double accumulated = sprintDistance.getOrDefault(uuid, 0.0) + distance;
         long blocks = (long) accumulated;
         sprintDistance.put(uuid, accumulated - blocks);
         if (blocks > 0L) {
             profile.energy(profile.energy() - blocks);
             if (profile.energy() <= 0L) {
-                // Exhausted players leave sprint immediately; sprint-start attempts
-                // are rejected by preventSprintWithoutEnergy until energy returns.
                 stopSprintForExhaustion(player);
                 return;
             }
@@ -139,11 +161,7 @@ final class EnergyListener implements Listener {
             return;
         }
         restoreAirDragModifier(player);
-        if (!player.isSprinting()) {
-            return;
-        }
-        originalWalkSpeed.putIfAbsent(player.getUniqueId(), player.getWalkSpeed());
-        applyEnergySpeed(player, profile);
+        resumeRequestedSprint(player, profile);
     }
 
     private boolean movedHorizontallyRecently(Player player, long now) {
@@ -159,6 +177,18 @@ final class EnergyListener implements Listener {
         // Energy is a sprint allowance, not a speed multiplier: preserve the
         // player's normal walk-speed setting at all energy levels.
         player.setWalkSpeed(base);
+    }
+
+    private void resumeRequestedSprint(Player player, PlayerProfile profile) {
+        UUID uuid = player.getUniqueId();
+        if (profile.energy() <= 0L || player.isSprinting() || !sprintRequested.contains(uuid)) {
+            return;
+        }
+        originalWalkSpeed.putIfAbsent(uuid, player.getWalkSpeed());
+        applyEnergySpeed(player, profile);
+        player.setSprinting(true);
+        stoppedAt.remove(uuid);
+        lastRegenAt.remove(uuid);
     }
 
     private void stopSprintForExhaustion(Player player) {
@@ -185,9 +215,8 @@ final class EnergyListener implements Listener {
             return;
         }
         UUID uuid = player.getUniqueId();
-        double original = originalAirDragModifier.computeIfAbsent(
-                uuid, ignored -> airDrag.getBaseValue());
-        double exhausted = original + EXHAUSTED_AIR_DRAG_INCREASE;
+        originalAirDragModifier.putIfAbsent(uuid, airDrag.getBaseValue());
+        double exhausted = EXHAUSTED_AIR_DRAG_VALUE;
         if (Double.compare(airDrag.getBaseValue(), exhausted) != 0) {
             airDrag.setBaseValue(exhausted);
         }
@@ -199,7 +228,7 @@ final class EnergyListener implements Listener {
             return;
         }
         AttributeInstance airDrag = player.getAttribute(Attribute.AIR_DRAG_MODIFIER);
-        double exhausted = original + EXHAUSTED_AIR_DRAG_INCREASE;
+        double exhausted = EXHAUSTED_AIR_DRAG_VALUE;
         if (airDrag != null && Double.compare(airDrag.getBaseValue(), exhausted) == 0) {
             airDrag.setBaseValue(original);
         }
@@ -213,6 +242,7 @@ final class EnergyListener implements Listener {
         lastRegenAt.put(uuid, now + REGEN_DELAY_MILLIS);
         sprintDistance.put(uuid, 0.0);
         lastHorizontalMovementAt.remove(uuid);
+        sprintRequested.remove(uuid);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -222,6 +252,7 @@ final class EnergyListener implements Listener {
         restoreAirDragModifier(event.getPlayer());
         sprintDistance.remove(uuid);
         lastHorizontalMovementAt.remove(uuid);
+        sprintRequested.remove(uuid);
         stoppedAt.remove(uuid);
         lastRegenAt.remove(uuid);
     }
@@ -240,20 +271,22 @@ final class EnergyListener implements Listener {
             } else {
                 restoreAirDragModifier(player);
             }
-            if (player.isSprinting()) {
-                if (profile.energy() <= 0L) {
-                    // Re-assert the stop every tick in case the client keeps sending
-                    // sprint input after the exhaustion event.
+            boolean wantsSprint = player.isSprinting() || sprintRequested.contains(uuid);
+            if (wantsSprint) {
+                if (profile.energy() <= 0L && player.isSprinting()) {
+                    // Keep sprint disabled, but remember the held sprint input so
+                    // movement cannot be mistaken for rest while exhausted.
                     stopSprintForExhaustion(player);
-                    continue;
+                } else if (profile.energy() > 0L) {
+                    resumeRequestedSprint(player, profile);
                 }
                 if (movedHorizontallyRecently(player, now)) {
                     stoppedAt.remove(uuid);
                     lastRegenAt.remove(uuid);
                     continue;
                 }
-                // Sprint can remain toggled while stationary; once real horizontal
-                // movement stops, treat that as recovery time.
+                // Sprint input may remain held while stationary; recovery starts
+                // only after the horizontal movement has actually stopped.
                 stoppedAt.putIfAbsent(uuid, now);
                 lastRegenAt.putIfAbsent(uuid, now + REGEN_DELAY_MILLIS);
             }

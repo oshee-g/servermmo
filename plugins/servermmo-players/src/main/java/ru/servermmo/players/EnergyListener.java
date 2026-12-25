@@ -5,8 +5,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -18,6 +16,7 @@ import org.bukkit.event.player.PlayerToggleSprintEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
 import ru.servermmo.core.ServerMMOCore;
 import ru.servermmo.core.player.PlayerProfile;
 
@@ -28,13 +27,10 @@ final class EnergyListener implements Listener {
     private static final long REGEN_INTERVAL_MILLIS = 100L;
     /** Считаем спринт активным, если горизонтальное перемещение было недавно. */
     private static final long ACTIVE_MOVEMENT_WINDOW_MILLIS = 250L;
-    private static final double EXHAUSTED_MAX_HORIZONTAL_BLOCKS_PER_EVENT = 0.12D;
-    private static final double EXHAUSTED_MOVEMENT_SPEED = 0.05;
     private final JavaPlugin plugin;
     private final Map<UUID, Double> sprintDistance = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastHorizontalMovementAt = new ConcurrentHashMap<>();
     private final Map<UUID, Float> originalWalkSpeed = new ConcurrentHashMap<>();
-    private final Map<UUID, Double> originalMovementSpeed = new ConcurrentHashMap<>();
     private final Map<UUID, Long> stoppedAt = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastRegenAt = new ConcurrentHashMap<>();
     private final BukkitTask regenTask;
@@ -48,48 +44,20 @@ final class EnergyListener implements Listener {
         regenTask.cancel();
         for (Player player : Bukkit.getOnlinePlayers()) {
             restoreWalkSpeed(player);
-            restoreMovementSpeed(player);
         }
         sprintDistance.clear();
         lastHorizontalMovementAt.clear();
         originalWalkSpeed.clear();
-        originalMovementSpeed.clear();
         stoppedAt.clear();
         lastRegenAt.clear();
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void limitExhaustedHorizontalMovement(PlayerMoveEvent event) {
-        Player player = event.getPlayer();
-        Location from = event.getFrom();
-        Location to = event.getTo();
-        if (profile(player).energy() > 0L || event instanceof PlayerTeleportEvent
-                || to == null || from.getWorld() != to.getWorld()
-                || player.isInsideVehicle() || player.isFlying() || player.isGliding()) {
-            return;
-        }
-
-        double dx = to.getX() - from.getX();
-        double dz = to.getZ() - from.getZ();
-        double distance = Math.sqrt(dx * dx + dz * dz);
-        if (distance <= EXHAUSTED_MAX_HORIZONTAL_BLOCKS_PER_EVENT) {
-            return;
-        }
-
-        double scale = EXHAUSTED_MAX_HORIZONTAL_BLOCKS_PER_EVENT / distance;
-        Location limited = to.clone();
-        limited.setX(from.getX() + dx * scale);
-        limited.setZ(from.getZ() + dz * scale);
-        // Keep the vertical jump, but cap horizontal travel on every move packet
-        // so sprint-jump momentum cannot bypass exhaustion.
-        event.setTo(limited);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void preventSprintWithoutEnergy(PlayerToggleSprintEvent event) {
         if (event.isSprinting() && profile(event.getPlayer()).energy() <= 0L) {
             event.setCancelled(true);
-            applyExhaustedMovementSpeed(event.getPlayer());
+            event.getPlayer().setSprinting(false);
+            reduceSprintMomentum(event.getPlayer());
         }
     }
 
@@ -97,7 +65,6 @@ final class EnergyListener implements Listener {
     public void onSprint(PlayerToggleSprintEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
         if (event.isSprinting()) {
-            restoreMovementSpeed(event.getPlayer());
             originalWalkSpeed.putIfAbsent(uuid, event.getPlayer().getWalkSpeed());
             applyEnergySpeed(event.getPlayer(), profile(event.getPlayer()));
             stoppedAt.remove(uuid);
@@ -159,12 +126,9 @@ final class EnergyListener implements Listener {
         if (profile.energy() <= 0L) {
             if (player.isSprinting()) {
                 stopSprintForExhaustion(player);
-            } else {
-                applyExhaustedMovementSpeed(player);
             }
             return;
         }
-        restoreMovementSpeed(player);
         if (!player.isSprinting()) {
             return;
         }
@@ -183,8 +147,7 @@ final class EnergyListener implements Listener {
             return;
         }
         // Energy is a sprint allowance, not a speed multiplier: preserve the
-        // player's normal walk-speed setting while energy remains. Exhaustion
-        // applies the separate movement-attribute penalty below.
+        // player's normal walk-speed setting at all energy levels.
         player.setWalkSpeed(base);
     }
 
@@ -193,7 +156,7 @@ final class EnergyListener implements Listener {
         sprintDistance.put(uuid, 0.0);
         player.setSprinting(false);
         restoreWalkSpeed(player);
-        applyExhaustedMovementSpeed(player);
+        reduceSprintMomentum(player);
         long now = System.currentTimeMillis();
         stoppedAt.putIfAbsent(uuid, now);
         lastRegenAt.putIfAbsent(uuid, now + REGEN_DELAY_MILLIS);
@@ -206,30 +169,19 @@ final class EnergyListener implements Listener {
         }
     }
 
-    private void applyExhaustedMovementSpeed(Player player) {
-        AttributeInstance movementSpeed = player.getAttribute(Attribute.MOVEMENT_SPEED);
-        if (movementSpeed == null) {
+    /** Removes only leftover sprint momentum; vertical jump velocity is preserved. */
+    private void reduceSprintMomentum(Player player) {
+        Vector velocity = player.getVelocity();
+        double horizontalSpeed = Math.hypot(velocity.getX(), velocity.getZ());
+        double normalWalkSpeed = Math.abs(player.getWalkSpeed()) * 1.1D;
+        if (horizontalSpeed <= normalWalkSpeed || horizontalSpeed <= 1.0E-6) {
             return;
         }
-        UUID uuid = player.getUniqueId();
-        originalMovementSpeed.putIfAbsent(uuid, movementSpeed.getBaseValue());
-        if (Double.compare(movementSpeed.getBaseValue(), EXHAUSTED_MOVEMENT_SPEED) != 0) {
-            movementSpeed.setBaseValue(EXHAUSTED_MOVEMENT_SPEED);
-        }
-    }
-
-    private void restoreMovementSpeed(Player player) {
-        Double original = originalMovementSpeed.remove(player.getUniqueId());
-        if (original == null) {
-            return;
-        }
-        AttributeInstance movementSpeed = player.getAttribute(Attribute.MOVEMENT_SPEED);
-        // Do not overwrite a different base value another plugin may have set
-        // while this exhaustion penalty was active.
-        if (movementSpeed != null
-                && Double.compare(movementSpeed.getBaseValue(), EXHAUSTED_MOVEMENT_SPEED) == 0) {
-            movementSpeed.setBaseValue(original);
-        }
+        double scale = normalWalkSpeed / horizontalSpeed;
+        player.setVelocity(new Vector(
+                velocity.getX() * scale,
+                velocity.getY(),
+                velocity.getZ() * scale));
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -246,7 +198,6 @@ final class EnergyListener implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
         restoreWalkSpeed(event.getPlayer());
-        restoreMovementSpeed(event.getPlayer());
         sprintDistance.remove(uuid);
         lastHorizontalMovementAt.remove(uuid);
         stoppedAt.remove(uuid);
@@ -262,11 +213,6 @@ final class EnergyListener implements Listener {
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID uuid = player.getUniqueId();
             PlayerProfile profile = profile(player);
-            if (profile.energy() <= 0L) {
-                applyExhaustedMovementSpeed(player);
-            } else {
-                restoreMovementSpeed(player);
-            }
             if (player.isSprinting()) {
                 if (profile.energy() <= 0L) {
                     // Re-assert the stop every tick in case the client keeps sending
@@ -296,9 +242,6 @@ final class EnergyListener implements Listener {
             long points = (now - previous) / REGEN_INTERVAL_MILLIS;
             lastRegenAt.put(uuid, previous + points * REGEN_INTERVAL_MILLIS);
             profile.energy(profile.energy() + points);
-            if (profile.energy() > 0L) {
-                restoreMovementSpeed(player);
-            }
         }
     }
 

@@ -5,6 +5,8 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -16,7 +18,6 @@ import org.bukkit.event.player.PlayerToggleSprintEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
-import org.bukkit.util.Vector;
 import ru.servermmo.core.ServerMMOCore;
 import ru.servermmo.core.player.PlayerProfile;
 
@@ -27,10 +28,13 @@ final class EnergyListener implements Listener {
     private static final long REGEN_INTERVAL_MILLIS = 100L;
     /** Считаем спринт активным, если горизонтальное перемещение было недавно. */
     private static final long ACTIVE_MOVEMENT_WINDOW_MILLIS = 250L;
+    /** Adds real vanilla air drag while exhausted; vanilla's modifier is 1.0. */
+    private static final double EXHAUSTED_AIR_DRAG_INCREASE = 1.0D;
     private final JavaPlugin plugin;
     private final Map<UUID, Double> sprintDistance = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastHorizontalMovementAt = new ConcurrentHashMap<>();
     private final Map<UUID, Float> originalWalkSpeed = new ConcurrentHashMap<>();
+    private final Map<UUID, Double> originalAirDragModifier = new ConcurrentHashMap<>();
     private final Map<UUID, Long> stoppedAt = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastRegenAt = new ConcurrentHashMap<>();
     private final BukkitTask regenTask;
@@ -44,10 +48,12 @@ final class EnergyListener implements Listener {
         regenTask.cancel();
         for (Player player : Bukkit.getOnlinePlayers()) {
             restoreWalkSpeed(player);
+            restoreAirDragModifier(player);
         }
         sprintDistance.clear();
         lastHorizontalMovementAt.clear();
         originalWalkSpeed.clear();
+        originalAirDragModifier.clear();
         stoppedAt.clear();
         lastRegenAt.clear();
     }
@@ -57,7 +63,7 @@ final class EnergyListener implements Listener {
         if (event.isSprinting() && profile(event.getPlayer()).energy() <= 0L) {
             event.setCancelled(true);
             event.getPlayer().setSprinting(false);
-            reduceSprintMomentum(event.getPlayer());
+            applyExhaustedAirDrag(event.getPlayer());
         }
     }
 
@@ -65,6 +71,7 @@ final class EnergyListener implements Listener {
     public void onSprint(PlayerToggleSprintEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
         if (event.isSprinting()) {
+            restoreAirDragModifier(event.getPlayer());
             originalWalkSpeed.putIfAbsent(uuid, event.getPlayer().getWalkSpeed());
             applyEnergySpeed(event.getPlayer(), profile(event.getPlayer()));
             stoppedAt.remove(uuid);
@@ -126,9 +133,12 @@ final class EnergyListener implements Listener {
         if (profile.energy() <= 0L) {
             if (player.isSprinting()) {
                 stopSprintForExhaustion(player);
+            } else {
+                applyExhaustedAirDrag(player);
             }
             return;
         }
+        restoreAirDragModifier(player);
         if (!player.isSprinting()) {
             return;
         }
@@ -156,7 +166,7 @@ final class EnergyListener implements Listener {
         sprintDistance.put(uuid, 0.0);
         player.setSprinting(false);
         restoreWalkSpeed(player);
-        reduceSprintMomentum(player);
+        applyExhaustedAirDrag(player);
         long now = System.currentTimeMillis();
         stoppedAt.putIfAbsent(uuid, now);
         lastRegenAt.putIfAbsent(uuid, now + REGEN_DELAY_MILLIS);
@@ -169,19 +179,30 @@ final class EnergyListener implements Listener {
         }
     }
 
-    /** Removes only leftover sprint momentum; vertical jump velocity is preserved. */
-    private void reduceSprintMomentum(Player player) {
-        Vector velocity = player.getVelocity();
-        double horizontalSpeed = Math.hypot(velocity.getX(), velocity.getZ());
-        double normalWalkSpeed = Math.abs(player.getWalkSpeed()) * 1.1D;
-        if (horizontalSpeed <= normalWalkSpeed || horizontalSpeed <= 1.0E-6) {
+    private void applyExhaustedAirDrag(Player player) {
+        AttributeInstance airDrag = player.getAttribute(Attribute.AIR_DRAG_MODIFIER);
+        if (airDrag == null) {
             return;
         }
-        double scale = normalWalkSpeed / horizontalSpeed;
-        player.setVelocity(new Vector(
-                velocity.getX() * scale,
-                velocity.getY(),
-                velocity.getZ() * scale));
+        UUID uuid = player.getUniqueId();
+        double original = originalAirDragModifier.computeIfAbsent(
+                uuid, ignored -> airDrag.getBaseValue());
+        double exhausted = original + EXHAUSTED_AIR_DRAG_INCREASE;
+        if (Double.compare(airDrag.getBaseValue(), exhausted) != 0) {
+            airDrag.setBaseValue(exhausted);
+        }
+    }
+
+    private void restoreAirDragModifier(Player player) {
+        Double original = originalAirDragModifier.remove(player.getUniqueId());
+        if (original == null) {
+            return;
+        }
+        AttributeInstance airDrag = player.getAttribute(Attribute.AIR_DRAG_MODIFIER);
+        double exhausted = original + EXHAUSTED_AIR_DRAG_INCREASE;
+        if (airDrag != null && Double.compare(airDrag.getBaseValue(), exhausted) == 0) {
+            airDrag.setBaseValue(original);
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -198,6 +219,7 @@ final class EnergyListener implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         UUID uuid = event.getPlayer().getUniqueId();
         restoreWalkSpeed(event.getPlayer());
+        restoreAirDragModifier(event.getPlayer());
         sprintDistance.remove(uuid);
         lastHorizontalMovementAt.remove(uuid);
         stoppedAt.remove(uuid);
@@ -213,6 +235,11 @@ final class EnergyListener implements Listener {
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID uuid = player.getUniqueId();
             PlayerProfile profile = profile(player);
+            if (profile.energy() <= 0L) {
+                applyExhaustedAirDrag(player);
+            } else {
+                restoreAirDragModifier(player);
+            }
             if (player.isSprinting()) {
                 if (profile.energy() <= 0L) {
                     // Re-assert the stop every tick in case the client keeps sending

@@ -18,7 +18,6 @@ import org.bukkit.event.player.PlayerToggleSprintEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
-import org.bukkit.util.Vector;
 import ru.servermmo.core.ServerMMOCore;
 import ru.servermmo.core.player.PlayerProfile;
 
@@ -27,11 +26,12 @@ final class EnergyListener implements Listener {
 
     private static final long REGEN_DELAY_MILLIS = 5_000L;
     private static final long REGEN_INTERVAL_MILLIS = 100L;
-    /** Горизонтальная скорость в блоках за тик ниже скорости обычного шага. */
-    private static final double SLOW_MOVEMENT_SPEED = 0.11D;
+    /** Считаем спринт активным, если горизонтальное перемещение было недавно. */
+    private static final long ACTIVE_MOVEMENT_WINDOW_MILLIS = 250L;
     private static final double EXHAUSTED_MOVEMENT_SPEED = 0.05;
     private final JavaPlugin plugin;
     private final Map<UUID, Double> sprintDistance = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastHorizontalMovementAt = new ConcurrentHashMap<>();
     private final Map<UUID, Float> originalWalkSpeed = new ConcurrentHashMap<>();
     private final Map<UUID, Double> originalMovementSpeed = new ConcurrentHashMap<>();
     private final Map<UUID, Long> stoppedAt = new ConcurrentHashMap<>();
@@ -50,6 +50,7 @@ final class EnergyListener implements Listener {
             restoreMovementSpeed(player);
         }
         sprintDistance.clear();
+        lastHorizontalMovementAt.clear();
         originalWalkSpeed.clear();
         originalMovementSpeed.clear();
         stoppedAt.clear();
@@ -102,15 +103,11 @@ final class EnergyListener implements Listener {
         double dx = to.getX() - from.getX();
         double dz = to.getZ() - from.getZ();
         double distance = Math.sqrt(dx * dx + dz * dz);
-        if (distance <= 0.0) {
+        if (distance <= 1.0E-6) {
             return;
         }
-        if (isMovingSlowly(player)) {
-            long now = System.currentTimeMillis();
-            stoppedAt.putIfAbsent(uuid, now);
-            lastRegenAt.putIfAbsent(uuid, now + REGEN_DELAY_MILLIS);
-            return;
-        }
+        long now = System.currentTimeMillis();
+        lastHorizontalMovementAt.put(uuid, now);
         double accumulated = sprintDistance.getOrDefault(uuid, 0.0) + distance;
         long blocks = (long) accumulated;
         sprintDistance.put(uuid, accumulated - blocks);
@@ -146,9 +143,9 @@ final class EnergyListener implements Listener {
         applyEnergySpeed(player, profile);
     }
 
-    private static boolean isMovingSlowly(Player player) {
-        Vector velocity = player.getVelocity().clone().setY(0.0);
-        return velocity.length() <= SLOW_MOVEMENT_SPEED;
+    private boolean movedHorizontallyRecently(Player player, long now) {
+        Long lastMove = lastHorizontalMovementAt.get(player.getUniqueId());
+        return lastMove != null && now - lastMove <= ACTIVE_MOVEMENT_WINDOW_MILLIS;
     }
 
     private void applyEnergySpeed(Player player, PlayerProfile profile) {
@@ -213,6 +210,7 @@ final class EnergyListener implements Listener {
         stoppedAt.put(uuid, now);
         lastRegenAt.put(uuid, now + REGEN_DELAY_MILLIS);
         sprintDistance.put(uuid, 0.0);
+        lastHorizontalMovementAt.remove(uuid);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -221,6 +219,7 @@ final class EnergyListener implements Listener {
         restoreWalkSpeed(event.getPlayer());
         restoreMovementSpeed(event.getPlayer());
         sprintDistance.remove(uuid);
+        lastHorizontalMovementAt.remove(uuid);
         stoppedAt.remove(uuid);
         lastRegenAt.remove(uuid);
     }
@@ -246,13 +245,13 @@ final class EnergyListener implements Listener {
                     stopSprintForExhaustion(player);
                     continue;
                 }
-                if (!isMovingSlowly(player)) {
+                if (movedHorizontallyRecently(player, now)) {
                     stoppedAt.remove(uuid);
                     lastRegenAt.remove(uuid);
                     continue;
                 }
-                // Sprint may remain toggled while the player moves slowly; treat
-                // that as recovery time instead of blocking regeneration.
+                // Sprint can remain toggled while stationary; once real horizontal
+                // movement stops, treat that as recovery time.
                 stoppedAt.putIfAbsent(uuid, now);
                 lastRegenAt.putIfAbsent(uuid, now + REGEN_DELAY_MILLIS);
             }

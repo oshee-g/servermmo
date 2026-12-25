@@ -29,7 +29,6 @@ on:
           - redstone-quest
           - stop-server
           - force-stop-server
-          - create-apple-file
           - start-repository-server
           - restart-repository-server
           - stop-repository-server
@@ -555,39 +554,3 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node (Join-Path $helper 'redstone-quest.mjs')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-  create-apple-file:
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'create-apple-file' && github.ref == 'refs/heads/arena/01a107fb-servermmo'
-    runs-on: [self-hosted, Windows, X64, servermmo]
-    timeout-minutes: 2
-    permissions:
-      contents: read
-    env:
-      SERVER_ROOT: ${{ vars.EXTERNAL_SERVER_ROOT }}
-    steps:
-      - name: Create apple.txt in the persistent Paper server folder
-        shell: powershell
-        run: |
-          $ErrorActionPreference = 'Stop'
-          if ([string]::IsNullOrWhiteSpace($env:SERVER_ROOT)) {
-            throw 'Repository variable EXTERNAL_SERVER_ROOT is not configured.'
-          }
-          $root = [System.IO.Path]::GetFullPath($env:SERVER_ROOT)
-          if (-not (Test-Path -LiteralPath $root -PathType Container)) {
-            throw "Persistent Paper server folder does not exist: $root"
-          }
-          $file = Join-Path $root 'apple.txt'
-          if (Test-Path -LiteralPath $file) {
-            if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
-              throw "A non-file entry already exists at $file"
-            }
-            $existing = [System.IO.File]::ReadAllText($file).Trim()
-            if ($existing -cne 'apple') {
-              throw "Refusing to overwrite existing file with different content: $file"
-            }
-            Write-Host "File already exists with the requested content: $file"
-          }
-          else {
-            [System.IO.File]::WriteAllText($file, 'apple', [System.Text.UTF8Encoding]::new($false))
-            Write-Host "Created $file"
-          }

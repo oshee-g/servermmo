@@ -28,10 +28,13 @@ final class EnergyListener implements Listener {
     private static final long REGEN_INTERVAL_MILLIS = 100L;
     /** Считаем спринт активным, если горизонтальное перемещение было недавно. */
     private static final long ACTIVE_MOVEMENT_WINDOW_MILLIS = 250L;
+    private static final long SERVER_TICK_MILLIS = 50L;
+    private static final double EXHAUSTED_MAX_HORIZONTAL_BLOCKS_PER_TICK = 0.12D;
     private static final double EXHAUSTED_MOVEMENT_SPEED = 0.05;
     private final JavaPlugin plugin;
     private final Map<UUID, Double> sprintDistance = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastHorizontalMovementAt = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> lastMovementEventAt = new ConcurrentHashMap<>();
     private final Map<UUID, Float> originalWalkSpeed = new ConcurrentHashMap<>();
     private final Map<UUID, Double> originalMovementSpeed = new ConcurrentHashMap<>();
     private final Map<UUID, Long> stoppedAt = new ConcurrentHashMap<>();
@@ -51,6 +54,7 @@ final class EnergyListener implements Listener {
         }
         sprintDistance.clear();
         lastHorizontalMovementAt.clear();
+        lastMovementEventAt.clear();
         originalWalkSpeed.clear();
         originalMovementSpeed.clear();
         stoppedAt.clear();
@@ -58,9 +62,50 @@ final class EnergyListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void limitExhaustedHorizontalMovement(PlayerMoveEvent event) {
+        Player player = event.getPlayer();
+        UUID uuid = player.getUniqueId();
+        long now = System.currentTimeMillis();
+        Long previousMoveAt = lastMovementEventAt.put(uuid, now);
+
+        Location from = event.getFrom();
+        Location to = event.getTo();
+        if (profile(player).energy() > 0L || event instanceof PlayerTeleportEvent
+                || to == null || from.getWorld() != to.getWorld()
+                || player.isInsideVehicle() || player.isFlying() || player.isGliding()) {
+            return;
+        }
+
+        double dx = to.getX() - from.getX();
+        double dz = to.getZ() - from.getZ();
+        double distance = Math.sqrt(dx * dx + dz * dz);
+        if (distance <= EXHAUSTED_MAX_HORIZONTAL_BLOCKS_PER_TICK) {
+            return;
+        }
+
+        long elapsedMillis = previousMoveAt == null
+                ? SERVER_TICK_MILLIS : Math.max(0L, now - previousMoveAt);
+        double elapsedTicks = elapsedMillis > SERVER_TICK_MILLIS * 3L
+                ? 1.0D
+                : Math.max(1.0D, elapsedMillis / (double) SERVER_TICK_MILLIS);
+        double maxDistance = EXHAUSTED_MAX_HORIZONTAL_BLOCKS_PER_TICK * elapsedTicks;
+        if (distance <= maxDistance) {
+            return;
+        }
+
+        double scale = maxDistance / distance;
+        Location limited = to.clone();
+        limited.setX(from.getX() + dx * scale);
+        limited.setZ(from.getZ() + dz * scale);
+        // Preserve the jump's vertical arc while clipping only excess horizontal speed.
+        event.setTo(limited);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void preventSprintWithoutEnergy(PlayerToggleSprintEvent event) {
         if (event.isSprinting() && profile(event.getPlayer()).energy() <= 0L) {
             event.setCancelled(true);
+            applyExhaustedMovementSpeed(event.getPlayer());
         }
     }
 
@@ -211,6 +256,7 @@ final class EnergyListener implements Listener {
         lastRegenAt.put(uuid, now + REGEN_DELAY_MILLIS);
         sprintDistance.put(uuid, 0.0);
         lastHorizontalMovementAt.remove(uuid);
+        lastMovementEventAt.remove(uuid);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -220,6 +266,7 @@ final class EnergyListener implements Listener {
         restoreMovementSpeed(event.getPlayer());
         sprintDistance.remove(uuid);
         lastHorizontalMovementAt.remove(uuid);
+        lastMovementEventAt.remove(uuid);
         stoppedAt.remove(uuid);
         lastRegenAt.remove(uuid);
     }

@@ -103,10 +103,10 @@ final class HudText {
     private static final int STATUS_OFFSET_STEP = 4;
     private static final int STATUS_OFFSET_VARIANT_COUNT = 51;
     private static final int STATUS_OFFSET_GLYPH_COUNT = 14;
-    private static final int STATUS_HEALTH_ICON_ASCENT = 38;
-    private static final int STATUS_HEALTH_BAR_ASCENT = 33;
-    private static final int STATUS_ENERGY_ICON_ASCENT = 16;
-    private static final int STATUS_ENERGY_BAR_ASCENT = 11;
+    private static final int STATUS_HEALTH_ICON_ASCENT = 68;
+    private static final int STATUS_HEALTH_BAR_ASCENT = 63;
+    private static final int STATUS_ENERGY_ICON_ASCENT = 46;
+    private static final int STATUS_ENERGY_BAR_ASCENT = 41;
     private static final int STATUS_BAR_SEGMENTS = 24;
     private static final int STATUS_BAR_SEGMENT_WIDTH = 5;
     private static final int STATUS_BAR_WIDTH = STATUS_BAR_SEGMENTS * STATUS_BAR_SEGMENT_WIDTH;
@@ -701,7 +701,8 @@ final class HudText {
 
     /**
      * Строка хотбара (экшн-бар): полосы здоровья и энергии слева от хотбара,
-     * компактные урон и защита у его левого края, квадраты способностей справа.
+     * их общий блок центрирован по высоте хотбара; компактные урон и защита
+     * остаются у его левого края, квадраты способностей — справа.
      *
      * @param anchorX левый край строки относительно центра экрана, px
      *                (-91 - левый край хотбара)
@@ -815,7 +816,7 @@ final class HudText {
         int glyphStart = STATUS_OFFSET_START_INDEX + variant * STATUS_OFFSET_GLYPH_COUNT;
         int icon = puaCodePoint(glyphStart + (health ? 0 : 1));
         int barBase = glyphStart + (health ? 2 : 8);
-        int texty = verticalOffset + (health ? -25 : -3);
+        int texty = verticalOffset + (health ? 5 : 27);
         StringBuilder row = new StringBuilder();
         row.appendCodePoint(icon).append(pad(STATUS_ICON_GAP))
                 .append(statusBar(value, maximum, health, verticalOffset));

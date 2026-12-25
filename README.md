@@ -259,8 +259,8 @@ WorldEdit/WorldGuard, Simple Voice Chat. Подробнее — в `plugins/READ
 за 40-значным SHA коммита, в котором лежит этот zip, и SHA-1 самого файла:
 
 ```properties
-resource-pack=https://raw.githubusercontent.com/oshee-g/servermmo/15bb6c254d234557227278f46bb2d91d150517d2/server/resourcepack/servermmo-hud.zip
-resource-pack-sha1=351b895308b22a4118f82d370d8597a3ececfbc2
+resource-pack=https://raw.githubusercontent.com/oshee-g/servermmo/51ed76923a70313f281c1b4fa18d517c6ade9a5f/server/resourcepack/servermmo-hud.zip
+resource-pack-sha1=d4af28aa155de93ab038f10c4d821dd61adadedd
 resource-pack-prompt={"text":"ServerMMO HUD resource pack","color":"gold"}
 require-resource-pack=true
 ```
@@ -283,7 +283,7 @@ require-resource-pack=true
 
 Открой ссылку из `server.properties` в браузере **на другом устройстве**
 (например, телефон в том же Wi-Fi). Должен скачаться `servermmo-hud.zip`
-на 543 093 байта. Если ссылка не открывается — дело в адресе или в том, что
+на 1 111 278 байт. Если ссылка не открывается — дело в адресе или в том, что
 файл лежит в приватном репозитории, а не в Minecraft. Проверить SHA-1 файла:
 `certutil -hashfile server\resourcepack\servermmo-hud.zip SHA1` в Windows.
 

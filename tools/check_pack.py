@@ -192,10 +192,10 @@ def check_status_bar_assets(font: dict, names: set[str], zf: zipfile.ZipFile,
         problems.append(f"полосы здоровья/энергии: не хватает {len(expected - found)} глифов")
 
     sizes = {
-        "assets/servermmo/textures/font/hud_status_health_icon.png": (20, 256),
-        "assets/servermmo/textures/font/hud_status_energy_icon.png": (20, 256),
-        "assets/servermmo/textures/font/hud_status_health_bar.png": (30, 256),
-        "assets/servermmo/textures/font/hud_status_energy_bar.png": (30, 256),
+        "assets/servermmo/textures/font/hud_status_health_icon.png": (20, 128),
+        "assets/servermmo/textures/font/hud_status_energy_icon.png": (20, 128),
+        "assets/servermmo/textures/font/hud_status_health_bar.png": (30, 128),
+        "assets/servermmo/textures/font/hud_status_energy_bar.png": (30, 128),
     }
     for path, expected_size in sizes.items():
         if path not in names:

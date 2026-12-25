@@ -103,13 +103,15 @@ final class HudText {
     private static final int STATUS_OFFSET_STEP = 4;
     private static final int STATUS_OFFSET_VARIANT_COUNT = 51;
     private static final int STATUS_OFFSET_GLYPH_COUNT = 14;
-    private static final int STATUS_HEALTH_ICON_ASCENT = 68;
-    private static final int STATUS_HEALTH_BAR_ASCENT = 63;
-    private static final int STATUS_ENERGY_ICON_ASCENT = 46;
-    private static final int STATUS_ENERGY_BAR_ASCENT = 41;
+    private static final int STATUS_HEALTH_ICON_ASCENT = -27;
+    private static final int STATUS_HEALTH_BAR_ASCENT = -32;
+    private static final int STATUS_ENERGY_ICON_ASCENT = -49;
+    private static final int STATUS_ENERGY_BAR_ASCENT = -54;
     private static final int STATUS_BAR_SEGMENTS = 24;
     private static final int STATUS_BAR_SEGMENT_WIDTH = 5;
-    private static final int STATUS_BAR_WIDTH = STATUS_BAR_SEGMENTS * STATUS_BAR_SEGMENT_WIDTH;
+    /** Bitmap advance includes one pixel of side bearing per segment glyph. */
+    private static final int STATUS_BAR_WIDTH = STATUS_BAR_SEGMENTS
+            * (STATUS_BAR_SEGMENT_WIDTH + 1);
     private static final int STATUS_ICON_GAP = 4;
     private static final int STATUS_GROUP_GAP = 4;
     /** Валюты и значки панели: монеты, коины, нанагемы, клан, свиток, боевые очки. */
@@ -815,8 +817,7 @@ final class HudText {
         int variant = statusOffsetVariant(verticalOffset);
         int glyphStart = STATUS_OFFSET_START_INDEX + variant * STATUS_OFFSET_GLYPH_COUNT;
         int icon = puaCodePoint(glyphStart + (health ? 0 : 1));
-        int barBase = glyphStart + (health ? 2 : 8);
-        int texty = verticalOffset + (health ? 5 : 27);
+        int texty = verticalOffset + (health ? 36 : 58);
         StringBuilder row = new StringBuilder();
         row.appendCodePoint(icon).append(pad(STATUS_ICON_GAP))
                 .append(statusBar(value, maximum, health, verticalOffset));
@@ -858,7 +859,7 @@ final class HudText {
     private String statusFraction(long value, long maximum, int texty) {
         StringBuilder fraction = new StringBuilder();
         appendStatusNumber(fraction, value, texty);
-        fraction.appendCodePoint(inlineGlyph('/', texty));
+        fraction.appendCodePoint(statusInlineGlyph('/', texty));
         appendStatusNumber(fraction, maximum, texty);
         return fraction.toString();
     }
@@ -867,8 +868,18 @@ final class HudText {
         String compact = compactNumber(Math.max(0L, value));
         int vertical = Math.max(-ICON_OFFSET_RANGE, Math.min(ICON_OFFSET_RANGE, texty));
         for (int i = 0; i < compact.length(); i++) {
-            target.appendCodePoint(inlineGlyph(compact.charAt(i), vertical));
+            target.appendCodePoint(statusInlineGlyph(compact.charAt(i), vertical));
         }
+    }
+
+    private static int statusInlineGlyph(int codePoint, int texty) {
+        int digitIndex = INLINE_DIGIT_CHARS.indexOf(codePoint);
+        if (digitIndex >= 0) {
+            int variant = variantIndex(texty);
+            return puaCodePoint(INLINE_START_INDEX + variant * INLINE_GLYPH_COUNT
+                    + digitIndex);
+        }
+        return inlineGlyph(codePoint, texty);
     }
 
     /** Число хотбара с компактными суффиксами и общим вертикальным сдвигом. */

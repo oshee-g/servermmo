@@ -42,6 +42,7 @@ public final class HudSettings {
      * всегда по центру и всегда одной ширины.
      */
     public static final int DEFAULT_HOTBAR_ANCHOR_X = -91;
+    public static final int DEFAULT_HOTBAR_LEFT_OFFSET_X = 80;
 
     /**
      * Минимальный размер интерфейса, до которого клиент крутит «Авто».
@@ -87,7 +88,8 @@ public final class HudSettings {
         settings.panelOffsetY = clampOffsetY(config.getInt("hud.panel-offset-y", 0));
         settings.textOffsetY = clampTextY(config.getInt("hud.text-offset-y", 0));
         settings.textOffsetX = clampTextX(config.getInt("hud.text-offset-x", 0));
-        settings.hotbarLeftOffsetX = clampHotbarOffset(config.getInt("hud.hotbar-left-offset-x", 0));
+        settings.hotbarLeftOffsetX = clampHotbarOffset(config.getInt(
+                "hud.hotbar-left-offset-x", DEFAULT_HOTBAR_LEFT_OFFSET_X));
         settings.hotbarLeftOffsetY = clampHotbarOffset(config.getInt("hud.hotbar-left-offset-y", 0));
         settings.hotbarRightOffsetX = clampHotbarOffset(config.getInt("hud.hotbar-right-offset-x", 0));
         settings.hotbarRightOffsetY = clampHotbarOffset(config.getInt("hud.hotbar-right-offset-y", 0));
@@ -307,7 +309,7 @@ public final class HudSettings {
         this.panelOffsetY = 0;
         this.textOffsetY = 0;
         this.textOffsetX = 0;
-        this.hotbarLeftOffsetX = 0;
+        this.hotbarLeftOffsetX = DEFAULT_HOTBAR_LEFT_OFFSET_X;
         this.hotbarLeftOffsetY = 0;
         this.hotbarRightOffsetX = 0;
         this.hotbarRightOffsetY = 0;

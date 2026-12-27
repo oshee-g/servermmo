@@ -15,7 +15,6 @@ import java.util.Set;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 
 /**
  * Transparent HUD editor and offline preview. The real game HUD remains visible
@@ -65,26 +64,7 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     protected void init() {
-        // Fabric creates ScreenMouseEvents during Screen initialization. Register
-        // here (not in the constructor), after the per-screen events exist.
-        ScreenMouseEvents.afterMouseClick(this).register((screen, event, consumed) -> {
-            if (event.button() != 0) return consumed;
-            beginDrag(event.x(), event.y());
-            return true;
-        });
-        ScreenMouseEvents.afterMouseDrag(this).register((screen, event, horizontalAmount, verticalAmount, consumed) -> {
-            if (!dragging) return consumed;
-            moveSelected(event.x(), event.y(), horizontalAmount, verticalAmount);
-            return true;
-        });
-        ScreenMouseEvents.afterMouseRelease(this).register((screen, event, consumed) -> {
-            if (event.button() == 0 && dragging) {
-                dragging = false;
-                HudLayoutConfig.save();
-                return true;
-            }
-            return consumed;
-        });
+        // No widgets. Input is handled directly by this screen's mouse callbacks.
     }
 
     @Override
@@ -95,19 +75,20 @@ public final class HudEditorScreen extends Screen {
         drawPreview(graphics, HudPart.PREVIEW_PANEL);
         drawPreview(graphics, HudPart.PREVIEW_STATUS);
         drawPreview(graphics, HudPart.PREVIEW_SKILLS);
-        drawSelection(graphics);
+        HudPart hovered = hitTest(mouseX, mouseY);
+        drawSelection(graphics, hovered == null ? selected : hovered);
     }
 
-    private void drawSelection(GuiGraphicsExtractor graphics) {
-        Bounds bounds = boundsFor(selected, width, height).transformed(
-                HudLayoutConfig.get(selected), width, height);
+    private void drawSelection(GuiGraphicsExtractor graphics, HudPart part) {
+        Bounds bounds = boundsFor(part, width, height).transformed(
+                HudLayoutConfig.get(part), width, height);
         int color = 0xFFFFD34E;
         graphics.fill(bounds.left, bounds.top, bounds.right, bounds.bottom, 0x20FFD34E);
         graphics.fill(bounds.left, bounds.top, bounds.right, bounds.top + 2, color);
         graphics.fill(bounds.left, bounds.bottom - 2, bounds.right, bounds.bottom, color);
         graphics.fill(bounds.left, bounds.top, bounds.left + 2, bounds.bottom, color);
         graphics.fill(bounds.right - 2, bounds.top, bounds.right, bounds.bottom, color);
-        graphics.text(Minecraft.getInstance().font, "Перетащи: " + selected.label,
+        graphics.text(Minecraft.getInstance().font, "Перетащи: " + part.label,
                 Math.max(2, bounds.left), Math.max(2, bounds.top - 12), color, true);
     }
 
@@ -231,20 +212,28 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0) return true;
+        if (event.button() == 0) {
+            beginDrag(event.x(), event.y());
+            return true;
+        }
         return super.mouseClicked(event, doubleClick);
     }
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
-        // Movement is applied from Fabric's after-drag event above; returning
-        // true keeps other screen handlers from capturing the pointer.
-        return dragging || super.mouseDragged(event, deltaX, deltaY);
+        if (!dragging) return super.mouseDragged(event, deltaX, deltaY);
+        moveSelected(event.x(), event.y(), deltaX, deltaY);
+        return true;
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        return dragging || super.mouseReleased(event);
+        if (event.button() == 0 && dragging) {
+            dragging = false;
+            HudLayoutConfig.save();
+            return true;
+        }
+        return super.mouseReleased(event);
     }
 
     @Override

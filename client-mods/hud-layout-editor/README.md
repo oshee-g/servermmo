@@ -18,13 +18,15 @@ The distributable jar is written to `build/libs/servermmo-hud-layout-editor-0.1.
 
 1. Install Fabric Loader for Minecraft 26.3 and Fabric API `0.170.0+26.3`.
 2. Copy the mod jar into the client's `mods` folder.
-3. In a world, press **O** (rebindable in Controls). The editor is a transparent screen over the game HUD; there is no mock canvas or toolbox.
-4. Left-click a HUD layer and drag to move it. The selected layer is outlined. Scroll over a layer to scale it. **Esc** saves and leaves edit mode.
+3. In a world, press **O** (rebindable in Controls). The editor is transparent over the live game HUD and also draws an offline ServerMMO preview from the bundled original font glyphs, so it can be tried in singleplayer without the Paper plugin.
+4. In the preview, select the top panel, status bars, or ability icons and drag to move that group. Scroll over a group to scale it. Vanilla HUD layers remain selectable outside the preview. **Esc** saves and leaves edit mode.
 
 Settings are stored locally in `config/servermmo-hud-layout.json`. Changes are client-only.
 
-## Current grouping limitation
+## Preview versus live ServerMMO HUD
 
-The ServerMMO panel rows are sent as three boss bars and are currently edited through the boss-bar layer. The health/energy bars, combat stats and ability glyphs are currently sent together in a single action-bar component by the server plugin; the editor therefore moves/scales that action-bar group as a whole. Independent manipulation of each glyph group still needs client-side extraction/rendering of that composite text and is not implemented yet.
+The offline preview uses the original bundled ServerMMO font glyphs and sample values (Mira, level 42, health 75/100, energy 63/100). It is a visual positioning aid, not live character data. Its panel, status group, and ability row can be adjusted independently in singleplayer.
+
+When connected to a ServerMMO server, the real panel rows arrive as boss bars, while health/energy, combat stats, and ability glyphs arrive together in one action-bar component. The offline preview does not split or reposition that server-sent composite; live independent manipulation still requires client-side extraction/rendering of the composite message.
 
 This is a client mod, not a Paper plugin. Do not install it on the server.

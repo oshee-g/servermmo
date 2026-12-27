@@ -26,6 +26,7 @@ public final class ServerMmoHudLayoutClient implements ClientModInitializer {
         // Wrap the real vanilla elements instead of drawing duplicate HUD widgets.
         // These transforms are client-local and touch no networking or server state.
         for (HudPart part : HudPart.values()) {
+            if (part.vanillaLayer == null) continue;
             HudElementRegistry.replaceElement(part.vanillaLayer, original -> (graphics, deltaTracker) -> {
                 HudLayoutConfig.Transform transform = HudLayoutConfig.get(part).sanitized();
                 graphics.pose().pushMatrix();

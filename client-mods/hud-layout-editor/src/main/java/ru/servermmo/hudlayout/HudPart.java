@@ -18,7 +18,10 @@ public enum HudPart {
     ACTIONBAR("action bar", VanillaHudElements.OVERLAY_MESSAGE),
     SCOREBOARD("scoreboard", VanillaHudElements.SCOREBOARD),
     PLAYER_LIST("player list", VanillaHudElements.PLAYER_LIST),
-    CHAT("chat", VanillaHudElements.CHAT);
+    CHAT("chat", VanillaHudElements.CHAT),
+    PREVIEW_PANEL("ServerMMO panel preview", null),
+    PREVIEW_STATUS("ServerMMO health and energy preview", null),
+    PREVIEW_SKILLS("ServerMMO ability preview", null);
 
     public final String label;
     public final Identifier vanillaLayer;

@@ -5,14 +5,17 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 /**
- * Transparent in-game HUD move mode. There is deliberately no mock canvas,
- * toolbox, or replacement HUD: the original game HUD remains visible below a
- * thin selection frame, and mouse drags edit the selected real HUD layer.
+ * Transparent HUD editor and offline preview. The real game HUD remains visible
+ * below the bundled ServerMMO glyph preview; each sample group can be selected,
+ * dragged, and scaled without requiring the server plugin.
  */
 public final class HudEditorScreen extends Screen {
-    private HudPart selected = HudPart.ACTIONBAR;
+    private static final Identifier SERVERMMO_FONT = Identifier.fromNamespaceAndPath("servermmo", "hud");
+    private static final int TEXT_WHITE = 0xFFFFFFFF;
+    private HudPart selected = HudPart.PREVIEW_STATUS;
     private boolean dragging;
 
     public HudEditorScreen() {
@@ -26,8 +29,12 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        // Keep the underlying HUD untouched and visible. Drawing only a thin
-        // outline makes the selected game's own element the drag handle.
+        // The real game remains visible underneath. In addition, draw an offline
+        // ServerMMO sample using the bundled font glyphs so this can be tried in
+        // a local singleplayer world without the Paper plugin.
+        drawPreview(graphics, HudPart.PREVIEW_PANEL);
+        drawPreview(graphics, HudPart.PREVIEW_STATUS);
+        drawPreview(graphics, HudPart.PREVIEW_SKILLS);
         drawSelection(graphics);
         super.extractRenderState(graphics, mouseX, mouseY, delta);
     }
@@ -40,6 +47,51 @@ public final class HudEditorScreen extends Screen {
         graphics.fill(bounds.left, bounds.bottom - 1, bounds.right, bounds.bottom, color);
         graphics.fill(bounds.left, bounds.top, bounds.left + 1, bounds.bottom, color);
         graphics.fill(bounds.right - 1, bounds.top, bounds.right, bounds.bottom, color);
+    }
+
+    private void drawPreview(GuiGraphicsExtractor graphics, HudPart part) {
+        HudLayoutConfig.Transform transform = HudLayoutConfig.get(part).sanitized();
+        graphics.pose().pushMatrix();
+        float cx = width / 2.0f;
+        float cy = height / 2.0f;
+        graphics.pose().translate(cx + transform.x, cy + transform.y);
+        graphics.pose().scale(transform.scale);
+        graphics.pose().translate(-cx, -cy);
+        int center = width / 2;
+        int screenBottom = height;
+        switch (part) {
+            case PREVIEW_PANEL -> {
+                // Warrior-class panel glyph at the neutral vertical offset.
+                drawHudGlyph(graphics, 0xFAD82, center - 128, 24);
+                graphics.text(Minecraft.getInstance().font, "Mira   Уровень 42", center - 34, 42, TEXT_WHITE, false);
+                graphics.text(Minecraft.getInstance().font, "Без клана     0/0", center - 34, 61, TEXT_WHITE, false);
+                graphics.text(Minecraft.getInstance().font, "1200   35   8   240", center - 34, 80, TEXT_WHITE, false);
+            }
+            case PREVIEW_STATUS -> {
+                int x = center - 275;
+                int healthY = screenBottom - 110;
+                int energyY = screenBottom - 86;
+                drawHudGlyph(graphics, 0x10FCCA, x, healthY);
+                drawHudGlyph(graphics, 0x10FD24, x + 25, healthY);
+                graphics.text(Minecraft.getInstance().font, "75/100", x + 150, healthY + 4, TEXT_WHITE, false);
+                drawHudGlyph(graphics, 0x10FCCB, x, energyY);
+                drawHudGlyph(graphics, 0x10FD9B, x + 25, energyY);
+                graphics.text(Minecraft.getInstance().font, "63/100", x + 150, energyY + 4, TEXT_WHITE, false);
+            }
+            case PREVIEW_SKILLS -> {
+                int x = center + 104;
+                int y = screenBottom - 83;
+                for (int i = 0; i < 8; i++) drawHudGlyph(graphics, 0xE320 + i, x + i * 20, y);
+            }
+            default -> { }
+        }
+        graphics.pose().popMatrix();
+    }
+
+    private static void drawHudGlyph(GuiGraphicsExtractor graphics, int codePoint, int x, int y) {
+        String glyph = new String(Character.toChars(codePoint));
+        Component component = Component.literal(glyph).withStyle(style -> style.withFont(SERVERMMO_FONT));
+        graphics.text(Minecraft.getInstance().font, component, x, y, TEXT_WHITE, false);
     }
 
     @Override
@@ -91,6 +143,7 @@ public final class HudEditorScreen extends Screen {
         // Test likely ServerMMO resource-pack objects before nearby vanilla
         // layers, so their custom bar/icons area is selectable as one HUD item.
         HudPart[] order = {
+                HudPart.PREVIEW_PANEL, HudPart.PREVIEW_STATUS, HudPart.PREVIEW_SKILLS,
                 HudPart.ACTIONBAR, HudPart.BOSS_BAR, HudPart.HOTBAR,
                 HudPart.HEALTH, HudPart.FOOD, HudPart.ARMOR, HudPart.AIR,
                 HudPart.MOUNT_HEALTH, HudPart.INFO_BAR, HudPart.XP_LEVEL,
@@ -110,6 +163,9 @@ public final class HudEditorScreen extends Screen {
         int w = screenWidth;
         int h = screenHeight;
         return switch (part) {
+            case PREVIEW_PANEL -> new Bounds(cx - 132, 0, cx + 132, 145);
+            case PREVIEW_STATUS -> new Bounds(cx - 280, h - 118, cx - 65, h - 72);
+            case PREVIEW_SKILLS -> new Bounds(cx + 98, h - 106, cx + 270, h - 55);
             case HOTBAR -> new Bounds(cx - 100, h - 54, cx + 100, h - 3);
             // ServerMMO resource-pack health/energy/status/ability glyphs are
             // emitted in the action-bar HUD layer around the hotbar anchor.

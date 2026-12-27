@@ -1,0 +1,37 @@
+name: Fabric HUD editor build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'client-mods/hud-layout-editor/**'
+      - '.github/workflows/fabric-hud-editor.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - name: Build mod jar
+        working-directory: client-mods/hud-layout-editor
+        run: gradle --no-daemon build
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: servermmo-hud-layout-editor-0.1.0
+          path: client-mods/hud-layout-editor/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30

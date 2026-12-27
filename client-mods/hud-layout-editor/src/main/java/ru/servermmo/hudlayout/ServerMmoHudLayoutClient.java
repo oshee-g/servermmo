@@ -45,7 +45,7 @@ public final class ServerMmoHudLayoutClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openEditor.consumeClick()) {
                 if (client.player != null) {
-                    client.setScreen(new HudEditorScreen());
+                    client.gui.setScreen(new HudEditorScreen());
                 }
             }
         });

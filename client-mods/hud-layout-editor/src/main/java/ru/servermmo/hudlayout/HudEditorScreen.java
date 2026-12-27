@@ -214,6 +214,6 @@ public final class HudEditorScreen extends Screen {
     @Override
     public void onClose() {
         HudLayoutConfig.save();
-        Minecraft.getInstance().setScreen(null);
+        Minecraft.getInstance().gui.setScreen(null);
     }
 }

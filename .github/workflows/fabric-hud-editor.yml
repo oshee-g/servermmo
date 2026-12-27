@@ -37,12 +37,8 @@ jobs:
               echo '### Fabric mod build log (last 150 lines)'
               tail -n 150 build.log
             } >> "$GITHUB_STEP_SUMMARY"
-            tail -n 30 build.log | while IFS= read -r line; do
-              echo "::error title=Gradle build log tail::$line"
-            done
-            grep -E 'error:|symbol:|location:|required:|found:' build.log | while IFS= read -r line; do
-              echo "::error title=Java compiler diagnostic::$line"
-            done
+            details=$(tail -n 80 build.log | sed -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' | tr '\n' ' ' | cut -c1-7000)
+            echo "::error title=Gradle compiler output::$details"
           fi
           exit "$result"
       - name: Upload build log

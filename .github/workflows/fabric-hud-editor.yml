@@ -27,8 +27,22 @@ jobs:
           gradle-version: '9.2.1'
       - name: Build mod jar
         working-directory: client-mods/hud-layout-editor
-        run: gradle --no-daemon build
+        run: |
+          set +e
+          gradle --no-daemon build > build.log 2>&1
+          result=$?
+          cat build.log
+          exit "$result"
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fabric-hud-editor-build-log
+          path: client-mods/hud-layout-editor/build.log
+          if-no-files-found: warn
+          retention-days: 7
       - name: Upload mod jar
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: servermmo-hud-layout-editor-0.1.0

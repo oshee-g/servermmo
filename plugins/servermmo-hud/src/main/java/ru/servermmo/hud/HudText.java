@@ -116,11 +116,6 @@ final class HudText {
             STATUS_ENERGY_BAR_START_INDEX + STATUS_BAR_STATE_COUNT;
     private static final int STATUS_ENERGY_TEXT_START_INDEX =
             STATUS_HEALTH_TEXT_START_INDEX + STATUS_TEXT_CHARS.length();
-    private static final int STATUS_Y_OFFSET_RANGE = ICON_OFFSET_RANGE;
-    private static final int STATUS_Y_VARIANT_STRIDE =
-            2 + 2 * STATUS_BAR_STATE_COUNT + 2 * STATUS_TEXT_CHARS.length();
-    private static final int STATUS_Y_VARIANT_START_INDEX = STATUS_OFFSET_START_INDEX
-            + 2 + 2 * STATUS_BAR_STATE_COUNT + 2 * STATUS_TEXT_CHARS.length();
     /** Валюты и значки панели: монеты, коины, нанагемы, клан, свиток, боевые очки. */
     private static final char MONEY_COINS = '\uE310';
     private static final char MONEY_STAR = '\uE311';
@@ -196,6 +191,11 @@ final class HudText {
     private static final int HOTBAR_CENTER_START_INDEX = HOTBAR_RIGHT_START_INDEX
             + VARIANT_COUNT * HOTBAR_RIGHT_VARIANT_GLYPH_COUNT;
     private static final int STATUS_OFFSET_START_INDEX = HOTBAR_CENTER_START_INDEX + VARIANT_COUNT;
+    private static final int STATUS_Y_OFFSET_RANGE = ICON_OFFSET_RANGE;
+    private static final int STATUS_Y_VARIANT_STRIDE =
+            2 + 2 * STATUS_BAR_STATE_COUNT + 2 * STATUS_TEXT_CHARS.length();
+    private static final int STATUS_Y_VARIANT_START_INDEX = STATUS_OFFSET_START_INDEX
+            + 2 + 2 * STATUS_BAR_STATE_COUNT + 2 * STATUS_TEXT_CHARS.length();
     /** BMP PUA-база затемнённых вариантов центральной иконки (201 offsets). */
     private static final int HOTBAR_CENTER_DARK_BASE = 0xE900;
     private static final int HOTBAR_CENTER_DIGIT_COUNT = 10;

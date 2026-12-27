@@ -4,7 +4,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -15,6 +20,7 @@ import net.minecraft.resources.Identifier;
 public final class HudEditorScreen extends Screen {
     private static final Identifier SERVERMMO_FONT = Identifier.fromNamespaceAndPath("servermmo", "hud");
     private static final int TEXT_WHITE = 0xFFFFFFFF;
+    private static final Style SERVERMMO_STYLE = createServerMmoStyle();
     private HudPart selected = HudPart.PREVIEW_STATUS;
     private boolean dragging;
 
@@ -88,9 +94,52 @@ public final class HudEditorScreen extends Screen {
         graphics.pose().popMatrix();
     }
 
+    private static Style createServerMmoStyle() {
+        // Minecraft 26.3 wraps font identifiers in FontDescription. Resolve its
+        // resource-backed constructor/factory reflectively to keep the preview
+        // compatible with mappings where that wrapper is a record or a factory.
+        try {
+            Method withFont = null;
+            for (Method method : Style.class.getMethods()) {
+                if (method.getName().equals("withFont") && method.getParameterCount() == 1) {
+                    withFont = method;
+                    break;
+                }
+            }
+            if (withFont == null) return Style.EMPTY;
+            Class<?> descriptionType = withFont.getParameterTypes()[0];
+            Object description = null;
+            for (Constructor<?> constructor : descriptionType.getDeclaredConstructors()) {
+                Class<?>[] parameters = constructor.getParameterTypes();
+                if (parameters.length == 1 && parameters[0].isAssignableFrom(Identifier.class)) {
+                    constructor.setAccessible(true);
+                    description = constructor.newInstance(SERVERMMO_FONT);
+                    break;
+                }
+            }
+            if (description == null) {
+                for (Method method : descriptionType.getDeclaredMethods()) {
+                    Class<?>[] parameters = method.getParameterTypes();
+                    if (Modifier.isStatic(method.getModifiers())
+                            && descriptionType.isAssignableFrom(method.getReturnType())
+                            && parameters.length == 1
+                            && parameters[0].isAssignableFrom(Identifier.class)) {
+                        method.setAccessible(true);
+                        description = method.invoke(null, SERVERMMO_FONT);
+                        break;
+                    }
+                }
+            }
+            return description == null ? Style.EMPTY : (Style) withFont.invoke(Style.EMPTY, description);
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            System.err.println("[ServerMMO HUD Layout] Could not create preview font style: " + exception.getMessage());
+            return Style.EMPTY;
+        }
+    }
+
     private static void drawHudGlyph(GuiGraphicsExtractor graphics, int codePoint, int x, int y) {
         String glyph = new String(Character.toChars(codePoint));
-        Component component = Component.literal(glyph).withStyle(style -> style.withFont(SERVERMMO_FONT));
+        Component component = Component.literal(glyph).withStyle(style -> SERVERMMO_STYLE);
         graphics.text(Minecraft.getInstance().font, component, x, y, TEXT_WHITE, false);
     }
 

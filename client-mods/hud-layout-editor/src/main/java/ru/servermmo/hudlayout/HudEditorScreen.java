@@ -15,6 +15,7 @@ import java.util.Set;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 
 /**
  * Transparent HUD editor and offline preview. The real game HUD remains visible
@@ -32,6 +33,52 @@ public final class HudEditorScreen extends Screen {
 
     public HudEditorScreen() {
         super(Component.literal("HUD move mode"));
+        ScreenMouseEvents.afterMouseClick(this).register((screen, event, consumed) -> {
+            if (event.button() != 0) return consumed;
+            beginDrag(event.x(), event.y());
+            return true;
+        });
+        ScreenMouseEvents.afterMouseDrag(this).register((screen, event, horizontalAmount, verticalAmount, consumed) -> {
+            if (!dragging) return consumed;
+            moveSelected(event.x(), event.y(), horizontalAmount, verticalAmount);
+            return true;
+        });
+        ScreenMouseEvents.afterMouseRelease(this).register((screen, event, consumed) -> {
+            if (event.button() == 0 && dragging) {
+                dragging = false;
+                HudLayoutConfig.save();
+                return true;
+            }
+            return consumed;
+        });
+    }
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        // Explicitly suppress Screen's standard blurred menu background.
+    }
+
+    private void beginDrag(double mouseX, double mouseY) {
+        HudPart target = hitTest(mouseX, mouseY);
+        if (target == null) target = nearestPreviewPart(mouseX, mouseY);
+        if (target != null) {
+            selected = target;
+            dragging = true;
+            previousMouseX = mouseX;
+            previousMouseY = mouseY;
+        }
+    }
+
+    private void moveSelected(double mouseX, double mouseY, double deltaX, double deltaY) {
+        double moveX = mouseX - previousMouseX;
+        double moveY = mouseY - previousMouseY;
+        if (moveX == 0.0 && deltaX != 0.0) moveX = deltaX;
+        if (moveY == 0.0 && deltaY != 0.0) moveY = deltaY;
+        previousMouseX = mouseX;
+        previousMouseY = mouseY;
+        HudLayoutConfig.Transform transform = HudLayoutConfig.get(selected);
+        transform.x = clamp(transform.x + (float) moveX, -2000.0f, 2000.0f);
+        transform.y = clamp(transform.y + (float) moveY, -2000.0f, 2000.0f);
     }
 
     @Override
@@ -183,45 +230,20 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (super.mouseClicked(event, doubleClick)) return true;
-        if (event.button() != 0) return true;
-
-        HudPart target = hitTest(event.x(), event.y());
-        if (target == null) target = nearestPreviewPart(event.x(), event.y());
-        if (target != null) {
-            selected = target;
-            dragging = true;
-            previousMouseX = event.x();
-            previousMouseY = event.y();
-        }
-        // Consume clicks even outside the HUD so edit mode never attacks or
-        // interacts with the world behind the transparent screen.
-        return true;
+        if (event.button() == 0) return true;
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
-        if (!dragging) return super.mouseDragged(event, deltaX, deltaY);
-        double moveX = event.x() - previousMouseX;
-        double moveY = event.y() - previousMouseY;
-        // Some 26.3 input paths report a zero pointer delta while dragging a
-        // transparent Screen; use the event delta as a fallback in that case.
-        if (moveX == 0.0 && deltaX != 0.0) moveX = deltaX;
-        if (moveY == 0.0 && deltaY != 0.0) moveY = deltaY;
-        previousMouseX = event.x();
-        previousMouseY = event.y();
-        HudLayoutConfig.Transform transform = HudLayoutConfig.get(selected);
-        transform.x = clamp(transform.x + (float) moveX, -2000.0f, 2000.0f);
-        transform.y = clamp(transform.y + (float) moveY, -2000.0f, 2000.0f);
-        return true;
+        // Movement is applied from Fabric's after-drag event above; returning
+        // true keeps other screen handlers from capturing the pointer.
+        return dragging || super.mouseDragged(event, deltaX, deltaY);
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        boolean wasDragging = dragging;
-        dragging = false;
-        if (wasDragging) HudLayoutConfig.save();
-        return super.mouseReleased(event) || wasDragging;
+        return dragging || super.mouseReleased(event);
     }
 
     @Override

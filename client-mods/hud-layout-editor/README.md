@@ -2,7 +2,7 @@
 
 Client-only Fabric mod. It wraps real HUD render layers with Fabric's 26.3 `HudElementRegistry`, so Minecraft still draws the active HUD; the mod stores local position/scale settings and does not send them to a server.
 
-The mod jar bundles the original `resourcepack/assets/servermmo` font definition and PNG atlases from this repository. If a ServerMMO server resource pack is loaded, its same-namespace resources take precedence according to Minecraft's pack order; in singleplayer the bundled copies are available as the fallback.
+The mod jar bundles the original ServerMMO PNG atlases plus the complete font mapping as inert source data. To keep Minecraft's global font reload lightweight, its active `servermmo:hud` font registers only the six providers needed by the offline sample; the full 2,642-provider mapping is not auto-loaded. If a ServerMMO server resource pack is loaded, its same-namespace font/resources take precedence according to Minecraft's pack order.
 
 ## Build
 

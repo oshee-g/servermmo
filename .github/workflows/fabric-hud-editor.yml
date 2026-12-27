@@ -40,6 +40,9 @@ jobs:
             tail -n 30 build.log | while IFS= read -r line; do
               echo "::error title=Gradle build log tail::$line"
             done
+            grep -E 'error:|symbol:|location:|required:|found:' build.log | while IFS= read -r line; do
+              echo "::error title=Java compiler diagnostic::$line"
+            done
           fi
           exit "$result"
       - name: Upload build log

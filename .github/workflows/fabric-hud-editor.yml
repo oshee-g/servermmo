@@ -8,7 +8,7 @@ on:
       - '.github/workflows/fabric-hud-editor.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -54,6 +54,24 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: servermmo-hud-layout-editor-0.1.0
-          path: client-mods/hud-layout-editor/build/libs/*.jar
+          path: client-mods/hud-layout-editor/build/libs/servermmo-hud-layout-editor-0.1.0.jar
           if-no-files-found: error
           retention-days: 30
+      - name: Publish jar in the branch for direct download
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar='client-mods/hud-layout-editor/build/libs/servermmo-hud-layout-editor-0.1.0.jar'
+          target='client-mods/hud-layout-editor/servermmo-hud-layout-editor-0.1.0.jar'
+          encoded=$(base64 -w 0 "$jar")
+          existing_sha=$(gh api "repos/${GITHUB_REPOSITORY}/contents/${target}?ref=${GITHUB_REF_NAME}" --jq .sha 2>/dev/null || true)
+          if [ -n "$existing_sha" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/contents/${target}" --method PUT \
+              -f message='build: publish Fabric HUD editor jar' \
+              -f content="$encoded" -f sha="$existing_sha" -f branch="$GITHUB_REF_NAME"
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/contents/${target}" --method PUT \
+              -f message='build: publish Fabric HUD editor jar' \
+              -f content="$encoded" -f branch="$GITHUB_REF_NAME"
+          fi

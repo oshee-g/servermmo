@@ -32,6 +32,12 @@ jobs:
           gradle --no-daemon build > build.log 2>&1
           result=$?
           cat build.log
+          if [ "$result" -ne 0 ]; then
+            {
+              echo '### Fabric mod build log (last 150 lines)'
+              tail -n 150 build.log
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
           exit "$result"
       - name: Upload build log
         if: always()

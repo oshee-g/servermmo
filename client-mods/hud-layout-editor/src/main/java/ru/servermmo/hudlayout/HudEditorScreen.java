@@ -33,24 +33,6 @@ public final class HudEditorScreen extends Screen {
 
     public HudEditorScreen() {
         super(Component.literal("HUD move mode"));
-        ScreenMouseEvents.afterMouseClick(this).register((screen, event, consumed) -> {
-            if (event.button() != 0) return consumed;
-            beginDrag(event.x(), event.y());
-            return true;
-        });
-        ScreenMouseEvents.afterMouseDrag(this).register((screen, event, horizontalAmount, verticalAmount, consumed) -> {
-            if (!dragging) return consumed;
-            moveSelected(event.x(), event.y(), horizontalAmount, verticalAmount);
-            return true;
-        });
-        ScreenMouseEvents.afterMouseRelease(this).register((screen, event, consumed) -> {
-            if (event.button() == 0 && dragging) {
-                dragging = false;
-                HudLayoutConfig.save();
-                return true;
-            }
-            return consumed;
-        });
     }
 
     @Override
@@ -83,7 +65,26 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     protected void init() {
-        // No buttons or background: the HUD itself is the editor surface.
+        // Fabric creates ScreenMouseEvents during Screen initialization. Register
+        // here (not in the constructor), after the per-screen events exist.
+        ScreenMouseEvents.afterMouseClick(this).register((screen, event, consumed) -> {
+            if (event.button() != 0) return consumed;
+            beginDrag(event.x(), event.y());
+            return true;
+        });
+        ScreenMouseEvents.afterMouseDrag(this).register((screen, event, horizontalAmount, verticalAmount, consumed) -> {
+            if (!dragging) return consumed;
+            moveSelected(event.x(), event.y(), horizontalAmount, verticalAmount);
+            return true;
+        });
+        ScreenMouseEvents.afterMouseRelease(this).register((screen, event, consumed) -> {
+            if (event.button() == 0 && dragging) {
+                dragging = false;
+                HudLayoutConfig.save();
+                return true;
+            }
+            return consumed;
+        });
     }
 
     @Override

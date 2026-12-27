@@ -7,6 +7,10 @@ import net.minecraft.client.input.MouseButtonEvent;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -95,9 +99,9 @@ public final class HudEditorScreen extends Screen {
     }
 
     private static Style createServerMmoStyle() {
-        // Minecraft 26.3 wraps font identifiers in FontDescription. Resolve its
-        // resource-backed constructor/factory reflectively to keep the preview
-        // compatible with mappings where that wrapper is a record or a factory.
+        // Minecraft 26.3 wraps font identifiers in a FontDescription subtype.
+        // Its resource-backed subtype can vary between mappings, so inspect the
+        // sealed/nested types instead of silently drawing fallback tofu boxes.
         try {
             Method withFont = null;
             for (Method method : Style.class.getMethods()) {
@@ -106,35 +110,65 @@ public final class HudEditorScreen extends Screen {
                     break;
                 }
             }
-            if (withFont == null) return Style.EMPTY;
+            if (withFont == null) {
+                System.err.println("[ServerMMO HUD Layout] Style.withFont(FontDescription) was not found");
+                return Style.EMPTY;
+            }
             Class<?> descriptionType = withFont.getParameterTypes()[0];
-            Object description = null;
-            for (Constructor<?> constructor : descriptionType.getDeclaredConstructors()) {
+            Object description = createFontDescription(descriptionType);
+            if (description == null) {
+                System.err.println("[ServerMMO HUD Layout] Could not construct font descriptor "
+                        + descriptionType.getName() + "; nested types="
+                        + java.util.Arrays.toString(descriptionType.getDeclaredClasses()));
+                return Style.EMPTY;
+            }
+            return (Style) withFont.invoke(Style.EMPTY, description);
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            System.err.println("[ServerMMO HUD Layout] Could not create preview font style: " + exception);
+            return Style.EMPTY;
+        }
+    }
+
+    private static Object createFontDescription(Class<?> rootType) {
+        Set<Class<?>> candidates = new LinkedHashSet<>();
+        List<Class<?>> pending = new ArrayList<>();
+        pending.add(rootType);
+        while (!pending.isEmpty()) {
+            Class<?> candidate = pending.remove(pending.size() - 1);
+            if (!candidates.add(candidate)) continue;
+            for (Class<?> nested : candidate.getDeclaredClasses()) pending.add(nested);
+            Class<?>[] permitted = candidate.getPermittedSubclasses();
+            if (permitted != null) java.util.Collections.addAll(pending, permitted);
+        }
+        for (Class<?> candidate : candidates) {
+            if (!rootType.isAssignableFrom(candidate)) continue;
+            for (Constructor<?> constructor : candidate.getDeclaredConstructors()) {
                 Class<?>[] parameters = constructor.getParameterTypes();
                 if (parameters.length == 1 && parameters[0].isAssignableFrom(Identifier.class)) {
-                    constructor.setAccessible(true);
-                    description = constructor.newInstance(SERVERMMO_FONT);
-                    break;
-                }
-            }
-            if (description == null) {
-                for (Method method : descriptionType.getDeclaredMethods()) {
-                    Class<?>[] parameters = method.getParameterTypes();
-                    if (Modifier.isStatic(method.getModifiers())
-                            && descriptionType.isAssignableFrom(method.getReturnType())
-                            && parameters.length == 1
-                            && parameters[0].isAssignableFrom(Identifier.class)) {
-                        method.setAccessible(true);
-                        description = method.invoke(null, SERVERMMO_FONT);
-                        break;
+                    try {
+                        constructor.setAccessible(true);
+                        return constructor.newInstance(SERVERMMO_FONT);
+                    } catch (ReflectiveOperationException | RuntimeException ignored) {
+                        // Try another resource-description factory.
                     }
                 }
             }
-            return description == null ? Style.EMPTY : (Style) withFont.invoke(Style.EMPTY, description);
-        } catch (ReflectiveOperationException | RuntimeException exception) {
-            System.err.println("[ServerMMO HUD Layout] Could not create preview font style: " + exception.getMessage());
-            return Style.EMPTY;
+            for (Method method : candidate.getDeclaredMethods()) {
+                Class<?>[] parameters = method.getParameterTypes();
+                if (Modifier.isStatic(method.getModifiers())
+                        && rootType.isAssignableFrom(method.getReturnType())
+                        && parameters.length == 1
+                        && parameters[0].isAssignableFrom(Identifier.class)) {
+                    try {
+                        method.setAccessible(true);
+                        return method.invoke(null, SERVERMMO_FONT);
+                    } catch (ReflectiveOperationException | RuntimeException ignored) {
+                        // Try another resource-description factory.
+                    }
+                }
+            }
         }
+        return null;
     }
 
     private static void drawHudGlyph(GuiGraphicsExtractor graphics, int codePoint, int x, int y) {

@@ -71,8 +71,9 @@ public final class HudEditorScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        extractBackground(graphics, mouseX, mouseY, delta);
-        graphics.fill(0, 0, width, height, 0xB8000000);
+        // Minecraft 26.3 permits only one blur layer per frame; keep this
+        // editor self-contained with a dark fill instead of extractBackground.
+        graphics.fill(0, 0, width, height, 0xE6080B10);
         graphics.fill(0, 0, PANEL_WIDTH, height, 0xF0121721);
         graphics.fill(PANEL_WIDTH, 0, width, 42, 0xE018202B);
         graphics.text(font, "РЕДАКТОР HUD", 12, 12, 0xFFFFFFFF);

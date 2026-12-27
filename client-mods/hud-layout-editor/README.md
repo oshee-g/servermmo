@@ -18,15 +18,13 @@ The distributable jar is written to `build/libs/servermmo-hud-layout-editor-0.1.
 
 1. Install Fabric Loader for Minecraft 26.3 and Fabric API `0.170.0+26.3`.
 2. Copy the mod jar into the client's `mods` folder.
-3. In a world, press **O** (rebindable in Controls). The editor is transparent over the live game HUD and also draws an offline ServerMMO preview from the bundled original font glyphs, so it can be tried in singleplayer without the Paper plugin.
-4. In the preview, hover over the top panel, status bars, or ability icons to highlight that group; left-click and drag it to move. If you click empty space, the nearest preview group becomes the drag target. Scroll over a group to scale it. The editor does not draw a screen background. **Esc** saves and leaves edit mode.
+3. In a world, press **O** (rebindable in Controls). The editor opens as a transparent overlay over the live game.
+4. Click **Мастерская** to open the PNG catalog. Click any tile to place that resource-pack image in the center of the screen. Hover to outline it; left-click and drag to move; scroll over it to resize. Right-click a placed image to remove it. **Esc** saves and leaves edit mode.
 
 Settings are stored locally in `config/servermmo-hud-layout.json`. Changes are client-only.
 
-## Preview versus live ServerMMO HUD
+## Workshop and scope
 
-The offline preview uses the original bundled ServerMMO font glyphs and sample values (Mira, level 42, health 75/100, energy 63/100). It is a visual positioning aid, not live character data. Its panel, status group, and ability row can be adjusted independently in singleplayer.
-
-When connected to a ServerMMO server, the real panel rows arrive as boss bars, while health/energy, combat stats, and ability glyphs arrive together in one action-bar component. The offline preview does not split or reposition that server-sent composite; live independent manipulation still requires client-side extraction/rendering of the composite message.
+The workshop reads the bundled PNGs from `assets/servermmo/textures/font` and offers each original atlas as a separate placed image. Positions and scales are stored locally in `config/servermmo-hud-layout.json`; they are only a visual composition and do not alter live ServerMMO messages. PNGs are atlas sheets where applicable, not extracted individual glyphs.
 
 This is a client mod, not a Paper plugin. Do not install it on the server.

@@ -40,11 +40,6 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public boolean shouldPause() {
-        return false;
-    }
-
-    @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         // The real game remains visible underneath. In addition, draw an offline
         // ServerMMO sample using the bundled font glyphs so this can be tried in

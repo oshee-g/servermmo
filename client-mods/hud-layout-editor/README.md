@@ -19,7 +19,7 @@ The distributable jar is written to `build/libs/servermmo-hud-layout-editor-0.1.
 1. Install Fabric Loader for Minecraft 26.3 and Fabric API `0.170.0+26.3`.
 2. Copy the mod jar into the client's `mods` folder.
 3. In a world, press **O** (rebindable in Controls). The editor is transparent over the live game HUD and also draws an offline ServerMMO preview from the bundled original font glyphs, so it can be tried in singleplayer without the Paper plugin.
-4. In the preview, select the top panel, status bars, or ability icons and drag to move that group. Scroll over a group to scale it. Vanilla HUD layers remain selectable outside the preview. **Esc** saves and leaves edit mode.
+4. In the preview, click-drag the top panel, status bars, or ability icons to move that group. If you click empty space, the nearest preview group becomes the drag target. Scroll over a group to scale it. The editor does not draw a screen background or pause the world. **Esc** saves and leaves edit mode.
 
 Settings are stored locally in `config/servermmo-hud-layout.json`. Changes are client-only.
 

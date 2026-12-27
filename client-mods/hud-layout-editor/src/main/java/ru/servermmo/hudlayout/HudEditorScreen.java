@@ -27,6 +27,8 @@ public final class HudEditorScreen extends Screen {
     private static final Style SERVERMMO_STYLE = createServerMmoStyle();
     private HudPart selected = HudPart.PREVIEW_STATUS;
     private boolean dragging;
+    private double previousMouseX;
+    private double previousMouseY;
 
     public HudEditorScreen() {
         super(Component.literal("HUD move mode"));
@@ -38,6 +40,11 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
+    public boolean shouldPause() {
+        return false;
+    }
+
+    @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
         // The real game remains visible underneath. In addition, draw an offline
         // ServerMMO sample using the bundled font glyphs so this can be tried in
@@ -46,17 +53,19 @@ public final class HudEditorScreen extends Screen {
         drawPreview(graphics, HudPart.PREVIEW_STATUS);
         drawPreview(graphics, HudPart.PREVIEW_SKILLS);
         drawSelection(graphics);
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
     }
 
     private void drawSelection(GuiGraphicsExtractor graphics) {
         Bounds bounds = boundsFor(selected, width, height).transformed(
                 HudLayoutConfig.get(selected), width, height);
         int color = 0xFFFFD34E;
-        graphics.fill(bounds.left, bounds.top, bounds.right, bounds.top + 1, color);
-        graphics.fill(bounds.left, bounds.bottom - 1, bounds.right, bounds.bottom, color);
-        graphics.fill(bounds.left, bounds.top, bounds.left + 1, bounds.bottom, color);
-        graphics.fill(bounds.right - 1, bounds.top, bounds.right, bounds.bottom, color);
+        graphics.fill(bounds.left, bounds.top, bounds.right, bounds.bottom, 0x20FFD34E);
+        graphics.fill(bounds.left, bounds.top, bounds.right, bounds.top + 2, color);
+        graphics.fill(bounds.left, bounds.bottom - 2, bounds.right, bounds.bottom, color);
+        graphics.fill(bounds.left, bounds.top, bounds.left + 2, bounds.bottom, color);
+        graphics.fill(bounds.right - 2, bounds.top, bounds.right, bounds.bottom, color);
+        graphics.text(Minecraft.getInstance().font, "Перетащи: " + selected.label,
+                Math.max(2, bounds.left), Math.max(2, bounds.top - 12), color, true);
     }
 
     private void drawPreview(GuiGraphicsExtractor graphics, HudPart part) {
@@ -183,9 +192,12 @@ public final class HudEditorScreen extends Screen {
         if (event.button() != 0) return true;
 
         HudPart target = hitTest(event.x(), event.y());
+        if (target == null) target = nearestPreviewPart(event.x(), event.y());
         if (target != null) {
             selected = target;
             dragging = true;
+            previousMouseX = event.x();
+            previousMouseY = event.y();
         }
         // Consume clicks even outside the HUD so edit mode never attacks or
         // interacts with the world behind the transparent screen.
@@ -195,9 +207,17 @@ public final class HudEditorScreen extends Screen {
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
         if (!dragging) return super.mouseDragged(event, deltaX, deltaY);
+        double moveX = event.x() - previousMouseX;
+        double moveY = event.y() - previousMouseY;
+        // Some 26.3 input paths report a zero pointer delta while dragging a
+        // transparent Screen; use the event delta as a fallback in that case.
+        if (moveX == 0.0 && deltaX != 0.0) moveX = deltaX;
+        if (moveY == 0.0 && deltaY != 0.0) moveY = deltaY;
+        previousMouseX = event.x();
+        previousMouseY = event.y();
         HudLayoutConfig.Transform transform = HudLayoutConfig.get(selected);
-        transform.x = clamp(transform.x + (float) deltaX, -2000.0f, 2000.0f);
-        transform.y = clamp(transform.y + (float) deltaY, -2000.0f, 2000.0f);
+        transform.x = clamp(transform.x + (float) moveX, -2000.0f, 2000.0f);
+        transform.y = clamp(transform.y + (float) moveY, -2000.0f, 2000.0f);
         return true;
     }
 
@@ -212,6 +232,7 @@ public final class HudEditorScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         HudPart target = hitTest(mouseX, mouseY);
+        if (target == null) target = nearestPreviewPart(mouseX, mouseY);
         if (target != null) {
             selected = target;
             HudLayoutConfig.Transform transform = HudLayoutConfig.get(selected);
@@ -223,14 +244,10 @@ public final class HudEditorScreen extends Screen {
     }
 
     private HudPart hitTest(double mouseX, double mouseY) {
-        // Test likely ServerMMO resource-pack objects before nearby vanilla
-        // layers, so their custom bar/icons area is selectable as one HUD item.
+        // In offline preview mode only the three bundled ServerMMO groups are
+        // drag targets; vanilla layers underneath must not steal the selection.
         HudPart[] order = {
-                HudPart.PREVIEW_PANEL, HudPart.PREVIEW_STATUS, HudPart.PREVIEW_SKILLS,
-                HudPart.ACTIONBAR, HudPart.BOSS_BAR, HudPart.HOTBAR,
-                HudPart.HEALTH, HudPart.FOOD, HudPart.ARMOR, HudPart.AIR,
-                HudPart.MOUNT_HEALTH, HudPart.INFO_BAR, HudPart.XP_LEVEL,
-                HudPart.CROSSHAIR, HudPart.SCOREBOARD, HudPart.PLAYER_LIST, HudPart.CHAT
+                HudPart.PREVIEW_PANEL, HudPart.PREVIEW_STATUS, HudPart.PREVIEW_SKILLS
         };
         for (HudPart part : order) {
             Bounds bounds = boundsFor(part, width, height).transformed(
@@ -238,6 +255,22 @@ public final class HudEditorScreen extends Screen {
             if (bounds.contains(mouseX, mouseY)) return part;
         }
         return null;
+    }
+
+    private HudPart nearestPreviewPart(double mouseX, double mouseY) {
+        HudPart nearest = null;
+        double bestDistance = Double.POSITIVE_INFINITY;
+        for (HudPart part : new HudPart[]{HudPart.PREVIEW_PANEL, HudPart.PREVIEW_STATUS, HudPart.PREVIEW_SKILLS}) {
+            Bounds bounds = boundsFor(part, width, height).transformed(HudLayoutConfig.get(part), width, height);
+            double dx = mouseX < bounds.left ? bounds.left - mouseX : mouseX > bounds.right ? mouseX - bounds.right : 0.0;
+            double dy = mouseY < bounds.top ? bounds.top - mouseY : mouseY > bounds.bottom ? mouseY - bounds.bottom : 0.0;
+            double distance = dx * dx + dy * dy;
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                nearest = part;
+            }
+        }
+        return nearest;
     }
 
     private static Bounds boundsFor(HudPart part, int screenWidth, int screenHeight) {

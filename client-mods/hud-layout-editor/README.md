@@ -1,10 +1,12 @@
 # ServerMMO HUD Layout Editor (Fabric 26.3)
 
-Client-only Fabric mod. It wraps actual HUD render layers with Fabric's 26.3 `HudElementRegistry`, so Minecraft still renders the game HUD and the mod only applies local position/scale transforms. No packets, server commands, or server-side installation are used.
+Client-only Fabric mod. It wraps real HUD render layers with Fabric's 26.3 `HudElementRegistry`, so Minecraft still draws the active HUD; the mod stores local position/scale settings and does not send them to a server.
+
+The mod jar bundles the original `resourcepack/assets/servermmo` font definition and PNG atlases from this repository. If a ServerMMO server resource pack is loaded, its same-namespace resources take precedence according to Minecraft's pack order; in singleplayer the bundled copies are available as the fallback.
 
 ## Build
 
-Requirements: JDK 25 and Gradle 9.9+ (or a compatible Fabric Loom installation).
+Requirements: JDK 25 and Gradle 9.9+ (or compatible Fabric Loom).
 
 ```sh
 gradle build
@@ -16,13 +18,13 @@ The distributable jar is written to `build/libs/servermmo-hud-layout-editor-0.1.
 
 1. Install Fabric Loader for Minecraft 26.3 and Fabric API `0.170.0+26.3`.
 2. Copy the mod jar into the client's `mods` folder.
-3. In a world, press **O** (rebindable in Controls). The editor is a transparent screen over the real game HUD; it has no fake canvas or toolbox.
-4. Left-click an actual HUD area and drag it. The selected layer has a thin outline. Scroll over a HUD area to change its scale. Press **Esc** to save and leave edit mode.
+3. In a world, press **O** (rebindable in Controls). The editor is a transparent screen over the game HUD; there is no mock canvas or toolbox.
+4. Left-click a HUD layer and drag to move it. The selected layer is outlined. Scroll over a layer to scale it. **Esc** saves and leaves edit mode.
 
-Settings are stored locally in `config/servermmo-hud-layout.json`. The HUD layer transforms are applied client-side around the screen center. A layer absent from the current scene can still be selected by clicking its usual screen area.
+Settings are stored locally in `config/servermmo-hud-layout.json`. Changes are client-only.
 
-### Resource-pack scope
+## Current grouping limitation
 
-The ServerMMO panel is sent through the boss-bar layer. Its three rows currently share that vanilla render layer. The ServerMMO status bars, combat stats, ability icons and center ability are encoded together in one action-bar string by the server plugin, so this mod currently treats that combined action-bar as one draggable/scalable object; it cannot move the embedded glyphs independently yet. Splitting those into independent client-editable parts requires an additional client-side renderer for the resource-pack glyph stream.
+The ServerMMO panel rows are sent as three boss bars and are currently edited through the boss-bar layer. The health/energy bars, combat stats and ability glyphs are currently sent together in a single action-bar component by the server plugin; the editor therefore moves/scales that action-bar group as a whole. Independent manipulation of each glyph group still needs client-side extraction/rendering of that composite text and is not implemented yet.
 
-This folder is a standalone client mod, not a Paper plugin. Do not place it on the server.
+This is a client mod, not a Paper plugin. Do not install it on the server.

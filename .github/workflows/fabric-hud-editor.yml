@@ -57,21 +57,19 @@ jobs:
           path: client-mods/hud-layout-editor/build/libs/servermmo-hud-layout-editor-0.1.0.jar
           if-no-files-found: error
           retention-days: 30
-      - name: Publish jar in the branch for direct download
+      - name: Commit built jar to the current branch
         if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          jar='client-mods/hud-layout-editor/build/libs/servermmo-hud-layout-editor-0.1.0.jar'
-          target='client-mods/hud-layout-editor/servermmo-hud-layout-editor-0.1.0.jar'
-          encoded=$(base64 -w 0 "$jar")
-          existing_sha=$(gh api "repos/${GITHUB_REPOSITORY}/contents/${target}?ref=${GITHUB_REF_NAME}" --jq .sha 2>/dev/null || true)
-          if [ -n "$existing_sha" ]; then
-            gh api "repos/${GITHUB_REPOSITORY}/contents/${target}" --method PUT \
-              -f message='build: publish Fabric HUD editor jar' \
-              -f content="$encoded" -f sha="$existing_sha" -f branch="$GITHUB_REF_NAME"
-          else
-            gh api "repos/${GITHUB_REPOSITORY}/contents/${target}" --method PUT \
-              -f message='build: publish Fabric HUD editor jar' \
-              -f content="$encoded" -f branch="$GITHUB_REF_NAME"
+          cp client-mods/hud-layout-editor/build/libs/servermmo-hud-layout-editor-0.1.0.jar \
+            client-mods/hud-layout-editor/servermmo-hud-layout-editor-0.1.0.jar
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add client-mods/hud-layout-editor/servermmo-hud-layout-editor-0.1.0.jar
+          if git diff --cached --quiet; then
+            echo 'JAR is unchanged.'
+            exit 0
           fi
+          git commit -m 'build: update Fabric HUD editor jar'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

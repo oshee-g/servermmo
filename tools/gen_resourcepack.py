@@ -209,17 +209,28 @@ STATUS_TEXT_CHARS = DIGIT_CHARS
 STATUS_ENERGY_TEXT_START_INDEX = STATUS_HEALTH_TEXT_START_INDEX + len(STATUS_TEXT_CHARS)
 STATUS_GLYPH_COUNT = 2 + 2 * STATUS_BAR_STATE_COUNT + 2 * len(STATUS_TEXT_CHARS)
 PUA_TOTAL_USED = STATUS_OFFSET_START_INDEX + STATUS_GLYPH_COUNT
-if PUA_TOTAL_USED > 2 * PUA_A_COUNT:
+# Per-pixel vertical placement variants for status bars and their overlaid
+# fractions. Providers share the same atlases; only their ascent differs.
+STATUS_Y_OFFSET_RANGE = ICON_OFFSET_RANGE
+STATUS_Y_VARIANT_START_INDEX = PUA_TOTAL_USED
+STATUS_Y_VARIANT_STRIDE = 2 + 2 * STATUS_BAR_STATE_COUNT + 2 * len(STATUS_TEXT_CHARS)
+PUA_TOTAL_USED += STATUS_Y_VARIANT_STRIDE * (2 * STATUS_Y_OFFSET_RANGE + 1)
+# The two Unicode supplementary private-use planes are followed by CJK
+# Extension B codepoints for the extra per-pixel status-bar variants.
+PUA_CAPACITY = 2 * PUA_A_COUNT + (0x110000 - 0x20000)
+if PUA_TOTAL_USED > PUA_CAPACITY:
     raise ValueError(f"HUD-глифы требуют {PUA_TOTAL_USED} PUA-кодов, доступно "
-                     f"{2 * PUA_A_COUNT}")
+                     f"{PUA_CAPACITY}")
 
 
 def pua_codepoint(index: int) -> int:
-    if index < 0 or index >= 2 * PUA_A_COUNT:
+    if index < 0 or index >= PUA_CAPACITY:
         raise ValueError(f"PUA-индекс вне диапазона: {index}")
     if index < PUA_A_COUNT:
         return PUA_START + index
-    return 0x100000 + index - PUA_A_COUNT
+    if index < 2 * PUA_A_COUNT:
+        return 0x100000 + index - PUA_A_COUNT
+    return 0x20000 + index - 2 * PUA_A_COUNT
 
 
 def pua_chars(start: int, count: int) -> str:
@@ -228,6 +239,10 @@ def pua_chars(start: int, count: int) -> str:
 
 def variant_index(offset: int) -> int:
     return max(-ICON_OFFSET_RANGE, min(ICON_OFFSET_RANGE, offset)) + ICON_OFFSET_RANGE
+
+
+def status_variant_index(offset: int) -> int:
+    return max(-STATUS_Y_OFFSET_RANGE, min(STATUS_Y_OFFSET_RANGE, offset)) + STATUS_Y_OFFSET_RANGE
 
 
 def panel_chars(variant: int) -> str:
@@ -753,6 +768,82 @@ def build_font_json() -> dict:
                 "chars": [pua_chars(STATUS_ENERGY_TEXT_START_INDEX,
                                      len(STATUS_TEXT_CHARS))],
             },
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_health_icon.png",
+                    "ascent": STATUS_HEALTH_ICON_ASCENT - offset,
+                    "height": HOTBAR_HEIGHT,
+                    "chars": [pua_chars(STATUS_Y_VARIANT_START_INDEX
+                                         + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE, 1)],
+                }
+                for offset in range(-STATUS_Y_OFFSET_RANGE, STATUS_Y_OFFSET_RANGE + 1)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_energy_icon.png",
+                    "ascent": STATUS_ENERGY_ICON_ASCENT - offset,
+                    "height": HOTBAR_HEIGHT,
+                    "chars": [pua_chars(STATUS_Y_VARIANT_START_INDEX
+                                         + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE + 1, 1)],
+                }
+                for offset in range(-STATUS_Y_OFFSET_RANGE, STATUS_Y_OFFSET_RANGE + 1)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_health_bar.png",
+                    "ascent": STATUS_HEALTH_BAR_ASCENT - offset,
+                    "height": STATUS_BAR_HEIGHT,
+                    "chars": grid(pua_chars(STATUS_Y_VARIANT_START_INDEX
+                                             + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE + 2,
+                                             STATUS_BAR_STATE_COUNT),
+                                  STATUS_BAR_ATLAS_COLS),
+                }
+                for offset in range(-STATUS_Y_OFFSET_RANGE, STATUS_Y_OFFSET_RANGE + 1)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_energy_bar.png",
+                    "ascent": STATUS_ENERGY_BAR_ASCENT - offset,
+                    "height": STATUS_BAR_HEIGHT,
+                    "chars": grid(pua_chars(STATUS_Y_VARIANT_START_INDEX
+                                             + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE
+                                             + 2 + STATUS_BAR_STATE_COUNT,
+                                             STATUS_BAR_STATE_COUNT),
+                                  STATUS_BAR_ATLAS_COLS),
+                }
+                for offset in range(-STATUS_Y_OFFSET_RANGE, STATUS_Y_OFFSET_RANGE + 1)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_digits_white.png",
+                    "ascent": STATUS_HEALTH_TEXT_ASCENT - offset,
+                    "height": GLYPH_HEIGHT,
+                    "chars": [pua_chars(STATUS_Y_VARIANT_START_INDEX
+                                         + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE
+                                         + 2 + 2 * STATUS_BAR_STATE_COUNT,
+                                         len(STATUS_TEXT_CHARS))],
+                }
+                for offset in range(-STATUS_Y_OFFSET_RANGE, STATUS_Y_OFFSET_RANGE + 1)
+            ],
+            *[
+                {
+                    "type": "bitmap",
+                    "file": "servermmo:font/hud_status_digits_white.png",
+                    "ascent": STATUS_ENERGY_TEXT_ASCENT - offset,
+                    "height": GLYPH_HEIGHT,
+                    "chars": [pua_chars(STATUS_Y_VARIANT_START_INDEX
+                                         + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE
+                                         + 2 + 2 * STATUS_BAR_STATE_COUNT
+                                         + len(STATUS_TEXT_CHARS),
+                                         len(STATUS_TEXT_CHARS))],
+                }
+                for offset in range(-STATUS_Y_OFFSET_RANGE, STATUS_Y_OFFSET_RANGE + 1)
+            ],
             *[
                 {
                     "type": "bitmap",

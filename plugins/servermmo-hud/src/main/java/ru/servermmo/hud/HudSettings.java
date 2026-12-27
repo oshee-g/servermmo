@@ -1,5 +1,7 @@
 package ru.servermmo.hud;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
@@ -72,6 +74,14 @@ public final class HudSettings {
     private long damageHoldMillis;
     private long damageFadeMillis;
     private int abilitySlots;
+    private final Map<String, int[]> elementOffsets = new LinkedHashMap<>();
+
+    /** Components that can be independently placed in the action-bar HUD. */
+    public static final String[] MOVABLE_HOTBAR_ELEMENTS = {
+            "hearthotbar", "healthbarhotbar", "energyhotbar", "energybarhotbar",
+            "swordhotbar", "shieldhotbar", "ability1", "ability2", "ability3",
+            "ability4", "ability5", "ability6", "ability7", "ability8"
+    };
 
     private HudSettings() {
     }
@@ -100,6 +110,12 @@ public final class HudSettings {
         settings.damageHoldMillis = Math.max(0L, config.getLong("hud.damage-hold-seconds", 5L)) * 1000L;
         settings.damageFadeMillis = Math.max(200L, config.getLong("hud.damage-fade-seconds", 2L)) * 1000L;
         settings.abilitySlots = Math.max(0, Math.min(8, config.getInt("hud.ability-slots", 4)));
+        for (String element : MOVABLE_HOTBAR_ELEMENTS) {
+            settings.elementOffsets.put(element, new int[]{
+                    clampHotbarOffset(config.getInt("hud.element-offsets." + element + "-x", 0)),
+                    clampElementOffset(element, false,
+                            config.getInt("hud.element-offsets." + element + "-y", 0))});
+        }
         return settings;
     }
 
@@ -223,6 +239,31 @@ public final class HudSettings {
         this.hotbarCenterOffsetY = clampHotbarOffset(value);
     }
 
+
+    /** Per-element hotbar offset: axis 0 is X, axis 1 is Y. */
+    public int elementOffset(String element, boolean xAxis) {
+        int[] pair = elementOffsets.get(element);
+        return pair == null ? 0 : pair[xAxis ? 0 : 1];
+    }
+
+    public Map<String, int[]> elementOffsets() {
+        return Map.copyOf(elementOffsets);
+    }
+
+    public void elementOffset(String element, boolean xAxis, int value) {
+        int[] pair = elementOffsets.computeIfAbsent(element, ignored -> new int[2]);
+        pair[xAxis ? 0 : 1] = clampElementOffset(element, xAxis, value);
+    }
+
+    public static int elementOffsetLimit(String element, boolean xAxis) {
+        return 100;
+    }
+
+    private static int clampElementOffset(String element, boolean xAxis, int value) {
+        int limit = elementOffsetLimit(element, xAxis);
+        return Math.max(-limit, Math.min(limit, value));
+    }
+
     public long updateIntervalTicks() {
         return updateIntervalTicks;
     }
@@ -315,6 +356,10 @@ public final class HudSettings {
         this.hotbarRightOffsetY = 0;
         this.hotbarCenterOffsetX = 0;
         this.hotbarCenterOffsetY = 0;
+        for (int[] pair : elementOffsets.values()) {
+            pair[0] = 0;
+            pair[1] = 0;
+        }
         this.hotbarAnchorX = DEFAULT_HOTBAR_ANCHOR_X;
     }
 

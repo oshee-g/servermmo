@@ -9,7 +9,7 @@ depend: [ServerMMOCore]
 commands:
   hud:
     description: Подгонка панели HUD под экран игрока
-    usage: /hud scale <1..8|auto> | /hud screen <ширина> [высота] | /hud margin <пиксели> | /hud offsetx <пиксели> | /hud anchorx <пиксели> | /hud debug | /hud reset
+    usage: /hud scale <1..8|auto> | /hud screen <ширина> [высота] | /hud margin <пиксели> | /hud offsetx <пиксели> | /hud hearthotbarx|hearthotbary <пиксели> | /hud ability1x|ability1y <пиксели> | /hud debug | /hud reset
     permission: servermmo.hud.self
   class:
     description: Класс игрока (панель HUD)

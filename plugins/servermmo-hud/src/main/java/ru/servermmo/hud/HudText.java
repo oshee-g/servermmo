@@ -116,6 +116,11 @@ final class HudText {
             STATUS_ENERGY_BAR_START_INDEX + STATUS_BAR_STATE_COUNT;
     private static final int STATUS_ENERGY_TEXT_START_INDEX =
             STATUS_HEALTH_TEXT_START_INDEX + STATUS_TEXT_CHARS.length();
+    private static final int STATUS_Y_OFFSET_RANGE = ICON_OFFSET_RANGE;
+    private static final int STATUS_Y_VARIANT_STRIDE =
+            2 + 2 * STATUS_BAR_STATE_COUNT + 2 * STATUS_TEXT_CHARS.length();
+    private static final int STATUS_Y_VARIANT_START_INDEX = STATUS_OFFSET_START_INDEX
+            + 2 + 2 * STATUS_BAR_STATE_COUNT + 2 * STATUS_TEXT_CHARS.length();
     /** Валюты и значки панели: монеты, коины, нанагемы, клан, свиток, боевые очки. */
     private static final char MONEY_COINS = '\uE310';
     private static final char MONEY_STAR = '\uE311';
@@ -365,6 +370,37 @@ final class HudText {
     }
 
     private int width(int codePoint) {
+        // The extended private HUD glyphs use CJK Extension B codepoints to
+        // avoid exhausting Unicode's private-use blocks. Their advances match
+        // the original status glyphs exactly.
+        int extensionStart = 0x20000 + STATUS_Y_VARIANT_START_INDEX
+                - 2 * PUA_FIRST_PLANE_COUNT;
+        int extensionEnd = extensionStart
+                + STATUS_Y_VARIANT_STRIDE * (2 * STATUS_Y_OFFSET_RANGE + 1);
+        int statusGlyphIndex = -1;
+        if (codePoint >= extensionStart && codePoint < extensionEnd) {
+            statusGlyphIndex = codePoint - extensionStart + 2 * PUA_FIRST_PLANE_COUNT;
+        } else if (codePoint >= 0x100000 && codePoint <= 0x10FFFD) {
+            statusGlyphIndex = codePoint - 0x100000 + PUA_FIRST_PLANE_COUNT;
+        }
+        if (statusGlyphIndex >= STATUS_Y_VARIANT_START_INDEX
+                && statusGlyphIndex < STATUS_Y_VARIANT_START_INDEX
+                        + STATUS_Y_VARIANT_STRIDE * (2 * STATUS_Y_OFFSET_RANGE + 1)) {
+            int position = (statusGlyphIndex - STATUS_Y_VARIANT_START_INDEX)
+                    % STATUS_Y_VARIANT_STRIDE;
+            if (position < 2) {
+                return 20;
+            }
+            if (position < 2 + 2 * STATUS_BAR_STATE_COUNT) {
+                return STATUS_BAR_WIDTH;
+            }
+            position -= 2 + 2 * STATUS_BAR_STATE_COUNT;
+            int textIndex = position < STATUS_TEXT_CHARS.length()
+                    ? position : position - STATUS_TEXT_CHARS.length();
+            int start = position < STATUS_TEXT_CHARS.length()
+                    ? STATUS_HEALTH_TEXT_START_INDEX : STATUS_ENERGY_TEXT_START_INDEX;
+            return advances.getOrDefault(puaCodePoint(start + textIndex), 7);
+        }
         return advances.getOrDefault(codePoint, 7);
     }
 
@@ -466,10 +502,19 @@ final class HudText {
                 + ICON_OFFSET_RANGE;
     }
 
+    private static int statusVariantIndex(int offset) {
+        return Math.max(-STATUS_Y_OFFSET_RANGE,
+                Math.min(STATUS_Y_OFFSET_RANGE, offset)) + STATUS_Y_OFFSET_RANGE;
+    }
+
     private static int puaCodePoint(int index) {
-        return index < PUA_FIRST_PLANE_COUNT
-                ? PUA_START + index
-                : 0x100000 + index - PUA_FIRST_PLANE_COUNT;
+        if (index < PUA_FIRST_PLANE_COUNT) {
+            return PUA_START + index;
+        }
+        if (index < 2 * PUA_FIRST_PLANE_COUNT) {
+            return 0x100000 + index - PUA_FIRST_PLANE_COUNT;
+        }
+        return 0x20000 + index - 2 * PUA_FIRST_PLANE_COUNT;
     }
 
     private static String glyphString(int codePoint) {
@@ -722,19 +767,28 @@ final class HudText {
                      int anchorX, int abilitySlots, HudLayout layout,
                      int leftOffsetX, int leftOffsetY,
                      int rightOffsetX, int rightOffsetY,
-                     int centerOffsetX, int centerOffsetY) {
+                     int centerOffsetX, int centerOffsetY,
+                     Map<String, int[]> elementOffsets) {
         int leftVariant = variantIndex(leftOffsetY);
-        String healthRow = statusLane(health, maxHealth, true);
-        String energyRow = statusLane(energy, maxEnergy, false);
+        String healthRow = statusLane(health, maxHealth, true, elementOffsets,
+                "hearthotbar", "healthbarhotbar");
+        String energyRow = statusLane(energy, maxEnergy, false, elementOffsets,
+                "energyhotbar", "energybarhotbar");
         int statusWidth = width(healthRow);
 
         // Повреждение и броня остаются в строке экшн-бара у левого края
         // хотбара; здоровье и энергия переносятся в две крупные полосы слева.
         StringBuilder detailsBuilder = new StringBuilder();
-        detailsBuilder.appendCodePoint(hotbarLeftGlyph(GEAR_SWORD, leftVariant))
+        int swordVariant = variantIndex(leftOffsetY
+                + offset(elementOffsets, "swordhotbar", false));
+        int shieldVariant = variantIndex(leftOffsetY
+                + offset(elementOffsets, "shieldhotbar", false));
+        detailsBuilder.append(positioned(glyphString(hotbarLeftGlyph(GEAR_SWORD, swordVariant)),
+                        offset(elementOffsets, "swordhotbar", true)))
                 .append(pad(ICON_GAP)).append(hotbarNumber(damage, leftVariant))
                 .append(pad(COLUMN_GAP))
-                .appendCodePoint(hotbarLeftGlyph(GEAR_SHIELD, leftVariant))
+                .append(positioned(glyphString(hotbarLeftGlyph(GEAR_SHIELD, shieldVariant)),
+                        offset(elementOffsets, "shieldhotbar", true)))
                 .append(pad(ICON_GAP)).append(hotbarNumber(armor, leftVariant));
         if (fadeStep >= 0) {
             detailsBuilder.append(pad(COLUMN_GAP))
@@ -756,11 +810,14 @@ final class HudText {
             int bodyEnd = anchorX + width(details);
             line.append(pad(Math.max(0, 91 + 6 - bodyEnd)));
             line.append(shift(rightOffsetX));
-            int rightVariant = variantIndex(rightOffsetY);
             for (int i = 0; i < slots; i++) {
+                String element = "ability" + (i + 1);
+                int glyphVariant = variantIndex(rightOffsetY
+                        + offset(elementOffsets, element, false));
                 int glyph = puaCodePoint(HOTBAR_RIGHT_START_INDEX
-                        + rightVariant * HOTBAR_RIGHT_VARIANT_GLYPH_COUNT + i);
-                line.appendCodePoint(glyph);
+                        + glyphVariant * HOTBAR_RIGHT_VARIANT_GLYPH_COUNT + i);
+                line.append(positioned(glyphString(glyph),
+                        offset(elementOffsets, element, true)));
             }
             line.append(shift(-rightOffsetX));
         }
@@ -815,54 +872,75 @@ final class HudText {
                 + HOTBAR_LEFT_GEAR_OFFSET + index);
     }
 
-    private String statusLane(long value, long maximum, boolean health) {
-        int iconIndex = health ? STATUS_HEALTH_ICON_INDEX : STATUS_ENERGY_ICON_INDEX;
-        int icon = puaCodePoint(STATUS_OFFSET_START_INDEX + iconIndex);
+    private String statusLane(long value, long maximum, boolean health,
+                              Map<String, int[]> offsets, String iconElement,
+                              String barElement) {
+        int iconY = statusVariantIndex(offset(offsets, iconElement, false));
+        int icon = puaCodePoint(STATUS_Y_VARIANT_START_INDEX
+                + iconY * STATUS_Y_VARIANT_STRIDE + (health ? 0 : 1));
         int desiredBarStart = STATUS_ICON_COLUMN_WIDTH + STATUS_ICON_GAP;
         int iconGap = Math.max(0, desiredBarStart - width(icon));
-        String bar = statusBar(value, maximum, health);
+        int barY = offset(offsets, barElement, false);
+        String bar = statusBar(value, maximum, health, barY);
+        int iconX = offset(offsets, iconElement, true);
+        int barX = offset(offsets, barElement, true);
         StringBuilder row = new StringBuilder();
-        row.appendCodePoint(icon).append(pad(iconGap)).append(bar);
+        row.append(positioned(glyphString(icon), iconX)).append(pad(iconGap))
+                .append(positioned(bar, barX));
         int rowWidth = width(row.toString());
-        String fraction = statusFraction(value, maximum, health);
-        int textStart = desiredBarStart + (STATUS_BAR_WIDTH - width(fraction)) / 2;
+        String fraction = statusFraction(value, maximum, health, barY);
+        int textStart = desiredBarStart + (STATUS_BAR_WIDTH - width(fraction)) / 2 + barX;
         int fractionWidth = width(fraction);
         row.append(shift(textStart - rowWidth)).append(fraction)
                 .append(shift(rowWidth - textStart - fractionWidth));
         return row.toString();
     }
 
-    private String statusBar(long value, long maximum, boolean health) {
-        int base = STATUS_OFFSET_START_INDEX + (health
-                ? STATUS_HEALTH_BAR_START_INDEX : STATUS_ENERGY_BAR_START_INDEX);
+    /** Apply an X translation around an item while preserving its layout advance. */
+    private String positioned(String item, int x) {
+        return x == 0 ? item : shift(x) + item + shift(-x);
+    }
+
+    private static int offset(Map<String, int[]> offsets, String key, boolean xAxis) {
+        int[] pair = offsets.get(key);
+        return pair == null ? 0 : pair[xAxis ? 0 : 1];
+    }
+
+    private String statusBar(long value, long maximum, boolean health, int yOffset) {
+        int variant = statusVariantIndex(yOffset);
+        int base = STATUS_Y_VARIANT_START_INDEX + variant * STATUS_Y_VARIANT_STRIDE
+                + 2 + (health ? 0 : STATUS_BAR_STATE_COUNT);
         int filled = maximum <= 0L ? 0 : (int) Math.round(
                 Math.max(0.0, Math.min(1.0, value / (double) maximum))
                         * STATUS_BAR_FILL_PIXELS);
         return glyphString(puaCodePoint(base + filled));
     }
 
-    private String statusFraction(long value, long maximum, boolean health) {
+    private String statusFraction(long value, long maximum, boolean health, int yOffset) {
         StringBuilder fraction = new StringBuilder();
-        appendStatusNumber(fraction, value, health);
-        fraction.appendCodePoint(statusTextGlyph('/', health));
-        appendStatusNumber(fraction, maximum, health);
+        appendStatusNumber(fraction, value, health, yOffset);
+        fraction.appendCodePoint(statusTextGlyph('/', health, yOffset));
+        appendStatusNumber(fraction, maximum, health, yOffset);
         return fraction.toString();
     }
 
-    private void appendStatusNumber(StringBuilder target, long value, boolean health) {
+    private void appendStatusNumber(StringBuilder target, long value, boolean health,
+                                    int yOffset) {
         String compact = compactNumber(Math.max(0L, value));
         for (int i = 0; i < compact.length(); i++) {
-            target.appendCodePoint(statusTextGlyph(compact.charAt(i), health));
+            target.appendCodePoint(statusTextGlyph(compact.charAt(i), health, yOffset));
         }
     }
 
-    private static int statusTextGlyph(int codePoint, boolean health) {
+    private static int statusTextGlyph(int codePoint, boolean health, int yOffset) {
         int index = STATUS_TEXT_CHARS.indexOf(codePoint);
         if (index < 0) {
-            return inlineGlyph(codePoint, 0);
+            return inlineGlyph(codePoint, yOffset);
         }
-        int start = STATUS_OFFSET_START_INDEX + (health
-                ? STATUS_HEALTH_TEXT_START_INDEX : STATUS_ENERGY_TEXT_START_INDEX);
+        int variant = statusVariantIndex(yOffset);
+        int start = STATUS_Y_VARIANT_START_INDEX + variant * STATUS_Y_VARIANT_STRIDE
+                + 2 + 2 * STATUS_BAR_STATE_COUNT
+                + (health ? 0 : STATUS_TEXT_CHARS.length());
         return puaCodePoint(start + index);
     }
 

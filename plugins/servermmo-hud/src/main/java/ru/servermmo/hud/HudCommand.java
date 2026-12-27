@@ -51,6 +51,10 @@ final class HudCommand implements CommandExecutor {
             return true;
         }
         String key = args[0].toLowerCase(Locale.ROOT);
+        Boolean elementCommand = setElementOffset(sender, args, key);
+        if (elementCommand != null) {
+            return elementCommand;
+        }
         return switch (key) {
             case "reset", "сброс" -> reset(sender);
             case "debug" -> debug(sender);
@@ -454,6 +458,47 @@ final class HudCommand implements CommandExecutor {
         return true;
     }
 
+
+    /** Handle /hud <element>x|y <pixels> for each independently movable item. */
+    private Boolean setElementOffset(CommandSender sender, String[] args, String key) {
+        boolean xAxis = key.endsWith("x");
+        if (!xAxis && !key.endsWith("y")) {
+            return null;
+        }
+        String element = key.substring(0, key.length() - 1);
+        boolean known = false;
+        for (String candidate : HudSettings.MOVABLE_HOTBAR_ELEMENTS) {
+            if (candidate.equals(element)) {
+                known = true;
+                break;
+            }
+        }
+        if (!known) {
+            return null;
+        }
+        if (args.length < 2) {
+            int limit = HudSettings.elementOffsetLimit(element, xAxis);
+            sender.sendMessage(Component.text("Укажите сдвиг: /hud " + key
+                    + " <пиксели> (от " + (-limit) + " до " + limit + ")",
+                    NamedTextColor.YELLOW));
+            return true;
+        }
+        Integer value = parseInt(args[1]);
+        if (value == null) {
+            sender.sendMessage(Component.text("Нужно целое число пикселей", NamedTextColor.RED));
+            return true;
+        }
+        if (!sender.hasPermission("servermmo.hud")) {
+            sender.sendMessage(Component.text("Недостаточно прав", NamedTextColor.RED));
+            return true;
+        }
+        settings.elementOffset(element, xAxis, value);
+        applyAll(sender, "Готово: " + element + " смещён по "
+                + (xAxis ? "X" : "Y") + " на "
+                + settings.elementOffset(element, xAxis) + " px");
+        return true;
+    }
+
     private boolean reset(CommandSender sender) {
         if (!sender.hasPermission("servermmo.hud")) {
             sender.sendMessage(Component.text("Недостаточно прав", NamedTextColor.RED));
@@ -545,6 +590,15 @@ final class HudCommand implements CommandExecutor {
                 "/hud hotbarcenterx|hotbarcentery <пиксели> — сдвиг центрального "
                         + "ромба по X/Y (-100..100)", NamedTextColor.YELLOW));
         sender.sendMessage(Component.text(
+                "/hud hearthotbarx|hearthotbary и healthbarhotbarx|healthbarhotbary — сердце и полоса здоровья отдельно (-100..100)",
+                NamedTextColor.YELLOW));
+        sender.sendMessage(Component.text(
+                "/hud energyhotbarx|energyhotbary и energybarhotbarx|energybarhotbary — энергия и полоса отдельно (-100..100)",
+                NamedTextColor.YELLOW));
+        sender.sendMessage(Component.text(
+                "/hud swordhotbarx|y, shieldhotbarx|y, ability1x|y … ability8x|y — отдельные ячейки (-100..100)",
+                NamedTextColor.YELLOW));
+        sender.sendMessage(Component.text(
                 "/hud anchorx <пиксели> — левый край строки хотбара (-91)",
                 NamedTextColor.YELLOW));
         sender.sendMessage(Component.text(
@@ -631,6 +685,12 @@ final class HudCommand implements CommandExecutor {
         plugin.getConfig().set("hud.hotbar-right-offset-y", settings.hotbarRightOffsetY());
         plugin.getConfig().set("hud.hotbar-center-offset-x", settings.hotbarCenterOffsetX());
         plugin.getConfig().set("hud.hotbar-center-offset-y", settings.hotbarCenterOffsetY());
+        for (String element : HudSettings.MOVABLE_HOTBAR_ELEMENTS) {
+            plugin.getConfig().set("hud.element-offsets." + element + "-x",
+                    settings.elementOffset(element, true));
+            plugin.getConfig().set("hud.element-offsets." + element + "-y",
+                    settings.elementOffset(element, false));
+        }
         plugin.getConfig().set("hud.hotbar-anchor-x", settings.hotbarAnchorX());
         plugin.saveConfig();
         for (Player player : Bukkit.getOnlinePlayers()) {
@@ -649,8 +709,13 @@ final class HudCommand implements CommandExecutor {
 
     /** Подсказка аргументов для tab-complete. */
     public static List<String> keys() {
-        return List.of("scale", "screen", "margin", "offsetx", "offsety", "textx", "texty",
+        List<String> keys = new ArrayList<>(List.of("scale", "screen", "margin", "offsetx", "offsety", "textx", "texty",
                 "hotbarleftx", "hotbarlefty", "hotbarrightx", "hotbarrighty",
-                "hotbarcenterx", "hotbarcentery", "anchorx", "debug", "reset");
+                "hotbarcenterx", "hotbarcentery", "anchorx", "debug", "reset"));
+        for (String element : HudSettings.MOVABLE_HOTBAR_ELEMENTS) {
+            keys.add(element + "x");
+            keys.add(element + "y");
+        }
+        return List.copyOf(keys);
     }
 }

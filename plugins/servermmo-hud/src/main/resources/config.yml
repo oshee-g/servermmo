@@ -35,6 +35,10 @@
 #   /hud hotbarrighty 3    сдвиг правых способностей по Y
 #   /hud hotbarcenterx 4   сдвиг центрального ромба по X
 #   /hud hotbarcentery -3  сдвиг центрального ромба по Y
+#   /hud hearthotbarx 4    сдвиг значка сердца отдельно от полосы здоровья
+#   /hud healthbarhotbary -2  сдвиг полосы здоровья отдельно по Y
+#   /hud ability1x 3       сдвиг первой ячейки способности отдельно
+#   /hud ability1y -2      сдвиг первой ячейки способности по Y
 #   /hud anchorx -91       левый край строки хотбара
 #   /hud debug             расчёт отступов по всем масштабам
 #   /hud reset             заводские значения
@@ -75,6 +79,39 @@ hud:
   # Сдвиг одного ромба относительно центра хотбара по X/Y, -100..100 px.
   hotbar-center-offset-x: 0
   hotbar-center-offset-y: 0
+
+  # Положение объектов хотбара независимо по X/Y, -100..100 px.
+  # Команды имеют суффиксы x и y: /hud hearthotbarx 4, /hud hearthotbary -2.
+  # Для способностей доступны ability1..ability8 (ячейки справа от хотбара).
+  element-offsets:
+    hearthotbar-x: 0
+    hearthotbar-y: 0
+    healthbarhotbar-x: 0
+    healthbarhotbar-y: 0
+    energyhotbar-x: 0
+    energyhotbar-y: 0
+    energybarhotbar-x: 0
+    energybarhotbar-y: 0
+    swordhotbar-x: 0
+    swordhotbar-y: 0
+    shieldhotbar-x: 0
+    shieldhotbar-y: 0
+    ability1-x: 0
+    ability1-y: 0
+    ability2-x: 0
+    ability2-y: 0
+    ability3-x: 0
+    ability3-y: 0
+    ability4-x: 0
+    ability4-y: 0
+    ability5-x: 0
+    ability5-y: 0
+    ability6-x: 0
+    ability6-y: 0
+    ability7-x: 0
+    ability7-y: 0
+    ability8-x: 0
+    ability8-y: 0
 
   # Сколько квадратов способностей рисовать справа от хотбара (0..8).
   # Логики за ними нет - это картинки, слоты просто заполняются подряд.

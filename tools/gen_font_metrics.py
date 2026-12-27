@@ -21,7 +21,8 @@ from gen_resourcepack import (
     INLINE_AUX_BASE, INLINE_AUX_VARIANT_GLYPH_COUNT, INLINE_AUX_CLAN_EMPTY_INDEX,
     DIGIT_SUFFIX_CHARS,
     ICON_CHARS, ICON_HEIGHT,
-    STATUS_BAR_ATLAS_COLS, STATUS_BAR_STATE_COUNT,
+    STATUS_BAR_ATLAS_COLS, STATUS_BAR_STATE_COUNT, STATUS_BAR_HEIGHT,
+    STATUS_Y_OFFSET_RANGE, STATUS_Y_VARIANT_START_INDEX, STATUS_Y_VARIANT_STRIDE,
     STATUS_ENERGY_BAR_START_INDEX, STATUS_ENERGY_ICON_INDEX,
     STATUS_ENERGY_TEXT_START_INDEX, STATUS_HEALTH_BAR_START_INDEX,
     STATUS_HEALTH_ICON_INDEX, STATUS_HEALTH_TEXT_START_INDEX,
@@ -35,7 +36,8 @@ from gen_resourcepack import (
     PANEL_VARIANT_GLYPH_COUNT, TEXT_CHARS, TEXT_COLS, TEXT_HEIGHT,
     INLINE_VARIANT_HEIGHT, PANEL_VARIANT_HEIGHT, TEXT_SMALL_START_INDEX,
     TEXT_START_INDEX, TEXT_VARIANT_HEIGHT, build_space_advances, chars,
-    encode_rgba_png, fade_chars, select_atlas_cells, hotbar_center_atlas_data,
+    encode_rgba_png, fade_chars, select_atlas_cells, status_variant_index,
+    hotbar_center_atlas_data,
     hotbar_center_digits_atlas_data, hotbar_digits_fade_atlas_data,
     hotbar_icon_atlas_data,
     hotbar_fade_chars, padded_atlas,
@@ -133,6 +135,35 @@ def collect() -> dict[int, int]:
     add_atlas("hud_status_digits_white.png",
               pua_chars(STATUS_ENERGY_TEXT_START_INDEX, len(STATUS_TEXT_CHARS)),
               len(STATUS_TEXT_CHARS), 8, source_data=white_digits)
+
+    # Per-element Y variants share the source atlases but use a padded cell
+    # and a distinct PUA codepoint for each ascent.
+    for offset in range(-STATUS_Y_OFFSET_RANGE, STATUS_Y_OFFSET_RANGE + 1):
+        base = STATUS_Y_VARIANT_START_INDEX + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE
+        add_atlas("hud_status_health_icon_offset.png", pua_chars(base, 1), 1,
+                  HOTBAR_HEIGHT, HOTBAR_VARIANT_HEIGHT,
+                  source_data=status_icon_atlas_data(True))
+        add_atlas("hud_status_energy_icon_offset.png", pua_chars(base + 1, 1), 1,
+                  HOTBAR_HEIGHT, HOTBAR_VARIANT_HEIGHT,
+                  source_data=status_icon_atlas_data(False))
+        add_atlas("hud_status_health_bar_offset.png",
+                  pua_chars(base + 2, STATUS_BAR_STATE_COUNT),
+                  STATUS_BAR_ATLAS_COLS, STATUS_BAR_HEIGHT,
+                  HOTBAR_VARIANT_HEIGHT, source_data=status_bar_atlas_data(False))
+        add_atlas("hud_status_energy_bar_offset.png",
+                  pua_chars(base + 2 + STATUS_BAR_STATE_COUNT, STATUS_BAR_STATE_COUNT),
+                  STATUS_BAR_ATLAS_COLS, STATUS_BAR_HEIGHT,
+                  HOTBAR_VARIANT_HEIGHT, source_data=status_bar_atlas_data(True))
+        add_atlas("hud_status_digits_white_offset.png",
+                  pua_chars(base + 2 + 2 * STATUS_BAR_STATE_COUNT,
+                            len(STATUS_TEXT_CHARS)),
+                  len(STATUS_TEXT_CHARS), 8, INLINE_VARIANT_HEIGHT,
+                  source_data=white_digits)
+        add_atlas("hud_status_digits_white_offset.png",
+                  pua_chars(base + 2 + 2 * STATUS_BAR_STATE_COUNT
+                            + len(STATUS_TEXT_CHARS), len(STATUS_TEXT_CHARS)),
+                  len(STATUS_TEXT_CHARS), 8, INLINE_VARIANT_HEIGHT,
+                  source_data=white_digits)
 
     # Inline digits, currencies and level/clan emblems follow /hud texty.
     group_offset = 0

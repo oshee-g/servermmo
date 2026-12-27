@@ -771,9 +771,9 @@ def build_font_json() -> dict:
             *[
                 {
                     "type": "bitmap",
-                    "file": "servermmo:font/hud_status_health_icon.png",
+                    "file": "servermmo:font/hud_status_health_icon_offset.png",
                     "ascent": STATUS_HEALTH_ICON_ASCENT - offset,
-                    "height": HOTBAR_HEIGHT,
+                    "height": HOTBAR_VARIANT_HEIGHT,
                     "chars": [pua_chars(STATUS_Y_VARIANT_START_INDEX
                                          + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE, 1)],
                 }
@@ -782,9 +782,9 @@ def build_font_json() -> dict:
             *[
                 {
                     "type": "bitmap",
-                    "file": "servermmo:font/hud_status_energy_icon.png",
+                    "file": "servermmo:font/hud_status_energy_icon_offset.png",
                     "ascent": STATUS_ENERGY_ICON_ASCENT - offset,
-                    "height": HOTBAR_HEIGHT,
+                    "height": HOTBAR_VARIANT_HEIGHT,
                     "chars": [pua_chars(STATUS_Y_VARIANT_START_INDEX
                                          + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE + 1, 1)],
                 }
@@ -793,9 +793,9 @@ def build_font_json() -> dict:
             *[
                 {
                     "type": "bitmap",
-                    "file": "servermmo:font/hud_status_health_bar.png",
+                    "file": "servermmo:font/hud_status_health_bar_offset.png",
                     "ascent": STATUS_HEALTH_BAR_ASCENT - offset,
-                    "height": STATUS_BAR_HEIGHT,
+                    "height": HOTBAR_VARIANT_HEIGHT,
                     "chars": grid(pua_chars(STATUS_Y_VARIANT_START_INDEX
                                              + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE + 2,
                                              STATUS_BAR_STATE_COUNT),
@@ -806,9 +806,9 @@ def build_font_json() -> dict:
             *[
                 {
                     "type": "bitmap",
-                    "file": "servermmo:font/hud_status_energy_bar.png",
+                    "file": "servermmo:font/hud_status_energy_bar_offset.png",
                     "ascent": STATUS_ENERGY_BAR_ASCENT - offset,
-                    "height": STATUS_BAR_HEIGHT,
+                    "height": HOTBAR_VARIANT_HEIGHT,
                     "chars": grid(pua_chars(STATUS_Y_VARIANT_START_INDEX
                                              + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE
                                              + 2 + STATUS_BAR_STATE_COUNT,
@@ -820,9 +820,9 @@ def build_font_json() -> dict:
             *[
                 {
                     "type": "bitmap",
-                    "file": "servermmo:font/hud_status_digits_white.png",
+                    "file": "servermmo:font/hud_status_digits_white_offset.png",
                     "ascent": STATUS_HEALTH_TEXT_ASCENT - offset,
-                    "height": GLYPH_HEIGHT,
+                    "height": INLINE_VARIANT_HEIGHT,
                     "chars": [pua_chars(STATUS_Y_VARIANT_START_INDEX
                                          + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE
                                          + 2 + 2 * STATUS_BAR_STATE_COUNT,
@@ -833,9 +833,9 @@ def build_font_json() -> dict:
             *[
                 {
                     "type": "bitmap",
-                    "file": "servermmo:font/hud_status_digits_white.png",
+                    "file": "servermmo:font/hud_status_digits_white_offset.png",
                     "ascent": STATUS_ENERGY_TEXT_ASCENT - offset,
-                    "height": GLYPH_HEIGHT,
+                    "height": INLINE_VARIANT_HEIGHT,
                     "chars": [pua_chars(STATUS_Y_VARIANT_START_INDEX
                                          + status_variant_index(offset) * STATUS_Y_VARIANT_STRIDE
                                          + 2 + 2 * STATUS_BAR_STATE_COUNT
@@ -1140,6 +1140,23 @@ def main() -> int:
                        PANEL_COLS,
                        (PANEL_CLASS_COUNT + PANEL_COLS - 1) // PANEL_COLS,
                        PANEL_VARIANT_HEIGHT, PANEL_HEIGHT)
+    write_offset_atlas(textures / "hud_status_health_icon.png",
+                       textures / "hud_status_health_icon_offset.png",
+                       1, 1, HOTBAR_VARIANT_HEIGHT, HOTBAR_HEIGHT)
+    write_offset_atlas(textures / "hud_status_energy_icon.png",
+                       textures / "hud_status_energy_icon_offset.png",
+                       1, 1, HOTBAR_VARIANT_HEIGHT, HOTBAR_HEIGHT)
+    write_offset_atlas(textures / "hud_status_health_bar.png",
+                       textures / "hud_status_health_bar_offset.png",
+                       STATUS_BAR_ATLAS_COLS, STATUS_BAR_ATLAS_ROWS,
+                       HOTBAR_VARIANT_HEIGHT, STATUS_BAR_HEIGHT)
+    write_offset_atlas(textures / "hud_status_energy_bar.png",
+                       textures / "hud_status_energy_bar_offset.png",
+                       STATUS_BAR_ATLAS_COLS, STATUS_BAR_ATLAS_ROWS,
+                       HOTBAR_VARIANT_HEIGHT, STATUS_BAR_HEIGHT)
+    write_offset_atlas(textures / "hud_status_digits_white.png",
+                       textures / "hud_status_digits_white_offset.png",
+                       len(STATUS_TEXT_CHARS), 1, INLINE_VARIANT_HEIGHT, 8)
     (textures / "hud_hotbar_center_offset.png").write_bytes(
         hotbar_center_offset_atlas_data())
     (textures / "hud_hotbar_center_digits_offset.png").write_bytes(

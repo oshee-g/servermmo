@@ -259,8 +259,8 @@ WorldEdit/WorldGuard, Simple Voice Chat. Подробнее — в `plugins/READ
 за 40-значным SHA коммита, в котором лежит этот zip, и SHA-1 самого файла:
 
 ```properties
-resource-pack=https://raw.githubusercontent.com/oshee-g/servermmo/130ee473ba1a2a3daccada5f886f54653a1bbaa0/server/resourcepack/servermmo-hud.zip
-resource-pack-sha1=f90cfeeede0221d2bcf1bbbbfc010351a3888a10
+resource-pack=https://raw.githubusercontent.com/oshee-g/servermmo/eb864056d961ac6ad4317b3b43592bb57134fbf1/server/resourcepack/servermmo-hud.zip
+resource-pack-sha1=be1366784051e19e20a4f6225eecaa1353cb02b4
 resource-pack-prompt={"text":"ServerMMO HUD resource pack","color":"gold"}
 require-resource-pack=true
 ```
